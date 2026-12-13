@@ -1,0 +1,51 @@
+#dive-lean {position:fixed;top:0;left:0;z-index:2;color:var(--gold);font:13px var(--serif);padding:7px 12px}
+#dive-lean[hidden],#lean-orbit[hidden] {display:none}
+.lean-depth :is(#panel,.controls,#zoom,.masthead,#tip,.lib-guide,.bib-guide,.observatory,.legend) {visibility:hidden}
+#lean-orbit {
+  position:fixed;inset:0;z-index:8;pointer-events:none;text-align:center;
+  color:#efdaae;font:15px/1.4 var(--serif);text-shadow:0 1px 5px #041024;
+  background:radial-gradient(ellipse,#1b3657ae,#061224b5 50%,#061224ec),url(../assets/galactic-dust.webp) center/cover,#081933e8
+}
+#lean-orbit :is(button,select) {pointer-events:auto;cursor:pointer;color:inherit}
+#lean-orbit button:disabled {opacity:.35;cursor:default}
+#lean-orbit header,#lean-orbit footer {
+  position:absolute;left:3%;width:94%;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap
+}
+#lean-orbit header {top:max(3%,env(safe-area-inset-top));font-size:16px}
+#lean-orbit select {max-width:90%;font:13px var(--mono);background:#071729;border:1px solid #a48b60;padding:6px}
+#lean-orbit footer {bottom:max(3%,env(safe-area-inset-bottom));flex-direction:column;gap:4px;font-size:13px}
+#lean-orbit code {max-width:100%;overflow-wrap:anywhere;font:13px/1.45 var(--mono);color:#d4e9fd;max-height:4.4em;overflow:auto;pointer-events:auto}
+.flow-dial {
+  width:min(100%,1050px);height:65%;position:absolute;top:48%;left:50%;
+  transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--focus))
+}
+.flow-dial svg {width:100%;height:100%;fill:none;stroke:#e4bd7e96}
+.flow-dial svg * {stroke-width:1;vector-effect:non-scaling-stroke}
+.flow-dial ellipse {stroke-dasharray:1 5}
+.flow-dial ellipse:first-child {stroke-dasharray:1 13;stroke-width:4;stroke:#e4bd7e73}
+.flow-dial ellipse:last-of-type {stroke:#ebcb923b;stroke-dasharray:2 4}
+.flow-dial button,.flow-core {
+  color:inherit;font:13px var(--mono);background:none;border:none;
+  position:absolute;transform:translate(-50%,-50%);width:29%;padding:4px 0
+}
+.flow-core {top:50%;left:50%;font:30px/1 var(--serif);text-shadow:0 0 12px #ffa940}
+.flow-core span,.flow-dial button span {
+  display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+  background:radial-gradient(ellipse,#07192b 45%,transparent 76%);font:13px/1.7 var(--mono);text-shadow:0 1px 3px #07192b
+}
+.flow-dial button::before {content:'✧';display:block;font:22px/1.3 var(--serif);color:#e6f6ff;text-shadow:0 0 8px #7fc6ff}
+.flow-dial button:is(:hover,:focus-visible)::before {content:'✦';color:#ffedbc}
+@media(max-width:600px){
+  .flow-dial {height:61%}
+  .flow-core span,.flow-dial button span {font-size:11px;white-space:normal;overflow-wrap:anywhere;max-height:5.1em}
+  #lean-orbit header {gap:5px}
+  #lean-orbit footer {font-size:12px}
+  #lean-orbit code {font-size:11px}
+}
+@media(max-height:520px){
+  .flow-dial {top:45%;height:59%}
+  #lean-orbit header,#lean-orbit footer {gap:4px;font-size:11px;flex-direction:row}
+  #lean-orbit select {max-width:34%}
+  #lean-orbit code {font-size:11px;max-height:2.9em;width:58%}
+  #lean-orbit .btn {font-size:11px;padding:5px 9px}
+}

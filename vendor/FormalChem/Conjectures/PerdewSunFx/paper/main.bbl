@@ -1,0 +1,88 @@
+\begin{thebibliography}{10}
+
+\bibitem{Lieb1979}
+Elliott~H. Lieb.
+\newblock A lower bound for {Coulomb} energies.
+\newblock {\em Phys. Lett. A}, 70:444--446, 1979.
+
+\bibitem{LiebOxford1981}
+Elliott~H. Lieb and Stephen Oxford.
+\newblock Improved lower bound on the indirect {Coulomb} energy.
+\newblock {\em Int. J. Quantum Chem.}, 19:427--439, 1981.
+
+\bibitem{ChanHandy1999}
+Garnet K.-L. Chan and Nicholas~C. Handy.
+\newblock Optimized {Lieb--Oxford} bound for the exchange-correlation energy.
+\newblock {\em Phys. Rev. A}, 59:3075--3077, 1999.
+
+\bibitem{Hohenberg1964}
+Pierre Hohenberg and Walter Kohn.
+\newblock Inhomogeneous electron gas.
+\newblock {\em Phys. Rev.}, 136:B864--B871, 1964.
+
+\bibitem{Kohn1965}
+Walter Kohn and Lu~Jeu Sham.
+\newblock Self-consistent equations including exchange and correlation effects.
+\newblock {\em Phys. Rev.}, 140:A1133--A1138, 1965.
+
+\bibitem{Perdew1996}
+John~P. Perdew, Kieron Burke, and Matthias Ernzerhof.
+\newblock Generalized gradient approximation made simple.
+\newblock {\em Phys. Rev. Lett.}, 77:3865--3868, 1996.
+
+\bibitem{Sun2015}
+Jianwei Sun, Adrienn Ruzsinszky, and John~P. Perdew.
+\newblock Strongly constrained and appropriately normed semilocal density
+  functional.
+\newblock {\em Phys. Rev. Lett.}, 115:036402, 2015.
+
+\bibitem{Perdew2014}
+John~P. Perdew, Adrienn Ruzsinszky, Jianwei Sun, and Kieron Burke.
+\newblock Gedanken densities and exact constraints in density functional
+  theory.
+\newblock {\em J. Chem. Phys.}, 140:18A533, 2014.
+
+\bibitem{PerdewSun2022}
+John~P. Perdew and Jianwei Sun.
+\newblock The {Lieb--Oxford} lower bounds on the {Coulomb} energy, their
+  importance to electron density functional theory, and a conjectured tight
+  bound on exchange.
+\newblock In Rupert~L. Frank, Ari Laptev, Mathieu Lewin, and Robert Seiringer,
+  editors, {\em The Physics and Mathematics of {Elliott Lieb}: The 90th
+  Anniversary}, volume~II, pages 165--178. EMS Press, Berlin, 2022.
+
+\bibitem{Lewin2022}
+Mathieu Lewin, Elliott~H. Lieb, and Robert Seiringer.
+\newblock Improved {Lieb--Oxford} bound on the indirect and exchange energies.
+\newblock {\em Lett. Math. Phys.}, 112:92, 2022.
+\newblock DOI: 10.1007/s11005-022-01584-5; arXiv:2203.12473.
+
+\bibitem{Li2026}
+Ye~Li.
+\newblock Improvement on the {Lieb--Oxford} bound.
+\newblock {\em Phys. Rev. A}, 114:062811, 2026.
+\newblock DOI: 10.1103/mqsm-pwgn.
+
+\bibitem{Palsson2026}
+Gunnar~K. P\'alsson.
+\newblock The {Lieb--Oxford} constant lies below the ion-sphere value, 2026.
+\newblock arXiv:2612.12980; DOI: 10.48550/arXiv.2612.12980.
+
+\bibitem{Dirac1930}
+Paul A.~M. Dirac.
+\newblock Note on exchange phenomena in the {Thomas} atom.
+\newblock {\em Math. Proc. Cambridge Philos. Soc.}, 26:376--385, 1930.
+
+\bibitem{deMoura2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, Cham, 2021.
+
+\bibitem{mathlib2020}
+{The Mathlib Community}.
+\newblock The {Lean} mathematical library ({Mathlib}), 2020.
+\newblock Mathlib v4.34.1;
+  \url{https://github.com/leanprover-community/mathlib4}.
+
+\end{thebibliography}

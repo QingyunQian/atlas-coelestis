@@ -1,0 +1,159 @@
+[
+  {
+    "id": "action",
+    "en": "Action",
+    "zh": "作用量",
+    "definition": {
+      "en": "A functional of a trajectory or field configuration. In Lagrangian mechanics it is the time integral of the Lagrangian along a trajectory. In general relativity the Einstein–Hilbert action integrates a curvature term over spacetime.",
+      "zh": "轨迹或场构型的泛函。在拉格朗日力学中，作用量是沿轨迹对拉格朗日量作时间积分。在广义相对论中，爱因斯坦–希尔伯特作用量对曲率项作时空积分。"
+    },
+    "symbol": "S",
+    "unit": "J·s",
+    "theories": [
+      "CM-06",
+      "GR-02"
+    ],
+    "propositions": [
+      "CM-06.1",
+      "GR-02.1",
+      "GR-02.2"
+    ]
+  },
+  {
+    "id": "canonical-partition-function",
+    "en": "Canonical partition function",
+    "zh": "正则配分函数",
+    "definition": {
+      "en": "The sum of Boltzmann weights exp(−βEᵢ) over the states of a discrete system at fixed particle number and positive temperature, where β is the inverse thermal energy. It normalizes the canonical probabilities and gives the equilibrium Helmholtz free energy through F = −ln(Z)/β.",
+      "zh": "固定粒子数、温度为正的离散体系中，各状态玻尔兹曼权重 exp(−βEᵢ) 的总和，其中 β 为热能的倒数。它用于归一化正则系综的概率，并通过 F = −ln(Z)/β 给出平衡态的亥姆霍兹自由能。"
+    },
+    "symbol": "Z",
+    "unit": "1",
+    "theories": [
+      "SM-01",
+      "SM-03",
+      "SM-07"
+    ],
+    "propositions": [
+      "SM-01.1",
+      "SM-03.2",
+      "SM-07.1"
+    ]
+  },
+  {
+    "id": "ground-state-energy",
+    "en": "Ground-state energy",
+    "zh": "基态能量",
+    "definition": {
+      "en": "The lowest energy of a quantum Hamiltonian. For a finite-dimensional Hermitian Hamiltonian it is the smallest eigenvalue, attained by the energy expectation of a normalized ground-state eigenvector.",
+      "zh": "量子哈密顿量的最低能量。对于有限维厄米哈密顿量，它是最小本征值，也是归一化基态本征向量的能量期望值。"
+    },
+    "symbol": "E₀",
+    "unit": "J",
+    "theories": [
+      "QM-02",
+      "DF-05"
+    ],
+    "propositions": [
+      "QM-02.1",
+      "QM-02.2",
+      "DF-05.1"
+    ]
+  },
+  {
+    "id": "helmholtz-free-energy",
+    "en": "Helmholtz free energy",
+    "zh": "亥姆霍兹自由能",
+    "definition": {
+      "en": "The internal energy minus temperature times entropy, F = U − TS. For a finite-dimensional quantum system at fixed positive temperature, the Gibbs state minimizes this expression over density matrices.",
+      "zh": "内能减去温度与熵的乘积，即 F = U − TS。对于温度固定且为正的有限维量子体系，吉布斯态使此式在所有密度矩阵中达到最小值。"
+    },
+    "symbol": "F",
+    "unit": "J",
+    "theories": [
+      "SM-02",
+      "DF-14"
+    ],
+    "propositions": [
+      "SM-02.1",
+      "SM-02.2",
+      "DF-14.2"
+    ]
+  },
+  {
+    "id": "interplanar-spacing",
+    "en": "Interplanar spacing",
+    "zh": "晶面间距",
+    "definition": {
+      "en": "The perpendicular distance between consecutive planes in a family of parallel lattice planes. For a nonzero reciprocal vector G indexing the family in the 2π convention, the spacing is 2π/|G|. It enters the scalar Bragg condition 2d sin θ = nλ.",
+      "zh": "一组平行晶面中相邻两面之间的垂直距离。按含 2π 的约定，若该组晶面由非零倒易矢量 G 标定，则间距为 2π/|G|。它出现在标量布拉格条件 2d sin θ = nλ 中。"
+    },
+    "symbol": "d",
+    "unit": "m",
+    "theories": [
+      "SS-01"
+    ],
+    "propositions": [
+      "SS-01.2"
+    ]
+  },
+  {
+    "id": "one-particle-density-matrix",
+    "en": "One-particle reduced density matrix",
+    "zh": "一粒子约化密度矩阵",
+    "definition": {
+      "en": "The reduction of a many-fermion state that determines the expectations of one-body observables. For a normalized state of N fermions, the particle-number convention gives trace N. Its eigenvectors are natural orbitals and its eigenvalues are occupation numbers between zero and one.",
+      "zh": "多费米子态的约化矩阵，决定单体可观测量的期望值。对 N 个费米子的归一化态，按粒子数归一化约定，该矩阵的迹为 N。本征向量为自然轨道，本征值是介于零和一之间的占据数。"
+    },
+    "symbol": "γ",
+    "unit": "1",
+    "theories": [
+      "MB-05",
+      "MB-06",
+      "MB-08"
+    ],
+    "propositions": [
+      "MB-05.1",
+      "MB-05.2",
+      "MB-06.1",
+      "MB-08.1"
+    ]
+  },
+  {
+    "id": "rayleigh-quotient",
+    "en": "Rayleigh quotient",
+    "zh": "瑞利商",
+    "definition": {
+      "en": "The scalar ⟨ψ,Hψ⟩/⟨ψ,ψ⟩ for a Hermitian operator H and nonzero vector ψ. For a Hamiltonian it gives the energy expectation of the normalized state. Restricting ψ to a trial subspace gives the corresponding Ritz variational problem.",
+      "zh": "对厄米算符 H 和非零向量 ψ，瑞利商是标量 ⟨ψ,Hψ⟩/⟨ψ,ψ⟩。若 H 为哈密顿量，它给出归一化态的能量期望值。将 ψ 限制在试探子空间中，就得到相应的里兹变分问题。"
+    },
+    "theories": [
+      "QM-02",
+      "QM-03"
+    ],
+    "propositions": [
+      "QM-02.1",
+      "QM-03.1"
+    ]
+  },
+  {
+    "id": "reciprocal-lattice",
+    "en": "Reciprocal lattice",
+    "zh": "倒易晶格",
+    "definition": {
+      "en": "The lattice of wavevectors G whose dot product with every direct-lattice vector R is an integer multiple of 2π. This convention makes exp(iG·R) = 1 and gives the reciprocal period 2π/a for a one-dimensional lattice of spacing a.",
+      "zh": "由波矢 G 组成的晶格，其中 G 与任一直格矢 R 的点积均为 2π 的整数倍。按此约定，exp(iG·R) = 1；对间距为 a 的一维晶格，倒空间周期为 2π/a。"
+    },
+    "symbol": "G",
+    "unit": "m⁻¹",
+    "theories": [
+      "SS-01",
+      "SS-05"
+    ],
+    "propositions": [
+      "SS-01.1",
+      "SS-01.3",
+      "SS-05.1"
+    ]
+  }
+]

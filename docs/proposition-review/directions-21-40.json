@@ -1,0 +1,3449 @@
+[
+  {
+    "id": "FD-01.1",
+    "lean": "ChemPaperLib.Foundations.Units.gasConstant_value_eq",
+    "assumptions": "取库中定义的阿伏伽德罗常数 N_A、玻尔兹曼常数 k_B 与摩尔气体常数 R，无附加假设。",
+    "conclusion": "数值字段满足 R.value=N_A.value·k_B.value。",
+    "gap": "验证派生常数的定义式，等式不含单位换算或 SI 定义常数的计量实现。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Units.lean#L106",
+    "role": "supporting"
+  },
+  {
+    "id": "FD-01.2",
+    "lean": "ChemPaperLib.Foundations.Units.faradayConstant_value_eq",
+    "assumptions": "取库中定义的 N_A、元电荷 e 与法拉第常数 F，无附加假设。",
+    "conclusion": "数值字段满足 F.value=N_A.value·e.value。",
+    "gap": "由定义得到每摩尔元电荷的数值，量纲和不同单位制间的换算另需处理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Units.lean#L109",
+    "role": "supporting"
+  },
+  {
+    "id": "FD-01.3",
+    "lean": "ChemPaperLib.Foundations.Units.concentration_add_volume",
+    "assumptions": "量纲为 SI 七个基本量上的有理数指数向量，使用库中浓度与体积的量纲。",
+    "conclusion": "浓度量纲加体积量纲等于物质的量基本向量。",
+    "gap": "是乘积的量纲检验，未给定浓度与体积数值。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Units.lean#L63",
+    "role": "supporting"
+  },
+  {
+    "id": "FD-01.4",
+    "lean": "ChemPaperLib.Foundations.Units.reactionRate_add_time",
+    "assumptions": "取体积浓度反应速率量纲与时间基本量纲。",
+    "conclusion": "速率量纲加时间量纲等于浓度量纲。",
+    "gap": "仅核对量纲，不能据此将随时间变化的速率直接乘以时间来求浓度。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Units.lean#L66",
+    "role": "supporting"
+  },
+  {
+    "id": "FD-01.5",
+    "lean": "ChemPaperLib.Foundations.Units.electricPotential_add_charge",
+    "assumptions": "取电势、摩尔能量及电荷（电流乘时间）的指定量纲。",
+    "conclusion": "电势量纲加电荷量纲等于摩尔能量量纲加物质的量量纲。",
+    "gap": "只证明 V·C 与能量同量纲，未主张任意电场下做功等于某个电势乘电荷。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Units.lean#L69",
+    "role": "supporting"
+  },
+  {
+    "id": "FD-02.1",
+    "lean": "ChemPaperLib.Foundations.Farkas.farkas_eq",
+    "assumptions": "任意有限行列指标，A 为实矩阵，b∈ℝ^ι 为与 Ax 同维的实向量。",
+    "conclusion": "存在逐项非负 x 满足 Ax=b，当且仅当所有 Aᵀy≥0 的实 y 都满足 y·b≥0。",
+    "gap": "对应实数等式可行性，非负整数配平另由 Gordan 或 Stiemke 型命题处理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Farkas.lean#L137",
+    "role": "result"
+  },
+  {
+    "id": "FD-02.2",
+    "lean": "ChemPaperLib.Foundations.Farkas.farkas_le",
+    "assumptions": "任意有限行列指标，实矩阵 A 和实向量 b，向量序逐项比较。",
+    "conclusion": "存在 x≥0 使 Ax≤b，当且仅当每个同时满足 y≥0 与 Aᵀy≥0 的 y 都有 y·b≥0。",
+    "gap": "不等式版的对偶乘子额外非负，结论是可行性而非配平解的构造算法。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Farkas.lean#L155",
+    "role": "result"
+  },
+  {
+    "id": "FD-02.3",
+    "lean": "ChemPaperLib.Foundations.Farkas.gordan_int",
+    "assumptions": "有限整数矩阵 A，自然数向量 k，实数对偶 y。",
+    "conclusion": "存在 Ak=0 且至少一项严格为正的 k，当且仅当不存在使 Aᵀy 所有项严格为正的 y。",
+    "gap": "允许某些反应或物种系数为零，全参与须用另一条择一定理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Farkas.lean#L307",
+    "role": "result"
+  },
+  {
+    "id": "FD-02.4",
+    "lean": "ChemPaperLib.Foundations.Farkas.stiemke_int",
+    "assumptions": "有限整数矩阵 A，取自然数原变量 k 及对偶实变量 y。",
+    "conclusion": "存在所有项严格为正的 k 使 Ak=0，当且仅当不存在 Aᵀy≥0 且至少一项严格为正的 y。",
+    "gap": "是要求全部参与的代数条件，未决定矩阵编码的反应可否在物理上发生。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Foundations/Farkas.lean#L352",
+    "role": "result"
+  },
+  {
+    "id": "FD-03.1",
+    "lean": "BioCore.reach_conserves",
+    "assumptions": "有限反应表 L 的每一反应对所有元素及电荷的净计数为零，状态 b 可由 a 经 Reach 到达。",
+    "conclusion": "对每个所追踪的量 q，b 与 a 的整数净计数相等。",
+    "gap": "支持元素和电荷守恒，未以质量量值表述守恒，也未覆盖定比定律。",
+    "evidence": "vendor/biocore-lean/BioCore/Core.lean#L164",
+    "role": "result"
+  },
+  {
+    "id": "FD-04.1",
+    "lean": "ChemPaperLib.Dynamics.LogisticGrowth.logistic_hasDerivAt",
+    "assumptions": "K>0、r>0、x₀≥0、t≥0。",
+    "conclusion": "X(t)=Kx₀e^{rt}/[K+x₀(e^{rt}−1)] 在 t 的导数为 rX(t)(1−X(t)/K)。",
+    "gap": "覆盖标量 logistic 显式解的导数，命题本身未断言初值或一般流存在性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Dynamics/LogisticGrowth.lean#L129",
+    "role": "result"
+  },
+  {
+    "id": "FD-04.2",
+    "lean": "ChemPaperLib.Dynamics.LogisticGrowth.solution_unique",
+    "assumptions": "K>0、x₀>0，任意实 r。函数 y 在整个 [0,∞) 严格正，y(0)=x₀，且每点相对于半轴的导数满足 logistic 右端。",
+    "conclusion": "y 在 [0,∞) 逐点等于库中的显式 logistic 函数。",
+    "gap": "唯一性量化的是已存在且始终为正的前向解，未给出所有初值或所有 r 的全局存在性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Dynamics/LogisticGrowth.lean#L254",
+    "role": "result"
+  },
+  {
+    "id": "FD-04.3",
+    "lean": "ChemPaperLib.Dynamics.LogisticGrowth.logistic_tendsto",
+    "assumptions": "实 r>0，K 与 x₀ 各非零。",
+    "conclusion": "显式 logistic 表达式随 t→+∞ 收敛到 K。",
+    "gap": "仅为表达式的极限，负参数时并不保证其在整个半轴上是无奇点的种群轨线。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Dynamics/LogisticGrowth.lean#L199",
+    "role": "result"
+  },
+  {
+    "id": "FD-05.1",
+    "lean": "Stoodfast.Dim.buckingham_pi",
+    "assumptions": "任意有限量指标及其 SI 量纲，指数取有理数。",
+    "conclusion": "无量纲单项式指数核的 ℚ 维数等于量的数目减量纲矩阵秩。",
+    "gap": "覆盖线性代数形式，未将任意物理关系改写成这些无量纲群的函数。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Units/Homogeneity.lean#L153",
+    "role": "result"
+  },
+  {
+    "id": "FD-05.2",
+    "lean": "Stoodfast.Dim.exists_pi_group",
+    "assumptions": "SI 七个基本量纲，量的有限指标集基数大于 7。",
+    "conclusion": "存在非零有理指数向量，其单项式量纲为零。",
+    "gap": "利用七维上界给充分条件，少于八个量时仍可能因秩亏出现无量纲群。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Units/Homogeneity.lean#L162",
+    "role": "supporting"
+  },
+  {
+    "id": "EC-01.1",
+    "lean": "ChemPaperLib.Electrochemistry.bv_ratio",
+    "assumptions": "kp、km、α、f、η 均为任意实数，前后速率使用定义的指数支。",
+    "conclusion": "前后支比值等于 (kp/km)e^{fη}，与 α 无关。",
+    "gap": "只核对速率比，未推导净电流定律或 Marcus 极限，并含 Lean 中 km=0 时的总除法情形。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/ButlerVolmer.lean#L21",
+    "role": "result"
+  },
+  {
+    "id": "EC-02.1",
+    "lean": "ChemPaperLib.Electrochemistry.TafelKinetics.tafelLog_eq_affine",
+    "assumptions": "交换电流 k₀>0，参考电流 i_ref>0，α、f、η 任意实。",
+    "conclusion": "前向电流相对参考电流的自然对数等于 ln(k₀/i_ref)+αfη。",
+    "gap": "前向支精确仿射，净电流是否可用这条线需另有近似条件。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelKinetics.lean#L125",
+    "role": "result"
+  },
+  {
+    "id": "EC-02.2",
+    "lean": "ChemPaperLib.Electrochemistry.TafelKinetics.netAnodicCurrent_ratio_tendsto_one",
+    "assumptions": "k₀>0、f>0，α 任意实，采用正反支共用 k₀ 的净阳极电流。",
+    "conclusion": "η→+∞ 时，净阳极电流与前向电流之比趋于 1。",
+    "gap": "给出阳极极限的相对等价，不含阴极极限或有限过电位的误差阈值。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelKinetics.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "EC-02.3",
+    "lean": "ChemPaperLib.Electrochemistry.TafelKinetics.tafelRelativeError_le",
+    "assumptions": "k₀>0、f>0、ε>0，且 fη≥ln(1/ε)。",
+    "conclusion": "净阳极电流/前向电流与 1 的绝对差不超过 ε。",
+    "gap": "误差以理论前向电流归一化，未约束实验拟合误差。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelKinetics.lean#L193",
+    "role": "result"
+  },
+  {
+    "id": "EC-02.4",
+    "lean": "ChemPaperLib.Electrochemistry.TafelKinetics.exchangeCurrentFromIntercept_eq",
+    "assumptions": "k₀、i_ref 均严格正，α、f 任意；截距取 η=0 的前向支对数。",
+    "conclusion": "以 i_ref·exp(截距) 恢复交换电流 k₀。",
+    "gap": "是模型截距的代数反演，未从净电流数据或带噪回归估计截距。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelKinetics.lean#L185",
+    "role": "supporting"
+  },
+  {
+    "id": "EC-03.1",
+    "lean": "ChemPaperLib.Electrochemistry.TafelIdentifiability.NonUniqueness.cardinal_tafel_non_identifiable",
+    "assumptions": "f>0、ε>0，靶值取 {1/2,1,3/2,2}。",
+    "conclusion": "每一靶值都有两个机制类别不同的见证，见证点电流为正，两个表观系数都在靶值 ε 邻域内。",
+    "gap": "表明指定系数的有限精度不可辨识；见证可用不同参数及过电位，不普遍断言精确等斜率。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelIdentifiability/NonUniqueness.lean#L452",
+    "role": "result"
+  },
+  {
+    "id": "EC-03.2",
+    "lean": "ChemPaperLib.Electrochemistry.TafelIdentifiability.vh_duality_breaks_only_with_coverage",
+    "assumptions": "f>0、M>1，取构造的 Volmer 与饱和 Heyrovsky 配对。",
+    "conclusion": "两者在 c=1 热力学一致，η>0 时 Volmer 电流为正且表观系数相同。所有 c>0 有相同的 1/2 增长指数；任意 η 电流、表观系数和反应级数相同，覆盖度互补且跨 1/2。",
+    "gap": "覆盖度可区分这组明确的电流等价模型，未刻画任意机制对能用哪些额外观测分离。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelIdentifiability/Main.lean#L142",
+    "role": "result"
+  },
+  {
+    "id": "EC-03.3",
+    "lean": "ChemPaperLib.Electrochemistry.TafelIdentifiability.benchmark_five_observable_separation",
+    "assumptions": "八个预定 BenchmarkRegime 标签，模型参数 f,c,g>0、M>1。",
+    "conclusion": "任意不同标签的表观系数、级数、高 η 系数极限、覆盖度和等温线导数峰值五元组不同。",
+    "gap": "五元组是 benchmarkObservables 中写定的数值表，此定理只证八个标签的表值两两不同；表值与各模型扫描的对应由 benchmarkObservables_grounded 另证。未给连续参数估计的单射性或对测量噪声的分辨阈值。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Electrochemistry/TafelIdentifiability/Main.lean#L601",
+    "role": "conditional"
+  },
+  {
+    "id": "EC-04.1",
+    "lean": "Papers.ElectrocatalysisHER_OER.vht_existsUnique_ness_and_exp_convergence",
+    "assumptions": "单覆盖度 VHT 模型：A=kV+kmH、B=kmV+kH 以及 kT、kmT 非负；A+2kmT 与 B+2kT 严格正。",
+    "conclusion": "正衰减率 γ 下有唯一 [0,1] 稳态 s∈(0,1)；任意区间初值有唯一前向解，保持区间且 t>0 进入内部，误差 ≤|h₀−s|e^{−γt}。",
+    "gap": "覆盖一维固定速率 VHT 的全局收敛，未涉及随时间驱动、空间扩散或附加物种。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisHER_OER/Statement.lean#L24",
+    "role": "result"
+  },
+  {
+    "id": "EC-04.2",
+    "lean": "Papers.ElectrocatalysisHER_OER.oer_existsUnique_steady_and_exp_convergence",
+    "assumptions": "四态环全部正、反向边速率严格正，任意闭单纯形初始分布。",
+    "conclusion": "唯一内部稳态 π，边净流相同；唯一全局前向解保单纯形，χ²≤初始 χ²·e^{−2γt}，L¹ 距离≤√初始 χ²·e^{−γt}，γ>0。",
+    "gap": "证明固定速率四步循环，带额外路径及非正速率的网络未由该定理覆盖。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisHER_OER/Statement.lean#L56",
+    "role": "result"
+  },
+  {
+    "id": "EC-04.3",
+    "lean": "Papers.ElectrocatalysisHER_OER.vht_ness_nonzero_current_of_overpotential",
+    "assumptions": "VHT Butler–Volmer 模型各基准速率与 f 为正，转移系数 αV、αH∈[0,1]（结构字段），平衡常数满足 KV·KT=KH、KV·KH=1，η≠0。",
+    "conclusion": "在驱动 u=−fη 的稳态，详细平衡不成立、熵产生严格正且电流 j≠0、ηj<0。",
+    "gap": "核对非平衡稳态的物理性质，收敛速率须由另一个命题给出。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisHER_OER/Statement.lean#L34",
+    "role": "supporting"
+  },
+  {
+    "id": "EC-04.4",
+    "lean": "Papers.ElectrocatalysisHER_OER.oer_polarization_strictMono_of_alpha_mem_Icc",
+    "assumptions": "四步 OER Butler–Volmer 正基准速率及 f>0，每个转移系数 αᵢ∈[0,1]。",
+    "conclusion": "稳态净通量对任意 η 有严格正导数，且随 η 严格递增。",
+    "gap": "比较不同恒定驱动的稳态极化，未描述驱动变化时的暂态。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisHER_OER/Statement.lean#L70",
+    "role": "supporting"
+  },
+  {
+    "id": "EC-04.5",
+    "lean": "Papers.ElectrocatalysisHER_OER.oer_polarization_ndc_of_alpha_not_mem_Icc",
+    "assumptions": "同一四步 OER Butler–Volmer 正基准速率与 f>0；至少一 αᵢ<0 或 αᵢ>1。",
+    "conclusion": "存在实 η 使稳态净通量的导数严格为负。",
+    "gap": "超出物理常用系数区间的存在性反例，未定位 η 或断言整个曲线递减。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisHER_OER/Statement.lean#L75",
+    "role": "conditional"
+  },
+  {
+    "id": "EC-05.1",
+    "lean": "Papers.ElectrocatalysisScalingWall.oer_sharp",
+    "assumptions": "固定任意实偏移 c 与基准 U，四步族为 (a,b−a,a+c−b,4U−a−c)，a,b 任意。",
+    "conclusion": "OER 的 max(步能)−U 在该族的可达最小值是 |c/2−U|。",
+    "gap": "可达性针对自由模型参数，未给满足取值条件的具体催化材料。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisScalingWall/Statement.lean#L51",
+    "role": "result"
+  },
+  {
+    "id": "EC-05.2",
+    "lean": "Papers.ElectrocatalysisScalingWall.orr_sharp",
+    "assumptions": "固定实 c、U，取固定偏移四步族 (a,b−a,a+c−b,4U−a−c)，a,b 任意，按 ORR 方向读取。",
+    "conclusion": "ORR 的 U−min(步能) 在该族的可达最小值是 |c/2−U|。",
+    "gap": "只优化热力学步能，未考虑还原动力学、传质或改变机理后的界。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisScalingWall/Statement.lean#L56",
+    "role": "result"
+  },
+  {
+    "id": "EC-05.3",
+    "lean": "Papers.ElectrocatalysisScalingWall.oer_wall_eq_iff",
+    "assumptions": "对任意实 c,U,a,b，取库中的固定偏移四步 OER 族。",
+    "conclusion": "过电位等于 c/2−U，当且仅当 b=a+c/2 且 4U−3c/2≤a≤c/2。",
+    "gap": "该区间在 c<2U 时为空；与绝对值下界的上偏移分支对应。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisScalingWall/Statement.lean#L61",
+    "role": "result"
+  },
+  {
+    "id": "EC-05.4",
+    "lean": "Papers.ElectrocatalysisScalingWall.oer_wall_eq_iff_lower",
+    "assumptions": "对任意实 c,U,a,b，取库中的固定偏移四步 OER 族 (a,b−a,a+c−b,4U−a−c)。",
+    "conclusion": "过电位等于 U−c/2，当且仅当 a=2U−c/2 且 c≤b≤4U−c。",
+    "gap": "该区间在 c>2U 时为空；给出下偏移分支的取等位形。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisScalingWall/Statement.lean#L66",
+    "role": "result"
+  },
+  {
+    "id": "EC-05.5",
+    "lean": "Papers.ElectrocatalysisScalingWall.chain_sharp",
+    "assumptions": "m≥1，对 m 个相邻步对固定实和 cₜ，∑cₜ=2mU，每一对有两步。",
+    "conclusion": "在所有满足配对及总能量约束的链上，最大步能减 U 的可达最小值为 (maxₜ cₜ)/2−U。",
+    "gap": "推广到指定配对的串行链，未覆盖交叠约束、分支或无固定配对的网络。",
+    "evidence": "vendor/FormalChem/Papers/ElectrocatalysisScalingWall/Statement.lean#L100",
+    "role": "result"
+  },
+  {
+    "id": "EC-06.1",
+    "lean": "ComparatorChallenges.NernstPlanckEquilibrium.zeroFluxEquilibrium_witness",
+    "assumptions": "单物种取 L=κ=z=1、φ(x)=x、c(x)=e^{−x}。",
+    "conclusion": "单位池模型假设成立，φ′=1，区间每点 c′=−c，且 c(0)≠c(1)。",
+    "gap": "只见证零通量假设有非恒定实例，未证明 ZeroFluxEquilibrium 给出的任意剖面定律。",
+    "evidence": "vendor/FormalChem/ComparatorChallenges/NernstPlanckEquilibrium.lean#L61",
+    "role": "supporting"
+  },
+  {
+    "id": "EC-06.2",
+    "lean": "ComparatorChallenges.NernstPlanckEquilibrium.ZeroFluxEquilibrium",
+    "assumptions": "对任意 L、κ、z 与函数 c、φ、φ′：L>0、κ>0（ModelAssumptions），φ 处处可导且导数为 φ′，c 在 [0,L] 上每点满足 c′=−κzcφ′。",
+    "conclusion": "Prop 断言 [0,L] 上每点 c(x)=c(0)·exp(−κz(φ(x)−φ(0)))。",
+    "gap": "只陈述零通量下的 Boltzmann 剖面，库中未给证明；EC-06.1 只见证前提可同时满足。零通量条件直接写成浓度的导数方程，未从通量表达式推出。",
+    "evidence": "vendor/FormalChem/ComparatorChallenges/NernstPlanckEquilibrium.lean#L43",
+    "role": "statement"
+  },
+  {
+    "id": "EC-07.1",
+    "lean": "Stoodfast.Chemistry.Grahame.spec_grahame_derived",
+    "assumptions": "平面半轴的对称 ±z 电解质，ε₀、εᵣ、c、N_A、z、e、k_B、T 均正；假设 PB 方程、ψ 与 ψ′ 远场为零、ψ′(0)ψ(0)≤0。",
+    "conclusion": "表面电荷 −ε₀εᵣψ′(0) 等于 √(8ε₀εᵣcN_Ak_BT)·sinh(zeψ(0)/(2k_BT))。",
+    "gap": "推导给定解的表面关系，符号由额外假设选择，未建立边值问题解的存在性。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/Grahame.lean#L114",
+    "role": "conditional"
+  },
+  {
+    "id": "EC-07.2",
+    "lean": "Stoodfast.Chemistry.Grahame.spec_grahame_low_potential",
+    "assumptions": "介电、浓度、数密度换算、价数、电荷和热参数均严格正。",
+    "conclusion": "Grahame 公式除以线性 Debye 式 ε₀εᵣψ₀√(2cN_Az²e²/(ε₀εᵣk_BT))，在 ψ₀ 从正侧趋零时趋于 1。",
+    "gap": "仅表面公式右侧低电势渐近，未证明厚度或剖面的误差界。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/Grahame.lean#L172",
+    "role": "result"
+  },
+  {
+    "id": "EC-07.3",
+    "lean": "Stoodfast.Chemistry.Grahame.spec_grahame_high_potential",
+    "assumptions": "介电、浓度、数密度换算、价数、电荷和热参数均严格正。",
+    "conclusion": "当 ψ₀→+∞，Grahame 公式与 √(2ε₀εᵣcN_Ak_BT)·exp(zeψ₀/(2k_BT)) 的比趋于 1。",
+    "gap": "只取正电势尾部，未涵盖电荷调节、离子有限尺寸或实验高场区。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/Grahame.lean#L211",
+    "role": "result"
+  },
+  {
+    "id": "EC-08.1",
+    "lean": "Stoodfast.Chemistry.Grahame.pb_first_integral",
+    "assumptions": "ε₀εᵣ>0、k_BT>0，半轴 x≥0 上给定平面对称电解质 PB 可微解，ψ 及 ψ′ 在无穷远归零。",
+    "conclusion": "任意 x≥0，ε₀εᵣψ′(x)²/2−2cN_Ak_BT[cosh(zeψ(x)/(k_BT))−1]=0。",
+    "gap": "仅对称一维的第一积分，未给一般几何、多组分边值问题或其可解性。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/Grahame.lean#L73",
+    "role": "result"
+  },
+  {
+    "id": "EC-09.1",
+    "lean": "Stoodfast.Chemistry.MarcusHushChidsey.spec_mhc_saturation",
+    "assumptions": "重组能 λ、k_B、T、元电荷 e 均正，振幅 A 任意实；采用实线高斯与费米因子积分。",
+    "conclusion": "η→+∞ 时，MHC 单积分 A∫ e^{−(x−λ/(k_BT)+eη/(k_BT))²/(4λ/(k_BT))}/(1+eˣ) dx 趋于 A√(4πλ/(k_BT))。",
+    "gap": "只验证高正过电位积分饱和，未推导双向净电流、有限过电位关系或 Butler–Volmer 极限。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/MarcusHushChidsey.lean#L39",
+    "role": "result"
+  },
+  {
+    "id": "SF-01.1",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.coverage_eq_of_site_balance",
+    "assumptions": "单组分，k_d≠0，θ+θ_v=1，k_a p θ_v=k_d θ。",
+    "conclusion": "θ 等于 Kp/(1+Kp)，其中 K=k_a/k_d。",
+    "gap": "先验单类位点及平衡通量，未处理多层吸附和侧向相互作用。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/LangmuirIsotherm.lean#L41",
+    "role": "result"
+  },
+  {
+    "id": "SF-01.2",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.coverage_half_saturation_unique",
+    "assumptions": "任意实 p，Langmuir 亲和常数 K>0。",
+    "conclusion": "覆盖度 Kp/(1+Kp)=1/2 当且仅当 p=1/K。",
+    "gap": "给平衡模型半饱和点，未定出实际体系的 K。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/LangmuirIsotherm.lean#L62",
+    "role": "result"
+  },
+  {
+    "id": "SF-01.3",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.coverage_tendsto_one",
+    "assumptions": "K>0，取 Langmuir 覆盖度函数。",
+    "conclusion": "p→+∞ 时，Kp/(1+Kp)→1。",
+    "gap": "表示一层位点模型的饱和，未比较多层或高压非理想体系。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/LangmuirIsotherm.lean#L90",
+    "role": "result"
+  },
+  {
+    "id": "SF-01.4",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.adsorbedAmount_lineweaverBurk",
+    "assumptions": "n_max>0、K>0、p>0，吸附量定义为 n_max·Kp/(1+Kp)。",
+    "conclusion": "1/n=1/n_max+(1/(n_maxK))(1/p)。",
+    "gap": "是倒数图的精确变量变换，未给带噪参数估计或倒数变换偏差。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/LangmuirIsotherm.lean#L131",
+    "role": "supporting"
+  },
+  {
+    "id": "SF-02.1",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.CompetitiveLangmuir.coverage1_eq_of_siteBalance",
+    "assumptions": "两组分，两个 k_di≠0，θ₁+θ₂+θ_v=1，每一组分满足 k_ai p_i θ_v=k_di θ_i。",
+    "conclusion": "组分 1 覆盖度为 K₁p₁/(1+K₁p₁+K₂p₂)，Kᵢ=k_ai/k_di。",
+    "gap": "给出共享位点的双组分模型第一分量，未纳入多位点或横向相互作用。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/CompetitiveLangmuir.lean#L81",
+    "role": "result"
+  },
+  {
+    "id": "SF-02.2",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.CompetitiveLangmuir.coverage2_eq_of_siteBalance",
+    "assumptions": "两组分各 k_di≠0，覆盖度与空位和为 1，每组分正反吸附通量相同。",
+    "conclusion": "组分 2 覆盖度为 K₂p₂/(1+K₁p₁+K₂p₂)，Kᵢ=k_ai/k_di。",
+    "gap": "给出共享位点双组分模型中第二组分的覆盖度，共用分母源自单一位点平衡；未纳入多位点或横向相互作用。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/CompetitiveLangmuir.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "SF-02.3",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.CompetitiveLangmuir.normalizedSelectivity_eq_henryRatio",
+    "assumptions": "K₁,K₂,p₁,p₂ 均正，采用两组分竞争 Langmuir 覆盖度。",
+    "conclusion": "(θ₁/θ₂)/(p₁/p₂) 等于两单组分等温线在零压导数的比 K₁/K₂。",
+    "gap": "选择性与操作压力无关是此共分母模型的性质，未推广到非理想吸附。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/CompetitiveLangmuir.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "SF-02.4",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.CompetitiveLangmuir.coverage1_strictAnti_competitor",
+    "assumptions": "K₁,K₂,p₁>0，竞争者分压 p₂ 限于正实数。",
+    "conclusion": "固定 p₁ 时组分 1 覆盖度对 p₂ 严格递减。",
+    "gap": "比较的是平衡分压而非暂态变化或其他模型中竞争效应。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/CompetitiveLangmuir.lean#L150",
+    "role": "result"
+  },
+  {
+    "id": "SF-03.1",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.withVacancy_closed_iff",
+    "assumptions": "有限物种实覆盖度 θ，追加空位分量 1−∑θᵢ。",
+    "conclusion": "扩展向量各项非负且和为 1，当且仅当 θ 各项非负且 ∑θᵢ≤1。",
+    "gap": "建立闭单纯形的坐标对应，动力学保持闭单纯形需独立证明。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/Simplex.lean#L43",
+    "role": "result"
+  },
+  {
+    "id": "SF-03.2",
+    "lean": "ChemPaperLib.SurfaceAndCatalysis.withVacancy_open_iff",
+    "assumptions": "有限物种实覆盖度 θ，追加空位分量 1−∑θᵢ。",
+    "conclusion": "扩展向量各项严格正且和为 1，当且仅当 θ 各项严格正且 ∑θᵢ<1。",
+    "gap": "给出全组分及空位都正的区域，未断言轨线从边界进入内部。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SurfaceAndCatalysis/Simplex.lean#L48",
+    "role": "result"
+  },
+  {
+    "id": "SF-04.1",
+    "lean": "Papers.FrumkinMultistationarity.frumkin_monostable_iff",
+    "assumptions": "n 个覆盖组分，G 为实对称 n×n 相互作用矩阵。",
+    "conclusion": "∀v，vᵀGv+(∑|vᵢ|+|∑vᵢ|)²≥0 的 FrumkinMonostableMatrix 条件，等价于每一偏置 b 都有唯一开单纯形解 log(θᵢ/(1−∑θⱼ))+(Gθ)ᵢ=bᵢ（对所有 i）。",
+    "gap": "判别的是给定 Frumkin 静态方程的唯一可解性，动力学吸引性须额外证明。",
+    "evidence": "vendor/FormalChem/Papers/FrumkinMultistationarity/Statement.lean#L15",
+    "role": "result"
+  },
+  {
+    "id": "SF-04.2",
+    "lean": "Papers.FrumkinMultistationarity.frumkin_network_global_convergence",
+    "assumptions": "有限 Frumkin 网络，G 对称且满足单稳态矩阵条件，αᵢ、βᵢᵣ∈[0,1]，每通道正反速率前因子为正，m≥1，η 任意。",
+    "conclusion": "唯一开单纯形稳态，闭单纯形初值的唯一全局前向解趋于它，任意前向解保闭单纯形；稳态电流唯一。",
+    "gap": "适用指定的并行吸附网络及矩阵条件，未推广到一般 Temkin 模型或无该条件的网络。",
+    "evidence": "vendor/FormalChem/Papers/FrumkinMultistationarity/Statement.lean#L21",
+    "role": "conditional"
+  },
+  {
+    "id": "SF-04.3",
+    "lean": "Papers.FrumkinMultistationarity.twoInterm_monostable_of_le_four",
+    "assumptions": "指定两中间体模型，实相互作用 a∈[0,4]。",
+    "conclusion": "对任意实过电位 η，开单纯形中恰有一个向量场零点。",
+    "gap": "给该构造的低相互作用单稳态计数，未直接给吸引域或收敛率。",
+    "evidence": "vendor/FormalChem/Papers/FrumkinMultistationarity/Statement.lean#L60",
+    "role": "result"
+  },
+  {
+    "id": "SF-04.4",
+    "lean": "Papers.FrumkinMultistationarity.twoInterm_tristable_window_of_gt_four",
+    "assumptions": "指定两中间体模型，a>4，η 在两个折叠值之间时计数内部稳态。",
+    "conclusion": "两折叠值有严格顺序且端点各为非退化鞍结；窗口内恰有三个内部稳态，第一覆盖分量有严格顺序，两外支为稳定节点，中支 Jacobian 行列式为负。",
+    "gap": "窗口内有三个稳态但仅两支为稳定节点，不能理解为三个稳定吸引态。",
+    "evidence": "vendor/FormalChem/Papers/FrumkinMultistationarity/Statement.lean#L75",
+    "role": "result"
+  },
+  {
+    "id": "SF-05.1",
+    "lean": "Stoodfast.Chemistry.BET.spec_bet_derived",
+    "assumptions": "c>0、0≤P<P₀；层权重 θ₁=c(P/P₀)θ₀，i≥1 时 θᵢ₊₁=(P/P₀)θᵢ，且权重级数和为 1。",
+    "conclusion": "n_m 乘平均层数等于 n_m c x/[(1−x)(1−x+cx)]，x=P/P₀。",
+    "gap": "由给定层递推归一化求等温线，未从微观能谱推导递推。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/BET.lean#L73",
+    "role": "result"
+  },
+  {
+    "id": "SF-05.2",
+    "lean": "Stoodfast.Chemistry.BET.spec_bet_henry",
+    "assumptions": "c、P₀、n_m 正，P 从右趋于 0。",
+    "conclusion": "BET 吸附量与 n_m cP/P₀ 之比趋于 1。",
+    "gap": "为 Henry 低压极限，未给中压回归区间或有限压力误差。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/BET.lean#L109",
+    "role": "result"
+  },
+  {
+    "id": "SF-05.3",
+    "lean": "Stoodfast.Chemistry.BET.spec_bet_strong_binding",
+    "assumptions": "固定实 n_m，固定 0<P<P₀，让结合参数 c→+∞。",
+    "conclusion": "BET 吸附量趋于 n_m/(1−P/P₀)。",
+    "gap": "对固定相对压力取极限，未处理与 P→0 或 P→P₀ 联合变化。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Chemistry/BET.lean#L125",
+    "role": "result"
+  },
+  {
+    "id": "SF-06.1",
+    "lean": "Coelestis.Surface.lhRate_eq",
+    "assumptions": "K_A、K_B、p_A、p_B>0；竞争 Langmuir 覆盖度 θ_A、θ_B 作为定义；速率 r=kθ_Aθ_B（表面反应为速控步）。",
+    "conclusion": "r_LH=k K_A K_B p_A p_B/(1+K_A p_A+K_B p_B)²。",
+    "gap": "理想 Langmuir 吸附位、吸附平衡与无侧向相互作用是假设；解离吸附未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Surface/LangmuirHinshelwood.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "SF-06.2",
+    "lean": "Coelestis.Surface.lhRate_lt_optimum",
+    "assumptions": "k、K_A、K_B、p_B>0；p_A>0 且 p_A≠(1+K_B p_B)/K_A。",
+    "conclusion": "r_LH(p_A)<r_LH((1+K_B p_B)/K_A)，即在 K_A p_A=1+K_B p_B 处取严格全局最大；最大值为 k K_B p_B/(4(1+K_B p_B))（同文件 lhRate_optimum_value）。",
+    "gap": "固定 p_B；Hougen–Watson 一般形式未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Surface/LangmuirHinshelwood.lean#L120",
+    "role": "result"
+  },
+  {
+    "id": "SF-06.3",
+    "lean": "Coelestis.Surface.erRate_strictMonoOn",
+    "assumptions": "k、K_A、p_B>0；B 不吸附，θ_A=K_A p_A/(1+K_A p_A)，r_ER=kθ_A p_B。",
+    "conclusion": "r_ER 在 p_A≥0 上严格递增；p_A→∞ 时趋于 k p_B（同文件 erRate_tendsto）。",
+    "gap": "与 LH 的极大值对比是机理判据；Mars–van Krevelen 未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Surface/LangmuirHinshelwood.lean#L151",
+    "role": "result"
+  },
+  {
+    "id": "SF-07.1",
+    "lean": "PhotoLean.Sabatier.volcanoBarrier_apex_le",
+    "assumptions": "两条仿射能垒有相反斜率，斜率大小 α_A,α_B>0，截距与描述符任意实。",
+    "conclusion": "两支交点处的最大支能垒不大于任意描述符处的最大支能垒。",
+    "gap": "验证两步线性模型的能垒最优点，未给一般催化体系速率或动力学机理的火山关系。",
+    "evidence": "vendor/PhotoLean/PhotoLean/Sabatier/Criterion.lean#L83",
+    "role": "result"
+  },
+  {
+    "id": "SP-01.1",
+    "lean": "ChemPaperLib.SpectroscopyAndPhotochemistry.Photophysics.sternVolmer_intensity",
+    "assumptions": "辐射速率 k_r>0，内转换、系间窜越、猝灭系数 k_q 及猝灭剂浓度 Q 均非负；总速率含 k_qQ。",
+    "conclusion": "无猝灭与有猝灭的辐射量子产率比为 1+k_qτ₀Q。",
+    "gap": "将强度比对应到量子产率比，覆盖动态猝灭，未纳入静态络合或内滤效应。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SpectroscopyAndPhotochemistry/Photophysics.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "SP-01.2",
+    "lean": "ChemPaperLib.SpectroscopyAndPhotochemistry.Photophysics.sternVolmer_lifetime",
+    "assumptions": "k_r>0，内转换与系间窜越速率、k_q、Q 非负；寿命定义为总速率倒数。",
+    "conclusion": "τ₀/τ=1+k_qτ₀Q。",
+    "gap": "单激发态的一阶动态猝灭寿命律，未涉及多指数衰减或空间分布。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SpectroscopyAndPhotochemistry/Photophysics.lean#L105",
+    "role": "result"
+  },
+  {
+    "id": "SP-02.1",
+    "lean": "ChemPaperLib.SpectroscopyAndPhotochemistry.Photophysics.integral_dampedPhase",
+    "assumptions": "实角频率 ω,ω₀ 和 T₂>0；单侧时域信号 e^{−at}，a=1/T₂+i(ω−ω₀)。",
+    "conclusion": "在 t>0 的复积分等于 1/a。",
+    "gap": "给均匀线形的 Fourier–Laplace 积分，未建模非均匀展宽。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SpectroscopyAndPhotochemistry/Photophysics.lean#L127",
+    "role": "supporting"
+  },
+  {
+    "id": "SP-02.2",
+    "lean": "ChemPaperLib.SpectroscopyAndPhotochemistry.Photophysics.lorenzAbs_fwhm",
+    "assumptions": "T₂>0，固定实中心频率 ω₀，采用 Lorentz 吸收定义。",
+    "conclusion": "ω=ω₀±1/T₂ 两处值都为 T₂/2，两点间距为 2/T₂。",
+    "gap": "是理想吸收线的半高全宽，未包括仪器响应。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SpectroscopyAndPhotochemistry/Photophysics.lean#L175",
+    "role": "result"
+  },
+  {
+    "id": "SP-02.3",
+    "lean": "ChemPaperLib.SpectroscopyAndPhotochemistry.Photophysics.blochV_saturated_fwhm",
+    "assumptions": "T₁,T₂,M₀、驱动 ω₁ 均正，失谐 Δω 任意实，采用给定 Bloch 稳态响应。",
+    "conclusion": "半高全宽为 (2/T₂)√(1+ω₁²T₁T₂)，半高当且仅当 |Δω|=√(1+ω₁²T₁T₂)/T₂。",
+    "gap": "覆盖模型中的均匀功率展宽，未考虑不均匀线形或瞬态。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/SpectroscopyAndPhotochemistry/Photophysics.lean#L239",
+    "role": "result"
+  },
+  {
+    "id": "SP-03.1",
+    "lean": "ChemPaperLib.AnalyticalChemistry.BeerLambert.identifiable_tfae",
+    "assumptions": "有限波长与组分指标，实消光矩阵 E，光程 l>0。",
+    "conclusion": "吸光度映射单射、E 乘向量单射、核为零、满列秩及 Gram 矩阵正定五项等价。",
+    "gap": "提供无噪声结构可辨识条件，满秩本身不给误差放大界。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/BeerLambert.lean#L52",
+    "role": "result"
+  },
+  {
+    "id": "SP-03.2",
+    "lean": "ChemPaperLib.AnalyticalChemistry.BeerLambert.recoverConc_leftInvOLS",
+    "assumptions": "有限组分和波长、l>0，E 单射，任意实浓度向量 c。",
+    "conclusion": "把吸光度 lEc 经 (EᵀE)⁻¹Eᵀ/l 反演，恰得 c。",
+    "gap": "在精确线性数据上恢复浓度，未给噪声或约束条件下的估计。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/BeerLambert.lean#L78",
+    "role": "result"
+  },
+  {
+    "id": "SP-03.3",
+    "lean": "ChemPaperLib.AnalyticalChemistry.BeerLambert.leftInvOLS_gauss_markov_optimal",
+    "assumptions": "有限实矩阵 E，任一左逆 L 满足 LE=I，任取组分向量 v。",
+    "conclusion": "vᵀL_OLS L_OLSᵀv≤vᵀLLᵀv。",
+    "gap": "是单位协方差对应的矩阵序比较，定理本身未引入随机误差、异方差或无偏估计量。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/BeerLambert.lean#L124",
+    "role": "conditional"
+  },
+  {
+    "id": "SP-04.1",
+    "lean": "Coelestis.Spectroscopy.einstein_relations",
+    "assumptions": "二能级体系，h、c、k、ν、g₁、g₂>0；Planck 能量密度 ρ(ν,T) 作为定义；对每个 T>0，N₁(T)>0，N₂/N₁=(g₂/g₁)exp(−hν/kT)，并且 B₁₂ρN₁=A₂₁N₂+B₂₁ρN₂；系数不依赖温度。",
+    "conclusion": "g₁B₁₂=g₂B₂₁，且 A₂₁=(8πhν³/c³)B₂₁。",
+    "gap": "B 系数采用以频率 ν 计的能量密度约定；Planck 公式本身作为输入，未推导。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Spectroscopy/EinsteinCoefficients.lean#L56",
+    "role": "result"
+  },
+  {
+    "id": "SP-04.2",
+    "lean": "Coelestis.Spectroscopy.detailedBalance_of_einstein_relations",
+    "assumptions": "h、k、ν、g₁>0；N₂/N₁ 为 Boltzmann 比；g₁B₁₂=g₂B₂₁，A₂₁=(8πhν³/c³)B₂₁。",
+    "conclusion": "对每个 T>0，Planck 辐射与 Boltzmann 布居满足细致平衡 B₁₂ρN₁=A₂₁N₂+B₂₁ρN₂。",
+    "gap": "逆命题；线型与非平衡辐射场未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Spectroscopy/EinsteinCoefficients.lean#L100",
+    "role": "result"
+  },
+  {
+    "id": "SP-06.1",
+    "lean": "Coelestis.Spectroscopy.doubleCommutator_apply_self",
+    "assumptions": "有限维，H 的本征基表示：H=diagonal e（实能级），任意参考能级 g；x 为 Hermitian 复矩阵；对易子取 Mathlib 环括号 ⁅a,b⁆=ab−ba。无需基态或非简并假设。",
+    "conclusion": "⁅x,⁅H,x⁆⁆_gg=2Σ_{n≠g}(e_n−e_g)|x_ng|²（作为复数相等，故左边为实数）。",
+    "gap": "仅为本征基中的矩阵元恒等式；未涉及连续谱算符 x、p 或由 [x,p]=iħ 推出 ħ²/m。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L46",
+    "role": "supporting"
+  },
+  {
+    "id": "SP-06.2",
+    "lean": "Coelestis.Spectroscopy.trace_doubleCommutator",
+    "assumptions": "有限方阵 H、x（复数），无 Hermitian 要求。",
+    "conclusion": "Tr⁅x,⁅H,x⁆⁆=0。",
+    "gap": "纯代数事实，用于说明 TRK 假设只能加在参考态期望值上。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L67",
+    "role": "supporting"
+  },
+  {
+    "id": "SP-06.3",
+    "lean": "Coelestis.Spectroscopy.doubleCommutator_ne_smul_one",
+    "assumptions": "非空有限基 ι，任意复方阵 H、x，复数 c≠0。",
+    "conclusion": "⁅x,⁅H,x⁆⁆≠c·1；特别地算符恒等式 [x,[H,x]]=(ħ²/m)·1 在有限维不成立。",
+    "gap": "只说明有限维无法实现正则对易关系；不涉及无穷维情形。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L74",
+    "role": "supporting"
+  },
+  {
+    "id": "SP-06.4",
+    "lean": "Coelestis.Spectroscopy.sum_oscillatorStrength_eq",
+    "assumptions": "有限维本征基，H=diagonal e，任意参考能级 g，x 为 Hermitian；m、ħ 为任意实数；f_n=(2m/ħ²)(e_n−e_g)|x_ng|²。",
+    "conclusion": "Σ_{n≠g}f_n=(m/ħ²)·Re⁅x,⁅H,x⁆⁆_gg。",
+    "gap": "一般形式不需要 TRK 假设；ħ=0 时按 Lean 约定两边均为 0。多电子 Σf=N 仅可通过取 x=Σ_i x_i 及相应期望值得到，未单独陈述。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L85",
+    "role": "result"
+  },
+  {
+    "id": "SP-06.5",
+    "lean": "Coelestis.Spectroscopy.oscillatorStrength_nonneg",
+    "assumptions": "g 为非简并基态（IsSimpleGround：n≠g 时 e_g<e_n），m≥0，x 任意复矩阵，ħ 任意实数。",
+    "conclusion": "对每个能级 n，f_n≥0（n=g 时为 0）。",
+    "gap": "只针对基态吸收；激发参考态的 f_n 可为负（受激发射），此处不涉及。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L97",
+    "role": "supporting"
+  },
+  {
+    "id": "SP-06.6",
+    "lean": "Coelestis.Spectroscopy.trk_sum_rule",
+    "assumptions": "有限维本征基，H=diagonal e，任意参考能级 g，x 为 Hermitian，m≠0，ħ≠0；假设参考态期望 ⁅x,⁅H,x⁆⁆_gg=ħ²/m（H=p²/2m+V 的正则值）。",
+    "conclusion": "Σ_{n≠g}f_n=1。",
+    "gap": "ħ²/m 作为参考态上的假设而非由 [x,p]=iħ 推出（有限维不可能作为算符恒等式成立，见 SP-06.3）；未涉及连续谱（电离）贡献、速度/加速度形式及 Kuhn 高阶矩求和规则。测试文件以截断谐振子三能级给出满足假设的实例。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L110",
+    "role": "result"
+  },
+  {
+    "id": "SP-06.7",
+    "lean": "Coelestis.Spectroscopy.oscillatorStrength_le_one",
+    "assumptions": "同 SP-06.6，另加 g 为非简并基态且 m>0。",
+    "conclusion": "对每个 n，0≤f_n≤1。",
+    "gap": "单粒子单方向；多电子情形上界应为 N，未陈述。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L119",
+    "role": "conditional"
+  },
+  {
+    "id": "SP-06.8",
+    "lean": "Coelestis.Spectroscopy.sosPolarizability_diag_eq_oscillatorStrength",
+    "assumptions": "有限维本征基，H0=diagonal e，参考能级 g，偶极分量 μ_a 为 Hermitian（单位电荷），m≠0，ħ≠0。",
+    "conclusion": "RS-02 的 α_aa=(ħ²/m)Σ_{n≠g}f_n(μ_a)/(e_n−e_g)²。",
+    "gap": "只给出对角元；简并分母按 Lean 约定 x/0=0 两边对应项均为 0；电荷因子 e² 未显式写出。",
+    "evidence": "Coelestis/Spectroscopy/TRKSumRule.lean#L133",
+    "role": "supporting"
+  },
+  {
+    "id": "SP-07.1",
+    "lean": "PhotoLean.Forster.fretEff_self",
+    "assumptions": "Förster 半径 R₀>0，距离取 R=R₀，效率用给定六次幂公式。",
+    "conclusion": "fretEff(R₀,R₀)=1/2。",
+    "gap": "是定义式的特征点校验，未推导速率、取向因子或 R₀ 的光谱表达式。",
+    "evidence": "vendor/PhotoLean/PhotoLean/Forster/Criterion.lean#L146",
+    "role": "supporting"
+  },
+  {
+    "id": "AN-01.1",
+    "lean": "ChemPaperLib.AnalyticalChemistry.AcidBase.cbExactOfH_iff_chargeBalance",
+    "assumptions": "实参数 K_a,K_w,C_a,h,C_b 任意，α₁=K_a/(h+K_a)。",
+    "conclusion": "C_b 等于 K_w/h−h+C_aα₁ 当且仅当电荷平衡 h+C_b=K_w/h+C_aα₁ 成立。",
+    "gap": "只改写单元酸水溶液的模型平衡；物理解需要正 h 等条件，声明未要求。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean#L64",
+    "role": "result"
+  },
+  {
+    "id": "AN-01.2",
+    "lean": "ChemPaperLib.AnalyticalChemistry.AcidBase.henderson_hasselbalch",
+    "assumptions": "K_a>0、游离氢离子量 h>0，给定 α₁=K_a/(h+K_a)。",
+    "conclusion": "pH=pK_a+log₁₀[α₁/(1−α₁)]。",
+    "gap": "验证单酸平衡的分率形式，未将分率替换成忽略水自解离的分析浓度比。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean#L69",
+    "role": "result"
+  },
+  {
+    "id": "AN-01.3",
+    "lean": "ChemPaperLib.AnalyticalChemistry.AcidBase.hasDerivAt_cbExactOfPH",
+    "assumptions": "K_a>0，任意实 K_w,C_a,p，氢离子量 h=10^{−p}。",
+    "conclusion": "精确电荷平衡碱量对 p 的导数为 ln(10)[h+K_w/h+C_aK_a h/(h+K_a)²]。",
+    "gap": "包括水和酸对的贡献；导数等式本身不要求参数的物理正性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean#L92",
+    "role": "result"
+  },
+  {
+    "id": "AN-01.4",
+    "lean": "ChemPaperLib.AnalyticalChemistry.AcidBase.vanSlykeAcidPair_eq_max_iff",
+    "assumptions": "K_a,C_a,h 都正，只取酸对项。",
+    "conclusion": "酸对缓冲容量达到 ln(10)C_a/4 当且仅当 h=K_a。",
+    "gap": "峰值仅针对酸对贡献，水项加入后不由这条等价式确定总容量极值。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean#L181",
+    "role": "result"
+  },
+  {
+    "id": "AN-02.1",
+    "lean": "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.molarSolubility_unique",
+    "assumptions": "K_sp>0、计量数 a,b 为正自然数，s>0 且 s^{a+b}=K_sp/(a^a b^b)。",
+    "conclusion": "s 等于定义的摩尔溶解度，即上述右端的 1/(a+b) 次幂。",
+    "gap": "覆盖无共离子的理想浓度模型，未用活度或预测多重平衡。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean#L51",
+    "role": "result"
+  },
+  {
+    "id": "AN-02.2",
+    "lean": "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.commonIon_strictAnti_general",
+    "assumptions": "a,b>0，0≤c₀₁<c₀₂，两正解分别满足 (a sᵢ)^a(b sᵢ+c₀ᵢ)^b=K_sp。",
+    "conclusion": "更高背景共离子浓度时 s₂<s₁。",
+    "gap": "对已存在的正解做严格比较，不证明每个背景下存在解或有活度修正。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean#L64",
+    "role": "result"
+  },
+  {
+    "id": "AN-02.3",
+    "lean": "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.separationCriterion_necessary",
+    "assumptions": "K_sp₁,K_sp₂,c_res,c_B 均正，a_X 已满足 K_sp₁/c_res≤a_X<K_sp₂/c_B。",
+    "conclusion": "必有 c_B/c_res<K_sp₂/K_sp₁。",
+    "gap": "是给定选择沉淀窗口的必要条件，未推导实验中平衡可达或成核条件。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean#L194",
+    "role": "result"
+  },
+  {
+    "id": "AN-02.4",
+    "lean": "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.separationCriterion_sufficient",
+    "assumptions": "K_sp₁,K_sp₂,c_res,c_B 均正，且 c_B/c_res<K_sp₂/K_sp₁。",
+    "conclusion": "存在实 a_X 落在 [K_sp₁/c_res,K_sp₂/c_B) 内。",
+    "gap": "证明理想窗口非空，未给时间、盐效应或共沉淀限制。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/SolubilityProductPrecipitation.lean#L199",
+    "role": "result"
+  },
+  {
+    "id": "AN-03.1",
+    "lean": "ChemPaperLib.AnalyticalChemistry.Chromatography.vanDeemter_eq_hMin_iff",
+    "assumptions": "B,C,u>0，A 任意，H(u)=A+B/u+Cu。",
+    "conclusion": "H(u)=A+2√(BC) 当且仅当 u=√(B/C)。",
+    "gap": "给出理论塔板高度取最优值的条件，未反演 A、B、C。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/Chromatography.lean#L70",
+    "role": "result"
+  },
+  {
+    "id": "AN-03.2",
+    "lean": "ChemPaperLib.AnalyticalChemistry.Chromatography.strictConvexOn_vanDeemter",
+    "assumptions": "B>0，A,C 任意实，在 u>0 上。",
+    "conclusion": "Van Deemter 高度 A+B/u+Cu 严格凸。",
+    "gap": "严格凸本身不保证最小值被取到，例如 C≤0 还需另查。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/Chromatography.lean#L114",
+    "role": "supporting"
+  },
+  {
+    "id": "AN-03.3",
+    "lean": "ChemPaperLib.AnalyticalChemistry.Chromatography.resolutionOfVelocity_eq_opt_iff",
+    "assumptions": "柱长 L>0、A≥0、B,C>0、选择性 α>1、保留 k>0、u>0。",
+    "conclusion": "以 H(u) 换算塔板数的 Purnell 分辨率等于 u=√(B/C) 处的值，当且仅当 u=√(B/C)。",
+    "gap": "只变流速，假定选择性和保留因子固定；未覆盖它们也随流速变化的模型。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/Chromatography.lean#L185",
+    "role": "result"
+  },
+  {
+    "id": "AN-04.1",
+    "lean": "ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation.propagatedVariance_eq_sum_squares",
+    "assumptions": "n 个有限输入，实灵敏度 gᵢ 及尺度 σᵢ，传播量采用无交叉项定义。",
+    "conclusion": "定义的传播方差等于 ∑ᵢgᵢ²σᵢ²。",
+    "gap": "是给定一阶独立型公式的展开，未从概率模型证明独立性或误差尺度非负。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/UncertaintyPropagation.lean#L75",
+    "role": "supporting"
+  },
+  {
+    "id": "AN-04.2",
+    "lean": "ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation.propagatedCovariance_binary",
+    "assumptions": "两维 g、σ 和任意实 2×2 矩阵 ρ，无对称或半正定假设。",
+    "conclusion": "传播二次型等于 (g₀σ₀)²ρ₀₀+(g₁σ₁)²ρ₁₁+g₀σ₀g₁σ₁(ρ₀₁+ρ₁₀)。",
+    "gap": "保留两个交叉项；称为物理方差还需要合法协方差矩阵。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/UncertaintyPropagation.lean#L131",
+    "role": "supporting"
+  },
+  {
+    "id": "AN-04.3",
+    "lean": "ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation.propagatedVariance_product_eq_relative",
+    "assumptions": "两输入 x₁,x₂ 均非零，采用乘积梯度与无交叉项一阶传播，s₁,s₂ 任意实。",
+    "conclusion": "传播方差等于 (x₁x₂)²[(s₁/x₁)²+(s₂/x₂)²]。",
+    "gap": "是线性化模型中的相对方差式，未估计高阶乘积误差或相关输入项。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/UncertaintyPropagation.lean#L189",
+    "role": "result"
+  },
+  {
+    "id": "AN-04.4",
+    "lean": "ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation.propagatedVariance_quotient_eq_relative",
+    "assumptions": "x₁,x₂≠0，商定义为 x₁/x₂，采用梯度与无交叉项一阶传播。",
+    "conclusion": "传播方差等于 (x₁/x₂)²[(s₁/x₁)²+(s₂/x₂)²]。",
+    "gap": "未给分母有显著波动时商分布的精确方差。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/UncertaintyPropagation.lean#L195",
+    "role": "result"
+  },
+  {
+    "id": "AN-05.1",
+    "lean": "Coelestis.Analytical.plateFraction_eq_binomial",
+    "assumptions": "任意实数 q；plateFraction 由 Craig 转移递推定义：初始全部溶质在 0 号管，每次转移各管保留 1−q、把 q 送入下一管。",
+    "conclusion": "n 次转移后 r 号管的份额等于 C(n,r) qʳ(1−q)ⁿ⁻ʳ（由递推归纳导出，而非定义为二项式）。",
+    "gap": "离散塔板/逆流分配模型；q 作为输入，未从分配系数与相体积推导，也未涉及连续极限。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L75",
+    "role": "result"
+  },
+  {
+    "id": "AN-05.2",
+    "lean": "Coelestis.Analytical.plateFraction_eq_zero_of_lt",
+    "assumptions": "任意实数 q，n<r。",
+    "conclusion": "n 次转移后 r 号管份额为 0。",
+    "gap": "仅为二项式闭式的直接推论。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L99",
+    "role": "supporting"
+  },
+  {
+    "id": "AN-05.3",
+    "lean": "Coelestis.Analytical.sum_plateFraction",
+    "assumptions": "任意实数 q 与 n。",
+    "conclusion": "0 到 n 号管份额之和为 1（物料守恒）。",
+    "gap": "按 0..n 求和；非负性另见 plateFraction_nonneg（需 0≤q≤1）。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "AN-05.4",
+    "lean": "Coelestis.Analytical.plateMean_eq",
+    "assumptions": "任意实数 q 与 n；均值定义为 Σ_{r≤n} r·f(r)。",
+    "conclusion": "谱带平均位置为 nq。",
+    "gap": "由 Mathlib Bernstein 多项式恒等式在 q 处取值得到；未讨论保留体积。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L124",
+    "role": "result"
+  },
+  {
+    "id": "AN-05.5",
+    "lean": "Coelestis.Analytical.plateVariance_eq",
+    "assumptions": "任意实数 q 与 n；方差定义为 Σ_{r≤n}(r−均值)²f(r)。",
+    "conclusion": "谱带方差为 nq(1−q)。",
+    "gap": "离散模型中的二阶中心矩；未涉及动力学展宽。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L132",
+    "role": "result"
+  },
+  {
+    "id": "AN-05.6",
+    "lean": "Coelestis.Analytical.plateNumber_eq",
+    "assumptions": "任意实数 q 与 n；采用 Lean 的 x/0=0 约定。",
+    "conclusion": "均值²/方差 = nq/(1−q)。",
+    "gap": "这是模型内的塔板数关系；q∈{0,1} 或 n=0 时依赖除零约定成立，物理意义仅在 0<q<1、n>0。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L142",
+    "role": "result"
+  },
+  {
+    "id": "AN-05.7",
+    "lean": "Coelestis.Analytical.plateFraction_mode",
+    "assumptions": "0≤q<1，任意 n、r。",
+    "conclusion": "n 次转移后所有管份额都不超过 ⌊(n+1)q⌋ 号管的份额，即峰位于 ⌊(n+1)q⌋。",
+    "gap": "只证该管取到最大值，不证唯一性；(n+1)q 为整数时存在两个等高峰。q=1 时不成立，故排除。",
+    "evidence": "Coelestis/Analytical/PlateTheory.lean#L169",
+    "role": "result"
+  },
+  {
+    "id": "OR-07.1",
+    "lean": "TetraStereo.OneCenter.OrderedTreePhysicalDomain.final_outcome_iff",
+    "assumptions": "已认证的局域化 CIP 输入及其检测到的多中心分子、构型 cfg 与根中心 root 满足 OrderedTreePhysicalDomain：分子图所有成键均为单键（SimpleBonded）且无环（Acyclic）；所有原子形式电荷相同；源记录中无二重键记录；根中心四个配体分支两两之间不存在真（非镜像）分支迁移；根中心四个规范配体有源坐标且定向体积非零；每个非根中心或为末端孪生中心，或为构成刚性且有坐标校准（定向体积非零、体积符号等于构型符号）的中心。center 为任一检测到的四面体中心，outcome 为任一可选标签（R/S、r/s 或无）。",
+    "conclusion": "流水线有序参考状态在 center 的最终出现处取值为 outcome，当且仅当 outcome 满足独立的声明式 FinalTetrahedralOutcome 关系：outcome 为 some label 时，存在完整 CIP 优先级排序与几何取向判定给出 R/S，且大小写由第 5 规则前打平的配体对数决定（恰为 1 对时为小写 r/s）；outcome 为 none 时，不存在任何描述符判定。辅助描述符读自流水线自身生成的有序描述符映射。",
+    "gap": "仅覆盖无环、单键、形式电荷恒定且满足上述根与非根中心分类的分子；环、多重键、双键立体及非四面体立体单元未涉及；辅助出现处的描述符取自流水线自身映射，未证明该映射在每个辅助出现处满足 CIPSpec；声明式关系本身是否忠实于 IUPAC 规则未在此证明。",
+    "evidence": "vendor/stereolib/TetraStereo/OneCenter/LocalizedOrderedPhysicalMoleculeCorrectness.lean#L62",
+    "role": "result"
+  },
+  {
+    "id": "IC-07.1",
+    "lean": "Coelestis.Inorganic.spin_effective_moment",
+    "assumptions": "采用单个零场简并的自旋多重态，m 从 −S 以单位步长取到 S；自然数 n 满足 n = 2S，g 与玻尔磁子 μB 非负；纵向磁矩为 g μB m。",
+    "conclusion": "纵向磁矩的零场均方值的三倍取平方根，等于 g μB √(S(S+1))。",
+    "gap": "Zeeman 能级和轨道磁矩猝灭作为模型输入，未涉及轨道响应、零场劈裂或 Van Vleck 能级混合。",
+    "evidence": "Coelestis/Inorganic/SpinOnlyMagneticMoment.lean#L38",
+    "role": "result"
+  },
+  {
+    "id": "IC-07.2",
+    "lean": "Coelestis.Inorganic.spin_only_effective_moment",
+    "assumptions": "同一 Zeeman 多重态取 S = n/2；把 n 识别为未成对电子数需要这些电子的自旋平行。假设 g = 2，且 μB 非负。",
+    "conclusion": "有效磁矩为 μB √(n(n+2))，其中 n = 0 时为零。",
+    "gap": "g = 2 为显式输入；未从 Hund 规则推导 S，也未证明实际离子的 g 值。",
+    "evidence": "Coelestis/Inorganic/SpinOnlyMagneticMoment.lean#L50",
+    "role": "result"
+  },
+  {
+    "id": "IC-07.3",
+    "lean": "Coelestis.Inorganic.spin_curie_weak_field",
+    "assumptions": "独立同种离子按有限 Zeeman 能级的正则系综取平均，T > 0、kB > 0 且 g μB 非零；ρ 是乘在单离子磁矩上的数密度。",
+    "conclusion": "固定 T，外加磁感应强度 B 从非零值趋向零时，磁化 M(B) 与 B 的比值趋于 ρ μ_eff²/(3 kB T)。",
+    "gap": "量为对 B 的响应，未换算为 SI 摩尔磁化率。未涉及有限场精度、离子间交换或 Van Vleck 能级混合。",
+    "evidence": "Coelestis/Inorganic/SpinOnlyMagneticMoment.lean#L60",
+    "role": "result"
+  },
+  {
+    "id": "BC-01.1",
+    "lean": "ChemPaperLib.Biochemistry.FluxCone.isEFM_iff_extremeRay",
+    "assumptions": "反应指标 R 有限，代谢物行指标任意，实计量矩阵，通量锥为 Sv=0、v≥0。",
+    "conclusion": "e 是非零支撑极小稳态通量，当且仅当 e 生成该锥一条极射线。",
+    "gap": "适用于不可逆非负锥；可逆反应的符号翻转或嵌入要另处理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/FluxCone.lean#L107",
+    "role": "result"
+  },
+  {
+    "id": "BC-01.2",
+    "lean": "ChemPaperLib.Biochemistry.FluxCone.fluxCone_eq_efm_conic_span",
+    "assumptions": "反应指标有限，行指标任意，v 属于不可逆稳态锥。",
+    "conclusion": "存在有限 EFM 列表，每项系数严格正且支撑包含于 v 的支撑，正系数加权和为 v。",
+    "gap": "证明支撑相容分解的存在，未断言分解唯一或枚举复杂度。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/FluxCone.lean#L141",
+    "role": "result"
+  },
+  {
+    "id": "BC-02.1",
+    "lean": "ChemPaperLib.Biochemistry.FBA.fba_strong_duality",
+    "assumptions": "有限反应和代谢物，实上下界 l,u 与目标 c，满足 Sv=0、l≤v≤u 的多面体非空。",
+    "conclusion": "存在取得最大 c·v 的原可行 w 与取得最小 u·α−l·β 的对偶可行 y,α,β，两值相等，且各上下界乘子满足互补松弛。",
+    "gap": "有限受盒约束的 FBA 强对偶，未验证目标可表征实际生化表型。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/FBA.lean#L147",
+    "role": "result"
+  },
+  {
+    "id": "BC-02.2",
+    "lean": "ChemPaperLib.Biochemistry.FBA.fba_complementary_slackness_iff",
+    "assumptions": "有限行列，Sv=0、l≤v≤u，且 Sᵀy+α−β=c、α,β≥0。",
+    "conclusion": "原值 c·v 等于对偶值 u·α−l·β，当且仅当每个 j 的 αⱼ(uⱼ−vⱼ) 和 βⱼ(vⱼ−lⱼ) 都为零。",
+    "gap": "给指定原对偶可行解的最优性证据，存在性由强对偶命题处理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/FBA.lean#L53",
+    "role": "result"
+  },
+  {
+    "id": "BC-03.1",
+    "lean": "ChemPaperLib.Biochemistry.TwoStateProteinFolding.foldedFractionFromConstant_eq_population",
+    "assumptions": "两态占比满足 p_F+p_U=1、p_U≠0、p_F/p_U=K，实参数。",
+    "conclusion": "p_F=K/(1+K)。",
+    "gap": "只用归一化及占比比值；未推出 K 的温度依赖或证明实际只有两态。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/TwoStateProteinFolding.lean#L79",
+    "role": "supporting"
+  },
+  {
+    "id": "BC-03.2",
+    "lean": "ChemPaperLib.Biochemistry.TwoStateProteinFolding.foldedFraction_at_midpoint",
+    "assumptions": "给定 ΔG(C)=ΔG₀+mC，m≠0、RT≠0，两态占比由 Boltzmann 比定义。",
+    "conclusion": "C=−ΔG₀/m 时折叠分率为 1/2。",
+    "gap": "验证线性外推模型中点，未要求该中点处于可实现浓度范围。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/TwoStateProteinFolding.lean#L126",
+    "role": "result"
+  },
+  {
+    "id": "BC-03.3",
+    "lean": "ChemPaperLib.Biochemistry.TwoStateProteinFolding.foldedFraction_slope_at_midpoint",
+    "assumptions": "m>0、RT>0，对 C 采用线性 ΔG 和两态平衡占比。",
+    "conclusion": "折叠分率在 C=−ΔG₀/m 的导数为 −m/(4RT)。",
+    "gap": "只给该模型在中点的局部斜率，未估计非线性自由能或非两态转变。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/TwoStateProteinFolding.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "BC-03.4",
+    "lean": "ChemPaperLib.Biochemistry.TwoStateProteinFolding.vanTHoffEnthalpy_eq_calorimetric",
+    "assumptions": "固定两态能量 E_F,E_U，R≠0；给定斜率 −(E_F−E_U)/R。",
+    "conclusion": "由该斜率换算的 van’t Hoff 焓等于量热焓定义 E_F−E_U。",
+    "gap": "是指定固定能量模型的一致性等式，未比较两类实际测量数据或温变热容。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/Biochemistry/TwoStateProteinFolding.lean#L196",
+    "role": "conditional"
+  },
+  {
+    "id": "BC-04.1",
+    "lean": "Stoodfast.Biochemistry.hill_fraction",
+    "assumptions": "n 为自然数，全或无质量作用模型 P+nL⇌B 对所有 t 成立；取 dB/dt=0 的一点且 k_on、P+B、K_d+L^n 均非零。",
+    "conclusion": "该时刻 B/(P+B)=L^n/(K_d+L^n)，K_d=k_off/k_on。",
+    "gap": "覆盖单个复合物全或无结合，未涉及逐位点合作或经验非整数 Hill 系数。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Biochemistry/Binding.lean#L160",
+    "role": "conditional"
+  },
+  {
+    "id": "BC-04.2",
+    "lean": "Stoodfast.Biochemistry.hill_plot_slope",
+    "assumptions": "K>0，n 为自然数，u=ln[L] 任意实；θ=e^{nu}/(K+e^{nu})。",
+    "conclusion": "ln[θ/(1−θ)] 对 u 的导数恒为 n。",
+    "gap": "斜率是模型预设的整数计量数，未论证逐级结合或变斜率的 Hill 图。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Biochemistry/Binding.lean#L203",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.1",
+    "lean": "Coelestis.Biochemistry.mwc_partition_closed_form",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n、L、c、α 任意实数。",
+    "conclusion": "结合多项式 P=Σ权重=(1+α)^n+L(1+cα)^n。",
+    "gap": "纯代数恒等式，物理参数非负性未在此用到。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L92",
+    "role": "supporting"
+  },
+  {
+    "id": "BC-05.2",
+    "lean": "Coelestis.Biochemistry.mwc_saturation_closed_form",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥1；Ȳ 定义为平均结合位点数除以 n。",
+    "conclusion": "Ȳ=(α(1+α)^{n−1}+Lcα(1+cα)^{n−1})/((1+α)^n+L(1+cα)^n)。",
+    "gap": "未要求分母非零（Lean 中除以 0 为 0，两边一致）；物理上需 L、c、α≥0。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L97",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.3",
+    "lean": "Coelestis.Biochemistry.mwc_saturation_eq_log_deriv",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥1。",
+    "conclusion": "Ȳ=α·P′(α)/(n·P(α))，P′ 为 Mathlib deriv。",
+    "gap": "只是对数导数形式的恒等式，未连接热力学（化学势）推导。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L109",
+    "role": "supporting"
+  },
+  {
+    "id": "BC-05.4",
+    "lean": "Coelestis.Biochemistry.mwc_saturation_one",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n=1，L≥0。",
+    "conclusion": "Ȳ=Kα/(1+Kα)，K=(1+Lc)/(1+L)，即双曲线（Langmuir）型。",
+    "gap": "只给出函数形式；Hill 系数为 1 见 BC-05.7。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L124",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.5",
+    "lean": "Coelestis.Biochemistry.mwc_saturation_nonneg_lt_one",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥1，L、c、α≥0。",
+    "conclusion": "0≤Ȳ<1。",
+    "gap": "α>0 时 Ȳ>0 作为辅助引理证明但未单列命题。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L139",
+    "role": "supporting"
+  },
+  {
+    "id": "BC-05.6",
+    "lean": "Coelestis.Biochemistry.mwc_hill_coefficient_eq",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥1，L、c≥0，α>0；Hill 系数定义为 d ln(Ȳ/(1−Ȳ))/d ln α（在 u=ln α 处的 deriv）。",
+    "conclusion": "n_H=1+(n−1)Lα(1−c)²(1+α)^{n−2}(1+cα)^{n−2}/(F·G)，F=(1+α)^{n−1}+Lc(1+cα)^{n−1}，G=(1+α)^{n−1}+L(1+cα)^{n−1}。",
+    "gap": "未证明 n_H≤n，也未给出半饱和点位置。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L199",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.7",
+    "lean": "Coelestis.Biochemistry.mwc_hill_coefficient_one",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n=1，L、c≥0，α>0。",
+    "conclusion": "Hill 系数恒为 1（无协同）。",
+    "gap": "—",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L223",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.8",
+    "lean": "Coelestis.Biochemistry.mwc_hill_coefficient_ge_one",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥1，L、c≥0，α>0。",
+    "conclusion": "Hill 系数 ≥1，MWC 模型不会出现负协同。",
+    "gap": "—",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L229",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.9",
+    "lean": "Coelestis.Biochemistry.mwc_hill_coefficient_gt_one",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥2，L>0，c≥0，c≠1，α>0。",
+    "conclusion": "Hill 系数 >1，对一切 α>0 成立，因此在半饱和点亦成立（正协同）。",
+    "gap": "比目录\"c<1 且半饱和处\"更强：c>1 也成立；半饱和点未单独陈述。",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L241",
+    "role": "result"
+  },
+  {
+    "id": "BC-05.10",
+    "lean": "Coelestis.Biochemistry.mwc_saturation_strictMonoOn",
+    "assumptions": "n 个相同位点，R/T 两态，统计权重按位点计数：R 态结合 i 个配体权重 C(n,i)α^i，T 态 L·C(n,i)(cα)^i；α=[S]/K_R，c=K_R/K_T，L=[T₀]/[R₀]。n≥1，L、c≥0。",
+    "conclusion": "Ȳ 在 α∈[0,∞) 上严格递增。",
+    "gap": "—",
+    "evidence": "Coelestis/Biochemistry/MonodWymanChangeux.lean#L256",
+    "role": "result"
+  },
+  {
+    "id": "BC-06.1",
+    "lean": "Coelestis.Biochemistry.metabolic_flux_control_sum",
+    "assumptions": "各反应速率是对应酶活性与浓度函数的乘积。参考活性附近，固定可行集中化学计量平衡解唯一。所考察反应的稳态通量在参考点可微且非零。",
+    "conclusion": "该稳态反应通量对全部酶活性的归一化控制系数之和为 1。",
+    "gap": "稳态存在唯一性及可微性作为假设。结论仅针对满足给定速率形式的稳态反应通量。",
+    "evidence": "Coelestis/Biochemistry/MetabolicControl.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "BC-06.2",
+    "lean": "Coelestis.Biochemistry.metabolic_concentration_control_sum",
+    "assumptions": "各反应速率是对应酶活性与浓度函数的乘积。参考活性附近，固定可行集中化学计量平衡解唯一。所考察稳态浓度在参考点可微且非零。",
+    "conclusion": "该稳态浓度对全部酶活性的归一化控制系数之和为 0。",
+    "gap": "固定可行集可体现守恒约束。定理未推出动力学稳定性或连通性关系。",
+    "evidence": "Coelestis/Biochemistry/MetabolicControl.lean#L111",
+    "role": "result"
+  },
+  {
+    "id": "NR-01.1",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.bwMass_eq_iff",
+    "assumptions": "A>0、库仑与不对称参数 a_C,a_A>0，氢原子质量、中子质量及 Z 为实数。",
+    "conclusion": "质量二次式在 Z 的值等于连续驻点 z_* 的值，当且仅当 Z=z_*。",
+    "gap": "只刻画平滑同量异位素质量模型的等值唯一性，未含奇偶配对、壳层或实际衰变分支。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L87",
+    "role": "result"
+  },
+  {
+    "id": "NR-01.2",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.bwMass_int_min_le_floor_ceil",
+    "assumptions": "A,a_C,a_A>0，连续最优电荷 z_* 在 [0,⌊A⌋]。",
+    "conclusion": "自然取整的 ⌊z_*⌋、⌈z_*⌉ 都在上界内，二者的较小质量 ≤ 任何允许自然数 Z 的模型质量。",
+    "gap": "只需比较两个邻近整数，未排除并列最优或包含微观壳层修正。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L95",
+    "role": "result"
+  },
+  {
+    "id": "NR-01.3",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.rayleighR_unique",
+    "assumptions": "R₀,α>0，R(1)=R₀，且对所有 0<f≤1 有导数 R′(f)=(α−1)R(f)/f。",
+    "conclusion": "在整个 (0,1] 上 R(f)=R₀f^{α−1}。",
+    "gap": "是剩余库给定 ODE 的唯一解，未推导分馏因子恒定假设或产物流的同位素比。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L149",
+    "role": "result"
+  },
+  {
+    "id": "NR-01.4",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.kieRatio_strictAnti_T",
+    "assumptions": "c>0、0<ω_D<ω_H，温度 T>0，采用两反应物的振动 sinh 比。",
+    "conclusion": "sinh(cω_H/T)/sinh(cω_D/T) 随 T 严格递减。",
+    "gap": "针对指定坐标振动型动力学同位素效应，未覆盖多模、隧穿或温变机理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L224",
+    "role": "conditional"
+  },
+  {
+    "id": "NR-02.1",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.RadiocarbonDating.age_activity",
+    "assumptions": "A₀>0、λ>0、任意实 t，活度 A=A₀e^{−λt}。",
+    "conclusion": "年龄公式 ln(A₀/A)/λ 精确反演 t。",
+    "gap": "覆盖已知初始活度的指数模型，不包含历史校准或污染。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/RadiocarbonDating.lean#L68",
+    "role": "result"
+  },
+  {
+    "id": "NR-02.2",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.RadiocarbonDating.calibration_not_injective",
+    "assumptions": "构造的实分段校准函数在 [t₁,t₂] 恒为 t₁，且 t₁<t₂。",
+    "conclusion": "校准非单射，两个不同端点映到同一值。",
+    "gap": "用合成平台见证年龄反演多解，未验证任何实测校准曲线。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/RadiocarbonDating.lean#L156",
+    "role": "supporting"
+  },
+  {
+    "id": "NR-02.3",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.RadiocarbonDating.age_linear_uncertainty",
+    "assumptions": "A₀、λ、A、dA 都正，扰动取 A→A+dA。",
+    "conclusion": "线性绝对年龄变化为 dA/(λA)，精确绝对变化为 ln((A+dA)/A)/λ。",
+    "gap": "比较单侧确定性活度扰动，未给概率置信区间或负侧活度误差。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/RadiocarbonDating.lean#L187",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.1",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.DecayChains.tendsto_transient_equilibrium",
+    "assumptions": "母体衰变常数 0<λ₁<λ₂，初始母体 N₁(0)>0，子体初始为零；N₁、N₂ 取 FormalChem 两元 Bateman 解。",
+    "conclusion": "t→∞ 时 N₂(t)/N₁(t) → λ₁/(λ₂−λ₁)。",
+    "gap": "仅两元链、子体初始为零；不含更长衰变链、分支衰变与 λ₁=λ₂ 情形。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/DecayChains.lean#L319",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.2",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.DecayChains.tendsto_activity_ratio",
+    "assumptions": "同 NR-03.1：0<λ₁<λ₂，N₁(0)>0，子体初始为零。",
+    "conclusion": "t→∞ 时活度比 λ₂N₂/(λ₁N₁) → λ₂/(λ₂−λ₁)。",
+    "gap": "只给极限值，未单独写出它大于 1（见 NR-03.4）；同样只限两元链。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/DecayChains.lean#L326",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.3",
+    "lean": "Coelestis.Nuclear.activityRatio_eq",
+    "assumptions": "λ₁≠0、λ₁≠λ₂、N₁(0)≠0，子体初始为零，任意实 t（不要求衰变常数为正）。",
+    "conclusion": "λ₂N₂(t)/(λ₁N₁(t)) = λ₂/(λ₂−λ₁)·(1−e^{−(λ₂−λ₁)t})。",
+    "gap": "精确恒等式，长期与久期平衡的定性结论需另行取极限；不含子体初始非零。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.4",
+    "lean": "Coelestis.Nuclear.eventually_parentActivity_lt_daughterActivity",
+    "assumptions": "0<λ₁<λ₂，N₁(0)>0，子体初始为零。",
+    "conclusion": "对充分大的 t，λ₁N₁(t) < λ₂N₂(t)，即子体活度最终超过母体活度。",
+    "gap": "只断言“最终”成立，未给出越过时刻；该时刻即 t_max，由 NR-03.12 给出两活度相等。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L61",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.5",
+    "lean": "Coelestis.Nuclear.abs_activityRatio_sub_one_le",
+    "assumptions": "0<λ₁<λ₂，N₁(0)≠0，子体初始为零，任意实 t。",
+    "conclusion": "|λ₂N₂/(λ₁N₁) − 1| ≤ λ₁/(λ₂−λ₁) + λ₂/(λ₂−λ₁)·e^{−(λ₂−λ₁)t}。",
+    "gap": "以显式误差界表达久期平衡：λ₁≪λ₂ 且 (λ₂−λ₁)t≫1 时右端趋于零；未写成联合极限定理。t<0 时界成立但无物理意义。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L74",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.6",
+    "lean": "Stoodfast.Physics.Kinetics.consB_tendsto_steady_state",
+    "assumptions": "k₁>0、A₀≠0、固定 t>0；B 为 Stoodfast 的两元 Bateman 函数 consB（子体初始为零）。",
+    "conclusion": "k₂→∞ 时 B(t)/(A₀(k₁/k₂)e^{−k₁t}) → 1，即 k₂B/(k₁A) → 1，子体活度趋于母体活度。",
+    "gap": "久期平衡写作子体衰变常数趋于无穷的极限（固定 t），使用 Stoodfast 自己的 consB 而非 FormalChem 的 batemanN2；两者在 N₂(0)=0 时相同但未在 Lean 中连接。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Physics/Kinetics/Consecutive.lean#L267",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.7",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.DecayChains.activityRatio_diverges_of_gt",
+    "assumptions": "0<λ₂<λ₁（母体衰变更快），N₁(0)>0，子体初始为零。",
+    "conclusion": "t→∞ 时 N₂/N₁ 与 λ₂N₂/(λ₁N₁) 都趋于 +∞。",
+    "gap": "无平衡情形；子体按自身常数衰变的渐近式见 NR-03.9。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/DecayChains.lean#L346",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.8",
+    "lean": "Coelestis.Nuclear.tendsto_parent_div_daughter_of_gt",
+    "assumptions": "0<λ₂<λ₁，N₁(0)>0，子体初始为零。",
+    "conclusion": "t→∞ 时 N₁(t)/N₂(t) → 0。",
+    "gap": "是 NR-03.7 的倒数形式。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L92",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.9",
+    "lean": "Coelestis.Nuclear.tendsto_daughterActivity_mul_exp_of_gt",
+    "assumptions": "λ₂<λ₁（未要求为正），任意实 N₁(0)，子体初始为零。",
+    "conclusion": "t→∞ 时 λ₂N₂(t)e^{λ₂t} → N₁(0)λ₁λ₂/(λ₁−λ₂)，即子体活度渐近于按自身常数 λ₂ 的指数衰减。",
+    "gap": "N₁(0)=0 或 λ₂=0 时极限为零、结论平凡；未给收敛速率。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.10",
+    "lean": "Coelestis.Nuclear.daughterActivity_deriv_eq_zero_iff",
+    "assumptions": "λ₁>0、λ₂>0、λ₁≠λ₂，N₁(0)>0，子体初始为零，任意实 t。",
+    "conclusion": "子体活度 λ₂N₂ 的导数为零当且仅当 t = ln(λ₂/λ₁)/(λ₂−λ₁)。",
+    "gap": "驻点刻画；最大值性质见 NR-03.11。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L124",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.11",
+    "lean": "Coelestis.Nuclear.daughterActivity_lt_peak",
+    "assumptions": "λ₁>0、λ₂>0、λ₁≠λ₂，N₁(0)>0，子体初始为零，t ≠ t_max（t 可取任意实数）。",
+    "conclusion": "λ₂N₂(t) < λ₂N₂(t_max)，t_max = ln(λ₂/λ₁)/(λ₂−λ₁)，即严格全局最大。",
+    "gap": "最大值在全体实数上成立（包括 t<0），未给峰值的闭式。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L135",
+    "role": "result"
+  },
+  {
+    "id": "NR-03.12",
+    "lean": "Coelestis.Nuclear.daughterActivity_eq_parentActivity_at_peak",
+    "assumptions": "λ₁>0、λ₂>0、λ₁≠λ₂，任意实 N₁(0)，子体初始为零。",
+    "conclusion": "λ₂N₂(t_max) = λ₁N₁(t_max)。",
+    "gap": "只在 t_max 处给出等式；未证明这是两活度唯一的相等时刻。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nuclear/RadioactiveEquilibrium.lean#L147",
+    "role": "result"
+  },
+  {
+    "id": "EG-01.1",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AquaticAndPourbaix.predominanceDomain_convex",
+    "assumptions": "有限非空物种，每种自由能为坐标 (电势,pH) 的实仿射函数 a+b·E+c·pH。",
+    "conclusion": "指定物种的自由能不高于任何竞争者的区域为凸集。",
+    "gap": "凸性允许空区域和共存边界，未保证实际稳定域的非空或模型适用性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AquaticAndPourbaix.lean#L69",
+    "role": "result"
+  },
+  {
+    "id": "EG-01.2",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AquaticAndPourbaix.waterWindow_width",
+    "assumptions": "标准电势 e₀<e_O₂，氢氧界线共享实斜率参数 s₀。",
+    "conclusion": "每个 pH 下两界线差都等于常数 e_O₂−e₀>0。",
+    "gap": "对应平行水稳定窗口，未纳入活度、温度变化或动力学过电位。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AquaticAndPourbaix.lean#L121",
+    "role": "result"
+  },
+  {
+    "id": "EG-01.3",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AquaticAndPourbaix.alpha_crossovers",
+    "assumptions": "给定实 K₁,K₂，无正性假设，使用三种碳酸分率函数。",
+    "conclusion": "在 h=K₁ 时 α₀=α₁，在 h=K₂ 时 α₁=α₂。",
+    "gap": "核对交叉点等式，未证明交叉唯一、未给优势区间，物理解通常要求正解离常数。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AquaticAndPourbaix.lean#L231",
+    "role": "result"
+  },
+  {
+    "id": "EG-01.4",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AquaticAndPourbaix.revelleFactor_eq_implicit",
+    "assumptions": "K₁,K₂、固定碱度 L 及 h 均正，采用给定碳酸体系。",
+    "conclusion": "(C_T/C_CO₂)(C_CO₂′/C_T′) 等于闭式 Revelle 因子 1+K₁(h+2K₂)²/[h(h²+4K₂h+K₁K₂)]，其中导数对 h 求。",
+    "gap": "以固定碱度参数化验证缓冲因子，未包含其他缓冲离子或动态气液交换。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AquaticAndPourbaix.lean#L292",
+    "role": "result"
+  },
+  {
+    "id": "EG-02.1",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels.leightonO3_steady",
+    "assumptions": "k>0、[NO]>0，采用定义的 Leighton 臭氧量；J、[NO₂] 任意实。",
+    "conclusion": "J[NO₂]=k[NO]·[O₃]_Leighton。",
+    "gap": "只核对光解和该反应相抵的稳态，未保证所有输入物理为正或描述时间演化。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean#L40",
+    "role": "result"
+  },
+  {
+    "id": "EG-02.2",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels.chapmanSteady_existsUnique",
+    "assumptions": "O₂、J₂、k₂、M、J₃、k₄ 均正。",
+    "conclusion": "恰有一个正 z 满足 J₃z²+J₂O₂z−J₂k₂MO₂²/k₄=0。",
+    "gap": "给所约化 Chapman 臭氧方程的唯一正根，未比较实测臭氧或证明多物种时域稳定性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean#L109",
+    "role": "result"
+  },
+  {
+    "id": "EG-02.3",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels.steadyState_unique",
+    "assumptions": "有限箱体，交换矩阵 K 非对角非负且每列和零，各损失 dⱼ≥0，每箱可沿正交换路径到某正损失箱；设 (K−diag d)x+b=0。",
+    "conclusion": "x 必等于 [−(K−diag d)]⁻¹b。",
+    "gap": "唯一性依赖可到达出口，未由本命题给出时间依赖解的收敛。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean#L292",
+    "role": "result"
+  },
+  {
+    "id": "EG-02.4",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels.steadyState_nonneg",
+    "assumptions": "有限箱体，K 保守且非对角非负、损失非负且处处可达正出口，流入 b 各项非负。",
+    "conclusion": "每个箱 i 的显式稳态值非负。",
+    "gap": "只判定稳态的非负性，严格正还取决于能否从有源箱到达。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean#L303",
+    "role": "result"
+  },
+  {
+    "id": "EG-02.5",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.AtmosphericAndBoxModels.littleLaw",
+    "assumptions": "有限箱体，总流入 ∑bᵢ>0；驻留时间定义为所给稳态总库存除总流入。",
+    "conclusion": "驻留时间乘总流入等于 ∑ᵢxᵢ。",
+    "gap": "是定义消去分母所得的恒等式，本命题未要求保守可达性或证明独立的随机等待时间公式。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/AtmosphericAndBoxModels.lean#L354",
+    "role": "supporting"
+  },
+  {
+    "id": "EG-03.1",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.IsotopeMixing.mixture_ratio_eq_mix",
+    "assumptions": "两端元轻同位素量 L_A,L_B 及混合后的轻量 qL_A+(1−q)L_B 非零。",
+    "conclusion": "混合重/轻比是端元重/轻比按 f=qL_A/[qL_A+(1−q)L_B] 的线性混合。",
+    "gap": "线性权重是轻同位素份额，通常不同于总体混合比例 q；物理正性未作形式假设。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/IsotopeMixing.lean#L167",
+    "role": "result"
+  },
+  {
+    "id": "EG-03.2",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.IsotopeMixing.delta_mixture_exact",
+    "assumptions": "两端元与混合轻量非零，标准比 R_std≠0。",
+    "conclusion": "混合样的 δ 值等于两个端元 δ 值按轻同位素份额的线性插值。",
+    "gap": "对给定标准与两端元成立，未混同物质量比例 q 或处理分馏。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/IsotopeMixing.lean#L194",
+    "role": "result"
+  },
+  {
+    "id": "EG-03.3",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.IsotopeMixing.two_isotope_collinear",
+    "assumptions": "两套示踪的四个端元轻量和两个混合轻量非零、R_std≠0，且两套有效轻同位素份额完全相同。",
+    "conclusion": "混合点相对端元 B 的 δ 差向量与端元 A−B 差向量的二维交叉乘积为零。",
+    "gap": "仅共同权重使两示踪点共线；未排除退化端元，也未断言任意物理混合线性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/IsotopeMixing.lean#L204",
+    "role": "conditional"
+  },
+  {
+    "id": "EG-03.4",
+    "lean": "ChemPaperLib.EnvironmentalAndGeochemistry.IsotopeMixing.fraction_from_delta",
+    "assumptions": "R_std≠0、两个端元比例 R_A≠R_B，样品由 f 线性混合。",
+    "conclusion": "f=[δ(mix(f,R_A,R_B))−δ(R_B)]/[δ(R_A)−δ(R_B)]。",
+    "gap": "恢复有效插值比例，数据误差与端元接近时的病态程度未量化。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/EnvironmentalAndGeochemistry/IsotopeMixing.lean#L222",
+    "role": "result"
+  },
+  {
+    "id": "CE-01.1",
+    "lean": "ChemPaperLib.ChemicalEngineering.Reactors.tauPFR_lt_tauCSTR",
+    "assumptions": "0≤a<b，速率 r 在浓度区间 [a,b] 连续、严格正且严格递增，两反应器同进出口。",
+    "conclusion": "PFR 时间 ∫ₐᵇ dc/r(c) 严格小于 CSTR 时间 (b−a)/r(a)。",
+    "gap": "比较以单调正速率为前提，非单调动力学或相同体积的操作比较不在声明内。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Reactors.lean#L44",
+    "role": "result"
+  },
+  {
+    "id": "CE-01.2",
+    "lean": "ChemPaperLib.ChemicalEngineering.Reactors.tendsto_tauNCSTRFirstOrder_atTop",
+    "assumptions": "一级速率 k>0，固定转化率 0<X<1，串级级数 N 取自然数。",
+    "conclusion": "N→∞ 时，N 级等体积串联 CSTR 的总时间 (N/k)[(1−X)^{−1/N}−1] 趋于理想 PFR 时间 −ln(1−X)/k。",
+    "gap": "极限针对等分级串联的一级模型，未给任意反应阶数或有限级数误差。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Reactors.lean#L178",
+    "role": "result"
+  },
+  {
+    "id": "CE-01.3",
+    "lean": "ChemPaperLib.ChemicalEngineering.Reactors.semenov_two_steady_of_lt",
+    "assumptions": "Semenov 参数 0<ψ<e⁻¹，残差 R(θ)=ψe^θ−θ。",
+    "conclusion": "恰有两零点 0<lo<1<hi；R 在两根之外严格正，根间严格负。",
+    "gap": "精确给稳态数及残差符号，未证明完整热模型的解寿命或爆燃时间。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Reactors.lean#L266",
+    "role": "result"
+  },
+  {
+    "id": "CE-01.4",
+    "lean": "ChemPaperLib.ChemicalEngineering.Reactors.semenov_unique_steady_of_eq",
+    "assumptions": "临界 Semenov 参数 ψ=e⁻¹，θ 任意实。",
+    "conclusion": "R(θ)≥0，且 ψe^θ=θ 当且仅当 θ=1；R′(1)=0。",
+    "gap": "确认临界切触零点，未给随参数变化的动态分岔延迟。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Reactors.lean#L250",
+    "role": "result"
+  },
+  {
+    "id": "CE-01.5",
+    "lean": "ChemPaperLib.ChemicalEngineering.Reactors.semenov_no_steady_of_gt",
+    "assumptions": "ψ>e⁻¹，θ 为任意实数。",
+    "conclusion": "θ<ψe^θ，因此稳态残差处处严格正。",
+    "gap": "排除该集总模型的稳态，未直接推出有限时间热失控。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Reactors.lean#L241",
+    "role": "result"
+  },
+  {
+    "id": "CE-02.1",
+    "lean": "ChemPaperLib.ChemicalEngineering.Transport.etaSlab_strictAntiOn",
+    "assumptions": "Thiele 模数 φ>0，板状粒子的定义效率为 tanh(φ)/φ。",
+    "conclusion": "该效率在正半轴严格递减。",
+    "gap": "证明封闭公式的参数性质，未从任意动力学的反应扩散方程导出效率。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Transport.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "CE-02.2",
+    "lean": "ChemPaperLib.ChemicalEngineering.Transport.etaSphere_strictAntiOn",
+    "assumptions": "φ>0，球形粒子效率定义为 3(coth φ−1/φ)/φ。",
+    "conclusion": "该效率在正半轴严格递减。",
+    "gap": "只针对球形标准模型，未覆盖其他几何、多孔结构或外部传质。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Transport.lean#L188",
+    "role": "result"
+  },
+  {
+    "id": "CE-02.3",
+    "lean": "ChemPaperLib.ChemicalEngineering.Transport.tendsto_phi_mul_etaSlab_atTop",
+    "assumptions": "采用板状粒子效率函数，φ→+∞。",
+    "conclusion": "φ·η_slab(φ)→1，即强扩散限制下效率渐近于 1/φ。",
+    "gap": "给首项渐近，未量化任一有限 φ 下的误差。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Transport.lean#L121",
+    "role": "result"
+  },
+  {
+    "id": "CE-02.4",
+    "lean": "ChemPaperLib.ChemicalEngineering.Transport.tendsto_phi_mul_etaSphere_atTop",
+    "assumptions": "采用球形粒子效率函数，φ→+∞。",
+    "conclusion": "φ·η_sphere(φ)→3，即效率渐近于 3/φ。",
+    "gap": "极限系数依赖球形模型，未推广到其他几何或反应级数。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Transport.lean#L241",
+    "role": "result"
+  },
+  {
+    "id": "CE-03.1",
+    "lean": "ChemPaperLib.ChemicalEngineering.Separations.fenskeNmin_spec",
+    "assumptions": "恒定相对挥发度 α>1、0<x_B<x_D<1，采用定义的连续 Fenske 级数。",
+    "conclusion": "α^{N_min}=[x_D/(1−x_D)]/[x_B/(1−x_B)]。",
+    "gap": "核对全回流最小级数公式；没有构造有限回流的 McCabe–Thiele 阶梯。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Separations.lean#L60",
+    "role": "result"
+  },
+  {
+    "id": "CE-03.2",
+    "lean": "ChemPaperLib.ChemicalEngineering.Separations.fenskeStages_spec",
+    "assumptions": "任意实 α,x_B,x_D，任意自然数 n；整数级数定义为连续值 N_min 的自然上取整。",
+    "conclusion": "对自然数 n，n<N_min（作实数比较）当且仅当 n<整数级数 ⌈N_min⌉₊，且 N_min≤⌈N_min⌉₊。",
+    "gap": "仅证明上取整阈值，未从气液平衡或级间物料衡算证明其可实现。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Separations.lean#L91",
+    "role": "supporting"
+  },
+  {
+    "id": "CE-03.3",
+    "lean": "ChemPaperLib.ChemicalEngineering.Separations.kremserRecovery_eq_one_sub_inv_sum",
+    "assumptions": "吸收因子 A>0，理想逆流接触级数 N 为任意自然数。",
+    "conclusion": "Kremser 回收率等于 1−1/(∑_{k=0}^N A^k)，含 A=1 情形。",
+    "gap": "仅常吸收因子的理想级模型，未给有限传质效率或非线性相平衡。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/Separations.lean#L103",
+    "role": "result"
+  },
+  {
+    "id": "CE-04.1",
+    "lean": "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.logMean_mul_log_sub",
+    "assumptions": "两个端温差 x,y 都正且不同，采用库中 logMean。",
+    "conclusion": "logMean(x,y)(ln x−ln y)=x−y。",
+    "gap": "是对数平均的消分母恒等式，未证明传热微分模型的热流定律。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/HeatExchangerLMTD.lean#L42",
+    "role": "supporting"
+  },
+  {
+    "id": "CE-04.2",
+    "lean": "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.logMean_continuous_extension",
+    "assumptions": "固定正 x，另一个温差 y→x，定义规定对角值为 x。",
+    "conclusion": "logMean(x,y) 趋于 x。",
+    "gap": "填补正等温差处的可去奇点，未处理温差跨零时的物理可行性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/HeatExchangerLMTD.lean#L190",
+    "role": "result"
+  },
+  {
+    "id": "CE-04.3",
+    "lean": "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.requiredArea_factors",
+    "assumptions": "U≠0、logMean(x,y)≠0，面积定义为 Q/[U·logMean(x,y)]。",
+    "conclusion": "requiredArea·U·logMean(x,y)=Q。",
+    "gap": "核对逆算面积的代数一致性，未从空间变化的 U 或热容率推导换热器尺寸。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/HeatExchangerLMTD.lean#L236",
+    "role": "supporting"
+  },
+  {
+    "id": "CE-05.1",
+    "lean": "ChemPaperLib.ChemicalEngineering.HagenPoiseuille.velocityProfile_eq_of_radialODE",
+    "assumptions": "μ,L,R>0，u 在 [0,R] 连续、内点导数 v；内点 (rμv)′=−rΔp/L，且 u(R)=0。",
+    "conclusion": "每个 r∈[0,R] 有 u(r)=Δp(R²−r²)/(4μL)。",
+    "gap": "从径向 ODE、轴心连续及无滑移推出抛物线，未从完整 Navier–Stokes 推导这些条件。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/HagenPoiseuille.lean#L119",
+    "role": "result"
+  },
+  {
+    "id": "CE-05.2",
+    "lean": "ChemPaperLib.ChemicalEngineering.HagenPoiseuille.flowRate_eq_hagenPoiseuille",
+    "assumptions": "任意实 Δp,μ,L,R，流量采用库中对抛物线速度的横截面积分。",
+    "conclusion": "Q=πR⁴Δp/(8μL)。",
+    "gap": "等式代数地适用于总除法；物理解读需正黏度、管长和半径。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/HagenPoiseuille.lean#L180",
+    "role": "result"
+  },
+  {
+    "id": "CE-05.3",
+    "lean": "ChemPaperLib.ChemicalEngineering.HagenPoiseuille.wallShear_eq",
+    "assumptions": "μ、L、R 均非零，采用模型定义的壁面剪切。",
+    "conclusion": "τ_wall=RΔp/(2L)。",
+    "gap": "符号服从库中的壁面剪切约定，未覆盖非牛顿流体或滑移边界。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/ChemicalEngineering/HagenPoiseuille.lean#L231",
+    "role": "result"
+  },
+  {
+    "id": "CM-06.1",
+    "lean": "ClassicalMechanics.LagrangianSystem.isCriticalPoint_iff_eulerLagrange",
+    "assumptions": "实赋范配置空间 E，光滑含时拉格朗日量，t₁−t₀≠0，端点固定的光滑变分。",
+    "conclusion": "γ 为作用量临界点，当且仅当平移时间后的轨线为 C∞ 且 Euler–Lagrange 表达式在 [0,t₁−t₀] 恒为零。",
+    "gap": "等价式限于线性配置空间；区间按有向差书写，反序时 Lean 的 Icc 为空。",
+    "evidence": "vendor/physlib/Physlib/ClassicalMechanics/Lagrangian/CriticalPoint.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "CM-15.1",
+    "lean": "SymplecticGroup.mem_iff",
+    "assumptions": "有限指标 l，交换环 R，矩阵 A 与标准辛矩阵 J 都以 l⊕l 为行列。",
+    "conclusion": "A 属于定义的辛群当且仅当 AJAᵀ=J。",
+    "gap": "仅为矩阵群成员条件，未证明等价于保持 Poisson 括号或 Hamilton 方程。",
+    "evidence": ".lake/packages/mathlib/Mathlib/LinearAlgebra/SymplecticGroup.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "CM-16.1",
+    "lean": "ClassicalMechanics.HarmonicOscillator.AmplitudePhase.toInitialConditions_trajectory_eq_cos",
+    "assumptions": "给定库中一维谐振子 S、振幅相位数据 (A,φ) 及任意时间 t。",
+    "conclusion": "转换所得初值的轨线是单坐标 A cos(ωt−φ)。",
+    "gap": "是振幅相位解，未定义作用量 J 或证明辛坐标变换。",
+    "evidence": "vendor/physlib/Physlib/ClassicalMechanics/HarmonicOscillator/Solution/AmplitudePhase.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "CM-16.2",
+    "lean": "ClassicalMechanics.HarmonicOscillator.AmplitudePhase.toInitialConditions_velocity_eq_sin",
+    "assumptions": "给定一维谐振子与振幅相位数据，任意 t。",
+    "conclusion": "转换初值轨线的时间导数是单坐标 −Aω sin(ωt−φ)。",
+    "gap": "速度正弦公式不建立从 (q,p) 到作用量与角变量的正则性。",
+    "evidence": "vendor/physlib/Physlib/ClassicalMechanics/HarmonicOscillator/Solution/AmplitudePhase.lean#L129",
+    "role": "result"
+  },
+  {
+    "id": "CM-16.3",
+    "lean": "ClassicalMechanics.HarmonicOscillator.AmplitudePhase.toInitialConditions_fromInitialConditions",
+    "assumptions": "任意库中一维谐振子以及初始位置速度数据。",
+    "conclusion": "先由初值取振幅相位、再转回初值，得到原初值。",
+    "gap": "是初值映射的右逆，不给全局角度唯一性或作用量坐标的辛形式。",
+    "evidence": "vendor/physlib/Physlib/ClassicalMechanics/HarmonicOscillator/Solution/AmplitudePhase.lean#L166",
+    "role": "result"
+  },
+  {
+    "id": "EL-02.1",
+    "lean": "MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable",
+    "assumptions": "实 n+1 维盒 a≤b，E 值分量场在闭盒连续、内点除可数集外 Fréchet 可微，导数迹可积。",
+    "conclusion": "盒中散度积分等于各坐标上面分量积分减下面分量积分之和。",
+    "gap": "是通用矩形盒定理；连续性假设排除盒内奇点处的点电荷库仑场，未推出围住电荷的通量。",
+    "evidence": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean#L266",
+    "role": "supporting"
+  },
+  {
+    "id": "EL-03.1",
+    "lean": "Coelestis.Electromagnetism.intensity_common_phase",
+    "assumptions": "复振幅 E∈ℂ，强度定义为 |E|²（Complex.normSq，单位取 ε₀c/2=1）；θ 为任意实相位。",
+    "conclusion": "乘以公共相位因子 e^{iθ}（如等频两束光共同的时间因子 e^{−iωt}）后强度不变。",
+    "gap": "只说明公共相位不影响强度；未处理实场的时间平均或不同频率的情形。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L40",
+    "role": "supporting"
+  },
+  {
+    "id": "EL-03.2",
+    "lean": "Coelestis.Electromagnetism.intensity_add",
+    "assumptions": "任意两个标量复振幅 E₁、E₂。",
+    "conclusion": "|E₁+E₂|² = |E₁|² + |E₂|² + 2Re(E₁E₂*)，即干涉交叉项。",
+    "gap": "即 Mathlib 的 Complex.normSq_add 改写为强度记号；未涉及偏振。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.3",
+    "lean": "Coelestis.Electromagnetism.two_beam_intensity",
+    "assumptions": "I₁、I₂≥0，相位 φ₁、φ₂ 为实数，振幅 E_k=√I_k e^{iφ_k}，强度为 |E₁+E₂|²。",
+    "conclusion": "总强度等于 I₁+I₂+2√(I₁I₂)cos(φ₁−φ₂)。",
+    "gap": "完全相干、同频、同偏振的标量场；相位差与光程差 δ=2πΔ/λ 的几何关系未形式化。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L50",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.4",
+    "lean": "Coelestis.Electromagnetism.fringe_isGreatest",
+    "assumptions": "任意实数 I₁、I₂；条纹函数 δ↦I₁+I₂+2√(I₁I₂)cos δ 取遍所有实相位差。",
+    "conclusion": "条纹函数值域的最大元为 I₁+I₂+2√(I₁I₂)（δ=0 时取到）。",
+    "gap": "对任意实数成立，未要求非负；I₁、I₂<0 时 √ 截断为 0，物理上无意义但不影响结论。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L75",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.5",
+    "lean": "Coelestis.Electromagnetism.fringe_isLeast",
+    "assumptions": "同上条纹函数。",
+    "conclusion": "条纹函数值域的最小元为 I₁+I₂−2√(I₁I₂)（δ=π 时取到）。",
+    "gap": "同上，未要求强度非负。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L84",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.6",
+    "lean": "Coelestis.Electromagnetism.visibility_eq",
+    "assumptions": "可见度定义为 (sSup−sInf)/(sSup+sInf)，sSup、sInf 取条纹函数在全部实相位差上的值域。",
+    "conclusion": "V = 2√(I₁I₂)/(I₁+I₂)。",
+    "gap": "I₁+I₂=0 时两边均按 Lean 约定为 0；部分相干因子 |γ₁₂| 未纳入。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L93",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.7",
+    "lean": "Coelestis.Electromagnetism.visibility_nonneg",
+    "assumptions": "I₁、I₂≥0。",
+    "conclusion": "可见度 V≥0。",
+    "gap": "只给下界。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L108",
+    "role": "supporting"
+  },
+  {
+    "id": "EL-03.8",
+    "lean": "Coelestis.Electromagnetism.visibility_le_one",
+    "assumptions": "I₁、I₂≥0。",
+    "conclusion": "可见度 V≤1（算术—几何平均不等式）。",
+    "gap": "只对完全相干光；部分相干时 V 还要乘 |γ₁₂|。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L114",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.9",
+    "lean": "Coelestis.Electromagnetism.visibility_eq_one_iff",
+    "assumptions": "I₁、I₂≥0 且 I₁+I₂>0。",
+    "conclusion": "V=1 当且仅当 I₁=I₂。",
+    "gap": "需要有光（I₁+I₂>0）；两束都为零时 V 按约定为 0。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L120",
+    "role": "result"
+  },
+  {
+    "id": "EL-03.10",
+    "lean": "Coelestis.Electromagnetism.intensity_add_vector",
+    "assumptions": "偏振矢量 E₁、E₂ ∈ EuclideanSpace ℂ (Fin n)（n=3 即三维偏振）。",
+    "conclusion": "‖E₁+E₂‖² = ‖E₁‖² + ‖E₂‖² + 2Re⟨E₁,E₂⟩；正交偏振时交叉项为零。",
+    "gap": "即 Mathlib 的 norm_add_sq；未把交叉项写成 √(I₁I₂)|⟨ê₁,ê₂⟩|cos δ 的偏振重叠形式。",
+    "evidence": "Coelestis/Electromagnetism/TwoBeamInterference.lean#L133",
+    "role": "supporting"
+  },
+  {
+    "id": "EL-05.1",
+    "lean": "Electromagnetism.ThreeDimension.gaussLawElectric",
+    "assumptions": "三维自由空间 ε₀,μ₀>0，C∞ 电磁势 V 与四电流 J₄，满足 IsExtrema，任意 t,x。",
+    "conclusion": "∇·E(t,x)=ρ(t,x)/ε₀。",
+    "gap": "是平滑点态电 Gauss 方程，未覆盖介质、不连续源或积分曲面形式。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/ThreeDimension/MaxwellEquations.lean#L66",
+    "role": "result"
+  },
+  {
+    "id": "EL-05.2",
+    "lean": "Electromagnetism.ThreeDimension.gaussLawMagnetic",
+    "assumptions": "三维自由空间，磁场由 C∞ 势 V 导出，任意 t,x；无需电磁驻值或源条件。",
+    "conclusion": "∇·B(t,x)=0。",
+    "gap": "由势表示得到齐次方程，未讨论任意闭二形式能否取全局势。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/ThreeDimension/MaxwellEquations.lean#L72",
+    "role": "result"
+  },
+  {
+    "id": "EL-05.3",
+    "lean": "Electromagnetism.ThreeDimension.ampereLaw",
+    "assumptions": "三维自由空间，C∞ 势和四电流满足 IsExtrema，任意 t,x。",
+    "conclusion": "∇×B=μ₀J+μ₀ε₀∂ₜE。",
+    "gap": "平滑自由空间的 Ampère–Maxwell 方程，未含介质本构关系。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/ThreeDimension/MaxwellEquations.lean#L77",
+    "role": "result"
+  },
+  {
+    "id": "EL-05.4",
+    "lean": "Electromagnetism.ThreeDimension.faradayLaw",
+    "assumptions": "三维自由空间，给定 C∞ 电磁势及其 E、B，任意 t,x。",
+    "conclusion": "∇×E=−∂ₜB。",
+    "gap": "是势产生的点态 Faraday 方程，未给回路电动势或运动边界的积分公式。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/ThreeDimension/MaxwellEquations.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "EL-05.5",
+    "lean": "Electromagnetism.ThreeDimension.continuityEquation",
+    "assumptions": "三维自由空间，C∞ 电磁势、四电流满足 IsExtrema，任意 t,x。",
+    "conclusion": "∂ₜρ+∇·J=0，其中 ρ,J 从四电流按库中 c 的规范取出。",
+    "gap": "是局部连续性方程，本命题未给出任意控制体上的积分形式，也不涵盖非光滑源。",
+    "evidence": "vendor/physlib/PhyslibAlpha/Electromagnetism/BoxChargeConservation.lean#L218",
+    "role": "result"
+  },
+  {
+    "id": "EL-06.1",
+    "lean": "Electromagnetism.ElectromagneticPotential.time_deriv_time_deriv_electricField_of_isExtrema",
+    "assumptions": "任意有限空间维 d，C∞ 势 A 与四电流 J 满足自由空间 IsExtrema，任意 t,x,i。",
+    "conclusion": "Eᵢ 的二阶时间导数为 c²ΔEᵢ−(c²/ε₀)∂ᵢρ−c²μ₀∂ₜJᵢ。",
+    "gap": "J=0 才化为真空齐次方程；未给平面波横向性或由色散关系反推速度。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/Dynamics/IsExtrema.lean#L377",
+    "role": "result"
+  },
+  {
+    "id": "EL-06.2",
+    "lean": "Electromagnetism.ElectromagneticPotential.time_deriv_time_deriv_magneticFieldMatrix_of_isExtrema",
+    "assumptions": "任意有限维 d，C∞ 势和四电流满足自由空间 IsExtrema，任意 t,x,i,j。",
+    "conclusion": "磁矩阵 Mᵢⱼ 满足 ∂ₜ²Mᵢⱼ=c²ΔMᵢⱼ+(∂ⱼJᵢ−∂ᵢJⱼ)/ε₀。",
+    "gap": "是磁场张量分量方程，令源零得真空形式，未刻画所有平面波解。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/Dynamics/IsExtrema.lean#L311",
+    "role": "result"
+  },
+  {
+    "id": "EL-06.3",
+    "lean": "Electromagnetism.ElectromagneticPotential.IsPlaneWave.magneticFieldMatrix_eq_propogator_cross_electricField",
+    "assumptions": "有限 d、C² 势；电场和磁矩阵均假定是相位 x·s−ct 的函数，s 为单位方向。",
+    "conclusion": "各 i,j 存在常数 C，使所有 t,x 满足 Mᵢⱼ=(sⱼEᵢ−sᵢEⱼ)/c+C。",
+    "gap": "传播速度 c 已写入平面波假设，关系允许常量背景，也未断言 E·s=0。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/Vacuum/IsPlaneWave.lean#L370",
+    "role": "conditional"
+  },
+  {
+    "id": "EL-07.1",
+    "lean": "Electromagnetism.ElectromagneticPotential.toFieldStrength_gaugeTransform",
+    "assumptions": "任意有限空间维，A 实可微、规范函数 χ 为 C²，任一时空点 x。",
+    "conclusion": "加 ∂χ 后的场强张量在 x 等于原张量。",
+    "gap": "证明给定规范变换的不变性，未构造使势满足 Lorenz 条件的 χ。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/Kinematics/GaugeTransformation.lean#L260",
+    "role": "result"
+  },
+  {
+    "id": "EL-08.1",
+    "lean": "KleinGordon.solution_equation",
+    "assumptions": "有限维实内积空间 E、完备复赋范值域 F；源 f 是光滑紧支撑测试函数，μ≥0，支撑时刻均大于 a，评估 t>a。",
+    "conclusion": "延迟积分解满足 (∂ₜ²−Δ+μ)u(t,x)=f(t,x)。",
+    "gap": "只给常系数波/Klein–Gordon 方程；未把 Maxwell 势在 Lorenz 规范下化为此方程。",
+    "evidence": "vendor/physlib/PhyslibAlpha/ClassicalFieldTheory/KleinGordon/RetardedSolution.lean#L411",
+    "role": "result"
+  },
+  {
+    "id": "EL-08.2",
+    "lean": "KleinGordon.solution_zero_mass_three",
+    "assumptions": "3 维空间，任意复值光滑紧支撑源 ψ，质量参数零，任意 t,x。",
+    "conclusion": "u(t,x) 是对 s≤t 积分的 wavePropagator(1,t−s) 作用于 ψ(s,·) 的值。",
+    "gap": "是无质量标量延迟传播公式，未定义电磁四势或证明规范约束。",
+    "evidence": "vendor/physlib/PhyslibAlpha/ClassicalFieldTheory/KleinGordon/ClosedForm/MasslessSpace.lean#L131",
+    "role": "result"
+  },
+  {
+    "id": "SR-01.1",
+    "lean": "Lorentz.Vector.isLorentz_iff_toMatrix_mem_lorentzGroup",
+    "assumptions": "任意有限空间维 d，实线性自映射 f 作用于 d+1 维时空向量。",
+    "conclusion": "f 保持所有 p,q 的 Minkowski 双线性积，当且仅当标准基矩阵属于 LorentzGroup d。",
+    "gap": "覆盖线性全 Lorentz 群；d=3 给 O(1,3)，未讨论平移的 Poincaré 群。",
+    "evidence": "vendor/physlib/Physlib/Relativity/Tensors/RealTensor/Vector/MinkowskiProduct.lean#L304",
+    "role": "result"
+  },
+  {
+    "id": "SR-01.2",
+    "lean": "Lorentz.Vector.minkowskiProduct_invariant",
+    "assumptions": "任意有限 d、Lorentz 群元素 Λ 和时空向量 p,q。",
+    "conclusion": "〈Λp,Λq〉ₘ=〈p,q〉ₘ。",
+    "gap": "直接给双线性积及其二次间隔不变性，未区分离散子群或保持未来方向的条件。",
+    "evidence": "vendor/physlib/Physlib/Relativity/Tensors/RealTensor/Vector/MinkowskiProduct.lean#L147",
+    "role": "result"
+  },
+  {
+    "id": "SR-01.3",
+    "lean": "LorentzGroup.isClosed",
+    "assumptions": "任意有限 d，在全体实 (d+1)×(d+1) 矩阵的拓扑中。",
+    "conclusion": "LorentzGroup d 的底层矩阵集合闭。",
+    "gap": "是群的拓扑闭性，未证明紧性、连通性或 Lie 群维数。",
+    "evidence": "vendor/physlib/Physlib/Relativity/LorentzGroup/Basic.lean#L163",
+    "role": "supporting"
+  },
+  {
+    "id": "SR-02.1",
+    "lean": "Coelestis.SpecialRelativity.tanh_add_eq_velAdd",
+    "assumptions": "任意实数 a, b（快度）；velAdd β₁ β₂ = (β₁+β₂)/(1+β₁β₂)。",
+    "conclusion": "tanh(a+b) = velAdd (tanh a) (tanh b)，即 tanh 的加法公式。",
+    "gap": "纯双曲函数恒等式；不涉及参考系，物理解释（快度相加对应速度合成）见 SR-02.3、SR-02.6。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.2",
+    "lean": "Coelestis.SpecialRelativity.abs_velAdd_lt_one",
+    "assumptions": "实数 β₁, β₂，|β₁|<1 且 |β₂|<1（以 c 为单位的共线速度）。",
+    "conclusion": "|velAdd β₁ β₂| < 1：两个亚光速共线速度合成仍为亚光速。",
+    "gap": "只对共线速度；非共线合成未涉及。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L73",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.3",
+    "lean": "Coelestis.SpecialRelativity.artanh_velAdd",
+    "assumptions": "|β₁|<1，|β₂|<1。",
+    "conclusion": "artanh(velAdd β₁ β₂) = artanh β₁ + artanh β₂：快度 η = artanh β 在共线合成下相加。",
+    "gap": "只对同一轴向的速度；非共线合成下快度不再简单相加（SR-11）。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L79",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.4",
+    "lean": "Coelestis.SpecialRelativity.boostMatrix_tanh",
+    "assumptions": "任意实数 η；boostMatrix β = !![γ β, -γ β * β; -γ β * β, γ β]，γ 为 Physlib 的 LorentzGroup.γ β = 1/√(1-β²)。",
+    "conclusion": "boostMatrix (tanh η) = !![cosh η, -sinh η; -sinh η, cosh η]。",
+    "gap": "1+1 维 2×2 矩阵；与 Physlib 的 d 维 boost 的联系见 SR-02.12。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L84",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.5",
+    "lean": "Coelestis.SpecialRelativity.rapidityBoost_mul",
+    "assumptions": "任意实数 η₁, η₂；rapidityBoost η = !![cosh η, -sinh η; -sinh η, cosh η]。",
+    "conclusion": "rapidityBoost η₁ * rapidityBoost η₂ = rapidityBoost (η₁+η₂)。",
+    "gap": "2×2 矩阵恒等式；不要求亚光速条件，因快度参数化自动满足。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L91",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.6",
+    "lean": "Coelestis.SpecialRelativity.boostMatrix_mul",
+    "assumptions": "|β₁|<1，|β₂|<1；boostMatrix 同 SR-02.4。",
+    "conclusion": "boostMatrix β₁ * boostMatrix β₂ = boostMatrix (velAdd β₁ β₂)。",
+    "gap": "1+1 维共线 boost 的合成；横向坐标和非共线 boost 未涉及（Physlib d 维版本见 SR-02.7）。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L99",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.7",
+    "lean": "Coelestis.SpecialRelativity.boost_mul_boost",
+    "assumptions": "任意空间维数 d 与同一空间轴 i : Fin d；|β₁|<1，|β₂|<1，并给出 |velAdd β₁ β₂|<1 的证明 h（由 SR-02.2 总可提供）。",
+    "conclusion": "在 Physlib 的 LorentzGroup d 中，boost i β₁ h₁ * boost i β₂ h₂ = boost i (velAdd β₁ β₂) h。",
+    "gap": "只对同一轴的 boost；不同轴 boost 的合成含 Thomas–Wigner 转动（SR-11），未涉及。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L128",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.8",
+    "lean": "Coelestis.SpecialRelativity.velAdd_one",
+    "assumptions": "实数 β ≠ -1（光速 c=1 与任意不等于 -c 的速度）。",
+    "conclusion": "velAdd 1 β = 1 且 velAdd β 1 = 1：光速与任意速度合成仍为光速。",
+    "gap": "只写 +c 的情形；-c 的情形由对称性 velAdd(-β₁)(-β₂) = -velAdd β₁ β₂ 可得，未单独陈述；β = -1 时分母为零，Lean 中除以零为 0，已由前提排除。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L174",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.9",
+    "lean": "Coelestis.SpecialRelativity.velAdd_comm",
+    "assumptions": "任意实数 β₁, β₂。",
+    "conclusion": "velAdd β₁ β₂ = velAdd β₂ β₁。",
+    "gap": "共线合成可交换；非共线合成不可交换，未涉及。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L182",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.10",
+    "lean": "Coelestis.SpecialRelativity.velAdd_group_laws",
+    "assumptions": "|β₁|, |β₂|, |β₃| < 1。",
+    "conclusion": "结合律 velAdd (velAdd β₁ β₂) β₃ = velAdd β₁ (velAdd β₂ β₃)，单位元 velAdd 0 β₁ = β₁，逆元 velAdd (-β₁) β₁ = 0。",
+    "gap": "给出群公理的各条；未在 (-1,1) 上构造 Mathlib 的 Group/CommGroup 实例。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L188",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.11",
+    "lean": "Coelestis.SpecialRelativity.tanh_isomorphism",
+    "assumptions": "无额外前提。",
+    "conclusion": "Set.BijOn tanh univ {β | |β|<1}，且对所有 a, b，tanh(a+b) = velAdd (tanh a) (tanh b)。",
+    "gap": "同构以双射加同态性质的形式给出，没有打包成 MulEquiv 或 AddEquiv；双射部分来自 Mathlib Real.tanh_bijOn。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L198",
+    "role": "result"
+  },
+  {
+    "id": "SR-02.12",
+    "lean": "Coelestis.SpecialRelativity.boost_submatrix_eq_boostMatrix",
+    "assumptions": "任意 d、空间轴 i : Fin d，|β|<1。",
+    "conclusion": "Physlib 的 boost i β 限制到时间坐标与第 i 个空间坐标所得的 2×2 子矩阵等于 boostMatrix β。",
+    "gap": "只说明 2×2 块；其余分量（单位阵块）由 Physlib 的分量引理给出，本条未重述。",
+    "evidence": "Coelestis/SpecialRelativity/VelocityAddition.lean#L208",
+    "role": "supporting"
+  },
+  {
+    "id": "SR-03.1",
+    "lean": "Lorentz.Vector.sqrt_add_sqrt_le_sqrt_add_of_causallyFollows",
+    "assumptions": "任意有限 d，两个时空向量 u,v 均在原点未来因果锥。",
+    "conclusion": "√〈u,u〉ₘ+√〈v,v〉ₘ≤√〈u+v,u+v〉ₘ。",
+    "gap": "给两个未来因果段的固有时间反三角不等式，未对任意光滑世界线积分。",
+    "evidence": "vendor/physlib/Physlib/Relativity/Causality/CausallyFollows.lean#L138",
+    "role": "result"
+  },
+  {
+    "id": "SR-03.2",
+    "lean": "SpecialRelativity.InstantaneousTwinParadox.ageGap_nonneg",
+    "assumptions": "3+1 维共同起讫事件；A 走一个未来因果惯性段，B 经一个中间事件走两段。",
+    "conclusion": "A 的固有时间减 B 的固有时间非负。",
+    "gap": "针对一次瞬时转向模型，未给持续加速或坐标时钟膨胀公式。",
+    "evidence": "vendor/physlib/Physlib/Relativity/Special/TwinParadox/Basic.lean#L127",
+    "role": "result"
+  },
+  {
+    "id": "SR-03.3",
+    "lean": "SpecialRelativity.InstantaneousTwinParadox.ageGap_eq_zero_iff",
+    "assumptions": "3+1 维瞬时转向双生模型：共同起讫事件，A 走一个未来因果惯性段，B 经中间事件走两段未来因果段。",
+    "conclusion": "年龄差为零，当且仅当存在 μ∈[0,1] 使中间事件等于起点加 μ 倍总位移。",
+    "gap": "给该分段模型的等号几何条件，未建立一般世界线的等长分类。",
+    "evidence": "vendor/physlib/Physlib/Relativity/Special/TwinParadox/Basic.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "SR-04.1",
+    "lean": "Coelestis.SpecialRelativity.doppler_frequency",
+    "assumptions": "c>0，|β|<1；k=(ω/c)(1,n)，n 为任意三维向量；physlib 沿 x 方向的 boost。",
+    "conclusion": "c·k'⁰=γ(β)·ω·(1−β n_x)。",
+    "gap": "被动变换（观察者以 +βc 运动）；未要求 ‖n‖=1。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/DopplerAberration.lean#L61",
+    "role": "result"
+  },
+  {
+    "id": "SR-04.2",
+    "lean": "Coelestis.SpecialRelativity.aberration",
+    "assumptions": "c>0，ω>0，|β|<1，‖n‖=1。",
+    "conclusion": "k'_x/‖k⃗'‖=(n_x−β)/(1−β n_x)。",
+    "gap": "cos θ' 定义为方向余弦；sin θ' 与逆变换未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/DopplerAberration.lean#L109",
+    "role": "result"
+  },
+  {
+    "id": "SR-04.3",
+    "lean": "Coelestis.SpecialRelativity.doppler_longitudinal",
+    "assumptions": "c>0，ω>0，|β|<1；n 沿 +x 方向。",
+    "conclusion": "c·k'⁰/ω=√((1−β)/(1+β))。",
+    "gap": "SR-04.1 在 θ=0 的特例；横向多普勒未单列。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/DopplerAberration.lean#L135",
+    "role": "result"
+  },
+  {
+    "id": "SR-05.1",
+    "lean": "Electromagnetism.ElectromagneticPotential.isExtrema_lorentzGroup_apply_iff",
+    "assumptions": "任意有限空间维，C∞ 势 A、四电流 J，自由空间及任意 Λ∈LorentzGroup d。",
+    "conclusion": "变换的势 Λ·A 和源 x↦Λ·J(Λ⁻¹x) 满足 IsExtrema，当且仅当原 A,J 满足。",
+    "gap": "结论以全局势 A 及其源表述，未处理不能写成全局势的场强 F。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/Dynamics/IsExtrema.lean#L177",
+    "role": "result"
+  },
+  {
+    "id": "SR-05.2",
+    "lean": "Electromagnetism.ElectromagneticPotential.toFieldStrength_equivariant",
+    "assumptions": "任意有限维，实可微势 A，Lorentz 群元素 Λ，加任一时空点 x。",
+    "conclusion": "F_{Λ·A}(x)=Λ·F_A(Λ⁻¹x)。",
+    "gap": "直接给场强张量变换，单独并未证明有源场方程的解不变。",
+    "evidence": "vendor/physlib/Physlib/Electromagnetism/Kinematics/FieldStrength.lean#L194",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.1",
+    "lean": "Coelestis.SpecialRelativity.minkowskiProduct_fourMomentum_self",
+    "assumptions": "c>0，|v|<c；四动量 p=(E/c, γmv)，E=γmc²，γ=LorentzGroup.γ(|v|/c)（physlib），Minkowski 积取 (+,-,-,-)。",
+    "conclusion": "〈p,p〉ₘ = m²c²（质壳条件）。",
+    "gap": "E 与 p 的表达式是定义而非推导；只覆盖 |v|<c 的有质量粒子。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L77",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.2",
+    "lean": "Coelestis.SpecialRelativity.energy_sq_eq",
+    "assumptions": "c>0，|v|<c；E=γmc²，p=γmv。",
+    "conclusion": "E² = |p|²c² + m²c⁴。",
+    "gap": "由 SR-06.1 乘 c² 得到；能量和动量按定义给出，不含由作用量导出这一步。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L104",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.3",
+    "lean": "Coelestis.SpecialRelativity.energy_zero",
+    "assumptions": "任意 m, c；速度 v=0。",
+    "conclusion": "E = mc²（静能）。",
+    "gap": "只是定义在 v=0 处取值；不涉及爱因斯坦 1905 年辐射论证或质量亏损。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L111",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.4",
+    "lean": "Coelestis.SpecialRelativity.mass_mul_sq_le_energy",
+    "assumptions": "m≥0，c>0，|v|<c。",
+    "conclusion": "mc² ≤ E。",
+    "gap": "依赖 γ≥1；m<0 的非物理情形被排除。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L120",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.5",
+    "lean": "Coelestis.SpecialRelativity.energy_eq_iff",
+    "assumptions": "m>0，c>0，|v|<c。",
+    "conclusion": "E = mc² 当且仅当 v=0。",
+    "gap": "等号情形；m=0 时不成立（无质量粒子在本定义下能量恒为 0）。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L132",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.6",
+    "lean": "Coelestis.SpecialRelativity.momentum_eq_energy_smul",
+    "assumptions": "c>0，任意速度 v（不要求 |v|<c）。",
+    "conclusion": "p = (E/c²) v。",
+    "gap": "纯代数恒等式，由定义直接得到。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L115",
+    "role": "supporting"
+  },
+  {
+    "id": "SR-06.7",
+    "lean": "Coelestis.SpecialRelativity.lorentz_invariant_mass_shell",
+    "assumptions": "c>0，|v|<c，Λ 为 physlib LorentzGroup 3 的任意元素，作用于四动量。",
+    "conclusion": "变换后 E'=c(Λ•p)⁰ 与 p'=(Λ•p) 的空间部分仍满足 E'² = |p'|²c² + m²c⁴。",
+    "gap": "不变性来自 physlib minkowskiProduct_invariant（SR-01.2）；未给出具体 boost 下 E'、p' 的显式公式。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L154",
+    "role": "result"
+  },
+  {
+    "id": "SR-06.8",
+    "lean": "Coelestis.SpecialRelativity.massless_energy_eq",
+    "assumptions": "任意 c；四矢量 P 满足〈P,P〉ₘ=0 且 P⁰≥0。",
+    "conclusion": "c·P⁰ = |P⃗|·c，即 E = |p|c。",
+    "gap": "无质量粒子直接以零类矢量表示，而非 m→0 极限；未要求 c>0（结论对任意 c 成立）。",
+    "evidence": "Coelestis/SpecialRelativity/EnergyMomentum.lean#L163",
+    "role": "result"
+  },
+  {
+    "id": "SR-07.1",
+    "lean": "Coelestis.SpecialRelativity.lorentzForce_mass_shell",
+    "assumptions": "p(τ) 处处可导且 dp/dτ=(q/m)F(τ)p(τ)；每个 F(τ) 关于 Minkowski 内积反对称；某一 τ₀ 处 ⟨p,p⟩=m²c²。",
+    "conclusion": "对所有 τ，⟨p(τ),p(τ)⟩=m²c²。",
+    "gap": "不要求 m≠0 或 q、c 的符号；解的存在性未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/LorentzForceMassShell.lean#L80",
+    "role": "result"
+  },
+  {
+    "id": "SR-07.2",
+    "lean": "Coelestis.SpecialRelativity.fieldTensor_isMinkowskiAntisymm",
+    "assumptions": "任意 c、E、B；F^μ_ν 由 E/c 与 B 显式写成 4×4 矩阵（SI 单位，度规 (+,−,−,−)）。",
+    "conclusion": "F 关于 Minkowski 内积反对称。",
+    "gap": "场张量从势或 Maxwell 方程的推导未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/LorentzForceMassShell.lean#L92",
+    "role": "result"
+  },
+  {
+    "id": "SR-07.3",
+    "lean": "Coelestis.SpecialRelativity.lorentzForce_mass_shell_fields",
+    "assumptions": "dp/dτ=(q/m)F[E(τ),B(τ)]p(τ)；τ₀ 处 ⟨p,p⟩=m²c²。",
+    "conclusion": "对所有 τ，⟨p(τ),p(τ)⟩=m²c²。",
+    "gap": "场沿世界线取值；dx/dτ=p/m 与场的位置依赖未建模；辐射反作用与自旋未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/LorentzForceMassShell.lean#L105",
+    "role": "result"
+  },
+  {
+    "id": "SR-10.1",
+    "lean": "Coelestis.SpecialRelativity.compton_invariant",
+    "assumptions": "c>0；光子四动量 k,k' 为零类矢量；电子初始静止 p=(mc,0)；反冲电子〈p',p'〉ₘ=m²c²；守恒 k+p=k'+p'。",
+    "conclusion": "〈k,k'〉ₘ = mc(k⁰−k'⁰)。",
+    "gap": "四动量守恒的不变量形式；未要求 p' 为未来指向。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L66",
+    "role": "result"
+  },
+  {
+    "id": "SR-10.2",
+    "lean": "Coelestis.SpecialRelativity.compton_scattering_relation",
+    "assumptions": "同 SR-10.1，另设 k⁰≥0，k'⁰≥0；θ 为 k、k' 空间部分之间的无向角（Mathlib angle）。",
+    "conclusion": "k⁰k'⁰(1−cos θ) = mc(k⁰−k'⁰)。",
+    "gap": "动量形式的康普顿关系；θ 取 [0,π] 内的无向角。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L82",
+    "role": "result"
+  },
+  {
+    "id": "SR-10.3",
+    "lean": "Coelestis.SpecialRelativity.compton_energy",
+    "assumptions": "同 SR-10.2，另设 m>0；光子能量 E=ck⁰，E'=ck'⁰。",
+    "conclusion": "E' = E/(1+(E/(mc²))(1−cos θ))。",
+    "gap": "能量形式；未给出反冲电子的能量与角度。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L95",
+    "role": "result"
+  },
+  {
+    "id": "SR-10.4",
+    "lean": "Coelestis.SpecialRelativity.compton_shift",
+    "assumptions": "h>0，m>0，c>0，λ>0，λ'>0；ck⁰=hc/λ，ck'⁰=hc/λ'；零类 k,k'，质壳 p'，守恒 k+p=k'+p'。",
+    "conclusion": "λ'−λ = (h/(mc))(1−cos θ)。",
+    "gap": "康普顿公式本身；不含 Klein–Nishina 截面、束缚电子或运动电子。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L113",
+    "role": "result"
+  },
+  {
+    "id": "SR-10.5",
+    "lean": "Coelestis.SpecialRelativity.comptonShift_nonneg_le",
+    "assumptions": "h≥0，m>0，c>0，任意实数 θ。",
+    "conclusion": "0 ≤ (h/(mc))(1−cos θ) ≤ 2h/(mc)。",
+    "gap": "关于位移函数的界，与具体散射事件无关。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L139",
+    "role": "supporting"
+  },
+  {
+    "id": "SR-10.6",
+    "lean": "Coelestis.SpecialRelativity.comptonShift_pi",
+    "assumptions": "任意 h, m, c。",
+    "conclusion": "Δλ(π) = 2h/(mc)。",
+    "gap": "代入 cos π = −1 的特例；h,m,c 无正性假设。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L135",
+    "role": "supporting"
+  },
+  {
+    "id": "SR-10.7",
+    "lean": "Coelestis.SpecialRelativity.compton_shift_max_and_zero",
+    "assumptions": "同 SR-10.4。",
+    "conclusion": "λ'−λ ≤ 2h/(mc)，等号当且仅当 θ=π；λ'=λ 当且仅当 θ=0。",
+    "gap": "在散射事件中刻画最大位移（背散射）与零位移（前向散射）。",
+    "evidence": "Coelestis/SpecialRelativity/ComptonShift.lean#L150",
+    "role": "result"
+  },
+  {
+    "id": "SR-13.1",
+    "lean": "Coelestis.SpecialRelativity.threshold_of_conservation",
+    "assumptions": "c>0；有限个末态粒子 m_i≥0，在质壳上且 p_i⁰≥0；四动量守恒 p_a+p_b=Σp_i。",
+    "conclusion": "(Σm_i)²c²≤s=⟨p_a+p_b,p_a+p_b⟩。",
+    "gap": "只证必要方向；任意参考系中的充分性需要 boost，未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/TwoBodyKinematics.lean#L124",
+    "role": "result"
+  },
+  {
+    "id": "SR-13.2",
+    "lean": "Coelestis.SpecialRelativity.threshold_energy_fixedTarget",
+    "assumptions": "同 SR-13.1，且 m_b>0，靶粒子静止 p_b=(m_b c,0)，入射粒子在质壳 m_a 上，Σm_i=M。",
+    "conclusion": "c·p_a⁰≥(M²−m_a²−m_b²)c²/(2m_b)。",
+    "gap": "截面与相空间积分未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/TwoBodyKinematics.lean#L136",
+    "role": "result"
+  },
+  {
+    "id": "SR-13.3",
+    "lean": "Coelestis.SpecialRelativity.twoBody_momentum",
+    "assumptions": "c>0，M>0；p₁、p₂ 分别在质壳 m₁、m₂ 上，(Mc,0)=p₁+p₂。",
+    "conclusion": "p⃗₂=−p⃗₁ 且 ‖p⃗₁‖=c·√((M²−(m₁+m₂)²)(M²−(m₁−m₂)²))/(2M)。",
+    "gap": "只在静止系。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/TwoBodyKinematics.lean#L176",
+    "role": "result"
+  },
+  {
+    "id": "SR-13.4",
+    "lean": "Coelestis.SpecialRelativity.exists_twoBody_iff",
+    "assumptions": "c>0，M>0，m₁、m₂≥0。",
+    "conclusion": "存在质壳上、未来指向且和为 (Mc,0) 的 p₁、p₂ 当且仅当 m₁+m₂≤M。",
+    "gap": "只对两体末态与静止系表述。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SpecialRelativity/TwoBodyKinematics.lean#L214",
+    "role": "result"
+  },
+  {
+    "id": "SR-14.1",
+    "lean": "Lorentz.SL2C.toRestrictedLorentzGroup_surjective",
+    "assumptions": "固定 3+1 维，采用 Pauli–Hermitian 作用定义从 SL(2,ℂ) 到限制 Lorentz 群的同态。",
+    "conclusion": "对每一限制 Lorentz 元素都存在同态原像。",
+    "gap": "只证明满射；二重性还需核 {±I}，拓扑覆盖或普适覆盖不由该命题得到。",
+    "evidence": "vendor/physlib/Physlib/Relativity/SL2C/Cover.lean#L139",
+    "role": "result"
+  },
+  {
+    "id": "GR-01.1",
+    "lean": "Lightlike.einstein_divergence_free_proved",
+    "assumptions": "以 ℝⁿ 建模的光滑流形，光滑对称非退化度量 g 和局部光滑的 Levi–Civita 联络 cov；任意 x 及切向量 w。",
+    "conclusion": "协变散度 div(G) 在 x 作为协向量作用于 w 得零。",
+    "gap": "直接对应 Einstein 张量零散度；无需假设 Einstein 场方程，但不含弱正则度量或分布曲率。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/DivergenceFree.lean#L224",
+    "role": "result"
+  },
+  {
+    "id": "GR-02.1",
+    "lean": "Lightlike.eh_first_variation",
+    "assumptions": "ℝⁿ 上 g,h 的各分量光滑且各点对称，g 处处非退化；紧集 T 含 h 各分量的拓扑支撑，Λ 任意实。",
+    "conclusion": "在 t=0，g+th 的 Einstein–Hilbert 积分导数为 −∫_T√|det g| h_{ab}(R^{ab}−Rg^{ab}/2+Λg^{ab})。",
+    "gap": "提供坐标形式的一阶变分，无边界项来自支撑条件；场方程等价及带物质作用量需另证。临界性与对称部分为零的等价关系见 GR-02.2。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/VariationIntegral.lean#L287",
+    "role": "result"
+  },
+  {
+    "id": "GR-02.2",
+    "lean": "Lightlike.isEHCritical_iff",
+    "assumptions": "在 ℝⁿ 上，g 的各分量光滑，处处对称、非退化。Λ 为实常数，临界性按库中紧支撑对称变分定义。",
+    "conclusion": "作用量临界当且仅当对每点和所有 α、β，einsteinUp 的 αβ 与 βα 分量之和为零。",
+    "gap": "从对称部分为零得到整个张量为零还要用其对称性。此处没有物质作用量或一般流形上的边界项。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/VariationCritical.lean#L85",
+    "role": "result"
+  },
+  {
+    "id": "GR-05.1",
+    "lean": "Lightlike.leviCivita_exists_unique_proved",
+    "assumptions": "有限维实模型及光滑流形，联络构造使用 C² 流形结构，给定光滑对称非退化度量 g。",
+    "conclusion": "存在无挠且度量相容的联络；任两此类联络对在 x 可微的任意向量场 Y 有相同的 cov(Y)(x)。",
+    "gap": "唯一性是可微向量场上的逐点算子等同，未宣称任意非可微输入上的结构字段相等。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/LeviCivita.lean#L384",
+    "role": "result"
+  },
+  {
+    "id": "GR-07.1",
+    "lean": "Lightlike.sch_isVacuumSolution",
+    "assumptions": "M>0，四维 Schwarzschild 坐标域 r>2M、0<θ<π，Λ=0。",
+    "conclusion": "该度量是光滑对称非退化坐标度量，且域内所有 Einstein 张量分量为零。",
+    "gap": "验证外部坐标域，未覆盖视界、极轴延拓或外部解的唯一性。",
+    "evidence": "vendor/Lightlike/Lightlike/GR/Schwarzschild.lean#L312",
+    "role": "result"
+  },
+  {
+    "id": "GR-10.1",
+    "lean": "GRLab.exists_mass_of_areal_vacuum",
+    "assumptions": "实函数 f 与 f₁，实数 a<b；在开区间 (a,b) 内每点 f 可导且导数为 f₁(r)；在 (a,b) 内 1 − f(r) − r·f₁(r) = 0；(a,b) 内 r≠0。",
+    "conclusion": "存在实数 M，使对 (a,b) 中每个 r 有 f(r) = 1 − 2M/r。",
+    "gap": "仅为静态、球对称、面积半径规范下 ds² = −f dt² + f⁻¹dr² + r²dΩ² 的唯一性方向的一元微积分核心；静态性与规范均为假设而非推出；此定理只含 R_θθ 对应的常微分方程，不直接涉及度规或 Ricci 张量（与之联系见 GRLab.SSRicci）；含时球对称度规、Killing 向量的导出及整体流形结构未涉及。",
+    "evidence": "vendor/GRLab/GRLab/Birkhoff.lean#L70",
+    "role": "result"
+  },
+  {
+    "id": "GR-10.2",
+    "lean": "GRLab.ricciFlatAt_ss_iff",
+    "assumptions": "度规为坐标图 x=(t,r,θ,φ) 上的 diag(−f(r), f(r)⁻¹, r², r² sin²θ)；在 r = x₁ 的某邻域内 f 可导且导数为 f₁，且 f≠0、r≠0；f₁ 在 x₁ 处可导且导数为 f₂(x₁)；sin θ ≠ 0。",
+    "conclusion": "该度规在点 x 处 Ricci 张量所有分量为零，当且仅当在 r = x₁ 处同时有 f₂/2 + f₁/r = 0 与 1 − f − r·f₁ = 0。",
+    "gap": "只是单点的真空条件刻画，属于 Birkhoff 定理的辅助计算；度规形式已假定为静态、面积半径规范且 g_tt·g_rr = −1，未从一般球对称度规推出；未在区间上求解该方程组（ODE 步骤见 GRLab.exists_mass_of_areal_vacuum）。",
+    "evidence": "vendor/GRLab/GRLab/SSRicci.lean#L442",
+    "role": "supporting"
+  },
+  {
+    "id": "GR-11.1",
+    "lean": "Lightlike.raychaudhuri_equation",
+    "assumptions": "n>1，开域上光滑对称可逆坐标度量、光滑 v，∀y∈U 有 ∇ᵥv=0；取 x∈U 且 g(v,v)(x)=−1。",
+    "conclusion": "在 x，∇ᵥΘ=−Θ²/(n−1)−‖σ‖²_g+‖ω‖²_g−Ric(v,v)。",
+    "gap": "需另加 Lorentz 号型与 Ricci 符号等条件才可从恒等式推出聚焦。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/RaychaudhuriCoord.lean#L131",
+    "role": "result"
+  },
+  {
+    "id": "GR-11.2",
+    "lean": "Lightlike.raychaudhuri_focusing",
+    "assumptions": "n>1，Lorentz 坐标度量，光滑单位类时测地场 v；积分曲线 γ 的 [0,L) 在域内，沿曲线 ω=0、Ric(v,v)≥0，初始膨胀 Θ₀<0。",
+    "conclusion": "可维持这些条件的参数长度满足 L≤(n−1)/|Θ₀|。",
+    "gap": "给光滑汇聚场的有限存在区间上界，未直接构造焦点、证明最大测地线不完备或限制膨胀值本身。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/RaychaudhuriFocusing.lean#L190",
+    "role": "conditional"
+  },
+  {
+    "id": "GR-12.1",
+    "lean": "Lightlike.kerr_isVacuumSolution",
+    "assumptions": "实 M,a，四维 Kerr 坐标域 r>0、Δ(r)≠0、0<θ<π，Λ=0。",
+    "conclusion": "该度量在域内光滑、对称、非退化且 Einstein 张量各分量为零。",
+    "gap": "覆盖指定坐标域的真空解验证，未证明视界延拓或黑洞唯一性，也无物理自旋范围限制。",
+    "evidence": "vendor/Lightlike/Lightlike/GR/KerrRicci.lean#L480",
+    "role": "result"
+  },
+  {
+    "id": "QA-01.1",
+    "lean": "LinearPMap.state_uncertainty_of_raw_commutator",
+    "assumptions": "复内积空间，对称部分算子 A,B；单位态 ψ∈D(A)∩D(B)，Aψ∈D(B)、Bψ∈D(A)，原始交换子期望为 ic，c 实。",
+    "conclusion": "两个标准差的乘积至少为 |c|/2。",
+    "gap": "覆盖显式乘积定义域上的 Robertson 界；未保证任意态都在该公共域。",
+    "evidence": "vendor/physlib/Physlib/QuantumMechanics/Operators/Uncertainty.lean#L289",
+    "role": "result"
+  },
+  {
+    "id": "QA-01.2",
+    "lean": "LinearPMap.state_uncertainty_squared_with_covariance_of_raw_commutator",
+    "assumptions": "复内积空间的对称部分算子 A,B，单位态在公共域且 ABψ、BAψ 都有定义，交换子期望为 ic，c 实。",
+    "conclusion": "Cov(A,B)²+(c/2)² ≤ Var(A)Var(B)。",
+    "gap": "加入协方差平方项，未刻画等号态或更弱二次型定义域上的界。",
+    "evidence": "vendor/physlib/Physlib/QuantumMechanics/Operators/Uncertainty.lean#L282",
+    "role": "result"
+  },
+  {
+    "id": "QA-04.1",
+    "lean": "Hilbert6.Spectral.Stone.stone",
+    "assumptions": "完备复 Hilbert 空间 H，实参数的酉算子群 U，满足一参数群律及强连续性。",
+    "conclusion": "规范生成元稠密定义且自伴，对每个 t 有 U(t)=expUnitary(A,t)；任一给相同表示的自伴部分算子 B 等于 A。",
+    "gap": "覆盖从群得到生成元及其唯一性；声明本身未独立叙述任意自伴 A 生成强连续群的反向构造。",
+    "evidence": "vendor/hilbert6/Hilbert6/Spectral/Stone/Theorem.lean#L228",
+    "role": "result"
+  },
+  {
+    "id": "QA-06.1",
+    "lean": "QFT.spin_statistics_of_spectrumCondition",
+    "assumptions": "R 为 SL(2,ℂ)×SL(2,ℂ) 到有限指标集 ι 上复矩阵的全纯（多项式）表示，且 R.σ(−1,−1)=ε·1，ε=±1（自旋宇称）；S 为与 R 相容的星结构（矩阵 C，C·C̄=1，且 C 交缠 R.σ(A,B) 与其共轭）；W 为各 n 点、各分量指标上的 (ℝ⁴)ⁿ 缓增分布族；W 满足谱条件（Fourier 变换在谱区域邻域为零的检验函数上 W 为零）、经 A↦R.σ(A,Ā) 的 Poincaré 协变、相对 C 的 Wightman 正定性，以及带相位 η∈ℂ 的弱局域性（支集在 Jost 点集内的检验函数，W_n(α,f)=η^{n(n−1)/2}·W_n(α∘rev,f′)，f′ 为宗量逆序）；另设存在 β 使两点分量 W 2 β≠0。",
+    "conclusion": "统计相位 η 等于自旋宇称 ε。",
+    "gap": "仅以 Jost 点上的弱局域性代替场算符的局域（反）对易，不含 Hilbert 空间、场算符与真空的重构；整个表示只带一个自旋宇称 ε，不处理整数与半整数自旋场混合的情形；非退化仅由两点函数给出；假设的非空性（存在满足全部假设的非平凡 W）未验证；库本身未经审阅。",
+    "evidence": "vendor/axiomatic-qft/QFT/Wightman/BHW/SpinStatistics.lean#L582",
+    "role": "result"
+  },
+  {
+    "id": "QA-09.1",
+    "lean": "PhyslibAlpha.ProbabilisticTheory.Measurement.expectation_ofOrthonormal_singleton",
+    "assumptions": "有限且单点可测的结果集 X，完备复 Hilbert 空间，正交归一族 b，单位态 φ，指定承载补空间的标签 x₀。",
+    "conclusion": "结果 x 的概率为 |〈bₓ,φ〉|²，若 x=x₀ 则再加 1−∑ᵧ|〈bᵧ,φ〉|²。",
+    "gap": "仅为有限个秩一投影加补空间投影的测量，未覆盖任意高秩 PVM 或测后态。",
+    "evidence": "vendor/physlib/PhyslibAlpha/ProbabilisticTheory/HilbertSpace/OrthonormalMeasurement.lean#L177",
+    "role": "result"
+  },
+  {
+    "id": "QA-09.2",
+    "lean": "PhyslibAlpha.ProbabilisticTheory.NormedJordanAlgebra.luedersCondition_toEffect_of_projection",
+    "assumptions": "非平凡 JB 序单位代数有正二次表示，p 是 Jordan 投影，态 ω 满足 ω(p)>0。",
+    "conclusion": "用投影诱导效应进行 Lüders 条件化等于正二次表示的投影条件化，即压缩再除以 ω(p)。",
+    "gap": "给投影分支的抽象归一化条件态，未在该声明中展开一般密度矩阵 PVM 或重复测量。",
+    "evidence": "vendor/physlib/PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Lueders.lean#L139",
+    "role": "result"
+  },
+  {
+    "id": "QA-10.1",
+    "lean": "ClassicalGleason.finite_gleason_statement_from_oscillation",
+    "assumptions": "H 为有限维复内积空间（完备），dim_ℂ H ≥ 3；f 为正交投影上的投影框架函数：μ 对正交投影非负，对满足 PQ=0 的正交投影对有限可加 μ(P+Q)=μP+μQ，且 μ(1)=1。",
+    "conclusion": "存在正算子 ρ，Re tr ρ=1，且对每个正交投影 P 有 μ(P)=Re tr(ρP)。",
+    "gap": "只断言存在，不含 ρ 的唯一性；只覆盖有限维复空间，实空间与可分无穷维情形以及唯一性由 gleason_theorem_separable 另给；维数 2 的反例未涉及。",
+    "evidence": "vendor/gleason-theorem/Gleason/Finite/Theorem.lean#L28",
+    "role": "result"
+  },
+  {
+    "id": "QA-10.2",
+    "lean": "ClassicalGleason.Separable.gleason_theorem_separable",
+    "assumptions": "𝕜 为 ℝ 或 ℂ；H 为 𝕜 上可分 Hilbert 空间，rank_𝕜 H ≥ 3（可为无穷维）；m 为正交投影上的有限测度：μ 非负，对可数个两两正交（P_iP_j=0）且强收敛和为 Q 的投影族满足 Σμ(P_i)=μ(Q)（可数可加）；未要求 μ(1)=1。",
+    "conclusion": "存在唯一的有界算子 T，使 T 为正算子，在每个 Hilbert 基下对角和 Σ Re⟨b_i,Tb_i⟩=μ(1)，且对每个正交投影 P，在 P 值域的每个 Hilbert 基下 Σ Re⟨b_i,Tb_i⟩=μ(P)。实情形与复情形同时成立。",
+    "gap": "迹类以“正算子且对角和在任意基下给出同一有限值”的方式刻画，而非 Mathlib 的迹类 API；只处理可数可加测度，不涉及仅有限可加的框架函数在无穷维的情形；不可分空间与维数 2 未涉及；宇宙参数固定为 𝕜 在 Type 0。",
+    "evidence": "vendor/gleason-theorem/Gleason/Separable/Theorem.lean#L19",
+    "role": "result"
+  },
+  {
+    "id": "QA-14.1",
+    "lean": "Coelestis.AdvancedQuantum.tendsto_zenoSurvivalProbability",
+    "assumptions": "有限维，H 为 Hermitian 矩阵，ψ 为单位向量，演化 e^{−iHs}（矩阵指数，ħ=1）；p_N(t)=|⟨ψ,e^{−iHt/N}ψ⟩|^{2N}。",
+    "conclusion": "N→∞ 时 p_N(t)→1。",
+    "gap": "只对秩一投影；高秩子空间上的 Zeno 动力学未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AdvancedQuantum/QuantumZeno.lean#L274",
+    "role": "result"
+  },
+  {
+    "id": "QA-14.2",
+    "lean": "Coelestis.AdvancedQuantum.one_sub_energyVariance_mul_sq_le",
+    "assumptions": "同 QA-14.1；ΔH²=‖Hψ‖²−⟨ψ,Hψ⟩²，s 为任意实数。",
+    "conclusion": "1−ΔH²s²≤|⟨ψ,e^{−iHs}ψ⟩|²。",
+    "gap": "Hermitian 性是必要假设。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AdvancedQuantum/QuantumZeno.lean#L266",
+    "role": "result"
+  },
+  {
+    "id": "QA-14.3",
+    "lean": "Coelestis.AdvancedQuantum.zenoSurvivalProbability_eq_measured",
+    "assumptions": "ψ 为单位向量，H 为任意方阵；P=|ψ⟩⟨ψ|。",
+    "conclusion": "‖(P e^{−iHt/N})^N ψ‖²=p_N(t)。",
+    "gap": "理想瞬时投影测量；非锐利与连续测量未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AdvancedQuantum/QuantumZeno.lean#L239",
+    "role": "result"
+  },
+  {
+    "id": "QF-05.1",
+    "lean": "FieldSpecification.wicks_theorem",
+    "assumptions": "任意含玻色及费米分类的字段规格 𝓕，在 Wick 代数中取任意有限字段算符列表。",
+    "conclusion": "列表乘积的时序算符等于在列表长度对应的全部 Wick 收缩上求和的 wickTerm。",
+    "gap": "代数内的有限组合恒等式，未建立具体量子场的分布乘积或重整化展开收敛。",
+    "evidence": "vendor/physlib/Physlib/QFT/PerturbationTheory/WickAlgebra/WicksTheorem.lean#L79",
+    "role": "result"
+  },
+  {
+    "id": "QF-06.1",
+    "lean": "QFT.wightman_pct_of_spectrumCondition",
+    "assumptions": "R 为 SL(2,ℂ)×SL(2,ℂ) 到有限指标集 ι 上复矩阵的全纯（多项式）表示；W 为各 n 点、各分量指标上的 (ℝ⁴)ⁿ 缓增分布族；W 满足谱条件、经 A↦R.σ(A,Ā) 的 Poincaré 协变，以及带相位 η∈ℂ 的弱局域性（支集在 Jost 点集内的检验函数，W_n(α,f)=η^{n(n−1)/2}·W_n(α∘rev,f′)，f′ 为宗量逆序）。不需要正定性。",
+    "conclusion": "W 满足 PCT 关系：对所有 n、分量指标 α 及满足 f′(i↦−x_{rev i})=f(x) 的检验函数 f,f′，有 W_n(α,f)=η^{n(n−1)/2}·Σ_β Π_i R.σ(−1,1)_{α_i β_i}·W_n(β∘rev,f′)。",
+    "gap": "只给出弱局域性推出 PCT 关系这一方向，Jost 定理的逆向（PCT 推出弱局域性）未涉及；不含 Hilbert 空间上反幺正 PCT 算符的构造与真空不变性；假设的非空性未验证；库本身未经审阅。",
+    "evidence": "vendor/axiomatic-qft/QFT/Wightman/BHW/SpinStatistics.lean#L69",
+    "role": "result"
+  },
+  {
+    "id": "PP-02.1",
+    "lean": "Coelestis.ParticlePhysics.gellMannNishijima_constituent",
+    "assumptions": "轻味 u、d、s 的电荷 Q、同位旋投影 I₃、重子数 B 和奇异数 S 由有理数表独立赋值。反夸克的四项取反。",
+    "conclusion": "对任一轻夸克或反夸克，Q = I₃ + (B + S)/2。",
+    "gap": "验证给定的轻味量子数，不涵盖重味和电弱超荷。",
+    "evidence": "Coelestis/ParticlePhysics/GellMannNishijima.lean#L65",
+    "role": "result"
+  },
+  {
+    "id": "PP-02.2",
+    "lean": "Coelestis.ParticlePhysics.gellMannNishijima_composite",
+    "assumptions": "有限列表中每一项均为轻夸克或反夸克。各复合量子数取对应组分之和。",
+    "conclusion": "总电荷满足 Q = I₃ + (B + S)/2，其中 I₃、B、S 均为总量。",
+    "gap": "证明可加量子数恒等式，未判定列表是否对应色单态或物理束缚态。",
+    "evidence": "Coelestis/ParticlePhysics/GellMannNishijima.lean#L74",
+    "role": "result"
+  },
+  {
+    "id": "PP-05.1",
+    "lean": "Coelestis.ParticlePhysics.transitionProb_e_mu",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1。",
+    "conclusion": "P(ν_e→ν_μ;t) = sin²(2θ)·sin²((E₂−E₁)t/2)。",
+    "gap": "两味真空振荡公式本身；能量 E₁,E₂ 为一般实数，未涉及三味、物质效应或波包退相干。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L108",
+    "role": "result"
+  },
+  {
+    "id": "PP-05.2",
+    "lean": "Coelestis.ParticlePhysics.survival_add_transition",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1。",
+    "conclusion": "P(ν_e→ν_e;t) + P(ν_e→ν_μ;t) = 1。",
+    "gap": "只对 ν_e 初态陈述概率守恒；U(t) 的一般幺正性未单独陈述。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L126",
+    "role": "result"
+  },
+  {
+    "id": "PP-05.3",
+    "lean": "Coelestis.ParticlePhysics.transition_baseline",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1；另设 E≠0，E₂−E₁=Δm²/(2E)，取 t=L（c=1）。",
+    "conclusion": "P(ν_e→ν_μ) = sin²(2θ)·sin²(Δm²L/(4E))。",
+    "gap": "能量差关系作为假设给出，未由色散关系推导；E 只要求非零。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L139",
+    "role": "conditional"
+  },
+  {
+    "id": "PP-05.4",
+    "lean": "Coelestis.ParticlePhysics.transition_ultrarelativistic",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1；能量取 E_i=p+m_i²/(2p)（作为给定能量代入），p≠0，t=L。",
+    "conclusion": "P(ν_e→ν_μ) = sin²(2θ)·sin²((m₂²−m₁²)L/(4p))。",
+    "gap": "超相对论近似 E_i≈p+m_i²/(2p) 直接作为能量输入，未从 √(p²+m_i²) 推出，也未给近似误差。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L147",
+    "role": "conditional"
+  },
+  {
+    "id": "PP-05.5",
+    "lean": "Coelestis.ParticlePhysics.transitionProb_eq_zero",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1；另设 θ=0 或 E₁=E₂。",
+    "conclusion": "对任意 t，P(ν_e→ν_μ;t)=0。",
+    "gap": "E₁=E₂ 对应 Δm²=0；只给充分条件，未证明必要性（θ=π/2 等使 sin2θ=0 的情形亦无振荡）。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L152",
+    "role": "supporting"
+  },
+  {
+    "id": "PP-05.6",
+    "lean": "Coelestis.ParticlePhysics.full_conversion_maximal_mixing",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1；θ=π/4，E≠0，Δm²≠0，E₂−E₁=Δm²/(2E)，基线 L=2πE/Δm²。",
+    "conclusion": "P(ν_e→ν_μ)=1，即完全转化。",
+    "gap": "最大混合在第一个振荡极大处的特例；未讨论其他极大点。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L157",
+    "role": "supporting"
+  },
+  {
+    "id": "PP-05.7",
+    "lean": "Coelestis.ParticlePhysics.transitionProb_symm",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1。",
+    "conclusion": "P(ν_e→ν_μ;t) = P(ν_μ→ν_e;t)。",
+    "gap": "源于两味情形 U(t) 为对称矩阵（实混合矩阵）；三味含 CP 相位时一般不成立，未涉及。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L165",
+    "role": "result"
+  },
+  {
+    "id": "PP-05.8",
+    "lean": "Coelestis.ParticlePhysics.flavourEvolution_eq_exp",
+    "assumptions": "两味中微子，味基 Fin 2（0=e，1=μ）；混合矩阵 R(θ)=[[cosθ,sinθ],[−sinθ,cosθ]]；U(t)=R diag(e^{−iE₁t},e^{−iE₂t}) Rᵀ；P(α→β;t)=|U(t)_{βα}|²；θ,E₁,E₂,t 为任意实数，ħ=1；味基哈密顿量 H=R diag(E₁,E₂) Rᵀ；指数为 Mathlib 矩阵指数。",
+    "conclusion": "U(t) = exp((−it)·H)。",
+    "gap": "把 U(t) 与薛定谔传播子联系起来（对应 QD-01）；使用 Mathlib 矩阵指数而非 lean_dft 的算子演化。",
+    "evidence": "Coelestis/ParticlePhysics/NeutrinoOscillation.lean#L91",
+    "role": "supporting"
+  },
+  {
+    "id": "PP-06.1",
+    "lean": "standParam.exists_for_CKMatrix",
+    "assumptions": "任取三代 CKM 矩阵 V，即库中的 3×3 酉矩阵。",
+    "conclusion": "存在四个实数 θ₁₂,θ₁₃,θ₂₃,δ₁₃，使 V 与标准参数矩阵相位重定义等价。",
+    "gap": "证明表示存在，未证明角和相位唯一或 δ 在所有矩阵上都不可去除。",
+    "evidence": "vendor/physlib/Physlib/Particles/FlavorPhysics/CKMMatrix/StandardParameterization/StandardParameters.lean#L542",
+    "role": "result"
+  },
+  {
+    "id": "PP-06.2",
+    "lean": "Invariant.jarlskogℂCKM_equiv",
+    "assumptions": "V、U 均为 CKM 矩阵且可由允许的行列单位复相位相互变换。",
+    "conclusion": "复 Jarlskog 四因子 V_us V_cb conj(V_ub) conj(V_cs) 在两矩阵上相等。",
+    "gap": "给相位重定义不变量，未给 CP 守恒当且仅当该量虚部为零的分类。",
+    "evidence": "vendor/physlib/Physlib/Particles/FlavorPhysics/CKMMatrix/Invariants.lean#L34",
+    "role": "result"
+  },
+  {
+    "id": "PP-09.1",
+    "lean": "StandardModel.HiggsVec.stabilizer_ofReal",
+    "assumptions": "任意 a>0，Higgs 双重态代表元 (0,√a)，使用库中规范群表示。",
+    "conclusion": "该向量的稳定子等于未破缺子群嵌入的像。",
+    "gap": "给出真空方向的代数稳定子，未求质量矩阵、无质量光子或 W/Z 质量关系。",
+    "evidence": "vendor/physlib/Physlib/Particles/StandardModel/HiggsBoson/Basic.lean#L481",
+    "role": "result"
+  },
+  {
+    "id": "PP-09.2",
+    "lean": "StandardModel.HiggsField.Potential.isMinOn_iff_of_μSq_nonneg_𝓵_pos",
+    "assumptions": "给定 Higgs 势的参数 μ²≥0 及正四次项 λ；任取 Higgs 场 φ 和点 x。",
+    "conclusion": "(φ,x) 在全域最小化该势，当且仅当 V(φ,x)=−(μ²)²/(4λ)。",
+    "gap": "刻画势能最小值，未由此定出规范玻色子质量；μ²=0 时亦不推出非零真空。",
+    "evidence": "vendor/physlib/Physlib/Particles/StandardModel/HiggsBoson/Potential.lean#L406",
+    "role": "result"
+  },
+  {
+    "id": "NP-08.1",
+    "lean": "Coelestis.NuclearPhysics.landeG_lower",
+    "assumptions": "g_l、g_s 为实数，l≥1 为自然数，s=1/2；g_j 由 Landé 投影公式定义（投影定理作为输入）。",
+    "conclusion": "g_j·j=j/(j+1)·[(j+3/2)g_l−g_s/2]，j=l−1/2。",
+    "gap": "j=l+1/2 的情形见同文件 landeG_upper；投影定理未证明。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/NuclearPhysics/SchmidtLines.lean#L127",
+    "role": "result"
+  },
+  {
+    "id": "NP-08.2",
+    "lean": "Coelestis.NuclearPhysics.cgWeight_lower",
+    "assumptions": "l≥1；lean_dft 的 V_l⊗V_{1/2} 未归一化基与内积，最高权态 hw(2l,1,1)。",
+    "conclusion": "|l,l−1⟩|↑⟩ 的权重为 1/(2l+1)，|l,l⟩|↓⟩ 的权重为 2l/(2l+1)。",
+    "gap": "以平方权重表述，避免根号；基未归一化，但权重与整体标度无关。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/NuclearPhysics/SchmidtLines.lean#L171",
+    "role": "result"
+  },
+  {
+    "id": "NP-08.3",
+    "lean": "Coelestis.NuclearPhysics.schmidt_lines",
+    "assumptions": "g_l、g_s 为实数，l≥1；μ_z=g_l L_z+g_s S_z 作用在 lean_dft 的耦合空间上。",
+    "conclusion": "在 j=l+1/2 与 j=l−1/2 的最高权态中，⟨μ_z⟩ 分别等于 g_j·j（Schmidt 线）。",
+    "gap": "组态混合、介子交换流与 g_s 淬灭未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/NuclearPhysics/SchmidtLines.lean#L229",
+    "role": "result"
+  },
+  {
+    "id": "NP-09.1",
+    "lean": "Coelestis.NuclearPhysics.hoShell_capacity",
+    "assumptions": "谐振子第 N 壳包含 l=N,N−2,…，每个 l 分裂为 j=l±1/2 能级，容量 2j+1（计入自旋）。",
+    "conclusion": "第 N 壳总容量为 (N+1)(N+2)，对所有 N 成立。",
+    "gap": "纯计数；没有能量或势。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/NuclearPhysics/MagicNumbers.lean#L119",
+    "role": "result"
+  },
+  {
+    "id": "NP-09.2",
+    "lean": "Coelestis.NuclearPhysics.ho_magic_numbers",
+    "assumptions": "同 NP-09.1，壳 0–6。",
+    "conclusion": "累计容量为 2、8、20、40、70、112、168。",
+    "gap": "这是没有自旋轨道耦合时的谐振子幻数，不是实际幻数。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/NuclearPhysics/MagicNumbers.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "NP-09.3",
+    "lean": "Coelestis.NuclearPhysics.mj_magic_numbers",
+    "assumptions": "Mayer–Jensen 能级分组作为定义中的输入：壳 0–2 不变，1f₇/₂ 单独成组，k≥4 时第 k 组为第 k−1 谐振子壳去掉其侵入能级再加上第 k 壳的侵入能级 (l=k, j=k+1/2)。",
+    "conclusion": "第 0–6 组的累计容量为 2、8、20、28、50、82、126。",
+    "gap": "分组顺序是输入而非由势推出；假设组间能隙是大能隙；126 以上与质子/中子差异未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/NuclearPhysics/MagicNumbers.lean#L172",
+    "role": "result"
+  },
+  {
+    "id": "NP-11.1",
+    "lean": "PhyslibAlpha.Sl2.IsTensorOperator.triangleRule",
+    "assumptions": "特征零域 K，二倍自旋标号 k,m,p∈ℕ 且 k+m>0；非零双线性映射 T 满足 sl₂ 张量算符对易关系（IsTensorOperator）。",
+    "conclusion": "p≤k+m、k≤m+p、m≤k+p，并且 k+m+p 为偶数。",
+    "gap": "是非零跃迁的角动量必要条件，未给跃迁速率或 Weisskopf 估算。",
+    "evidence": "vendor/physlib/PhyslibAlpha/QuantumMechanics/AngularMomentum/SelectionRules.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "NP-11.2",
+    "lean": "PhyslibAlpha.Sl2.parity_eq_of_ne_zero",
+    "assumptions": "域 K 上非零线性跃迁 T，给定标量 πᵢ,π_f,π_T，满足 π_fT=π_TπᵢT。",
+    "conclusion": "最终宇称标量满足 π_f=π_Tπᵢ。",
+    "gap": "是非零线性映射的标量消去，电或磁多极的算符宇称需作为输入，未给跃迁强度。",
+    "evidence": "vendor/physlib/PhyslibAlpha/QuantumMechanics/AngularMomentum/SelectionRules.lean#L104",
+    "role": "result"
+  },
+  {
+    "id": "AM-01.1",
+    "lean": "Coelestis.AMOPhysics.orbital_dot_total",
+    "assumptions": "L、S 为 Physlib AngularMomentumRepresentation（复向量空间 V、W），在 V⊗W 上作用为 L_i⊗1、1⊗S_i，J 为 Physlib 的 tensor；无其他前提。",
+    "conclusion": "2 L·J = J² + L²⊗1 − 1⊗S²（算符恒等式，L·J=Σ_i L_i J_i）。",
+    "gap": "[L_i,S_j]=0 由张量积结构自动成立，不是抽象假设；不涉及多重态。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "AM-01.2",
+    "lean": "Coelestis.AMOPhysics.spin_dot_total",
+    "assumptions": "L、S 为 Physlib AngularMomentumRepresentation（复向量空间 V、W），在 V⊗W 上作用为 L_i⊗1、1⊗S_i，J 为 Physlib 的 tensor；无其他前提。",
+    "conclusion": "2 S·J = J² + 1⊗S² − L²⊗1（算符恒等式）。",
+    "gap": "同 AM-01.1。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L116",
+    "role": "result"
+  },
+  {
+    "id": "AM-01.3",
+    "lean": "Coelestis.AMOPhysics.magMoment_dot_total",
+    "assumptions": "L、S 为 Physlib AngularMomentumRepresentation（复向量空间 V、W），在 V⊗W 上作用为 L_i⊗1、1⊗S_i，J 为 Physlib 的 tensor；μ_i=g_L L_i+g_S S_i，g_L、g_S 为实数。",
+    "conclusion": "2 μ·J = g_L(J²+L²−S²) + g_S(J²+S²−L²)。",
+    "gap": "μ 只差物理因子 −μ_B/ħ；g_S 任意实数。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L133",
+    "role": "result"
+  },
+  {
+    "id": "AM-01.4",
+    "lean": "Coelestis.AMOPhysics.lande_g_of_projection",
+    "assumptions": "L、S 为 Physlib AngularMomentumRepresentation（复向量空间 V、W），在 V⊗W 上作用为 L_i⊗1、1⊗S_i，J 为 Physlib 的 tensor；M 为非零子模，在各 J_i 下不变，其上 J²、L²、S² 分别作用为实数 J(J+1)、L(L+1)、S(S+1)，J(J+1)≠0；π 为在 M 上等于恒等的线性映射；投影定理作为假设 hProj：对 ψ∈M，π μ_i ψ = g J_i ψ。",
+    "conclusion": "g = g_L[J(J+1)−S(S+1)+L(L+1)]/(2J(J+1)) + g_S[J(J+1)+S(S+1)−L(L+1)]/(2J(J+1))。",
+    "gap": "投影定理本身是显式假设，未由 Physlib 的 IsTensorOperator.exists_eq_smul_sl2Operator 推出；未要求 J、L、S 量子化，也未证明此类多重态存在。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L158",
+    "role": "conditional"
+  },
+  {
+    "id": "AM-01.5",
+    "lean": "Coelestis.AMOPhysics.zeeman_of_projection",
+    "assumptions": "同 AM-01.4（不需要 M≠⊥），另有 ψ∈M 且 J_z ψ = m ψ（m 实数）。",
+    "conclusion": "π μ_z ψ = g_J m ψ，即 ⟨J m|μ_z|J m⟩ = g_J m。",
+    "gap": "同样以投影定理为假设；只给对角元，π 不要求是正交投影。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L190",
+    "role": "conditional"
+  },
+  {
+    "id": "AM-01.6",
+    "lean": "Coelestis.AMOPhysics.landeGFactor_electron",
+    "assumptions": "g_L=1，g_S=2，J(J+1)≠0，J、L、S 为任意实数。",
+    "conclusion": "g_J = 1 + [J(J+1)+S(S+1)−L(L+1)]/(2J(J+1))。",
+    "gap": "纯代数化简；g_S=2 而非 2.0023。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L212",
+    "role": "result"
+  },
+  {
+    "id": "AM-01.7",
+    "lean": "Coelestis.AMOPhysics.landeGFactor_spinless",
+    "assumptions": "g_L=1，g_S=2，S=0，J=L，J(J+1)≠0。",
+    "conclusion": "g_J = 1。",
+    "gap": "代数特例。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L222",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-01.8",
+    "lean": "Coelestis.AMOPhysics.landeGFactor_orbitless",
+    "assumptions": "g_L=1，g_S=2，L=0，J=S，J(J+1)≠0。",
+    "conclusion": "g_J = 2。",
+    "gap": "代数特例。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L230",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-01.9",
+    "lean": "Coelestis.AMOPhysics.landeGFactor_2P_half",
+    "assumptions": "g_L=1，g_S=2，L=1，S=1/2，J=1/2。",
+    "conclusion": "g_J = 2/3。",
+    "gap": "数值实例。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L238",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-01.10",
+    "lean": "Coelestis.AMOPhysics.landeGFactor_2P_three_halves",
+    "assumptions": "g_L=1，g_S=2，L=1，S=1/2，J=3/2。",
+    "conclusion": "g_J = 4/3。",
+    "gap": "数值实例。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L242",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-01.11",
+    "lean": "Coelestis.AMOPhysics.landeG_eq_landeGFactor",
+    "assumptions": "任意实数 g_l、g_s、l、j。",
+    "conclusion": "NP-08 的自旋 ½ Landé 因子 landeG g_l g_s l j 等于 landeGFactor g_l g_s j l (1/2)。",
+    "gap": "两者都是定义间的恒等式（含 j(j+1)=0 时 Lean 除零取 0 的约定）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L247",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-01.12",
+    "lean": "Coelestis.AMOPhysics.vectorDotJ_sl2Operator",
+    "assumptions": "Physlib 的自旋 j 表示 V(n)，n=2j；vectorDotJ 用 sl2Operator 的球分量约定定义 T·J=(T₊J₋+T₋J₊)/2+T_zJ_z。",
+    "conclusion": "vectorDotJ (sl2Operator n) = (standard n).Jsq，即 J·J = J²。",
+    "gap": "只是规范化检查。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L264",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-01.13",
+    "lean": "Coelestis.AMOPhysics.projection_theorem_scalar",
+    "assumptions": "T 为 V(n) 上的二阶张量算符（Physlib IsTensorOperator，即矢量算符），n=2j。",
+    "conclusion": "存在 c 使 T = c·J（Physlib 投影定理），且 T·J = c·j(j+1)·1，即 c = ⟨T·J⟩/(j(j+1))。",
+    "gap": "只在单一不可约 V(2j) 上；未与 V⊗W 中的多重态及 μ=g_L L+g_S S 联系。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/LandeFactor.lean#L275",
+    "role": "result"
+  },
+  {
+    "id": "AM-02.1",
+    "lean": "PhyslibAlpha.Hydrogen.boundState_eigen",
+    "assumptions": "d≥2，氢样原子耦合 k>0，N,l 自然数；给 C² 且齐次度 l、调和的实函数 P，取 x≠0。",
+    "conclusion": "显式 boundState 满足点态定态 Schrödinger 方程，能量为 −Ry/[N+l+(d−1)/2]²。",
+    "gap": "核外等式未证明自伴 Hamiltonian 的算子域、全谱或该构造的完备性。",
+    "evidence": "vendor/physlib/PhyslibAlpha/QuantumMechanics/Hydrogen/Eigenfunctions.lean#L264",
+    "role": "result"
+  },
+  {
+    "id": "AM-02.2",
+    "lean": "PhyslibAlpha.Hydrogen.finrank_span_range_boundStateMapHS_three",
+    "assumptions": "三维氢样原子，正耦合 k，零起编号 n∈ℕ，使用显式平方可积态映射。",
+    "conclusion": "在 L² Hilbert 空间内该映射像张成的复空间维数为 (n+1)²，即物理主量子数平方。",
+    "gap": "给显式子空间的精确维数，仅是总简并度的下界，未证明所有算符本征态均在该子空间。",
+    "evidence": "vendor/physlib/PhyslibAlpha/QuantumMechanics/Hydrogen/BoundStatesL2.lean#L231",
+    "role": "result"
+  },
+  {
+    "id": "AM-02.3",
+    "lean": "PhyslibAlpha.Hydrogen.radial_quantization_of_tendsto",
+    "assumptions": "κ>0，非零径向函数 u 在 ρ>0 二次可微，满足 u″=[l(l+1)/ρ²−2/ρ+κ²]u；原点右极限为 0 且 ∫₀∞u² 有限。",
+    "conclusion": "存在自然 ν>l 使 κ=1/ν，且正半轴上 u 等于构造的 radialU(ν,l) 的某个实常数倍。",
+    "gap": "径向量子化需先分离变量并假定原点与 L² 条件，未推出任意三维自伴本征函数均可如此分解。",
+    "evidence": "vendor/physlib/PhyslibAlpha/QuantumMechanics/Hydrogen/RadialCompleteness.lean#L441",
+    "role": "conditional"
+  },
+  {
+    "id": "AM-03.1",
+    "lean": "PhyslibAlpha.Hydrogen.PauliSystem.exists_energyLevel",
+    "assumptions": "三维抽象复 Pauli 系统，假定 L,A,H 对易关系、A² 恒等式与 L·A=0；负实 E 的本征空间非零且有限维。",
+    "conclusion": "存在自然数 n 使 E=Hy.energyLevel(n)。",
+    "gap": "抽象谱定理没有识别实际 Coulomb 算子的束缚子空间，也未在此声明中计算简并度。",
+    "evidence": "vendor/physlib/PhyslibAlpha/QuantumMechanics/Hydrogen/PauliSpectrum.lean#L365",
+    "role": "conditional"
+  },
+  {
+    "id": "AM-03.2",
+    "lean": "QuantumMechanics.HydrogenAtom.angularMomentum_commutation_lrl",
+    "assumptions": "有限空间维 d 的库中氢样原子 H，非零实正则化参数 ε，任意指标 i,j,k；算子作用在 Schwartz 空间。",
+    "conclusion": "[Lᵢⱼ,Aₖ(ε)]=iℏ[δᵢₖAⱼ(ε)−δⱼₖAᵢ(ε)]。",
+    "gap": "验证正则化 Runge–Lenz 向量的旋转对易式，未取 ε→0 或限制到实际负能本征空间。",
+    "evidence": "vendor/physlib/Physlib/QuantumMechanics/Hydrogen/LaplaceRungeLenzVector.lean#L113",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-03.3",
+    "lean": "QuantumMechanics.HydrogenAtom.lrlOperatorSqr_eq",
+    "assumptions": "任意有限维 d、库中 H，非零实正则化参数 ε；Schwartz 空间上的连续线性算子。",
+    "conclusion": "A(ε)·A(ε)=2mH_reg(ε)∘[L²+ℏ²(d−1)²I/4]+m²k²[I−ε²r₀(ε)^{−2}]−ℏ²mk(d−1)ε²r₀(ε)^{−3}/2。",
+    "gap": "等式显式保留正则化修正，未证明去正则化后实氢束缚态满足抽象 Pauli 系统公设。",
+    "evidence": "vendor/physlib/Physlib/QuantumMechanics/Hydrogen/LaplaceRungeLenzVector.lean#L550",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-04.1",
+    "lean": "Coelestis.AMOPhysics.stark_block_eigenvectors",
+    "assumptions": "H 原子 n=2 块（基 2s、2p₀、2p₊₁、2p₋₁，忽略自旋）作为输入，H₀=E₂·1（P=1），V=F e z；⟨2s|z|2p₀⟩=⟨2p₀|z|2s⟩=−3a₀ 为输入，选择定则仅以 z 矩阵的零元模式出现；e、a₀、E₂、F 为实数。",
+    "conclusion": "PVP=F e z 在 (2s−2p₀)/√2 上本征值 +3ea₀F，在 (2s+2p₀)/√2 上 −3ea₀F，在 2p₊₁、2p₋₁ 上均为 0。",
+    "gap": "矩阵元 −3a₀ 未由氢原子波函数计算；只在 n=2 块内。",
+    "evidence": "Coelestis/AMOPhysics/LinearStark.lean#L92",
+    "role": "result"
+  },
+  {
+    "id": "AM-04.2",
+    "lean": "Coelestis.AMOPhysics.stark_secular_det",
+    "assumptions": "H 原子 n=2 块（基 2s、2p₀、2p₊₁、2p₋₁，忽略自旋）作为输入，H₀=E₂·1（P=1），V=F e z；⟨2s|z|2p₀⟩=⟨2p₀|z|2s⟩=−3a₀ 为输入，选择定则仅以 z 矩阵的零元模式出现；e、a₀、E₂、F 为实数。",
+    "conclusion": "久期行列式 det(μ·1−F e z)=(μ−3ea₀F)(μ+3ea₀F)μ²。",
+    "gap": "同 AM-04.1；不含其他 n 能级的耦合。",
+    "evidence": "Coelestis/AMOPhysics/LinearStark.lean#L103",
+    "role": "result"
+  },
+  {
+    "id": "AM-04.3",
+    "lean": "Coelestis.AMOPhysics.stark_first_order_energies",
+    "assumptions": "H 原子 n=2 块（基 2s、2p₀、2p₊₁、2p₋₁，忽略自旋）作为输入，H₀=E₂·1（P=1），V=F e z；⟨2s|z|2p₀⟩=⟨2p₀|z|2s⟩=−3a₀ 为输入，选择定则仅以 z 矩阵的零元模式出现；e、a₀、E₂、F 为实数。",
+    "conclusion": "H(F)=E₂+F e z 在两个抛物态上能量为 E₂±3ea₀F，在 2p±1 上为 E₂；e a₀ F≠0 时三者两两不同（经 QM-07.6）。",
+    "gap": "块模型中一阶能量即精确值；二次 Stark 效应、精细结构未涉及。",
+    "evidence": "Coelestis/AMOPhysics/LinearStark.lean#L112",
+    "role": "result"
+  },
+  {
+    "id": "AM-04.4",
+    "lean": "Coelestis.AMOPhysics.stark_branch_derivative",
+    "assumptions": "H 原子 n=2 块（基 2s、2p₀、2p₊₁、2p₋₁，忽略自旋）作为输入，H₀=E₂·1（P=1），V=F e z；⟨2s|z|2p₀⟩=⟨2p₀|z|2s⟩=−3a₀ 为输入，选择定则仅以 z 矩阵的零元模式出现；e、a₀、E₂、F 为实数；H(F) 在 F=0 附近有本征对分支 ψ(F)、E(F)，在 0 处可导，E(0)=E₂，ψ(0)≠0。",
+    "conclusion": "E′(0) ∈ {3ea₀, −3ea₀, 0}（单位场强的一阶移动）。",
+    "gap": "分支存在性作为前提（同 QM-07）；不证每个值都被某分支取到，但测试给出了显式分支。",
+    "evidence": "Coelestis/AMOPhysics/LinearStark.lean#L187",
+    "role": "result"
+  },
+  {
+    "id": "AM-04.5",
+    "lean": "Coelestis.AMOPhysics.stark_zeroth_order_states",
+    "assumptions": "H 原子 n=2 块（基 2s、2p₀、2p₊₁、2p₋₁，忽略自旋）作为输入，H₀=E₂·1（P=1），V=F e z；⟨2s|z|2p₀⟩=⟨2p₀|z|2s⟩=−3a₀ 为输入，选择定则仅以 z 矩阵的零元模式出现；e、a₀、E₂、F 为实数；分支假设同 AM-04.4（不要求 ψ(0)≠0），另加 e a₀≠0。",
+    "conclusion": "E′=3ea₀ 时 ψ(0) 是 (2s−2p₀)/√2 的倍数；E′=−3ea₀ 时是 (2s+2p₀)/√2 的倍数；E′=0 时 ψ(0) 属于 span{2p₊₁, 2p₋₁}。",
+    "gap": "抛物态仅在 n=2 块内给出，未涉及抛物坐标中的连续体分离。",
+    "evidence": "Coelestis/AMOPhysics/LinearStark.lean#L204",
+    "role": "result"
+  },
+  {
+    "id": "AM-04.6",
+    "lean": "Coelestis.AMOPhysics.stark_spectrum",
+    "assumptions": "H 原子 n=2 块（基 2s、2p₀、2p₊₁、2p₋₁，忽略自旋）作为输入，H₀=E₂·1（P=1），V=F e z；⟨2s|z|2p₀⟩=⟨2p₀|z|2s⟩=−3a₀ 为输入，选择定则仅以 z 矩阵的零元模式出现；e、a₀、E₂、F 为实数。",
+    "conclusion": "μ 是 H(F) 的本征值当且仅当 μ=E₂+3ea₀F、E₂−3ea₀F 或 E₂：劈裂随 F 线性。",
+    "gap": "精确仅限 n=2 块模型；与其他能级的耦合（二次项、电离）未涉及。",
+    "evidence": "Coelestis/AMOPhysics/LinearStark.lean#L154",
+    "role": "result"
+  },
+  {
+    "id": "AM-08.1",
+    "lean": "Coelestis.AMOPhysics.breitRabiBlock_eigenvalue_eq",
+    "assumptions": "J=1/2，A≠0，|m|<I+1/2；固定 m 的 2×2 块（基 (m_I=m−1/2,m_J=+1/2),(m_I=m+1/2,m_J=−1/2)，升降算符矩阵元取标准形式）；v≠0 为本征向量，本征值 E。",
+    "conclusion": "E=−ΔE/(2(2I+1))+g_Iμ_N B m±(ΔE/2)√(1+4mx/(2I+1)+x²)，ΔE=A(I+1/2)，x=(g_Jμ_B−g_Iμ_N)B/ΔE。",
+    "gap": "块矩阵显式写出，未从张量积自旋算符导出；另有定理给出两支都确实出现。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BreitRabi.lean#L187",
+    "role": "result"
+  },
+  {
+    "id": "AM-08.2",
+    "lean": "Coelestis.AMOPhysics.stretchedEnergy_eq_breitRabi",
+    "assumptions": "A≠0，I≥0，σ=±1；伸展态 |m_I=σI,m_J=σ/2⟩ 为 1×1 块，m=σ(I+1/2)。",
+    "conclusion": "伸展态能量等于 m 处 Breit–Rabi 公式的某一支。",
+    "gap": "取哪一支由 1+σx 的符号决定，不总是 E₊。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BreitRabi.lean#L216",
+    "role": "result"
+  },
+  {
+    "id": "AM-08.3",
+    "lean": "Coelestis.AMOPhysics.breitRabiEnergy_eq_stoodfast",
+    "assumptions": "ΔE=hν，且 μ_N=μ_B（Stoodfast 以玻尔磁子度量 g_I）。",
+    "conclusion": "上支 E₊ 等于 Stoodfast 的 breitRabi 定义。",
+    "gap": "只对上支；Stoodfast 中该公式是定义而非推导。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BreitRabi.lean#L241",
+    "role": "result"
+  },
+  {
+    "id": "AM-09.1",
+    "lean": "AxQM.Concrete.detunedBlock_absorptionProb",
+    "assumptions": "旋转框架中的恒定两能级哈密顿量 M=[[-δ,g],[g,δ]]，采用 ℏ=1；半失谐 δ、耦合 g 与时间 t 均为实数，且 Ω=√(δ²+g²)≠0，初态为基底态 0。",
+    "conclusion": "由矩阵指数 U=exp(−itM) 得到离开态 0 的概率 1−|U₀₀|²=[g²/(δ²+g²)] sin²(Ωt)。",
+    "gap": "证明从恒定的有效哈密顿量出发，未建立实验室框架驱动到该矩阵的约化，也不覆盖 Ω=0。",
+    "evidence": "vendor/AxQMLib/AxQM/Concrete/DetunedRabiAbsorption.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "AM-09.2",
+    "lean": "AxQM.Concrete.detunedBlock_exp_apply_zero_zero",
+    "assumptions": "旋转框架中的恒定两能级哈密顿量 M=[[-δ,g],[g,δ]]，采用 ℏ=1；半失谐 δ、耦合 g 与时间 t 均为实数，且 Ω=√(δ²+g²)≠0。",
+    "conclusion": "矩阵指数 exp(−itM) 的 (0,0) 元为 cos(Ωt)+i(δ/Ω)sin(Ωt)。",
+    "gap": "该声明计算存留振幅的一个矩阵元，未展开完整的演化矩阵。",
+    "evidence": "vendor/AxQMLib/AxQM/Concrete/DetunedRabiAbsorption.lean#L85",
+    "role": "supporting"
+  },
+  {
+    "id": "AM-10.1",
+    "lean": "Coelestis.AMOPhysics.precession_dot_self_const",
+    "assumptions": "M(t)∈ℝ³ 处处可导，dM/dt=γ M×B(t)（无弛豫），B(t) 任意。",
+    "conclusion": "对所有 t，|M(t)|²=|M(0)|²。",
+    "gap": "自由进动作为单独假设，而非 T₁、T₂→∞ 的极限；B 为常量时 M·B 守恒另有定理。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BlochEquations.lean#L50",
+    "role": "result"
+  },
+  {
+    "id": "AM-10.2",
+    "lean": "Coelestis.AMOPhysics.bloch_constant_field_solution",
+    "assumptions": "B=B₀ẑ 为常量；M 满足带 T₁、T₂ 弛豫的 Bloch 方程（HasDerivAt 假设）；T₁、T₂ 无符号条件。",
+    "conclusion": "M(t) 等于显式解：横向分量以角度 −γB₀t 旋转并乘 e^{−t/T₂}，M_z=M₀+(M_z(0)−M₀)e^{−t/T₁}。",
+    "gap": "结论包含解的唯一性；复数形式 M_x+iM_y 另有定理。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BlochEquations.lean#L115",
+    "role": "result"
+  },
+  {
+    "id": "AM-10.3",
+    "lean": "Coelestis.AMOPhysics.bloch_tendsto",
+    "assumptions": "同 AM-10.2，且 T₁>0，T₂>0。",
+    "conclusion": "t→∞ 时 M(t)→(0,0,M₀)。",
+    "gap": "旋转系、共振与非均匀展宽未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BlochEquations.lean#L153",
+    "role": "result"
+  },
+  {
+    "id": "AM-10.4",
+    "lean": "Coelestis.AMOPhysics.precession_dot_field_const",
+    "assumptions": "M(t)∈ℝ³ 处处可导，满足 dM/dt=γ M×B；B 为常向量且无弛豫。",
+    "conclusion": "对所有 t，M(t)·B=M(0)·B。",
+    "gap": "只讨论自由进动与恒定磁场。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BlochEquations.lean#L64",
+    "role": "result"
+  },
+  {
+    "id": "AM-10.5",
+    "lean": "Coelestis.AMOPhysics.bloch_transverse_complex",
+    "assumptions": "M 满足恒定纵向磁场下的 Bloch 方程；T₁、T₂ 为任意实数，除法采用 Lean 的全定义约定。",
+    "conclusion": "横向分量 M_x+iM_y 等于其初值乘以 exp[(-iγB₀-1/T₂)t]。",
+    "gap": "物理弛豫时间须为正；旋转场和受驱共振未涵盖。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/BlochEquations.lean#L137",
+    "role": "result"
+  },
+  {
+    "id": "AM-11.1",
+    "lean": "Coelestis.AMOPhysics.jcBlock_eigenvalue_eq",
+    "assumptions": "JC 块矩阵（基 |e,n⟩,|g,n+1⟩，耦合 g√(n+1)，ħ=1）；v≠0 为实本征向量，本征值 E。",
+    "conclusion": "E=(n+½)ω_c±½√((ω_a−ω_c)²+4g²(n+1))。",
+    "gap": "只在显式 2×2 块上；完整哈密顿量分解为块未证明。另有定理给出两个本征值都确实出现。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/JaynesCummings.lean#L88",
+    "role": "result"
+  },
+  {
+    "id": "AM-11.2",
+    "lean": "Coelestis.AMOPhysics.resonant_rabi",
+    "assumptions": "共振 ω_a=ω_c；ψ(t) 满足块薛定谔方程 iψ'=Hψ，且 ψ(0)=|e,n⟩。",
+    "conclusion": "|ψ₀(t)|²=cos²(g√(n+1)t)，|ψ₁(t)|²=sin²(g√(n+1)t)。",
+    "gap": "以任意解为假设，结论包含解的唯一性；失谐动力学未涉及（见 AM-09）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/JaynesCummings.lean#L143",
+    "role": "result"
+  },
+  {
+    "id": "AM-11.3",
+    "lean": "Coelestis.AMOPhysics.vacuum_rabi",
+    "assumptions": "共振，n=0 块；ψ(0)=|e,0⟩。",
+    "conclusion": "激发态布居 cos²(gt)，|g,1⟩ 布居 sin²(gt)。",
+    "gap": "AM-11.2 在 n=0 的特例。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/JaynesCummings.lean#L180",
+    "role": "result"
+  },
+  {
+    "id": "AM-15.1",
+    "lean": "Coelestis.AMOPhysics.twoPhotonMatrix_coincidence",
+    "assumptions": "任意 2×2 复矩阵 U；双光子作用取 U⊗U 限制到对称化数态 |2,0⟩,|1,1⟩,|0,2⟩ 上。",
+    "conclusion": "|1,1⟩→|1,1⟩ 振幅等于积和式 U₀₀U₁₁+U₀₁U₁₀。",
+    "gap": "第一量子化 ℂ²⊗ℂ² 表述；未用 Fock 空间算符。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/HongOuMandel.lean#L78",
+    "role": "result"
+  },
+  {
+    "id": "AM-15.2",
+    "lean": "Coelestis.AMOPhysics.hongOuMandel_balanced",
+    "assumptions": "U 为 2×2 酉矩阵，且所有 |U_ij|²=1/2（平衡分束器）。",
+    "conclusion": "|1,1⟩→|1,1⟩ 振幅为 0。",
+    "gap": "以振幅为零表述“无符合计数”；可区分光子与凹陷可见度未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/HongOuMandel.lean#L88",
+    "role": "result"
+  },
+  {
+    "id": "AM-15.3",
+    "lean": "Coelestis.AMOPhysics.hongOuMandel_output_5050",
+    "assumptions": "50:50 分束器取 (1/√2)[[1,1],[1,−1]]。",
+    "conclusion": "输入 |1,1⟩ 的输出为 (|2,0⟩−|0,2⟩)/√2。",
+    "gap": "输出符号依赖相位约定。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/AMOPhysics/HongOuMandel.lean#L109",
+    "role": "result"
+  },
+  {
+    "id": "QF-10.1",
+    "lean": "Hilbert6.AQFT.HaagKastler.reeh_schlieder_cyclic_of_vacuum",
+    "assumptions": "弱可加的 Haag–Kastler 网、协变实现、未来类时平移的正能量、整体循环真空，及非空菱形区域。",
+    "conclusion": "真空对该菱形区域局域算符的作用有稠密像。",
+    "gap": "这是带明确弱可加与谱条件的循环性声明，未在此声明中给出分离性。",
+    "evidence": "vendor/hilbert6/Hilbert6/AQFT/HaagKastler/ReehSchlieder/Additivity.lean#L279",
+    "role": "conditional"
+  },
+  {
+    "id": "QF-10.2",
+    "lean": "Hilbert6.AQFT.HaagKastler.reeh_schlieder_separating",
+    "assumptions": "平移协变、正能量和对每个非空菱形的平移生成代数的循环性；菱形 C 与某个非空菱形 B 完全类空分离。",
+    "conclusion": "若另一菱形的局域冯诺依曼代数中的算符湮灭真空，则该算符为零。",
+    "gap": "分离性对与某个非空菱形完全类空分离的菱形成立，依赖声明中的协变、谱及循环性假设。",
+    "evidence": "vendor/hilbert6/Hilbert6/AQFT/HaagKastler/ReehSchlieder/Additivity.lean#L305",
+    "role": "conditional"
+  },
+  {
+    "id": "OR-02.1",
+    "lean": "Coelestis.Organic.ring_eigenbasis",
+    "assumptions": "至少三个等价位点，每个位点一个轨道。位点能及跃迁积分为实数，最近邻跃迁绝对值相等，闭合键可选择反号。",
+    "conclusion": "构造复 Fourier 本征基。周期和反周期的角度分别是 2πk/N 和 (2k+1)π/N，轨道能量均为 α+2β cos θ，计入重数。",
+    "gap": "采用单电子等幅跃迁模型。",
+    "evidence": "Coelestis/Organic/HuckelMobius.lean#L146",
+    "role": "result"
+  },
+  {
+    "id": "OR-02.2",
+    "lean": "Coelestis.Organic.halfFilled_four_mul",
+    "assumptions": "N=4m≥3，β<0，N 个独立电子按能量填充，每个空间轨道最多容纳两个电子。",
+    "conclusion": "反周期环有 2m 个轨道低于 α，零个位于 α。周期环有 2m−1 个低于 α，两个等于 α，后者只填入两个电子。",
+    "gap": "在固定模型中给出闭壳层或简并部分填充，未计算真实分子的芳香稳定化。",
+    "evidence": "Coelestis/Organic/HuckelMobius.lean#L310",
+    "role": "result"
+  },
+  {
+    "id": "OR-02.3",
+    "lean": "Coelestis.Organic.halfFilled_four_mul_add_two",
+    "assumptions": "N=4m+2≥3，β<0，N 个独立电子按能量填充，每个空间轨道最多容纳两个电子。",
+    "conclusion": "周期环有 2m+1 个轨道低于 α，零个位于 α。反周期环有 2m 个低于 α，两个等于 α，后者只填入两个电子。",
+    "gap": "在固定模型中给出闭壳层或简并部分填充，未计算真实分子的芳香稳定化。",
+    "evidence": "Coelestis/Organic/HuckelMobius.lean#L335",
+    "role": "result"
+  },
+  {
+    "id": "OR-04.1",
+    "lean": "Coelestis.Organic.curtinHammett_ratio",
+    "assumptions": "B(t)=K·A(t) 对所有 t 成立（预平衡，作为假设），K>0，k_A>0；d(A+B)/dt=−(k_A A+k_B B)；A(0)+B(0)>0；dP_A/dt=k_A A，dP_B/dt=k_B B，P_A(0)=P_B(0)=0；t>0。",
+    "conclusion": "P_B(t)/P_A(t)=K·k_B/k_A。",
+    "gap": "预平衡是假设而非从有限交换速率推出；快交换极限未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Organic/CurtinHammett.lean#L83",
+    "role": "result"
+  },
+  {
+    "id": "OR-04.2",
+    "lean": "Coelestis.Organic.curtinHammett_freeEnergy",
+    "assumptions": "k_B>0，h>0，T>0；K=exp(−(G_B−G_A)/RT)，Eyring 速率 k=(k_B T/h)exp(−ΔG‡/RT)，透射系数取 1，各势垒从各自构象异构体量起。",
+    "conclusion": "K·k_B/k_A=exp(−(G‡_B−G‡_A)/RT)，与构象自由能 G_A、G_B 无关。",
+    "gap": "Eyring 形式作为定义；R 无符号假设。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Organic/CurtinHammett.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "NP-14.1",
+    "lean": "Coelestis.NuclearPhysics.qValue_eq_kinetic_gain",
+    "assumptions": "实数 m_a,m_A,m_b,m_B,c,T_a,T_b,T_B；总能量（静能+动能）守恒 (m_a c²+T_a)+(m_A c²+0)=(m_b c²+T_b)+(m_B c²+T_B)。",
+    "conclusion": "T_b+T_B = T_a+Q，其中 Q=(m_a+m_A−m_b−m_B)c²。",
+    "gap": "纯代数的能量账目；不涉及动量守恒，也不检验动能取非相对论形式。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L104",
+    "role": "supporting"
+  },
+  {
+    "id": "NP-14.2",
+    "lean": "Coelestis.NuclearPhysics.kineticEnergy_products_ge",
+    "assumptions": "非相对论运动学，靶核 A 静止，动量取于任意实内积空间 V，动能 ‖p‖²/(2m)，质量为正；p_b+p_B=p_a，m_b,m_B>0。",
+    "conclusion": "T_b+T_B ≥ ‖p_a‖²/(2(m_b+m_B))，即产物动能不小于质心动能。",
+    "gap": "只给下界；等号条件（共同速度）在 NP-14.6 中经阈值情形给出。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L112",
+    "role": "supporting"
+  },
+  {
+    "id": "NP-14.3",
+    "lean": "Coelestis.NuclearPhysics.reaction_solution_exists_iff",
+    "assumptions": "非相对论运动学，靶核 A 静止，动量取于任意实内积空间 V，动能 ‖p‖²/(2m)，质量为正；V 非平凡；0<m_a<m_b+m_B；Q 为任意给定常数，动能项中的质量取静质量。",
+    "conclusion": "存在满足动量守恒 p_b+p_B=p_a 与能量守恒 T_b+T_B=T_a+Q 的产物动量，当且仅当 T_a ≥ T_th=−Q(m_b+m_B)/(m_b+m_B−m_a)。",
+    "gap": "Q 与质量在运动学中相互独立（标准非相对论近似）；不涉及角分布、截面或库仑势垒。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L121",
+    "role": "result"
+  },
+  {
+    "id": "NP-14.4",
+    "lean": "Coelestis.NuclearPhysics.endothermic_threshold",
+    "assumptions": "非相对论运动学，靶核 A 静止，动量取于任意实内积空间 V，动能 ‖p‖²/(2m)，质量为正；V 非平凡；0<m_a<m_b+m_B；Q<0。",
+    "conclusion": "T_th>0，且反应在运动学上允许当且仅当 T_a ≥ T_th。",
+    "gap": "即 NP-14.3 在吸能情形的特例加阈值为正；非相对论近似，相对论阈值见 SR-13。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L169",
+    "role": "result"
+  },
+  {
+    "id": "NP-14.5",
+    "lean": "Coelestis.NuclearPhysics.thresholdEnergy_of_mass_conservation",
+    "assumptions": "m_A>0，两侧总质量相等 m_b+m_B=m_a+m_A，Q 任意。",
+    "conclusion": "T_th = −Q(1+m_a/m_A)。",
+    "gap": "在质量相等假设下为精确代数恒等式；未给出与精确非相对论阈值或相对论阈值之间的误差界。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L178",
+    "role": "conditional"
+  },
+  {
+    "id": "NP-14.6",
+    "lean": "Coelestis.NuclearPhysics.velocity_at_threshold",
+    "assumptions": "非相对论运动学，靶核 A 静止，动量取于任意实内积空间 V，动能 ‖p‖²/(2m)，质量为正；0<m_a<m_b+m_B；(p_b,p_B) 为反应解且 T_a=T_th。",
+    "conclusion": "p_b/m_b = p_B/m_B = p_a/(m_b+m_B)，两产物以同一速度运动。",
+    "gap": "只证阈值处的必要性；未证明阈值以上产物速度必不相等。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L187",
+    "role": "result"
+  },
+  {
+    "id": "NP-14.7",
+    "lean": "Coelestis.NuclearPhysics.velocity_at_threshold_eq_cm",
+    "assumptions": "非相对论运动学，靶核 A 静止，动量取于任意实内积空间 V，动能 ‖p‖²/(2m)，质量为正；m_A>0；m_b+m_B=m_a+m_A；(p_b,p_B) 为反应解且 T_a=T_th。",
+    "conclusion": "p_b/m_b = p_B/m_B = p_a/(m_a+m_A)，即初态质心速度。",
+    "gap": "依赖两侧质量相等的假设；一般情形的共同速度为 p_a/(m_b+m_B)（NP-14.6）。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L215",
+    "role": "conditional"
+  },
+  {
+    "id": "NP-14.8",
+    "lean": "Coelestis.NuclearPhysics.exothermic_solution_exists",
+    "assumptions": "非相对论运动学，靶核 A 静止，动量取于任意实内积空间 V，动能 ‖p‖²/(2m)，质量为正；V 非平凡；0<m_a<m_b+m_B；Q≥0。",
+    "conclusion": "对任意 p_a（包括 p_a=0）都存在满足动量与能量守恒的产物动量，放能反应无阈值。",
+    "gap": "只说明运动学允许；p_a=0 时需要 V 非平凡以让产物背对背运动。",
+    "evidence": "Coelestis/NuclearPhysics/ReactionThreshold.lean#L225",
+    "role": "result"
+  },
+  {
+    "id": "NP-12.1",
+    "lean": "Coelestis.NuclearPhysics.twoNucleonExchange_eq_sign",
+    "assumptions": "固定 L、S、T 的复向量空间通道。轨道、自旋和同位旋的交换线性映射分别以 (−1)^L、(−1)^(S+1)、(−1)^(T+1) 作用在对应因子上，总交换定义为三个映射的张量积。",
+    "conclusion": "整个张量积通道的交换本征值为 (−1)^(L+S+T)，结论适用于可分解张量及其任意有限叠加。",
+    "gap": "各因子交换本征值及交换的因子分解是模型输入。待人工复核。",
+    "evidence": "Coelestis/NuclearPhysics/TwoNucleonExchange.lean#L39",
+    "role": "conditional"
+  },
+  {
+    "id": "NP-12.2",
+    "lean": "Coelestis.NuclearPhysics.twoNucleonExchange_antisymmetric_iff",
+    "assumptions": "NP-12.1 的固定通道与交换映射假设。另要求该通道中的态非零。",
+    "conclusion": "总交换将该态变为其相反数，当且仅当 L+S+T 是奇数。",
+    "gap": "费米子交换反对称性是所考察的物理约束。待人工复核。",
+    "evidence": "Coelestis/NuclearPhysics/TwoNucleonExchange.lean#L61",
+    "role": "conditional"
+  },
+  {
+    "id": "NP-12.3",
+    "lean": "Coelestis.NuclearPhysics.deuteron_channels_iff",
+    "assumptions": "S,T∈{0,1}，正宇称给出 L 偶数，J=1 给出角动量三角不等式，反对称性给出 L+S+T 为奇数。",
+    "conclusion": "氘核允许的 (L,S,T) 恰为 (0,1,0) 和 (2,1,0)，对应 ³S₁ 与 ³D₁。",
+    "gap": "只分类量子数。束缚态的存在、径向波函数及两通道的混合权重需要动力学。待人工复核。",
+    "evidence": "Coelestis/NuclearPhysics/TwoNucleonExchange.lean#L73",
+    "role": "conditional"
+  },
+  {
+    "id": "CM-02.1",
+    "lean": "Coelestis.ClassicalMechanics.eulerRHS_eq_iff_angularMomentumBalance",
+    "assumptions": "三维右手随体主轴坐标，三个转动惯量均非零，外力矩为零。",
+    "conclusion": "角速度的导数等于欧拉方程右端，当且仅当 Iω̇=(Iω)×ω。",
+    "gap": "以随体角动量平衡为出发式。",
+    "evidence": "Coelestis/ClassicalMechanics/EulerRigidBody.lean#L72",
+    "role": "result"
+  },
+  {
+    "id": "CM-02.2",
+    "lean": "Coelestis.ClassicalMechanics.euler_rotationalEnergy_const",
+    "assumptions": "三个主转动惯量为常数且均非零，ω 在实时间轴上可微并满足无力矩欧拉方程。",
+    "conclusion": "转动动能 ½∑ᵢ Iᵢωᵢ² 在任意时刻等于初值。",
+    "gap": "结论以满足方程的轨线为前提。",
+    "evidence": "Coelestis/ClassicalMechanics/EulerRigidBody.lean#L105",
+    "role": "result"
+  },
+  {
+    "id": "CM-02.3",
+    "lean": "Coelestis.ClassicalMechanics.euler_angularMomentumSq_const",
+    "assumptions": "三个主转动惯量为常数且均非零，ω 在实时间轴上可微并满足无力矩欧拉方程。",
+    "conclusion": "角动量的模平方 ∑ᵢ(Iᵢωᵢ)² 在任意时刻等于初值。",
+    "gap": "随体角动量的各分量仍可随时间变化。",
+    "evidence": "Coelestis/ClassicalMechanics/EulerRigidBody.lean#L117",
+    "role": "result"
+  },
+  {
+    "id": "CM-02.4",
+    "lean": "Coelestis.ClassicalMechanics.euler_principalSpin_equilibrium",
+    "assumptions": "给定主轴坐标、任一主轴及沿其方向的角速度。",
+    "conclusion": "该角速度处的欧拉向量场为零。",
+    "gap": "平衡态指随体角速度恒定。",
+    "evidence": "Coelestis/ClassicalMechanics/EulerRigidBody.lean#L129",
+    "role": "result"
+  },
+  {
+    "id": "CM-02.5",
+    "lean": "Coelestis.ClassicalMechanics.eulerRHS_hasFDerivAt",
+    "assumptions": "固定三个主转动惯量，给定任意三维随体角速度。",
+    "conclusion": "欧拉向量场的 Fréchet 导数等于给定三阶雅可比矩阵所表示的线性映射。",
+    "gap": "导数作用于随体角速度的扰动。",
+    "evidence": "Coelestis/ClassicalMechanics/EulerRigidBody.lean#L136",
+    "role": "supporting"
+  },
+  {
+    "id": "CM-02.6",
+    "lean": "Coelestis.ClassicalMechanics.euler_principalSpin_spectra",
+    "assumptions": "三个主转动惯量严格递增且均为正，自转角速度非零。",
+    "conclusion": "三个主轴各有一个零特征值。中间轴另有一对异号实特征值，两个极端轴各有一对非零纯虚特征值。",
+    "gap": "结论为随体角速度方程的线性谱分类，非线性稳定性另需证明。",
+    "evidence": "Coelestis/ClassicalMechanics/EulerRigidBody.lean#L193",
+    "role": "result"
+  },
+  {
+    "id": "BC-07.1",
+    "lean": "Coelestis.Biochemistry.sequential_selection_ratio",
+    "assumptions": "初始错误通量是正确通量的 r 倍；每一步正确通量乘以对应存活因子，错误通量乘以该因子与 r 的乘积。",
+    "conclusion": "经过 n 步后，错误通量等于正确通量乘以 r 的 n+1 次方。",
+    "gap": "逐级存活率和初始比值均为假设，未由动力学网络、自由能或稳态方程推导。",
+    "role": "conditional",
+    "evidence": "Coelestis/Biochemistry/KineticProofreading.lean#L15"
+  },
+  {
+    "id": "BC-07.2",
+    "lean": "Coelestis.Biochemistry.sequential_selection_flux_ratio",
+    "assumptions": "逐级通量满足 BC-07.1 的递推，并且该步正确通量非零。",
+    "conclusion": "错误与正确通量之比等于 r 的 n+1 次方。",
+    "gap": "只适用于理想固定辨别因子的模型；不涵盖有限速率校正及耗散。",
+    "role": "conditional",
+    "evidence": "Coelestis/Biochemistry/KineticProofreading.lean#L28"
+  },
+  {
+    "id": "IC-03.1",
+    "lean": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry.cfseO_eq",
+    "assumptions": "对任意 Δ 与占据数 x（t2g）、y（eg），仅用重心规则。",
+    "conclusion": "CFSE = (3/5)Δ(y − (2/3)x)。",
+    "gap": "只是能量记账恒等式；分裂本身作为给定输入。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean#L73",
+    "role": "result"
+  },
+  {
+    "id": "IC-03.2",
+    "lean": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry.crossover_d4",
+    "assumptions": "八面体场，t2g 能级 −(2/5)Δ、eg 能级 +(3/5)Δ（重心规则），每对电子成对能为常数 P；高自旋/低自旋占据按先单占后成对的规则给出。Δ>0，P>0，d⁴。",
+    "conclusion": "低自旋能量严格低于高自旋当且仅当 P < Δ。",
+    "gap": "常数成对能模型；未含 Racah 参数、电子排斥差异与自旋–轨道耦合。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "IC-03.3",
+    "lean": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry.crossover_d5",
+    "assumptions": "八面体场，t2g 能级 −(2/5)Δ、eg 能级 +(3/5)Δ（重心规则），每对电子成对能为常数 P；高自旋/低自旋占据按先单占后成对的规则给出。Δ>0，P>0，d⁵。",
+    "conclusion": "低自旋能量严格低于高自旋当且仅当 2P − 2Δ < 0，即 P < Δ。",
+    "gap": "同 IC-03.2；d⁵ 时两组态相差两对。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean#L91",
+    "role": "result"
+  },
+  {
+    "id": "IC-03.4",
+    "lean": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry.crossover_d6",
+    "assumptions": "八面体场，t2g 能级 −(2/5)Δ、eg 能级 +(3/5)Δ（重心规则），每对电子成对能为常数 P；高自旋/低自旋占据按先单占后成对的规则给出。Δ>0，P>0，d⁶。",
+    "conclusion": "低自旋能量严格低于高自旋当且仅当 2P − 2Δ < 0，即 P < Δ。",
+    "gap": "同 IC-03.2。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "IC-03.5",
+    "lean": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry.crossover_d7",
+    "assumptions": "八面体场，t2g 能级 −(2/5)Δ、eg 能级 +(3/5)Δ（重心规则），每对电子成对能为常数 P；高自旋/低自旋占据按先单占后成对的规则给出。Δ>0，P>0，d⁷。",
+    "conclusion": "低自旋能量严格低于高自旋当且仅当 P < Δ。",
+    "gap": "同 IC-03.2。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "IC-03.6",
+    "lean": "ChemPaperLib.OrganicAndInorganic.CoordinationChemistry.cfseHS_extremum",
+    "assumptions": "八面体场，t2g 能级 −(2/5)Δ、eg 能级 +(3/5)Δ（重心规则），每对电子成对能为常数 P；高自旋/低自旋占据按先单占后成对的规则给出。Δ>0，0≤n≤10，高自旋占据。",
+    "conclusion": "高自旋 CFSE ≥ −(6/5)Δ，且等号当且仅当 n = 3 或 n = 8。",
+    "gap": "仅高自旋；低自旋的极值和四面体场未涉及。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/OrganicAndInorganic/CoordinationChemistry.lean#L106",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.1",
+    "lean": "Coelestis.Inorganic.sigmaFactor_sum_sq",
+    "assumptions": "配体方向 v=(x,y,z) 为单位向量，x²+y²+z²=1；AOM 采用模型定义的 σ 重叠因子 F（d_z²: (3z²−1)/2，d_x²−y²: (√3/2)(x²−y²)，d_xy: √3xy，d_xz: √3xz，d_yz: √3yz），轨道能 E_i = e_σ Σ_L F_i(L)²，所有配体共用一个 e_σ。",
+    "conclusion": "五个实 d 轨道的 σ 重叠因子平方和 Σ_i F_i(v)² = 1。",
+    "gap": "F 为模型定义，未由球谐函数加法定理推导；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L114",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.2",
+    "lean": "Coelestis.Inorganic.aomEnergy_sum",
+    "assumptions": "有限个配体（可重复），每个方向均为单位向量；AOM 采用模型定义的 σ 重叠因子 F（d_z²: (3z²−1)/2，d_x²−y²: (√3/2)(x²−y²)，d_xy: √3xy，d_xz: √3xz，d_yz: √3yz），轨道能 E_i = e_σ Σ_L F_i(L)²，所有配体共用一个 e_σ。",
+    "conclusion": "五个 d 轨道 AOM 能量之和等于配体数 N 乘 e_σ，即重心为 N e_σ/5。",
+    "gap": "只计对角轨道能，未构造低对称几何下的非对角 AOM 矩阵元；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L123",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.3",
+    "lean": "Coelestis.Inorganic.aom_octahedral",
+    "assumptions": "六个配体位于 ±x̂、±ŷ、±ẑ；e_σ 为任意实数；AOM 采用模型定义的 σ 重叠因子 F（d_z²: (3z²−1)/2，d_x²−y²: (√3/2)(x²−y²)，d_xy: √3xy，d_xz: √3xz，d_yz: √3yz），轨道能 E_i = e_σ Σ_L F_i(L)²，所有配体共用一个 e_σ。",
+    "conclusion": "d_z² 与 d_x²−y²（e_g）能量各为 3e_σ，d_xy、d_xz、d_yz（t₂g）能量为 0。",
+    "gap": "仅理想八面体；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L132",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.4",
+    "lean": "Coelestis.Inorganic.aom_octahedral_splitting",
+    "assumptions": "同 IC-04.3 的理想八面体与 σ-only AOM。",
+    "conclusion": "Δ_o = E(d_z²) − E(d_xy) = 3e_σ。",
+    "gap": "以 d_z² 与 d_xy 代表 e_g 与 t₂g；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L141",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.5",
+    "lean": "Coelestis.Inorganic.aom_tetrahedral",
+    "assumptions": "四个配体位于 (±1,±1,±1)/√3 中负号个数为偶数的立方体顶点；AOM 采用模型定义的 σ 重叠因子 F（d_z²: (3z²−1)/2，d_x²−y²: (√3/2)(x²−y²)，d_xy: √3xy，d_xz: √3xz，d_yz: √3yz），轨道能 E_i = e_σ Σ_L F_i(L)²，所有配体共用一个 e_σ。",
+    "conclusion": "d_z²、d_x²−y²（e）能量为 0，d_xy、d_xz、d_yz（t₂）能量各为 (4/3)e_σ。",
+    "gap": "仅给出偶数负号的四面体（另一四面体能量相同但未形式化）；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L148",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.6",
+    "lean": "Coelestis.Inorganic.aom_tetrahedral_splitting",
+    "assumptions": "同 IC-04.5 的四面体与 IC-04.3 的八面体，二者 e_σ 相同（同配体、同键长）。",
+    "conclusion": "Δ_t = E(d_xy) − E(d_z²) = (4/3)e_σ，且 Δ_t = (4/9)Δ_o。",
+    "gap": "4/9 关系依赖两种几何共用同一 e_σ 的假设；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L159",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.7",
+    "lean": "Coelestis.Inorganic.aom_squarePlanar",
+    "assumptions": "四个配体位于 ±x̂、±ŷ；AOM 采用模型定义的 σ 重叠因子 F（d_z²: (3z²−1)/2，d_x²−y²: (√3/2)(x²−y²)，d_xy: √3xy，d_xz: √3xz，d_yz: √3yz），轨道能 E_i = e_σ Σ_L F_i(L)²，所有配体共用一个 e_σ。",
+    "conclusion": "d_x²−y² 能量 3e_σ，d_z² 能量 e_σ，d_xy、d_xz、d_yz 能量为 0。",
+    "gap": "σ-only 模型下 d_xy 与 d_xz、d_yz 简并，实际平面四方配合物的次序依赖 π 成键与 d–s 混合；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L169",
+    "role": "result"
+  },
+  {
+    "id": "IC-04.8",
+    "lean": "Coelestis.Inorganic.aom_cfse",
+    "assumptions": "八面体与四面体 σ-only AOM 能量；占据数 n_t2g、n_eg、n_t2、n_e 为自然数；能量从五个轨道能的平均值（重心）量起。",
+    "conclusion": "八面体 n_t2g(E(t₂g)−重心)+n_eg(E(e_g)−重心) 等于 FormalChem cfseO(3e_σ, n_t2g, n_eg)；四面体对应地等于 cfseT((4/3)e_σ, n_t2, n_e)。",
+    "gap": "仅轨道能项，不含成对能；占据数不受 0–6、0–4 上限约束；未涉及 π 成键（e_π）、d–s 混合、Racah 参数、由球谐重叠推导 F、e_σ 的距离依赖。",
+    "evidence": "Coelestis/Inorganic/AngularOverlap.lean#L181",
+    "role": "conditional"
+  },
+  {
+    "id": "NR-04.1",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.bwMass_eq_quadratic",
+    "assumptions": "A>0，任意实数 Z。M(Z) 定义同上。",
+    "conclusion": "M(Z) 等于 (4aA/A + aC A^{−1/3})Z² + (mH − mn − 4aA)Z + (aA + mn)A。",
+    "gap": "只含随 Z 变化的项；体积、表面与配对项未出现。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L54",
+    "role": "supporting"
+  },
+  {
+    "id": "NR-04.2",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.bwMass_strictConvex",
+    "assumptions": "固定 A>0，aC>0，aA>0；同量异位链上的光滑质量 M(Z) = mH Z + mn(A−Z) + aC Z² A^{−1/3} + aA(A−2Z)²/A。",
+    "conclusion": "M 在实数轴上严格凸。",
+    "gap": "连续 Z 模型；配对项的奇偶交替未处理。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L62",
+    "role": "result"
+  },
+  {
+    "id": "NR-04.3",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.bwMass_ge",
+    "assumptions": "固定 A>0，aC>0，aA>0；同量异位链上的光滑质量 M(Z) = mH Z + mn(A−Z) + aC Z² A^{−1/3} + aA(A−2Z)²/A。",
+    "conclusion": "对任意实数 Z，M(Z₀) ≤ M(Z)，其中 Z₀ = (4aA + mn − mH)/(2(aC A^{−1/3} + 4aA/A))。",
+    "gap": "连续最优电荷；整数电荷的选择见 NR-01.2 与 NR-04.4。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L82",
+    "role": "result"
+  },
+  {
+    "id": "NR-04.4",
+    "lean": "ChemPaperLib.NuclearAndRadiochemistry.IsotopeAndStability.bwMass_int_min_at_floor",
+    "assumptions": "固定 A>0，aC>0，aA>0；同量异位链上的光滑质量 M(Z) = mH Z + mn(A−Z) + aC Z² A^{−1/3} + aA(A−2Z)²/A。⌊A⌋₊ < Z₀，n < ⌊A⌋₊ 为自然数。",
+    "conclusion": "M(⌊A⌋₊) < M(n)：最优连续电荷超出可行范围时，端点是唯一整数极小。",
+    "gap": "边界情形；未讨论配对导致的偶–偶核双稳定。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/NuclearAndRadiochemistry/IsotopeAndStability.lean#L120",
+    "role": "supporting"
+  },
+  {
+    "id": "CM-05.1",
+    "lean": "Coelestis.ClassicalMechanics.poissonBracket_jacobi",
+    "assumptions": "正则线性相空间 X×X 上的三个实值可观测量联合 C²，X 为实希尔伯特空间。",
+    "conclusion": "三个迭代泊松括号的循环和逐点为零。",
+    "gap": "采用 Physlib 的正则泊松括号。非常系数泊松结构不在此范围内。待人工复核。",
+    "role": "result",
+    "evidence": "Coelestis/ClassicalMechanics/PoissonBracket.lean#L136"
+  },
+  {
+    "id": "CM-05.2",
+    "lean": "Coelestis.ClassicalMechanics.poissonBracket_commutes_of_commutes",
+    "assumptions": "两个可观测量和自治哈密顿量联合 C²，且各可观测量与哈密顿量的泊松括号在整个相空间为零。",
+    "conclusion": "两可观测量自身的泊松括号与哈密顿量的泊松括号为零。",
+    "gap": "假设是相空间上的整体对易关系。待人工复核。",
+    "role": "result",
+    "evidence": "Coelestis/ClassicalMechanics/PoissonBracket.lean#L156"
+  }
+]

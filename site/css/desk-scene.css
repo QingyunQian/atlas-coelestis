@@ -1,0 +1,28 @@
+/* The Study: a warm reading surface within the surrounding atlas. */
+.ds-scene {max-width:1180px;margin:0 auto;--ds-ink:#38271f;--ds-gold:#d8b97d;--ds-cream:#f0e0bf;background:#171719;color:var(--ds-cream);border:1px solid #806a49;box-shadow:0 18px 55px #0005;overflow:hidden;font-family:var(--serif,Georgia,serif)}
+.ds-eyebrow {font:11px/1.4 Georgia,serif;letter-spacing:.19em;color:#be9864}
+.ds-room {position:relative;overflow:hidden;background:#111}
+.ds-hit-map{position:absolute;inset:0;width:100%;height:100%;fill:transparent;cursor:pointer}
+.ds-room img {display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.ds-room::after {content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px #100c0a99;pointer-events:none}
+.ds-glow {position:absolute;left:36.5%;top:18%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffbc5c3b,transparent 70%);pointer-events:none;animation:ds-light 5s ease-in-out infinite alternate}
+@keyframes ds-light {to {opacity:.55;transform:scale(1.08)}}
+.ds-scene button {cursor:pointer;font:inherit}
+.ds-pin {position:absolute;z-index:1;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:0;background:transparent;color:#fff0cb}
+.ds-pin span {display:grid;place-items:center;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:#281506ab;border:1px solid #f8dc9c;box-shadow:0 0 0 4px #2e180932,0 0 16px #ffcb6255;font:13px Georgia,serif;transition:background .2s,transform .2s}
+.ds-pin:is(:hover,:focus-visible,.ds-lit) span {background:#8b4b2a;transform:scale(1.12)}
+.ds-scene button:focus-visible {outline:2px solid #e6b75e;outline-offset:3px}
+.ds-layout {display:grid;grid-template-columns:1fr minmax(270px,.8fr);gap:clamp(24px,4vw,50px);padding:clamp(24px,4vw,50px);background:linear-gradient(130deg,#30221c,#1e1b1b 70%)}
+.ds-section-title {color:#c6a16c;font-size:13px;letter-spacing:.1em;margin-bottom:12px}
+.ds-section-title span {font-size:10px;padding-right:5px}
+.ds-object {display:grid;grid-template-columns:28px 1fr;align-items:center;gap:8px;width:100%;padding:10px 4px;min-height:44px;text-align:left;color:#efdfc1;background:none;border:0;border-bottom:1px solid #a8895e55}
+.ds-object:hover {background:#ffffff09}
+.ds-number {color:#bd935e;font:italic 17px Georgia,serif}
+.ds-paper {padding:clamp(22px,3vw,36px);color:var(--ds-ink);background:linear-gradient(110deg,#e7d0a5b8,#faeaca7a),url(../assets/notebook-leaf.webp) center/cover #e9d7b6;box-shadow:0 8px 18px #0005;overflow-wrap:anywhere}
+.ds-paper .ds-eyebrow {color:#85613e}.ds-paper h3 {font:normal 27px/1.2 var(--serif,Georgia,serif);margin:8px 0 20px}.ds-subject {font-weight:bold;border-bottom:1px solid #856b4b66;padding-bottom:10px}.ds-subject span {color:#a2764a}.ds-note {line-height:1.7;white-space:pre-wrap}.ds-saved,.ds-paper small {color:#75513b;font-size:13px}.ds-paper-link {display:block;min-height:44px;text-align:left;background:transparent;color:#713b27;border:0;border-bottom:1px solid #713b27;padding:7px 0}
+.ds-trail {margin-top:25px;border-top:1px solid #856b4b66}.ds-trail h4 {font-size:14px;font-weight:normal;color:#75513b}.ds-trail button {display:block;width:100%;background:none;border:0;color:#563b2c;text-align:left;padding:6px 0;font-size:13px}.ds-trail button:hover {text-decoration:underline}.ds-trail button span {margin-left:5px}.ds-trail p {font-size:13px;color:#75513b}
+.ds-foot {margin:0;padding:0 24px 24px;background:#1e1b1b;color:#b5a183;text-align:center;font-size:12px;line-height:1.6}
+@media(max-width:700px){.ds-layout {grid-template-columns:1fr}.ds-pin{width:clamp(32px,11vw,46px);height:clamp(32px,11vw,46px)}.ds-pin span {width:28px;height:28px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.ds-glow {animation:none}.ds-pin span {transition:none}}
+
+.ds-discovery-note {margin:20px 0;padding:14px 16px;background:#f5e8c9aa;border-left:2px solid #a87c4c;color:#62452e;font:italic 15px/1.65 var(--serif,Georgia,serif);transform:rotate(-1deg)}

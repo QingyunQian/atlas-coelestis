@@ -1,0 +1,338 @@
+{
+  "version": "leanprover/lean4:v4.37.0-rc2",
+  "entries": {
+    "SM-01": {
+      "source": "vendor/FormalChem/ChemPaperLib/StatisticalMechanics/BoltzmannGibbs.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "boltz_sum_one": [
+          {
+            "line": 52,
+            "tactic": "simp only [boltz, ← Finset.sum_div]",
+            "before": "ι : Type u_1\ninst✝¹ : Fintype ι\ninst✝ : Nonempty ι\nβ : ℝ\nE : ι → ℝ\nhβ : 0 < β\n⊢ ∑ i, boltz β E i = 1"
+          },
+          {
+            "line": 53,
+            "tactic": "exact div_self (Z_pos β E hβ).ne'",
+            "before": "ι : Type u_1\ninst✝¹ : Fintype ι\ninst✝ : Nonempty ι\nβ : ℝ\nE : ι → ℝ\nhβ : 0 < β\n⊢ (∑ i, Real.exp (-(β * E i))) / Z β E = 1"
+          }
+        ]
+      }
+    },
+    "MD-01": {
+      "source": "vendor/FormalChem/ChemPaperLib/ComputationalChemistry/MolecularDynamics.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "verletStep_det_eq_one": [
+          {
+            "line": 173,
+            "tactic": "rw [jacobianPhase_verletStep m F h q p hq hq']",
+            "before": "ι : Type u_1\nm : ι → ℝ\nF : (ι → ℝ) → ι → ℝ\nh : ℝ\ninst✝¹ : Fintype ι\ninst✝ : DecidableEq ι\nq p : ι → ℝ\nhq : DifferentiableAt ℝ F q\nhq' : DifferentiableAt ℝ F (driftStep m h (kickStep F (h / 2) (q, p))).1\n⊢ (jacobianPhase (verletStep m F h) (q, p)).det = 1"
+          },
+          {
+            "line": 174,
+            "tactic": "simp [kickMat, driftMat]",
+            "before": "ι : Type u_1\nm : ι → ℝ\nF : (ι → ℝ) → ι → ℝ\nh : ℝ\ninst✝¹ : Fintype ι\ninst✝ : DecidableEq ι\nq p : ι → ℝ\nhq : DifferentiableAt ℝ F q\nhq' : DifferentiableAt ℝ F (driftStep m h (kickStep F (h / 2) (q, p))).1\n⊢ (kickMat (h / 2) (jacobianForce F (driftStep m h (kickStep F (h / 2) (q, p))).1) * driftMat m h *\n        kickMat (h / 2) (jacobianForce F q)).det =\n    1"
+          }
+        ]
+      }
+    },
+    "TH-09": {
+      "source": "vendor/FormalChem/ChemPaperLib/Thermodynamics/LeverRule.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "leverFractionL_eq_overall": [
+          {
+            "line": 65,
+            "tactic": "unfold overallComposition leverFractionL",
+            "before": "x xL xV : ℝ\nh : xV ≠ xL\n⊢ overallComposition (leverFractionL x xL xV) xL xV = x"
+          },
+          {
+            "line": 66,
+            "tactic": "field_simp [sub_ne_zero.mpr h]",
+            "before": "x xL xV : ℝ\nh : xV ≠ xL\n⊢ (xV - x) / (xV - xL) * xL + (1 - (xV - x) / (xV - xL)) * xV = x"
+          },
+          {
+            "line": 67,
+            "tactic": "ring",
+            "before": "x xL xV : ℝ\nh : xV ≠ xL\n⊢ (xV - x) * xL + xV * (xV - xL - (xV - x)) = x * (xV - xL)"
+          }
+        ]
+      }
+    },
+    "PS-05": {
+      "source": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/StokesEinstein.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "einstein_relation": [
+          {
+            "line": 84,
+            "tactic": "unfold diffusionCoefficient trapVariance relaxationTime mobility",
+            "before": "k T eta a kappa : ℝ\nhkappa : 0 < kappa\n⊢ diffusionCoefficient k T eta a kappa = mobility eta a * k * T"
+          },
+          {
+            "line": 85,
+            "tactic": "rw [div_div_div_cancel_right₀ hkappa.ne', div_eq_mul_inv, one_div]",
+            "before": "k T eta a kappa : ℝ\nhkappa : 0 < kappa\n⊢ k * T / kappa / (dragCoefficient eta a / kappa) = 1 / dragCoefficient eta a * k * T"
+          },
+          {
+            "line": 86,
+            "tactic": "ring",
+            "before": "k T eta a kappa : ℝ\nhkappa : 0 < kappa\n⊢ k * T * (dragCoefficient eta a)⁻¹ = (dragCoefficient eta a)⁻¹ * k * T"
+          }
+        ]
+      }
+    },
+    "VR-05": {
+      "source": "vendor/FormalChem/ChemPaperLib/SpectroscopyAndPhotochemistry/RotationalSpectrum.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "lines_equally_spaced": [
+          {
+            "line": 95,
+            "tactic": "unfold linePosition lineSpacing energy",
+            "before": "B J : ℝ\n⊢ linePosition B (J + 1) - linePosition B J = lineSpacing B"
+          },
+          {
+            "line": 96,
+            "tactic": "ring",
+            "before": "B J : ℝ\n⊢ B * ((J + 1 + 1) * (J + 1 + 1 + 1)) - B * ((J + 1) * (J + 1 + 1)) -\n      (B * ((J + 1) * (J + 1 + 1)) - B * (J * (J + 1))) =\n    2 * B"
+          }
+        ]
+      }
+    },
+    "KN-02": {
+      "source": "vendor/FormalChem/ChemPaperLib/Foundations/Stoichiometry.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "elementBalanced_iff_range_le_ker": [
+          {
+            "line": 76,
+            "tactic": "rw [stoichSubspace, stoichLinMap, ← mul_eq_zero_iff_range_le_ker, ← Matrix.ext_iff]",
+            "before": "ι : Type u_1\nκ : Type u_2\nε : Type u_3\nK : Type u_4\ninst✝² : Field K\ninst✝¹ : Fintype ι\ninst✝ : Fintype κ\nE : ElementMatrix ε ι\nS : StoichMatrix ι κ\n⊢ ElementBalanced E S ↔ stoichSubspace (castReal S) ≤ (castReal E).mulVecLin.ker"
+          },
+          {
+            "line": 77,
+            "tactic": "simp only [Matrix.mul_apply, castReal_apply, Matrix.zero_apply]",
+            "before": "ι : Type u_1\nκ : Type u_2\nε : Type u_3\nK : Type u_4\ninst✝² : Field K\ninst✝¹ : Fintype ι\ninst✝ : Fintype κ\nE : ElementMatrix ε ι\nS : StoichMatrix ι κ\n⊢ ElementBalanced E S ↔ ∀ (i : ε) (j : κ), (castReal E * castReal S) i j = 0 i j"
+          },
+          {
+            "line": 78,
+            "tactic": "constructor <;> intro h e r <;> exact_mod_cast h e r",
+            "before": "ι : Type u_1\nκ : Type u_2\nε : Type u_3\nK : Type u_4\ninst✝² : Field K\ninst✝¹ : Fintype ι\ninst✝ : Fintype κ\nE : ElementMatrix ε ι\nS : StoichMatrix ι κ\n⊢ ElementBalanced E S ↔ ∀ (i : ε) (j : κ), ∑ j_1, ↑(E i j_1) * ↑(S j_1 j) = 0"
+          }
+        ]
+      }
+    },
+    "EC-01": {
+      "source": "vendor/FormalChem/ChemPaperLib/Electrochemistry/ButlerVolmer.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "bv_ratio": [
+          {
+            "line": 23,
+            "tactic": "unfold bvForward bvReverse",
+            "before": "kp km alpha f eta : ℝ\n⊢ bvForward kp alpha f eta / bvReverse km alpha f eta = kp / km * Real.exp (f * eta)"
+          },
+          {
+            "line": 24,
+            "tactic": "rw [mul_div_mul_comm, ← Real.exp_sub]",
+            "before": "kp km alpha f eta : ℝ\n⊢ kp * Real.exp (alpha * f * eta) / (km * Real.exp (-(1 - alpha) * f * eta)) = kp / km * Real.exp (f * eta)"
+          },
+          {
+            "line": 25,
+            "tactic": "congr 2",
+            "before": "kp km alpha f eta : ℝ\n⊢ kp / km * Real.exp (alpha * f * eta - -(1 - alpha) * f * eta) = kp / km * Real.exp (f * eta)"
+          },
+          {
+            "line": 26,
+            "tactic": "ring",
+            "before": "case e_a\nkp km alpha f eta : ℝ\n⊢ alpha * f * eta - -(1 - alpha) * f * eta = f * eta"
+          }
+        ]
+      }
+    },
+    "SS-01": {
+      "source": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/Crystallography.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "bragg_iff_laue": [
+          {
+            "line": 92,
+            "tactic": "rw [div_eq_div_iff hlam.ne' hd.ne',\n  show 4 * Real.pi * Real.sin θ * d = (2 * Real.pi) * (2 * d * Real.sin θ) by ring,\n  mul_assoc (2 * Real.pi), mul_right_inj' (by positivity : 2 * Real.pi ≠ 0)]",
+            "before": "d lam θ : ℝ\nn : ℤ\nhd : 0 < d\nhlam : 0 < lam\n_hn : 0 < n\n_hsin1 : 0 < Real.sin θ\n_hsin2 : Real.sin θ ≤ 1\n⊢ 2 * d * Real.sin θ = ↑n * lam ↔ 4 * Real.pi * Real.sin θ / lam = 2 * Real.pi * ↑n / d"
+          }
+        ]
+      }
+    },
+    "BC-03": {
+      "source": "vendor/FormalChem/ChemPaperLib/Biochemistry/TwoStateProteinFolding.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "foldedFractionFromConstant_eq_population": [
+          {
+            "line": 82,
+            "tactic": "have hpop := (div_eq_iff hpu).mp hratio",
+            "before": "pF pU K : ℝ\nhsum : pF + pU = 1\nhpu : pU ≠ 0\nhratio : pF / pU = K\n⊢ pF = foldedFractionFromConstant K"
+          },
+          {
+            "line": 83,
+            "tactic": "have hnorm : (1 + K) * pU = 1 := by linear_combination hsum - hpop",
+            "before": "pF pU K : ℝ\nhsum : pF + pU = 1\nhpu : pU ≠ 0\nhratio : pF / pU = K\nhpop : pF = K * pU\n⊢ pF = foldedFractionFromConstant K"
+          },
+          {
+            "line": 84,
+            "tactic": "apply (eq_div_iff (left_ne_zero_of_mul_eq_one hnorm)).2",
+            "before": "pF pU K : ℝ\nhsum : pF + pU = 1\nhpu : pU ≠ 0\nhratio : pF / pU = K\nhpop : pF = K * pU\nhnorm : (1 + K) * pU = 1\n⊢ pF = foldedFractionFromConstant K"
+          },
+          {
+            "line": 85,
+            "tactic": "linear_combination (1 + K) * hpop + K * hnorm",
+            "before": "pF pU K : ℝ\nhsum : pF + pU = 1\nhpu : pU ≠ 0\nhratio : pF / pU = K\nhpop : pF = K * pU\nhnorm : (1 + K) * pU = 1\n⊢ pF * (1 + K) = K"
+          }
+        ]
+      }
+    },
+    "AN-01": {
+      "source": "vendor/FormalChem/ChemPaperLib/AnalyticalChemistry/AcidBase.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "henderson_hasselbalch": [
+          {
+            "line": 71,
+            "tactic": "have hsum := (add_pos hh hKa).ne'",
+            "before": "Ka h : ℝ\nhKa : 0 < Ka\nhh : 0 < h\n⊢ pH h = pKa Ka + Real.logb 10 (alpha1 Ka h / (1 - alpha1 Ka h))"
+          },
+          {
+            "line": 72,
+            "tactic": "have hfrac : 1 - alpha1 Ka h = h / (h + Ka) := by\n  unfold alpha1\n  field_simp\n  ring",
+            "before": "Ka h : ℝ\nhKa : 0 < Ka\nhh : 0 < h\nhsum : h + Ka ≠ 0\n⊢ pH h = pKa Ka + Real.logb 10 (alpha1 Ka h / (1 - alpha1 Ka h))"
+          },
+          {
+            "line": 76,
+            "tactic": "rw [hfrac, alpha1, div_div_div_cancel_right₀ hsum, Real.logb_div hKa.ne' hh.ne']",
+            "before": "Ka h : ℝ\nhKa : 0 < Ka\nhh : 0 < h\nhsum : h + Ka ≠ 0\nhfrac : 1 - alpha1 Ka h = h / (h + Ka)\n⊢ pH h = pKa Ka + Real.logb 10 (alpha1 Ka h / (1 - alpha1 Ka h))"
+          },
+          {
+            "line": 77,
+            "tactic": "unfold pH pKa",
+            "before": "Ka h : ℝ\nhKa : 0 < Ka\nhh : 0 < h\nhsum : h + Ka ≠ 0\nhfrac : 1 - alpha1 Ka h = h / (h + Ka)\n⊢ pH h = pKa Ka + (Real.logb 10 Ka - Real.logb 10 h)"
+          },
+          {
+            "line": 78,
+            "tactic": "ring",
+            "before": "Ka h : ℝ\nhKa : 0 < Ka\nhh : 0 < h\nhsum : h + Ka ≠ 0\nhfrac : 1 - alpha1 Ka h = h / (h + Ka)\n⊢ -Real.logb 10 h = -Real.logb 10 Ka + (Real.logb 10 Ka - Real.logb 10 h)"
+          }
+        ]
+      }
+    },
+    "RT-01": {
+      "source": "vendor/FormalChem/ChemPaperLib/Kinetics/ArrheniusLaw.lean",
+      "lib": "FormalChem",
+      "proofs": {
+        "arrhenius_two_temperatures": [
+          {
+            "line": 109,
+            "tactic": "rw [Real.log_div (arrhenius_pos hA).ne' (arrhenius_pos hA).ne',\n  log_arrhenius hA, log_arrhenius hA]",
+            "before": "A Ea R T₁ T₂ : ℝ\nhA : 0 < A\nhR : 0 < R\nhT₁ : 0 < T₁\nhT₂ : 0 < T₂\n⊢ Real.log (arrhenius A Ea R T₂ / arrhenius A Ea R T₁) = -(Ea / R) * (1 / T₂ - 1 / T₁)"
+          },
+          {
+            "line": 111,
+            "tactic": "field_simp",
+            "before": "A Ea R T₁ T₂ : ℝ\nhA : 0 < A\nhR : 0 < R\nhT₁ : 0 < T₁\nhT₂ : 0 < T₂\n⊢ Real.log A - Ea / (R * T₂) - (Real.log A - Ea / (R * T₁)) = -(Ea / R) * (1 / T₂ - 1 / T₁)"
+          },
+          {
+            "line": 112,
+            "tactic": "ring",
+            "before": "A Ea R T₁ T₂ : ℝ\nhA : 0 < A\nhR : 0 < R\nhT₁ : 0 < T₁\nhT₂ : 0 < T₂\n⊢ (Real.log A * R * T₂ - Ea) * T₁ - T₂ * (Real.log A * R * T₁ - Ea) = -(Ea * (T₁ - T₂))"
+          }
+        ]
+      }
+    },
+    "FD-05": {
+      "source": "vendor/stoodfast-lean/Stoodfast/Units/Homogeneity.lean",
+      "lib": "stoodfast-lean",
+      "proofs": {
+        "buckingham_pi": [
+          {
+            "line": 156,
+            "tactic": "have h := LinearMap.finrank_range_add_finrank_ker (exponentMap d)",
+            "before": "ι : Type u_1\ninst✝ : Fintype ι\nd : ι → Dim\n⊢ Module.finrank ℚ ↥(exponentMap d).ker = Fintype.card ι - Module.finrank ℚ ↥(exponentMap d).range"
+          },
+          {
+            "line": 157,
+            "tactic": "rw [Module.finrank_fintype_fun_eq_card] at h",
+            "before": "ι : Type u_1\ninst✝ : Fintype ι\nd : ι → Dim\nh : Module.finrank ℚ ↥(exponentMap d).range + Module.finrank ℚ ↥(exponentMap d).ker = Module.finrank ℚ (ι → ℚ)\n⊢ Module.finrank ℚ ↥(exponentMap d).ker = Fintype.card ι - Module.finrank ℚ ↥(exponentMap d).range"
+          },
+          {
+            "line": 158,
+            "tactic": "omega",
+            "before": "ι : Type u_1\ninst✝ : Fintype ι\nd : ι → Dim\nh : Module.finrank ℚ ↥(exponentMap d).range + Module.finrank ℚ ↥(exponentMap d).ker = Fintype.card ι\n⊢ Module.finrank ℚ ↥(exponentMap d).ker = Fintype.card ι - Module.finrank ℚ ↥(exponentMap d).range"
+          }
+        ]
+      }
+    },
+    "QM-02": {
+      "source": "Coelestis/QuantumFoundations/Variational.lean",
+      "lib": "Coelestis",
+      "proofs": {
+        "groundEnergy_eq_iInf": [
+          {
+            "line": 21,
+            "tactic": "obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty hH.eigenvalues",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\n⊢ groundEnergy H hH = ⨅ i, hH.eigenvalues i"
+          },
+          {
+            "line": 22,
+            "tactic": "refine le_antisymm (le_ciInf fun i => Finset.inf'_le _ (Finset.mem_univ i)) ?_",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nj : Fin n\nleft✝ : j ∈ Finset.univ\nhj : Finset.univ.inf' ⋯ hH.eigenvalues = hH.eigenvalues j\n⊢ groundEnergy H hH = ⨅ i, hH.eigenvalues i"
+          },
+          {
+            "line": 23,
+            "tactic": "rw [groundEnergy, hj]",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nj : Fin n\nleft✝ : j ∈ Finset.univ\nhj : Finset.univ.inf' ⋯ hH.eigenvalues = hH.eigenvalues j\n⊢ ⨅ i, hH.eigenvalues i ≤ groundEnergy H hH"
+          },
+          {
+            "line": 24,
+            "tactic": "exact ciInf_le (Set.finite_range _).bddBelow j",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nj : Fin n\nleft✝ : j ∈ Finset.univ\nhj : Finset.univ.inf' ⋯ hH.eigenvalues = hH.eigenvalues j\n⊢ ⨅ i, hH.eigenvalues i ≤ hH.eigenvalues j"
+          }
+        ],
+        "rayleigh_ritz": [
+          {
+            "line": 30,
+            "tactic": "rw [← groundEnergy_eq_iInf]",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nψ : EuclideanSpace ℂ (Fin n)\nhψ : ψ ≠ 0\n⊢ ⨅ i, hH.eigenvalues i ≤ (inner ℂ ψ ((Matrix.toEuclideanLin H) ψ)).re / ‖ψ‖ ^ 2"
+          },
+          {
+            "line": 31,
+            "tactic": "exact rayleigh_ge_groundEnergy H hH ψ hψ",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nψ : EuclideanSpace ℂ (Fin n)\nhψ : ψ ≠ 0\n⊢ groundEnergy H hH ≤ (inner ℂ ψ ((Matrix.toEuclideanLin H) ψ)).re / ‖ψ‖ ^ 2"
+          }
+        ],
+        "rayleigh_ritz_attained": [
+          {
+            "line": 37,
+            "tactic": "obtain ⟨ψ, hnorm, hψ⟩ := groundEnergy_attained H hH",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\n⊢ ∃ ψ, ‖ψ‖ = 1 ∧ (inner ℂ ψ ((Matrix.toEuclideanLin H) ψ)).re = ⨅ i, hH.eigenvalues i"
+          },
+          {
+            "line": 38,
+            "tactic": "refine ⟨ψ, hnorm, ?_⟩",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nψ : EuclideanSpace ℂ (Fin n)\nhnorm : ‖ψ‖ = 1\nhψ : rayleigh H ψ = groundEnergy H hH\n⊢ ∃ ψ, ‖ψ‖ = 1 ∧ (inner ℂ ψ ((Matrix.toEuclideanLin H) ψ)).re = ⨅ i, hH.eigenvalues i"
+          },
+          {
+            "line": 39,
+            "tactic": "rw [← groundEnergy_eq_iInf, ← hψ]",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nψ : EuclideanSpace ℂ (Fin n)\nhnorm : ‖ψ‖ = 1\nhψ : rayleigh H ψ = groundEnergy H hH\n⊢ (inner ℂ ψ ((Matrix.toEuclideanLin H) ψ)).re = ⨅ i, hH.eigenvalues i"
+          },
+          {
+            "line": 40,
+            "tactic": "simp [rayleigh, hermOp, hnorm]",
+            "before": "n : ℕ\ninst✝ : Nonempty (Fin n)\nH : Matrix (Fin n) (Fin n) ℂ\nhH : H.IsHermitian\nψ : EuclideanSpace ℂ (Fin n)\nhnorm : ‖ψ‖ = 1\nhψ : rayleigh H ψ = groundEnergy H hH\n⊢ (inner ℂ ψ ((Matrix.toEuclideanLin H) ψ)).re = rayleigh H ψ"
+          }
+        ]
+      }
+    }
+  }
+}

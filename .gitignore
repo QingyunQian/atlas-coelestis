@@ -1,0 +1,12 @@
+/.lake/
+__pycache__/
+.DS_Store
+.code-review-graph/
+comparator/
+/build/
+/docs/paper/
+/docs/outreach/
+/docs/history/
+/AGENTS.md
+/CLAUDE.md
+/docs/proof-queue.md

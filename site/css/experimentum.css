@@ -1,0 +1,67 @@
+/* A movable copperplate in the left leaf, observations in the right margin. */
+.experimentum {
+  width:min(976px,95vw);max-width:none;max-height:94dvh;overflow:hidden;margin:auto;padding:0 10px 10px;
+  color:var(--gold);font:16px/1.55 var(--serif);
+}
+.experimentum[open] {display:flex;flex-direction:column}
+.experimentum * {box-sizing:border-box}
+.experimentum :is(button,select) {
+  font:15px var(--serif);min-height:var(--touch);padding:6px 11px;cursor:pointer;
+  border:1px solid #77543472;color:var(--ink-page);background:#fff8e340;border-radius:3px
+}
+.experimentum button:is(:hover,[aria-pressed=true]) {color:var(--ivory);background:#1c364e}
+.experimentum button:disabled {cursor:default;opacity:.58;background:transparent;color:var(--ink-page)}
+.exp-paper {
+  overflow:auto;overscroll-behavior:contain;color:var(--ink-page);padding:18px 30px;
+  background:linear-gradient(90deg,transparent 46%,#65351012 49%,#55331433 50%,#fff9e83d 50.5%,transparent 54%),var(--paper-ground)
+}
+.exp-nav,.experimentum footer {display:flex;align-items:center;gap:8px}
+.exp-nav {padding-bottom:14px;border-bottom:3px double #8b6c4f70}
+.exp-nav select {max-width:49%;min-width:0;margin-right:auto;text-overflow:ellipsis}
+.exp-spread {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;padding:22px 0}
+.exp-spread figure {margin:0;text-align:center;align-self:center;min-width:0}
+.exp-spread figcaption {font:italic 19px var(--serif);color:var(--rubric);text-wrap:balance}
+.exp-spread svg {display:block;width:100%;margin:10px auto;max-height:310px;font:italic 17px Georgia,serif;user-select:none}
+.exp-drag {touch-action:none;cursor:crosshair}
+.exp-spread math {font:18px/1.4 'STIX Two Math','Cambria Math',serif;overflow-x:auto;padding:4px 0}
+.exp-spread output {display:block;color:var(--rubric);font:17px/1.4 var(--serif);border-block:1px solid #79573365;margin:10px 0;padding:10px 0}
+.exp-spread .exp-exact {color:#214e3c;background:#416a511a}
+.exp-spread section {align-self:center}
+.exp-spread p {margin:0 0 12px;text-wrap:pretty}
+.exp-spread fieldset {padding:6px 12px;margin:10px 0;border:1px solid #82563685;min-width:0}
+.exp-spread legend,.exp-note {color:var(--rubric)}
+.exp-spread fieldset label {display:flex;align-items:center;cursor:pointer;gap:8px;min-height:36px}
+.exp-spread code {font:13px var(--mono);margin-left:auto}
+.exp-spread input {accent-color:var(--rubric);cursor:pointer}
+.exp-spread input[type=radio] {height:18px;width:18px;flex:none}
+.exp-condition {display:grid;gap:6px;margin:0 0 12px}
+.exp-condition select {max-width:100%;min-width:0}
+.exp-prediction {margin:0 0 8px}
+.exp-evidence {padding:12px 0;margin-block:8px;border-block:3px double #8b6c4f70}
+.exp-evidence h3 {color:var(--rubric);font:normal 19px/1.4 var(--display);margin:0 0 8px}
+.exp-evidence a {color:#193f62;text-underline-offset:.18em;display:inline-block;padding:6px 0}
+.exp-spread [data-reveal],.exp-spread [data-retry] {margin:4px 0}
+.exp-adjust {display:grid;grid-template-columns:1fr auto;align-items:center;margin:8px 0}
+.exp-adjust input {width:100%;grid-column:1/-1;min-width:0;height:30px;margin:0}
+.exp-adjust b {font:normal 16px var(--serif);color:var(--rubric)}
+.exp-adjust:has(:disabled) {opacity:.62}
+.exp-spread input:disabled {cursor:default}
+.exp-note {font:17px/1.6 MaShan,var(--serif);padding:8px 0 0;border-top:1px solid #81593355}
+.experimentum footer {border-top:3px double #8b6c4f70;padding-top:12px}
+.experimentum footer small {margin-right:auto;max-width:56%;font-size:14px}
+@media(max-width:740px){
+  .experimentum {width:97vw;padding:0 5px 5px;font-size:15px}
+  .exp-paper {padding:12px 16px;background:var(--paper-ground)}
+  .exp-nav,.experimentum footer {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .exp-nav select,.experimentum footer small {max-width:none;width:100%;grid-column:1/-1}
+  .experimentum :is(select,button) {font-size:14px;padding-inline:4px}
+  .exp-spread {display:block;padding:14px 0}
+  .exp-spread svg {max-height:185px;margin:6px auto}
+  .exp-spread math {font-size:16px}
+  .exp-spread output {margin:4px 0 12px;padding:6px 0}
+  .exp-note {font-size:16px}
+}
+.exp-reference {font:italic 14px var(--serif);color:var(--rubric)}
+.experimentum button.exp-lit {border-color:#28533d;background:#28533d;color:var(--ivory)}
+.exp-spread figcaption::before,.exp-spread figcaption::after {content:"✧";font:13px var(--serif);display:inline-block;margin:0 10px;color:#895827}
+@media(max-width:480px){.exp-spread figcaption::before,.exp-spread figcaption::after {display:none}}

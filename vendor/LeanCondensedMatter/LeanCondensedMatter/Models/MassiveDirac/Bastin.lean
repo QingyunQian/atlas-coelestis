@@ -1,0 +1,17 @@
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.Berry
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.Bands
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.Interband
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.CleanLimit
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.RadialPairUniformBound
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.RadialCleanLimit
+import LeanCondensedMatter.Models.MassiveDirac.Bastin.ZeroTemperaturePair
+
+set_option linter.style.header false
+
+/-!
+# Massive-Dirac Bastin analysis
+
+Finite- and zero-broadening Bastin analysis for the massive-Dirac benchmark, including band and
+Berry decompositions, pole extraction, clean limits, radial domination, dominated convergence, and
+zero-temperature pair response.
+-/

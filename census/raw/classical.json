@@ -1,0 +1,1569 @@
+{
+ "area": "Classical, statistical and cosmic physics (directions 32, 33, 34, 35, 41, 42, 43, 44, 45, 47)",
+ "searched": "2026-12-12. Local: full module scan of Physlib v4.36.0 copy (Physlib/ and PhyslibAlpha/, line/theorem/sorry/informal counts by script). GitHub: gh search repos with ~80 queries ('<topic> language:Lean' for navier stokes, euler, maxwell, electromagnetism, relativity, lorentzian, spacetime, schwarzschild, kerr, einstein equations, penrose, hawking, ising, lee-yang, peierls, statistical mechanics, thermodynamics, lieb yngvason, brownian, stochastic, ito, martingale, markov, fokker, langevin, gibbs, percolation, renormalization, spin glass, hubbard, BCS, bloch, condensed matter, plasma, MHD, vlasov, cosmology, astrophysics, optics, mechanics, hamiltonian, symplectic, noether, units...); gh api for licence/push/toolchain/tree size/README; gh search code 'sorry' per repo (partly rate-limited). Papers: arXiv API (via literature skill arxiv_atom.py) for HepLean/PhysLean/Physlib and Lean+{physics, dimensional, Brownian, thermodynamics, relativity, Navier, Ising, Maxwell, percolation, plasma, stochastic}; ids verified by id_list lookup. Mathlib master tree listing. Reservoir/Zulip not consulted.",
+ "entries": [
+  {
+   "name": "Physlib (core library `Physlib/`)",
+   "url": "https://github.com/leanprover-community/physlib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0 (Mathlib v4.36.0)",
+   "last_push": "2026-12-11",
+   "size": "690 .lean files / ~167k lines in Physlib/; relevant dirs: ClassicalMechanics 58 files/13.6k lines, Electromagnetism 36/9.6k, Relativity 114/30k, SpaceAndTime 57/17.5k, Cosmology 15/2.9k, StatisticalMechanics 8/2.5k, Thermodynamics 4/0.4k, CondensedMatter 16/2.2k, FluidDynamics 17/1.4k, Optics 4/0.3k, Units 25/4.4k",
+   "sorry": "0 (local scan, comments stripped); but 28 `informal_lemma/informal_definition` placeholders in ClassicalMechanics/RigidBody, 5 in Relativity (Bispinors, Weyl duals, Restricted Lorentz group); TODO notes: CM 49, Relativity 42, Cosmology 27",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "Lagrangian systems: first variation of action, critical point <-> Euler-Lagrange (`isCriticalPoint_iff_eulerLagrange`, proved), total-derivative equivalence of Lagrangians",
+      "Hamiltonian systems, Hamilton's equations, Poisson bracket; canonical phase space",
+      "harmonic oscillator (solutions, energy, periodicity, uniqueness, amplitude-phase), damped oscillator solutions",
+      "simple pendulum: equilibria, period formula, small-angle limit, existence/uniqueness; double/sliding pendulum",
+      "rigid bodies: angular velocity/momentum, kinetic energy, solid sphere (RigidBody/Basic.lean is mostly informal_* placeholders)",
+      "Newtonian point-particle systems, circular-orbit vis-viva, rigid-sphere scattering, linear triatomic vibrations, 1D wave equation/harmonic wave",
+      "Galilean group (SpaceAndTime/GalileanGroup)"
+     ]
+    },
+    {
+     "n": 33,
+     "items": [
+      "EM potential, field strength tensor, E and B fields, gauge transformations, boosts of E/B",
+      "Maxwell's equations in 3D (`gaussLawElectric`, `gaussLawMagnetic`, `ampereLaw`, `faradayLaw` are definitions)",
+      "EM Lagrangian and Hamiltonian; extrema of the Lagrangian <-> Gauss/Ampere laws, Lorentz covariance of extrema (proved, Dynamics/IsExtrema)",
+      "vacuum plane waves (E = propagator x B etc., proved), constant fields; tempered-distributional EM; point charge electrostatics 1D/3D; infinite wire, circular coil",
+      "Optics: wavelength, frequency, polarization (4 files, 11 theorems; small)"
+     ]
+    },
+    {
+     "n": 34,
+     "items": [
+      "Lorentz group: proper, orthochronous, restricted (normal subgroup; = identity component given connectedness), boosts (axis/generalized), rotations, construction from boost x rotation",
+      "SL(2,C) -> Lorentz group covering map via Pauli basis, Weyl/Dirac fermion reps, Clifford algebra of gamma matrices, Minkowski matrix",
+      "Lorentz tensors with index notation (Relativity/Tensors, ~1.5k theorems across Relativity), causality (time-/light-like, causal future)",
+      "proper time; twin paradox (`ageGap_nonneg`, `ageGap_eq_zero_iff`, proved); speed of light; SpaceTime boosts and derivatives"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "canonical ensemble: partition function, mean energy = -d log Z/d beta, Helmholtz free energy F = U - TS, entropy identities, energy variance, heat capacity (Lemmas.lean, proved); finite and two-state ensembles",
+      "microcanonical ensemble, ideal gas as microcanonical ensemble, thermodynamic quantities; Boltzmann constant",
+      "Thermodynamics: temperature + units, ideal-gas adiabatic relations (`adiabatic_relation_UaUbVaVb`)"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "crystals: cells/sites, bonds, Bravais lattices, periodic graphs, crystal symmetries and their decomposition",
+      "tight-binding chain: Hamiltonian hermitian, energy eigenbasis, quantised wave numbers in Brillouin zone (proved)",
+      "thermoelectric figure of merit; BandTheory/LatticeModels/ManyBody/Response/Topology are doc-only stubs (17-19 lines, no defs)"
+     ]
+    },
+    {
+     "n": 44,
+     "items": [
+      "fluid flows: continuity, incompressibility, kinematics, momentum, Newtonian stress; Cauchy momentum equations; Navier-Stokes definition (`navier_stokes_iff_convective_navier_stokes` only theorem); Euler equation; isentropic and Bernoulli thermodynamic flows (FluidDynamics: 17 files, only 12 theorems -> mostly definitions)"
+     ]
+    },
+    {
+     "n": 47,
+     "items": [
+      "FLRW metric, Friedmann equations, exact solutions (de Sitter, Einstein-de Sitter, radiation-dominated, power-law, Milne), age of universe, conformal time, distances/redshift, density parameters, energy conditions, reduced Hubble function (107 theorems)"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "no Einstein equations / curved-spacetime GR in core Physlib (only Cosmology/FLRW at the level of Friedmann ODEs)"
+     ]
+    }
+   ],
+   "paper": "Tooby-Smith, HepLean: Digitalising high energy physics, arXiv:2405.08863 (verified via arXiv API); index notation: arXiv:2411.07667",
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/lakefile.toml",
+    "https://github.com/leanprover-community/physlib"
+   ],
+   "notes": "Units/dimensional analysis also present (Physlib/Units: dimensions, ISQ basis, SI unit choices, dimensional invariance of fderiv/integral; 272 theorems). Already a transitive dependency of atlas-coelestis per imports.md. The `sorry` count is 0 but Physlib uses informal_lemma placeholders instead; TODO markers abound in Relativity/Cosmology."
+  },
+  {
+   "name": "PhyslibAlpha (lower-review tier inside physlib repo)",
+   "url": "https://github.com/leanprover-community/physlib/tree/master/PhyslibAlpha",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "876 .lean files / ~245k lines; relevant: ClassicalMechanics 44/9.5k, Relativity 36/8.1k, CondensedMatter 69/14.4k, ClassicalFieldTheory 148/43k, ProbabilisticTheory/Classical 16/3.7k",
+   "sorry": "0 (local scan); 5 statement-only declarations in NortonDome (Peano existence 'statements')",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "Liouville integrability: central-force systems are Liouville integrable (`toHamiltonianSystem_isLiouvilleIntegrableOn`, proved)",
+      "Souriau moment map; mass as Galilean-algebra cohomology class (Noether-type symmetry content)",
+      "Norton dome: failure of determinism for non-Lipschitz force (`not_isDeterministic`, `exists_continuous_force_not_isDeterministic`, proved)",
+      "Hohmann transfer: existence and global two-impulse optimality, bielliptic counterexample (`global_two_impulse_endpoint_optimality`, proved); Lagrange equilateral solution; pairwise Newtonian gravity"
+     ]
+    },
+    {
+     "n": 33,
+     "items": [
+      "charge conservation on a box from Maxwell's equations (`continuityEquation`, proved); thin-wire junctions (distributional)",
+      "classical field theory: Klein-Gordon (retarded kernel, closed forms, covariance), wave equation with Kirchhoff formula, Green operators, local gauge theory/gauge bosons (148 files)"
+     ]
+    },
+    {
+     "n": 34,
+     "items": [
+      "Poincare group and Poincare-invariance of causal structure; Lorentz invariants of rank 1-4 tensors; light-cone bases; gamma matrices need 4 dimensions"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "Schwarzschild incompressible fluid sphere: interior/exterior metric junction at the surface, g_tt C^1 matching and g_rr derivative jump (`deriv_gttIn_Ra_eq_deriv_gttOut_Ra`, `grrGlue_not_differentiableAt`, proved) -- only GR file"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "classical Ising interactions on graphs: ground states, ground-energy density limit (`tendsto_groundEnergyDensity`, proved), Ising on standard crystals",
+      "quasi-local algebras, finite-volume Gibbs states and their symmetry covariance, existence of thermodynamic-limit states (`canonicalLimitState_of`), symmetric limit states"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "Bloch theorem on the lattice; spectrum of translation-invariant operator = union of Bloch bands (`spectrum_blochOperator_eq_bands`, proved); hypercubic hopping",
+      "point groups of all Bravais lattice types (counted), Brillouin zone and reciprocal lattice, Folner boxes, translation-invariant states of infinite crystals",
+      "open tight-binding chain/cube: current operator, Mandelstam-Tamm and Cramer-Rao speed limits, energy-position uncertainty"
+     ]
+    }
+   ],
+   "paper": "same as Physlib (arXiv:2405.08863)",
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md"
+   ],
+   "notes": "README: PhyslibAlpha has a 'one-look' review, accepts AI-generated content and may be dropped when it breaks; treat as less stable than Physlib proper."
+  },
+  {
+   "name": "lean-mechanics",
+   "url": "https://github.com/raphos-com/lean-mechanics",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.1",
+   "last_push": "2026-10-17",
+   "size": "187 .lean files / ~2.5 MB (44 ClassicalMechanics, ~100 ContinuumMechanics, 8 DiscreteMechanics, 16 papers/)",
+   "sorry": "0 per README (CI-enforced); 0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "Noether's theorem for Lagrangians on R^n (README highlight)",
+      "Kepler orbits as conics via Laplace-Runge-Lenz, Kepler's third law via Kepler's equation",
+      "Rutherford cross section",
+      "Poisson-bracket Jacobi identity, Liouville's theorem (divergence-free flows preserve volume), Poincare recurrence",
+      "Lagrange-Dirichlet stability, tennis-racket theorem, heavy top, Foucault pendulum, brachistochrone/tautochrone, virial theorem, Hamilton-Jacobi, Routh, canonical transformations",
+      "Buckingham pi theorem (dimensional analysis)"
+     ]
+    },
+    {
+     "n": 34,
+     "items": [
+      "relativistic energy-momentum E^2=(pc)^2+(mc^2)^2 and velocity addition (single file Relativistic.lean)"
+     ]
+    },
+    {
+     "n": 44,
+     "items": [
+      "elasticity: Korn's inequality in H^1_0, existence/uniqueness of weak clamped elastostatics (Lax-Milgram), Navier-Lame <-> stationary energy, Saint-Venant compatibility, Airy, Lame cylinder, Rayleigh waves, hyperelastic/viscoelastic/plastic constitutive laws",
+      "beams (Euler-Bernoulli, Timoshenko, buckling), plates (Kirchhoff-Love, Mindlin-Reissner), fracture (Griffith), Hertz contact, geotechnics",
+      "fluids: Euler, Bernoulli, Kelvin circulation, Navier-Stokes exact flows (Couette, Poiseuille), Stokes problems, acoustics/water waves, lubrication, compressible nozzles/normal shocks; heat conduction, thermoelasticity"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "DiscreteMechanics: Maxwell-Calladine counting, Bloch analysis of periodic frames, lattice dynamics; Kane-Lubensky topological mechanics paper module"
+     ]
+    }
+   ],
+   "paper": "Zenodo DOI 10.5281/zenodo.23352090 (from README badge; not checked via DataCite) [UNVERIFIED]",
+   "evidence": [
+    "https://github.com/raphos-com/lean-mechanics",
+    "gh api repos/raphos-com/lean-mechanics (license, pushed_at, lean-toolchain, git tree)"
+   ],
+   "notes": "Textbook/engineering level; claims from README highlights, file list confirms module names. Pin 4.34.1 is older than atlas pin."
+  },
+  {
+   "name": "richardsondx 'Physics in Lean' family (lean-classical-mechanics, -electromagnetism, -thermodynamics-statmech, -condensed-matter, -fluid-dynamics, -cosmology, -astrophysics, -plasma-mhd, -kinetic-theory, -stochastic-thermodynamics, -statistical-physics, -penrose-inequality, -kerr-wave-decay, -kerr-stability, -cosmic-censorship, -geometry-pde, -celestial-mechanics, -linear-optics)",
+   "url": "https://github.com/richardsondx",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.23.0 to v4.36.0 (varies)",
+   "last_push": "2026-12-01 to 2026-12-11",
+   "size": "mostly 2 .lean files and 9-37 kB each (e.g. lean-classical-mechanics 2 files/37 kB, lean-astrophysics 2 files/9 kB); lean-geometry-pde larger (2.1 MB repo)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "finite-dim Lagrangian/Hamiltonian, symplectic form (abstract)"
+     ]
+    },
+    {
+     "n": 33,
+     "items": [
+      "9 theorems in an abstract finite-dim model"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "Boltzmann weights, entropy, free energy, ideal gas; percolation weights, SAW subadditivity (recorded forms)"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "entropy production, thermodynamic uncertainty relation 'statement'"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "lattices, phonons, BCS gap, Chern numbers (abstract)"
+     ]
+    },
+    {
+     "n": 44,
+     "items": [
+      "continuity/Euler/NS forms in abstract model"
+     ]
+    },
+    {
+     "n": 45,
+     "items": [
+      "helicity algebra, Taylor state identity, Alfven speed; kinetic theory: Maxwellian ratios, 'H-theorem sign fact', Landau/Boltzmann-Grad as unproved schema"
+     ]
+    },
+    {
+     "n": 47,
+     "items": [
+      "conformal time, distance duality, inflation; stellar structure algebra, Chandrasekhar scaling as algebraic identities"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "Penrose inequality, Kerr stability, cosmic censorship as statements; 'one small proved step'"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/richardsondx/lean-kinetic-theory",
+    "https://github.com/richardsondx/lean-astrophysics",
+    "https://github.com/richardsondx/lean-classical-mechanics"
+   ],
+   "notes": "Self-described 'Tier 1 pilot', 'recorded problem-level layer': proves algebraic facts about recorded formulas (positivity, doubling laws); limits and major theorems are only stated. Very shallow; low value for import."
+  },
+  {
+   "name": "AmritJoseph/Classical-Mechanics-Lean",
+   "url": "https://github.com/AmritJoseph/Classical-Mechanics-Lean",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "nightly-2023-04-11",
+   "last_push": "2023-04-18",
+   "size": "41 kB repo",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "small early Lean 4 classical mechanics experiment (contents not inspected)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/AmritJoseph/Classical-Mechanics-Lean"
+   ],
+   "notes": "No licence, stale. Negligible."
+  },
+  {
+   "name": "maxwell-lean (Maxwell's Treatise as written)",
+   "url": "https://github.com/dicipler-pixel/maxwell-lean",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0-rc2",
+   "last_push": "2026-11-10",
+   "size": "27 .lean files / ~480 kB",
+   "sorry": "0 per README badge; 0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 33,
+     "items": [
+      "Maxwell's own formulation following the Treatise (1873/1881) and the 1865 Dynamical Theory (README); historical rather than modern form"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/dicipler-pixel/maxwell-lean"
+   ],
+   "notes": "Single-author, historical reconstruction; depth unchecked."
+  },
+  {
+   "name": "LeanPolar",
+   "url": "https://github.com/TongLiu678/LeanPolar-release",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.31.0",
+   "last_push": "2026-11-29",
+   "size": "260 .lean files / ~1.5 MB",
+   "sorry": "0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 33,
+     "items": [
+      "polarization optics: Jones amplitudes, Stokes vectors, coherency matrices; Stokes cone <-> coherency matrix PSD equivalence (README example)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/TongLiu678/LeanPolar-release"
+   ],
+   "notes": "Only substantial optics library found besides Physlib/Optics (which is tiny)."
+  },
+  {
+   "name": "lanyonai solver repos (MaxwellEquations, GeneralRelativisticMaxwell, IdealMHD, ElectrostaticVlasov)",
+   "url": "https://github.com/lanyonai/MaxwellEquations",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "unknown (no lean-toolchain at root)",
+   "last_push": "2026-07-20 to 2026-08-27",
+   "size": "MaxwellEquations: 6 .lean files / ~511 kB (README: 15,209 Lean lines, 156 theorems, plus verified C); IdealMHD 6 files/4.3 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 33,
+     "items": [
+      "numerical-solver correctness for Maxwell and perfectly-hyperbolic Maxwell in 1-3D (README)"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "GR Maxwell solver correctness (README)"
+     ]
+    },
+    {
+     "n": 45,
+     "items": [
+      "ideal MHD solver; electrostatic Vlasov solver 1x1v..3x3v (README)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/lanyonai/MaxwellEquations",
+    "https://github.com/lanyonai/IdealMHD",
+    "https://github.com/lanyonai/ElectrostaticVlasov"
+   ],
+   "notes": "Verified numerical schemes generated by an AI system, not physics theory; theorems concern discretisations. Low relevance for theory import."
+  },
+  {
+   "name": "Lightlike",
+   "url": "https://github.com/LightLikeProject/lightlike",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0 (depends on Physlib cdfa609)",
+   "last_push": "2026-12-10",
+   "size": "3671 .lean files / ~43.6 MB; catalog of 742 entries (730 proven, 11 conditional, 1 stated target)",
+   "sorry": "0 per README; 0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "exterior Schwarzschild is a vacuum solution on the manifold layer (`schwarzschild_satisfiesEinstein`), its time translation is Killing (catalog LL-0150, LL-0179)",
+      "Einstein-Hilbert first variation = Einstein tensor + Lambda; critical points <-> vacuum Einstein equations (LL-0175..0177); Palatini identity in coordinates",
+      "causal ladder: chronological/causal/strongly causal/stably causal, globally hyperbolic => causally simple, Cauchy surfaces achronal, Minkowski globally hyperbolic, limit curves (LL-0151..0162)",
+      "Raychaudhuri identity and geodesic/null focusing on manifolds (LL-0190, LL-0212); smooth Lorentzian exponential map (LL-0387); 104 files under Spacetime/PenroseSingularity (Penrose theorem is roadmap milestone GE4, not listed as proven)",
+      "energy conditions under Einstein equations equivalent geometric/physical forms (LL-0186); AdS conformal boundary"
+     ]
+    },
+    {
+     "n": 47,
+     "items": [
+      "FLRW form from Killing symmetries (LL-0221..0225), Einstein eqs for FLRW perfect fluid <-> Friedmann equations (LL-0228, LL-0241), big-bang singularity at a=0 under SEC (LL-0226/0227), contracting FLRW proper-time bound (LL-0366)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/LightLikeProject/lightlike",
+    "docs/RESULTS.md and ROADMAP.md via gh api"
+   ],
+   "notes": "Mainly quantum gravity (spin foams, Regge, Turaev-Viro) but the strongest manifold-level GR found. AI-agent written; statements agent-reviewed only. Builds on Physlib, so import-compatible in principle; 45 GB build."
+  },
+  {
+   "name": "singularity-theorems-formalization (SingularityLab)",
+   "url": "https://github.com/iphysresearch/singularity-theorems-formalization",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.33.1",
+   "last_push": "2026-12-11",
+   "size": "3137 .lean files / ~63 MB (v0.1.0 snapshot 5896 files)",
+   "sorry": "0 code-search hits; README says proofs accepted on prove2.me",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "Part I: C-infinity Lorentzian geometry and focusing, 6 proved theorems + 1 def",
+      "Part II: C^2 causal geometry and Hawking-Penrose 'interfaces', 9 proved theorems + 8 defs (451 supporting nodes)",
+      "README explicitly makes no claim of a full Hawking-Penrose theorem"
+     ]
+    }
+   ],
+   "paper": "Zenodo 10.5281/zenodo.25089525 (from README) [UNVERIFIED]",
+   "evidence": [
+    "https://github.com/iphysresearch/singularity-theorems-formalization"
+   ],
+   "notes": "Older pin 4.33.1; huge generated tree. Same author group has iphysresearch/Hintz2026-formalization (Kerr-Newman perturbation-system equivalence, Apache-2.0, 4.33.1)."
+  },
+  {
+   "name": "PseudoRiemannian (drdedge/pseudo-riemannian-lean)",
+   "url": "https://github.com/drdedge/pseudo-riemannian-lean",
+   "kind": "library",
+   "license": "NOASSERTION (README states Apache-2.0)",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "110 .lean files / ~3.1 MB",
+   "sorry": "0 per README; 0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "chart-level metrics of any signature, Christoffel, Riemann, Bianchi identities, contracted Bianchi div G = 0, Weyl tensor",
+      "12 exact spacetime models verified (Minkowski, Schwarzschild etc. per README)",
+      "local 4D Chern-Gauss-Bonnet transgression identity; no manifold-level statements"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/drdedge/pseudo-riemannian-lean"
+   ],
+   "notes": "Same pin as atlas (4.36.0) -> cheapest GR import candidate, but GitHub licence field is NOASSERTION; confirm LICENSE file before vendoring."
+  },
+  {
+   "name": "or4nge19/pseudo-riemannian",
+   "url": "https://github.com/or4nge19/pseudo-riemannian",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.1",
+   "last_push": "2026-12-11",
+   "size": "485 .lean files / ~7.3 MB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "pseudo-Riemannian vector bundles, signature locally constant, Levi-Civita connection, geodesics = Euler-Lagrange curves",
+      "Gauss-Codazzi, contracted Bianchi",
+      "first variation of relative Einstein-Hilbert action on non-compact manifolds; Einstein equations with matter <-> stationarity (README)"
+     ]
+    },
+    {
+     "n": 32,
+     "items": [
+      "geodesics as Euler-Lagrange curves of g(v,v)/2"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/or4nge19/pseudo-riemannian"
+   ],
+   "notes": "Manifold-level (not chart), Mathlib-style; strong candidate."
+  },
+  {
+   "name": "GRLab",
+   "url": "https://github.com/BrandonMYates/grlab",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.32.0",
+   "last_push": "2026-08-27",
+   "size": "18 .lean files / ~209 kB (README: 17 modules, 4,431 lines, 189 theorems)",
+   "sorry": "0 per README",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "coordinate Christoffel/Riemann/Ricci/Einstein tensors; exact vacuum and sourced solutions of Einstein equations machine-checked"
+     ]
+    },
+    {
+     "n": 47,
+     "items": [
+      "companion schwarzschild-comparator covers Schwarzschild-de Sitter, Reissner-Nordstrom, Vaidya, FLRW, de Sitter, Kiselev"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/BrandonMYates/grlab",
+    "https://github.com/BrandonMYates/schwarzschild-comparator"
+   ],
+   "notes": "Palomar comparator entries."
+  },
+  {
+   "name": "KerrFormalization",
+   "url": "https://github.com/abdulrahimiqbal/KerrFormalization",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.29.0-rc6",
+   "last_push": "2026-07-18",
+   "size": "104 .lean files / ~300 kB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "Schwarzschild and Kerr in Boyer-Lindquist coordinate data, validation lemmas"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/abdulrahimiqbal/KerrFormalization"
+   ],
+   "notes": "No licence."
+  },
+  {
+   "name": "bgv-lean (Borde-Guth-Vilenkin)",
+   "url": "https://github.com/Jrbecart-uo/bgv-lean",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "v4.32.0-rc1",
+   "last_push": "2026-11-30",
+   "size": "7 .lean files / ~50 kB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 47,
+     "items": [
+      "BGV theorem: average-expanding spacetime not past-complete (README)"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "geodesic past-incompleteness bound"
+     ]
+    }
+   ],
+   "paper": "source theorem arXiv:gr-qc/0110012 (cited in README, not re-verified)",
+   "evidence": [
+    "https://github.com/Jrbecart-uo/bgv-lean"
+   ],
+   "notes": "Claude-written, not expert reviewed (README)."
+  },
+  {
+   "name": "einstein-lean (displayed equations of Einstein 1905-1918 and other works)",
+   "url": "https://github.com/scottdhughes/einstein-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "2026-12-11",
+   "size": "295 .lean files / ~6 MB; 696 Prop statements each proved (README)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 34,
+     "items": [
+      "1905 SR papers, E=mc^2 paper (9 indexed theorems)"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "Einstein 1915-1918 GR equations as printed (stated, many in special cases)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/scottdhughes/einstein-lean"
+   ],
+   "notes": "Historical-equation level; proofs often algebraic consequences."
+  },
+  {
+   "name": "entanglement-equilibrium",
+   "url": "https://github.com/ni1ra/entanglement-equilibrium",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0-rc1",
+   "last_push": "2026-10-25",
+   "size": "41 .lean files / ~363 kB",
+   "sorry": "0 per README",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "null-cone lemma for bilinear forms; Jacobson 1995 thermodynamic derivation of Einstein equation (premises as hypotheses)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/ni1ra/entanglement-equilibrium"
+   ],
+   "notes": "Niche."
+  },
+  {
+   "name": "FieldEquations-Lean",
+   "url": "https://github.com/Kurokawa-rijio/FieldEquations-Lean",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.15.0",
+   "last_push": "2026-11-28",
+   "size": "~56 kB repo",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 35,
+     "items": [
+      "Cartan-Palatini action to local well-posedness of spherically symmetric Einstein-Yang-Mills (README claim)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/Kurokawa-rijio/FieldEquations-Lean"
+   ],
+   "notes": "Very old pin; claim unchecked."
+  },
+  {
+   "name": "ising-model (phasetr)",
+   "url": "https://github.com/phasetr/ising-model",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.29.0",
+   "last_push": "2026-08-13",
+   "size": "1921 .lean files / ~13.8 MB",
+   "sorry": "0 per README; 0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "GKS/Griffiths, FKG, GHS correlation inequalities; Simon-Lieb decay; random-current / high-temperature representation; transfer matrix",
+      "Lee-Yang circle theorem chain (LeeYang/Poly, Nonvanishing, IsingApplication) and Lee-Yang domains for free-energy analyticity",
+      "Peierls bound Pr(gamma) <= exp(-2 beta J|gamma|) and Prop 5.4.2 (1 - <sigma_i>_+ <= exp(-c beta)), finite volume; volume-uniform contour count NOT formalized (docs say)",
+      "cluster expansion (Mayer, Penrose tree bound), infinite-volume limits, free-energy and two-point analyticity, Dobrushin, Glimm-Jaffe sharp HLS constant (17.5)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/phasetr/ising-model",
+    "docs/theorems/phase-transition.md, docs/status.md via gh api"
+   ],
+   "notes": "Glimm-Jaffe ch.17-18 programme; axiom-free per README. NO LICENCE -> cannot import without permission. Spontaneous magnetisation in infinite volume not fully closed."
+  },
+  {
+   "name": "lattice-system (phasetr)",
+   "url": "https://github.com/phasetr/lattice-system",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.29.0",
+   "last_push": "2026-11-17",
+   "size": "1728 .lean files / ~15 MB",
+   "sorry": "0 per README; 0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 43,
+     "items": [
+      "quantum spin systems: Heisenberg chain/lattice, Marshall-Lieb-Mattis, Neel state, AKLT (Knabe gap, uniqueness), total spin, time reversal",
+      "Jordan-Wigner, CAR, Hubbard model (~370 files incl. Nagaoka, reflection positivity / chessboard)"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "quantum Gibbs states"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/phasetr/lattice-system"
+   ],
+   "notes": "No licence."
+  },
+  {
+   "name": "lee-yang (mrdouglasny)",
+   "url": "https://github.com/mrdouglasny/lee-yang",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.30.0",
+   "last_push": "2026-07-13",
+   "size": "8 .lean files / ~90 kB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Lee-Yang zero-region structure, Asano contractions, Newman MGF Gaussian domination, Griffiths-Simon bridge (README)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/mrdouglasny/lee-yang"
+   ],
+   "notes": "No licence."
+  },
+  {
+   "name": "peierls-argument (annamei1)",
+   "url": "https://github.com/annamei1/peierls-argument",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "unknown",
+   "last_push": "2026-06-12",
+   "size": "9 .lean files / ~122 kB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Peierls argument (README empty; contents uninspected)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/annamei1/peierls-argument"
+   ],
+   "notes": "No licence, no README."
+  },
+  {
+   "name": "gibbs-measure (Georgii)",
+   "url": "https://github.com/YaelDillies/gibbs-measure",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.37.0-rc1",
+   "last_push": "2026-11-20",
+   "size": "25 .lean files / ~74 kB",
+   "sorry": "5 files with sorry (code search)",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "definition of Gibbs measures/specifications following Georgii; no construction yet (README)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/YaelDillies/gibbs-measure"
+   ],
+   "notes": "Mathlib-quality style, early."
+  },
+  {
+   "name": "percolation (random-fields)",
+   "url": "https://github.com/random-fields/percolation",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.30.0",
+   "last_push": "2026-08-08",
+   "size": "446 .lean files / ~9 MB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Grimmett: Bernoulli percolation, FKG, BK, Russo, p_c=1/2 on Z^2, random-cluster model, Edwards-Sokal (scope per README; proof status unchecked)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/random-fields/percolation"
+   ],
+   "notes": "No licence; autoformalization workspace."
+  },
+  {
+   "name": "Sharpness (percolation)",
+   "url": "https://github.com/zijie123123/Sharpness",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "v4.32.0-rc1",
+   "last_push": "2026-06-26",
+   "size": "22 .lean files / ~257 kB (~6.2k lines)",
+   "sorry": "0 per README",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Duminil-Copin-Tassion sharpness on Z^d: exponential decay for p<p_c and mean-field lower bound theta(p) >= (p-p_c)/(p(1-p_c))"
+     ]
+    }
+   ],
+   "paper": "follows arXiv:1502.03050 (cited in README)",
+   "evidence": [
+    "https://github.com/zijie123123/Sharpness"
+   ],
+   "notes": "Complete main theorem per README."
+  },
+  {
+   "name": "SpinGlass (Talagrand)",
+   "url": "https://github.com/or4nge19/SpinGlass",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.0-rc2",
+   "last_push": "2026-09-12",
+   "size": "218 .lean files / ~4 MB",
+   "sorry": "0 code-search hits; README separates proved vs statement layer",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "SK and Hopfield finite-volume Gibbs, Guerra interpolation, cavity, Ghirlanda-Guerra, Parisi formula (statement layer index SpinGlass.Talagrand.MainResults)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/or4nge19/SpinGlass"
+   ],
+   "notes": "Mixed proved/statement."
+  },
+  {
+   "name": "balaban-lean",
+   "url": "https://github.com/scottnarmstrong/balaban-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0-rc2",
+   "last_push": "2026-10-22",
+   "size": "3715 .lean files / ~62 MB (README ~1.09M lines)",
+   "sorry": "2 registered placeholders (the two main theorems) per README",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Balaban low-temperature renormalization group for O(N) spin models: single RG step in small-field region largely formalized; main theorems stated, unproved"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/scottnarmstrong/balaban-lean"
+   ],
+   "notes": "Only serious RG formalization found; unfinished."
+  },
+  {
+   "name": "LeSca",
+   "url": "https://github.com/PavelShestun/LeSca",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.35.0-rc3",
+   "last_push": "2026-09-26",
+   "size": "10 .lean files / ~74 kB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "renormalization group, critical exponents, scaling relations (README claims, in Russian)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/PavelShestun/LeSca"
+   ],
+   "notes": "No GitHub licence (README badge says MIT); small; claims likely algebraic."
+  },
+  {
+   "name": "multipole-bkt-lean (two-component plasma)",
+   "url": "https://github.com/jboursier/multipole-bkt-lean",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0-rc2",
+   "last_push": "2026-11-12",
+   "size": "900 .lean files / ~9.6 MB",
+   "sorry": "0 hits in GitHub code search (index may be incomplete)",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "multipole and BKT transitions in the 2D two-component plasma, Theorems 1-2 for beta>2"
+     ]
+    },
+    {
+     "n": 45,
+     "items": [
+      "Coulomb two-component plasma (statistical mechanics of charged particles)"
+     ]
+    }
+   ],
+   "paper": "Boursier & Serfaty, arXiv:2509.09449 (verified via arXiv API)",
+   "evidence": [
+    "https://github.com/jboursier/multipole-bkt-lean"
+   ],
+   "notes": "Depends on serfatysylvia/two-component-coulomb-dipoles-dev (dipole formation, arXiv:2410.01025, not re-verified)."
+  },
+  {
+   "name": "hxrts/stat-mech",
+   "url": "https://github.com/hxrts/stat-mech",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.26.0",
+   "last_push": "2026-06-28",
+   "size": "268 .lean files / ~1.1 MB",
+   "sorry": "unchecked (code search rate-limited)",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "mean-field population dynamics on simplex (Picard-Lindelof existence), mean-field Ising examples"
+     ]
+    },
+    {
+     "n": 32,
+     "items": [
+      "convex Hamiltonians, damped flows, Legendre duality, Lyapunov stability"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/hxrts/stat-mech"
+   ],
+   "notes": "No licence; contains a NavierStokes/Blowup subtree tied to a session-type analogy -- treat with caution."
+  },
+  {
+   "name": "Lieb-Yngvason second law (ThermodynamicsLean)",
+   "url": "https://github.com/or4nge19/ThermodynamicsLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.24.0-rc1",
+   "last_push": "2026-01-01",
+   "size": "12 .lean files / ~320 kB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Lieb-Yngvason axioms A1-A6 of adiabatic accessibility, cancellation law (Thm 2.1), recombination lemma, construction of canonical entropy function (README: 'partial/ongoing')"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/or4nge19/ThermodynamicsLean"
+   ],
+   "notes": "Only thermodynamics-axiomatics library with licence. Old pin."
+  },
+  {
+   "name": "thermodynamics.lean (Youjack)",
+   "url": "https://github.com/Youjack/thermodynamics.lean",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "v4.5.0",
+   "last_push": "2024-09-07",
+   "size": "7 .lean files / ~49 kB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "zeroth law as axiom, reservoirs as quotient, Kelvin <-> Clausius equivalence, thermodynamic temperature scale (uses `axiom`)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/Youjack/thermodynamics.lean"
+   ],
+   "notes": "No licence; axioms declared."
+  },
+  {
+   "name": "allofphysicsgraph/thermodynamics.lean",
+   "url": "https://github.com/allofphysicsgraph/thermodynamics.lean",
+   "kind": "lean3",
+   "license": "Apache-2.0",
+   "lean_version": "unknown",
+   "last_push": "2022-10-21",
+   "size": "~21 kB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "early thermodynamics stub linked to a Zulip thread"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/allofphysicsgraph/thermodynamics.lean"
+   ],
+   "notes": "Negligible."
+  },
+  {
+   "name": "brownian-motion (Degenne et al.)",
+   "url": "https://github.com/RemyDegenne/brownian-motion",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0-rc2",
+   "last_push": "2026-12-10",
+   "size": "94 .lean files / ~1.4 MB",
+   "sorry": "8 files with sorry (code search; stochastic-integral part in progress)",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Brownian motion on R_+ via Gaussian projective family, Kolmogorov extension, Kolmogorov-Chentsov continuity (complete)",
+      "stochastic integral and Ito's lemma (in progress)"
+     ]
+    }
+   ],
+   "paper": "Degenne, Ledvinka, Marion, Pfaffelhuber, arXiv:2511.20118 (verified via arXiv API)",
+   "evidence": [
+    "https://github.com/RemyDegenne/brownian-motion"
+   ],
+   "notes": "Being upstreamed: Mathlib now has Mathlib/Probability/BrownianMotion/{Basic,GaussianProjectiveFamily}.lean."
+  },
+  {
+   "name": "lean-ito (re-pin of formal-mathfin Ito/SDE/Girsanov)",
+   "url": "https://github.com/BoltMaxwell/lean-ito",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.37.0-rc2",
+   "last_push": "2026-12-10",
+   "size": "135 modules / ~36.5k lines (README)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Ito integral for predictable L^2 integrands and isometry, existence/pathwise uniqueness for Lipschitz SDEs, Novikov, Girsanov for bounded drift"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/BoltMaxwell/lean-ito"
+   ],
+   "notes": "Repackaging of formal-applied-math/formal-mathfin + brownian-motion fork. Pin newer than atlas."
+  },
+  {
+   "name": "LevyStochCalc",
+   "url": "https://github.com/cgarryZA/LevyStochCalc",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.32.0",
+   "last_push": "2026-12-07",
+   "size": "600 .lean files / ~9 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Ito-Levy isometry, Ito-Levy formula (L^2 form), strong existence/uniqueness for jump-diffusion SDEs, BSDEJ solution predicate"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/cgarryZA/LevyStochCalc"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "lean-stochastic-calculus (savarin)",
+   "url": "https://github.com/savarin/lean-stochastic-calculus",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0-rc3",
+   "last_push": "2026-09-30",
+   "size": "~2 MB repo",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Ito integral, general predictable Girsanov, Black-Scholes as application"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/savarin/lean-stochastic-calculus"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "MarkovProcess (Armstrong)",
+   "url": "https://github.com/scottnarmstrong/MarkovProcess",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "2026-11-04",
+   "size": "260 .lean files (README 251 modules, ~47.9k lines)",
+   "sorry": "0 per README",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Feller/sub-Markov semigroups -> continuous-path strong Markov processes, killing, exit times, Dynkin formula, optional stopping, Feynman-Kac"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/scottnarmstrong/MarkovProcess"
+   ],
+   "notes": "Used by Superdiffusion and SuperdiffusionCLT (anomalous diffusion in random incompressible flows, arXiv:2601.22142 cited in README)."
+  },
+  {
+   "name": "markov-semigroups (mrdouglasny)",
+   "url": "https://github.com/mrdouglasny/markov-semigroups",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.30.0",
+   "last_push": "2026-06-05",
+   "size": "64 .lean files / ~1.9 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Poincare and log-Sobolev inequalities, Holley-Stroock, Bakry-Emery criterion, convergence to equilibrium (Fokker-Planck-type relaxation)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/mrdouglasny/markov-semigroups"
+   ],
+   "notes": "Companion: mrdouglasny/gibbs-variational (Gibbs/Donsker-Varadhan variational principle)."
+  },
+  {
+   "name": "CrooksJarzynskiLean",
+   "url": "https://github.com/kiyo-e/CrooksJarzynskiLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.32.0",
+   "last_push": "2026-08-30",
+   "size": "90 .lean files / ~1.3 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "Crooks and Jarzynski relations: finite-state discrete time, measure-theoretic discrete time, finite-jump continuous-time path space; second law and work distributions; two-state quench example"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/kiyo-e/CrooksJarzynskiLean"
+   ],
+   "notes": "Best fluctuation-theorem library found."
+  },
+  {
+   "name": "walsh-integral-lean / chen-dalang moments (chenle02)",
+   "url": "https://github.com/chenle02/walsh-integral-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "2026-12-10",
+   "size": "87 .lean files / ~1 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "white noise, Walsh stochastic integral, moment estimates; stochastic heat equation results (companion chen-dalang-2015-moments-lean)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/chenle02/walsh-integral-lean"
+   ],
+   "notes": "SPDE side."
+  },
+  {
+   "name": "langevin-lean",
+   "url": "https://github.com/velvetmonkey/langevin-lean",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.28.0",
+   "last_push": "2026-07-18",
+   "size": "~179 kB repo",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 42,
+     "items": [
+      "bounded-noise (discrete) Langevin dynamics: geometric convergence to a noise ball via contraction Lyapunov function"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/velvetmonkey/langevin-lean"
+   ],
+   "notes": "Optimisation-flavoured, not physical Langevin equation."
+  },
+  {
+   "name": "LeanCondensedMatter",
+   "url": "https://github.com/naoki-cpp/LeanCondensedMatter",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "747 .lean files / ~6 MB",
+   "sorry": "0 code-search hits",
+   "directions": [
+    {
+     "n": 43,
+     "items": [
+      "Kubo-Bastin/Streda Hall conductivity, massive Dirac model, disorder (Born/SCBA), Rashba exchange model",
+      "spin waves: finite-spin spectrum, Holstein-Primakoff, quadratic magnons (proved per roadmap)",
+      "second quantization: fermionic/bosonic Fock algebra, thermal states, diagrammatics"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "finite-dim Gibbs state, free-energy bound, minimizer uniqueness; free-fermion Gibbs entropy"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "Kubo linear-response formulas (transport track)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/naoki-cpp/LeanCondensedMatter",
+    "docs/roadmap.md via gh api"
+   ],
+   "notes": "Same pin as atlas (4.36.0); strong import candidate for 43."
+  },
+  {
+   "name": "NavierStokesAndEuler (OpenAI)",
+   "url": "https://github.com/openai/NavierStokesAndEuler",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.0-rc2",
+   "last_push": "2026-09-10",
+   "size": "2659 .lean files / ~33.7 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "NS on R^3 and T^3, every nu>0: smooth data + forcing with no global smooth (bounded-energy) solution (Clay alternatives C/D form)",
+      "unforced 3D Euler: smooth compactly supported data with finite-time singularity"
+     ]
+    }
+   ],
+   "paper": "OpenAI PDFs linked in README (not arXiv; [UNVERIFIED])",
+   "evidence": [
+    "https://github.com/openai/NavierStokesAndEuler"
+   ],
+   "notes": "README claims; arXiv:2610.08144 (Bastounis-Circelli-Hansen, verified) argues Lean-checked autoformalised statements may not match natural-language problems -- read statements before relying on them."
+  },
+  {
+   "name": "navier-stokes (Alpoge-Buckmaster)",
+   "url": "https://github.com/tristanbuckmaster/navier-stokes",
+   "kind": "paper-artifact",
+   "license": "none",
+   "lean_version": "v4.33.1 (in lean/)",
+   "last_push": "2026-11-20",
+   "size": "2271 .lean files / ~34 MB (~600k lines)",
+   "sorry": "statement files use sorry by design; proofs in Breakdown/ (README)",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "finite-time blow-up for forced Navier-Stokes (Thm 1.1, 7.1, Cor 7.2); interval-arithmetic certificate external to Lean"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/tristanbuckmaster/navier-stokes"
+   ],
+   "notes": "No licence."
+  },
+  {
+   "name": "BlowupZoo + PDEAtlas (lean-dojo)",
+   "url": "https://github.com/lean-dojo/BlowupZoo",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-08",
+   "size": "BlowupZoo 24,452 .lean files / ~293 MB; PDEAtlas 6,939 files / ~65 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "Leray-Hopf nonuniqueness for unforced NS (paper arXiv:2612.04720); OpenAI forced NS blowup incorporated; ladder of blowup results from u'=u^p",
+      "PDEAtlas: Evans ch.2-12 (Sobolev density, parabolic weak solutions, conservation laws, Hamilton-Jacobi) plus incompressible fluid mechanics"
+     ]
+    }
+   ],
+   "paper": "George, Yang, Song, Hou, Anandkumar, arXiv:2612.04720 (verified via arXiv API)",
+   "evidence": [
+    "https://github.com/lean-dojo/BlowupZoo",
+    "https://github.com/lean-dojo/PDEAtlas"
+   ],
+   "notes": "Same pin as atlas. PDEAtlas is the general PDE base layer the 44/45 directions would need."
+  },
+  {
+   "name": "leray-hopf (uda-lab)",
+   "url": "https://github.com/uda-lab/leray-hopf",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.31.0-rc2",
+   "last_push": "2026-08-08",
+   "size": "117 .lean files / ~2.7 MB",
+   "sorry": "0 sorryAx per README (#print axioms)",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "Leray-Hopf weak solution existence for 3D incompressible NS on T^3 and R^3, finite and global horizon (`exists_lerayHopf_torus3`, `exists_lerayHopf_r3`)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/uda-lab/leray-hopf"
+   ],
+   "notes": "Galerkin method; also Weinan Wang 2D NS Galerkin paper arXiv:2609.33033 (verified)."
+  },
+  {
+   "name": "other fluid PDE artifacts (Euler_Nonuniqueness, FluidSingularSets, unforced-leray-hopf-public, periodic-NS uniqueness, Superdiffusion)",
+   "url": "https://github.com/choi-hj1/Euler_Nonuniqueness",
+   "kind": "paper-artifact",
+   "license": "mixed: none (choi-hj1), Apache-2.0 (others)",
+   "lean_version": "v4.19.0 to v4.35.0-rc2",
+   "last_push": "2026-08 to 2026-12",
+   "size": "various",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 44,
+     "items": [
+      "2D Euler nonuniqueness with unbounded vorticity; NS singular-set box dimension 25/23 (in progress); classical periodic NS uniqueness; superdiffusion in random incompressible flows"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/choi-hj1/Euler_Nonuniqueness",
+    "https://github.com/CoolRmal/FluidSingularSets",
+    "https://github.com/mcoiculescu/unforced-leray-hopf-public",
+    "https://github.com/BenFrohman/periodic-navier-stokes-smooth-uniqueness",
+    "https://github.com/scottnarmstrong/Superdiffusion"
+   ],
+   "notes": "Many further 'NS Millennium proof' repos (e.g. BenFrohman/NS_Millennium_Proof, AEjonanonymous, YuanXian-Theory) look like crank or conditional claims; excluded."
+  },
+  {
+   "name": "PlasmaLean",
+   "url": "https://github.com/siddhartha-gadgil/PlasmaLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-10",
+   "size": "2342 .lean files / ~361 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 45,
+     "items": [
+      "kernel of MHD/stellarator models with sanity checks; 'stellarator contract' targets: current-free rotational transform, omnigeneity, MHD stability (Mercier, ballooning) at finite beta"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/siddhartha-gadgil/PlasmaLean"
+   ],
+   "notes": "AI-assisted, goal-directed; extent of proved theory unclear. Same pin as atlas."
+  },
+  {
+   "name": "Semi-Autonomous Formalization of the Vlasov-Maxwell-Landau Equilibrium",
+   "url": "https://arxiv.org/abs/2603.15929",
+   "kind": "paper-artifact",
+   "license": "unknown",
+   "lean_version": "unknown",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 45,
+     "items": [
+      "Vlasov-Maxwell-Landau equilibrium (paper title; artifact repo not located)"
+     ]
+    }
+   ],
+   "paper": "Vasily Ilin, arXiv:2603.15929 (found via arXiv API search; title/author only)",
+   "evidence": [
+    "https://export.arxiv.org/api/query?search_query=abs:Lean+AND+abs:plasma"
+   ],
+   "notes": "Code location not found on GitHub under Vilin97; check paper."
+  },
+  {
+   "name": "LeanDimensionalAnalysis (ATOMSLab)",
+   "url": "https://github.com/ATOMSLab/LeanDimensionalAnalysis",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "v4.23.0-rc2",
+   "last_push": "2025-09-12",
+   "size": "7 .lean files / ~44 kB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "dimensions as group, dimensional homogeneity, Buckingham pi (per paper)"
+     ]
+    }
+   ],
+   "paper": "Bobbin, Jones, Velkey, Josephson, arXiv:2509.13142 (verified via arXiv API)",
+   "evidence": [
+    "https://github.com/ATOMSLab/LeanDimensionalAnalysis"
+   ],
+   "notes": "Physlib/Units and lean-mechanics DimensionalAnalysis overlap."
+  },
+  {
+   "name": "Lean4PHYS / LeanPhysBench",
+   "url": "https://github.com/ShirleyLIYuxin/Lean4PHYS",
+   "kind": "benchmark",
+   "license": "none",
+   "lean_version": "unknown",
+   "last_push": "2026-03-20",
+   "size": "~709 kB repo",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "200 college-level physics problem statements (mechanics, EM, thermo, ...) and a small unit/theorem lib also called 'PhysLib'"
+     ]
+    }
+   ],
+   "paper": "Li, Liu, Wang et al., arXiv:2510.26094 (verified via arXiv API)",
+   "evidence": [
+    "https://github.com/ShirleyLIYuxin/Lean4PHYS"
+   ],
+   "notes": "Benchmark; name clash with leanprover-community Physlib. Related: PhysProver arXiv:2601.15737, StochBench arXiv:2609.09264 (stochastic processes benchmark)."
+  },
+  {
+   "name": "Mathlib areas these directions depend on",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "master (tree read 2026-12-12)",
+   "last_push": "2026-12-12",
+   "size": "n/a",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "Analysis/ODE (Picard-Lindelof, Gronwall, ExistUnique); Geometry/Manifold/IntegralCurve, VectorField; LinearAlgebra/SymplecticGroup (no symplectic-manifold theory in Mathlib)"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "Geometry/Manifold/Riemannian (Basic, PathELength), VectorBundle/Riemannian -- positive-definite only; no Lorentzian/pseudo-Riemannian metric, no Levi-Civita/curvature in Mathlib"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "Probability/BrownianMotion (Basic, GaussianProjectiveFamily), Probability/Process (filtration, stopping, predictable, Kolmogorov), Martingale (8 files), Kernel; no Ito integral in Mathlib"
+     ]
+    },
+    {
+     "n": 44,
+     "items": [
+      "Analysis/Distribution (distributions, tempered distributions, Sobolev.lean, Fourier multipliers)"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "Dynamics/Ergodic, BirkhoffSum, TopologicalEntropy"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/leanprover-community/mathlib4/git/trees/master?recursive=1"
+   ],
+   "notes": "Directory listing only."
+  }
+ ],
+ "gaps": [
+  {
+   "n": 32,
+   "note": "Well covered (Physlib, PhyslibAlpha, lean-mechanics). Missing: KAM theory, Arnold-Liouville action-angle construction beyond central force, symplectic-manifold Hamiltonian mechanics (FormalCommons/symplectic-geometry and Mathlib only have linear/symplectic-group pieces)."
+  },
+  {
+   "n": 33,
+   "note": "Maxwell equations, Lagrangian, plane waves and charge conservation exist (Physlib). Missing: radiation (Lienard-Wiechert, Larmor), retarded potentials for EM (KG retarded kernel exists in PhyslibAlpha), geometric optics/eikonal, diffraction; optics limited to polarization (LeanPolar, Physlib/Optics)."
+  },
+  {
+   "n": 34,
+   "note": "Strong (Physlib Lorentz group, SL(2,C), tensors). Relativistic dynamics of particles (4-momentum conservation, collisions) only lightly covered (lean-mechanics Relativistic.lean)."
+  },
+  {
+   "n": 35,
+   "note": "No complete Penrose or Hawking singularity theorem anywhere (LightLike GE4 milestone in progress; SingularityLab gives focusing + interfaces). Einstein equations, Schwarzschild/Kerr exact solutions, causal ladder exist but spread over repos with different pins; Mathlib has no Lorentzian geometry."
+  },
+  {
+   "n": 41,
+   "note": "Ising/Lee-Yang/Peierls depth lives in unlicensed phasetr repos. Licensed: PhyslibAlpha Ising ground states and Gibbs limit states, Sharpness (percolation), SpinGlass, Lieb-Yngvason (partial). Missing: Onsager solution, licensed infinite-volume spontaneous magnetization, completed RG (balaban-lean unfinished)."
+  },
+  {
+   "n": 42,
+   "note": "Brownian motion done (being upstreamed); Ito calculus, SDEs, Girsanov, Markov processes and Crooks/Jarzynski exist. Missing: Fokker-Planck equation as PDE with H-theorem/convergence for physical Langevin dynamics (only abstract Markov-semigroup functional inequalities), Boltzmann equation and H-theorem (only richardsondx 'sign fact'), fluctuation-dissipation theorem."
+  },
+  {
+   "n": 43,
+   "note": "Bloch theorem, crystals, tight binding (PhyslibAlpha), quantum spin models (phasetr, unlicensed), Kubo/Streda transport (LeanCondensedMatter). Missing: BCS theory (only richardsondx algebraic stubs), topological phases/Chern number theorems (Physlib Topology is a stub)."
+  },
+  {
+   "n": 44,
+   "note": "Rich for NS/Euler regularity (OpenAI, Alpoge-Buckmaster, BlowupZoo, leray-hopf) and engineering continuum mechanics (lean-mechanics). Physlib/FluidDynamics mostly definitions. Missing: general hyperbolic conservation-law theory beyond PDEAtlas Evans chapters, nonlinear elasticity existence (Ball)."
+  },
+  {
+   "n": 45,
+   "note": "Thin: PlasmaLean (stellarator goal, unclear proved content), two-component plasma BKT paper artifact, Vlasov-Maxwell-Landau paper (code not located), verified numerical solvers (lanyonai). Missing: Debye screening derivation, Vlasov-Poisson well-posedness/Landau damping, MHD equilibrium theory."
+  },
+  {
+   "n": 47,
+   "note": "FLRW/Friedmann solutions (Physlib, LightLike), BGV theorem. Missing: stellar structure (Lane-Emden, Chandrasekhar limit) beyond richardsondx algebraic identities, cosmological perturbation theory, CMB."
+  }
+ ]
+}

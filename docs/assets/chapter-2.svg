@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1100" height="138" viewBox="0 0 1100 138" fill="none" stroke="#af894f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<path id="star" fill="#d4ad69" stroke="none" d="M0-11 Q1-1 8 0 Q1 1 0 11 Q-1 1-8 0 Q-1-1 0-11"/>
+<g id="leaf"><path d="M0 0Q4-15 27-9Q17 3 0 0Z" fill="#708577"/><path d="M0 0L20-8M9-4l2-5m2 4 5 1" stroke="#e0ca95" stroke-width=".8"/></g>
+<g id="flower"><path d="M0 0C-15-10-3-23 0-17C6-21 14-7 0 0Z" fill="currentColor" transform="rotate(0)"/><path d="M0 0C-15-10-3-23 0-17C6-21 14-7 0 0Z" fill="currentColor" transform="rotate(72)"/><path d="M0 0C-15-10-3-23 0-17C6-21 14-7 0 0Z" fill="currentColor" transform="rotate(144)"/><path d="M0 0C-15-10-3-23 0-17C6-21 14-7 0 0Z" fill="currentColor" transform="rotate(216)"/><path d="M0 0C-15-10-3-23 0-17C6-21 14-7 0 0Z" fill="currentColor" transform="rotate(288)"/><circle r="4" fill="#f6d281"/></g>
+<g id="spray">
+<path d="M0 0C45 19 75-39 127-16S185 1 224-5C193-4 183 18 164 20S133 13 144 5Q153 1 154 9M34 1Q65 22 87 10T123 10M62-10Q100-55 134-34T172-26"/>
+<use xlink:href="#leaf" transform="translate(19 3) rotate(-20) scale(.79)"/><use xlink:href="#leaf" transform="translate(39 4) rotate(52) scale(.79)"/><use xlink:href="#leaf" transform="translate(65 -11) rotate(-42) scale(.79)"/><use xlink:href="#leaf" transform="translate(77 14) rotate(-16) scale(.79)"/><use xlink:href="#leaf" transform="translate(92 -33) rotate(-14) scale(.79)"/><use xlink:href="#leaf" transform="translate(112 -14) rotate(52) scale(.79)"/><use xlink:href="#leaf" transform="translate(146 -27) rotate(7) scale(.79)"/><use xlink:href="#leaf" transform="translate(174 17) rotate(-26) scale(.79)"/><use xlink:href="#leaf" transform="translate(183 6) rotate(14) scale(.79)"/>
+<g color="#7896b4"><use xlink:href="#flower" transform="translate(87 -18) scale(.85)"/></g><g color="#ae5950"><use xlink:href="#flower" transform="translate(134 -31) scale(.57)"/><use xlink:href="#flower" transform="translate(108 10) scale(.45)"/></g>
+<path d="M145-8Q170-26 178-13T166-6M4 1Q20 14 11 20T5 13"/>
+</g>
+</defs>
+<g transform="translate(550 69)">
+<g id="side"><path d="M65 0H479M307 5H456" stroke-width=".9"/><use xlink:href="#spray" transform="translate(70 7)"/><use xlink:href="#star" transform="translate(492 0)"/><circle cx="510" r="2"/></g>
+<use xlink:href="#side" transform="scale(-1 1)"/>
+<circle r="61" fill="#0c2033"/><circle r="56" stroke="#e5c28e"/><circle r="51" stroke-dasharray="1 5"/>
+<g stroke="#e1c38b" stroke-width="1.8"><path d="M-25 37Q-6-2 29-35M-15 16Q-24 0-8-17L-9-9L-3-20Q16-39 38-39Q35-25 22-17L31-19Q24-8 9-5L19-5Q8 9-11 12M-35 30H-19L-13 41H-41ZM-34 26H-20"/><path d="M-8 2l0 -9m3 12 10 -3"/><path d="M-4 -2l0 -9m3 12 10 -3"/><path d="M0 -6l0 -9m3 12 10 -3"/><path d="M4 -10l0 -9m3 12 10 -3"/><path d="M8 -14l0 -9m3 12 10 -3"/><path d="M12 -18l0 -9m3 12 10 -3"/><path d="M16 -22l0 -9m3 12 10 -3"/><path d="M20 -26l0 -9m3 12 10 -3"/><path d="M8 17l15-7 14 8v15l-14 7-15-8zM8 17l15 8 14-7M23 25v15"/></g></g></svg>

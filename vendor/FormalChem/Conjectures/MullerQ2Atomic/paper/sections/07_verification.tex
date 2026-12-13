@@ -1,0 +1,190 @@
+\section{Verification architecture and trust boundary}
+\label{sec:verification}
+
+A counterexample to a long-standing conjecture must be checkable independently of the code
+that produced it. We therefore built the evidence in four tiers whose strength differs
+sharply, and we state exactly what each tier carries. No tier is asked to do another's
+work.
+
+\subsection{Tier A: kernel-checked proofs in Lean~4}
+
+The formalisation uses \texttt{leanprover/lean4:v4.36.0} with the repository's compilation
+flags (\texttt{-DautoImplicit=false -DrelaxedAutoImplicit=false}) and consists of four
+modules.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tier A: the Lean~4.36.0 formalisation. ``Thms'' counts the declarations
+checked by the \texttt{standard\_only} axiom audit.}
+\label{tab:lean}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}rr>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Module & Lines & Thms & Content \\
+\midrule
+\texttt{MullerQ2Shell\-Mechanism.lean} & 556 & 28
+  & monopole deficit and ratio $2K-1$, resolvent identities,
+    Sylvester/centrifugal comparison, Slater--Condon table \\
+\texttt{CHFContinuum\-Disproof.lean} & 683 & 43
+  & IMS partition identity and rational lower bound,
+    $\mathrm{H}_2^+$ / H / $\mathrm{H}_2$ CHF disproofs \\
+\texttt{PowerFunctional\-SharpThreshold.lean} & 981 & 35
+  & natural-orbital rounding, Young minimum,
+    $d=112/6561$, $g=1568/129140163$, four thresholds \\
+\texttt{MullerQ2Neon\-Continuum.lean} & 1{,}387 & 43
+  & all 18 chain implications, $c_{\mathrm M}$, $c_{\mathrm{exact}}$,
+    $Z_{\min}$, $Z_{0}$, non-vacuity witness \\
+\midrule
+\textbf{Total} & \textbf{3{,}607} & \textbf{149} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cleanliness.} Full-text search of the four modules returns zero occurrences of
+\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{opaque}, \texttt{unsafe},
+\texttt{implemented\_by}, \texttt{extern}, \texttt{native\_decide}, \texttt{partial},
+\texttt{\#eval}, or \texttt{set\_option}. There is no proof-by-reflection escape hatch and
+no evaluation of compiled code inside a proof.
+
+\paragraph{Axiom audit.} The audit covers $43+43+28+35=149$ public theorems. Every entry reports
+\texttt{[propext, Classical.choice, Quot.sound]}, with two exceptions that are \emph{weaker}
+rather than stronger: the purely algebraic identities \texttt{virtual\_projection\_identity}
+and \texttt{singles\_projection\_identity} use only \texttt{[propext]}. No theorem depends
+on an axiom outside Lean's standard three, and none depends on a project-specific axiom.
+
+\paragraph{What Tier A does and does not prove.} The modules formalise (i) the algebraic
+mechanism of Section~\ref{sec:mechanism}; (ii) the abstract CHF/IMS/neutral-hydrogen/neutral-
+$\mathrm{H}_2$ assembly of Section~\ref{sec:chf}, taking the one-body inequality
+$-\tfrac12\Delta-1/|\mathbf r|\ge-\tfrac12$ as an explicit interface field; (iii) the rounding
+and power-threshold theory of Section~\ref{sec:power}, including projector idempotence
+$P^{\alpha}=P$, monotonicity across $[1/2,1]$ and a non-vacuity witness---while the FLSS
+2007 Proposition~12 endpoint bound $\EM(2,Z)\le\Eex(2,Z)$ at $\alpha=1/2$ is taken as an
+external (Tier~C) literature input, not reproved in Lean; and (iv) the 18-step arithmetic and
+threshold assembly of Section~\ref{sec:main}, taking the Sturmian interval endpoints and the
+continuum Sobolev/Hardy operator bounds as explicit interface fields. The modules do
+\emph{not} build a formal theory of Schr\"odinger operators; that is why the continuum
+inputs appear as interface hypotheses, and why Section~\ref{sec:sturmian} and the present
+section exist as separate evidence.
+
+\subsection{\texorpdfstring{Tier B: $105$-digit directed interval arithmetic}{Tier B:
+105-digit directed interval arithmetic}}
+
+The interval certificate of Section~\ref{sec:sturmian} uses $105$ decimal digits and contains, for every claimed quantity,
+a rational lower and upper endpoint computed with directed rounding. All Sturmian matrix
+elements are rational, so no quadrature error is present; the only rounding is in square
+roots, which are bracketed from integer square roots, and in the single 250-digit
+multiplication that merges the $86$ rational channel bounds.
+
+Three independent regenerations produced
+byte-identical files. The He control value \eqref{eq:he-check} is part of the same object
+and is the sharpest single test of the pipeline: a claim of $+0.01297$ Ha for Ne is credible
+only if the same computation returns $0\pm10^{-55}$ Ha for He.
+
+\subsection{Tier C: analytic continuum operator proof plus numerical replay}
+
+The analytic content is Section~\ref{sec:chain}. To make each of its inequalities
+executable rather than merely asserted, we replay every inequality numerically on actual
+density matrices: the numerical replay evaluates $79$ distinct operator or
+form inequalities on $277$ positive-semidefinite density matrices and reports zero
+violations.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{The $277$ matrices.} Five are converged M\"uller minimizers at
+$Z=300,\,10^{3},\,3\cdot10^{3},\,10^{4},\,10^{6}$ (KKT residual $\le4.5\times10^{-16}$,
+attained at $Z=10^{3}$ and $Z=3\cdot10^{3}$, occupation feasibility error
+$\le8.9\times10^{-16}$). The remaining $272$ are adversarial
+perturbations in five families of $48$ each (rank-two $s$ rotation, $1s$--$2s$ mixing,
+$2p$ holes, high-$l$ tail, high-kinetic tail) plus $32$ localized perturbations of the
+$Z=10^{6}$ optimizer. Random seed: \texttt{20261210}.
+\item \textbf{The $79$ checks.} They cover every step of the chain that has a numerically
+testable form: spectral gap, trace-norm and Hilbert--Schmidt bounds, core Coulomb bounds,
+prelocalisation, rounding, exchange monotonicity, virtual and singles remainders, both
+square completions, and the trial constants.
+\item \textbf{The comparison rule} is $\mathrm{LHS}\le\mathrm{RHS}+8\times10^{-15}+4\times10^{-10}|\mathrm{RHS}|$,
+applied to unadjusted binary64 operands. The largest ratio observed is
+$1.00001024$ for ``rounded core occupation $\ge1-\eta$'', whose absolute residual is
+$2.05\times10^{-15}$---inside the stated $8\times10^{-15}$ tolerance and at the rounding
+floor of the arithmetic. The ``$\sqrt\gamma$ contraction'' check reaches ratio
+$1.0000000000000009$ with residual $8.88\times10^{-16}$. No violation exceeds tolerance.
+\end{itemize}
+
+\paragraph{Epistemic status of Tier C replay.} The replay is \emph{not} a continuum proof and
+must not be read as one. The receipt itself records this in its \texttt{numerical\_scope}
+field: ``Binary64 Sturmian Galerkin forms and finite determinant contraction. The continuum
+implications are analytical.'' Its function is to exclude the failure mode in which an
+operator inequality is mis-stated, mis-transcribed, or simply false on realistic inputs. The
+strictness of the continuum statements rests on Tier B and on the analytic proof.
+
+\subsection{Tier D: exploratory finite-basis calculations}
+
+The computations of Section~\ref{sec:exploratory}---1{,}182 molecular geometries,
+250 basis enrichments, partial-wave tables at $l_{\max}=10,14,22$, Galerkin diagnostics at
+$Z=300,1000,3000$, 53 CHF scans, 13 power scans---are exploratory. They use float64 or
+binary arithmetic, they have no interval enclosure, and none of them enters the truth
+value of any theorem. They are reported because they delineate where the counterexample
+lives and where it does not, and because withholding them would misrepresent the evidence
+base.
+
+\subsection{The trust boundary}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Trust boundary. ``Tier'' refers to the subsections above. The right column states
+what an independent reader can do to verify each row without trusting the authors' code.}
+\label{tab:trust}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.055\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+Tier & Carries & Mechanism & Independent check \\
+\midrule
+A & 149 theorems: mechanism $K(2K-1)$; all 18 chain implications; $c_{\mathrm M}$, $c_{\mathrm{exact}}$,
+$Z_{0}$ arithmetic; CHF/IMS/neutral-H/$\mathrm{H}_2$ assembly; power thresholds;
+non-vacuity & Lean~4.36.0 kernel; standard axioms only &
+Recompile with \texttt{lean}; rerun the axiom audit; read each statement \\
+B & All interval endpoints: $l\le14$ Galerkin with non-Galerkin residual, $l=15\dots100$
+exact rational Hardy sums, $l>100$ tail $10201/224450000$; $d=112/6561$,
+$g=1568/129140163$, $392/43046721$, $784/129140163$; all $\mathrm{H}_2$/H$_2^+$ rationals &
+105-digit directed interval arithmetic, zero quadrature &
+Check the rational endpoints by hand \\
+C & Continuum PDE/operator inputs: translated Hardy, Ky Fan principle, M\"uller convexity
+\cite{FLSS2007}, natural-orbital pair Coulomb positivity, spherical averaging; plus the
+277-RDM $\times$ 79-check replay (binary64) &
+Standard theorems, cited; replay is numerical &
+Read the hypothesis lists; compare the replay (expected: 277
+matrices, 79 checks, 0 violations) \\
+D & Phase diagrams: $Z^{0}$-order partial waves, finite-$Z$ diagnostics, molecular scans,
+CHF/power scans & float64 / binary &
+Rerun the scripts; treat as illustration only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three boundaries must be stated plainly.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Tier A is conditional, not unconditional.} The Lean theorems have hypothesis
+structures (\texttt{MullerSturmianData}, \texttt{ExactSturmianData}, \texttt{HydrogenIMSData},
+\texttt{CoreCoulombData}) that absorb Tier B data and Tier C standard theorems. The
+strength of a theorem is ``given these interfaces, the conclusion follows''. The interfaces
+are in turn supported by Tier B (machine-checked intervals) and Tier C (cited standard
+results). This is the standard architecture of formalised analysis and we do not present it
+as more.
+\item \textbf{The replay in Tier C is not part of the formal chain.} It is a numerical
+sample of $79$ inequalities, not an interval proof over a continuum of inputs. The receipt
+labels it accordingly.
+\item \textbf{Tier D is illustrative only.} In particular the $N\le6$ molecular scan found
+\emph{no} positive gap, and that negative result is not evidence against
+Theorem~\ref{thm:main}: the theorem lives at $N=10$ and $Z\ge9.3\times10^{11}$, and the scan
+lives at $N\le6$ and $Z\le6$. The two are consistent, and their combination delineates the
+boundary (Section~\ref{sec:discussion}).
+\end{enumerate}
+
+\subsection{Review provenance}
+
+Each artefact---the four Lean modules, the interval certificate, the operator
+chain and its replay, and the exploratory receipts---was independently reviewed by readers
+who did not write the code and who worked read-only on isolated copies, until no blocking
+item remained. Two review findings are reflected directly in this paper: the $l>100$ tail
+was tightened to $10201/224450000$, and the open-shell $n=2$ receipt is explicitly described
+as neutral with respect to the sign of $\EM-\Eex$ (Section~\ref{sec:exploratory}). The
+machine-checkable artefacts of Tiers~A--B are what carry the result; Section~\ref{sec:ai} describes the review process.

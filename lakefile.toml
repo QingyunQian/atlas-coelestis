@@ -1,0 +1,315 @@
+name = "Coelestis"
+defaultTargets = ["Coelestis", "CoelestisTest", "CoelestisImports", "ChemPaperLib", "GACPersistence", "Papers", "Conjectures",
+  "ComparatorChallenges", "ForMathlib", "QM", "DFT", "Englib", "Stoodfast", "WallpaperGroups", "FQChem", "LeanCondensedMatter",
+  "CrystallographicRestriction", "CrooksJarzynski", "BosonicLean", "LeanMechanics", "CRNT", "TangKiang", "OMAIBridge",
+  "Lightlike", "Ripple", "Hilbert6", "BioCore", "PhotoLean", "AxQMToMathlib", "AxQM", "QIT",
+  "GRLab", "AQFTMath", "AQFT", "TetraStereo", "Gleason"]
+# Vendored FormalChem files use traditional (non-module) Lean file visibility.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Lean and Mathlib pinned at v4.37.0-rc2 (Mathlib 0c200c9b). FormalChem, lean_dft and Physlib are
+# on v4.36.0, so they are vendored under vendor/ and ported (see docs/imports.md) instead of required.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Coelestis"
+
+# Statements to be reviewed by people: proofs are `sorry`, never in the default build. Each proved
+# theorem in `Coelestis` has the same name as its statement here, and `lake comparator` checks that
+# it proves exactly that statement (scripts/comparator.py and CONTRIBUTING.md).
+[[lean_lib]]
+name = "CoelestisStatements"
+
+# Unit tests for definitions and statements: non-vacuity witnesses and known answers.
+[[lean_lib]]
+name = "CoelestisTest"
+
+# Imports every module of a vendored library that is not a default target (Physlib) and that a catalogue
+# `from` names, so `lake build` compiles it; scripts/check_catalog.py checks that none is missing.
+[[lean_lib]]
+name = "CoelestisImports"
+
+# Vendored FormalChem (vendor/FormalChem/PORTING.md). Library names are upstream's, so its
+# modules keep their import paths (`import ChemPaperLib.Kinetics.MassAction`).
+[[lean_lib]]
+name = "ChemPaperLib"
+srcDir = "vendor/FormalChem"
+globs = ["ChemPaperLib", "ChemPaperLib.+"]
+
+[[lean_lib]]
+name = "GACPersistence"
+srcDir = "vendor/FormalChem/vendor/openai-math-persistence/lean"
+roots = ["GAC.Persistence.BoundedPersistence"]
+globs = ["GAC.Persistence.+"]
+
+[[lean_lib]]
+name = "Papers"
+srcDir = "vendor/FormalChem"
+roots = []
+globs = ["Papers.+"]
+
+[[lean_lib]]
+name = "Conjectures"
+srcDir = "vendor/FormalChem"
+roots = []
+globs = ["Conjectures.+"]
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+srcDir = "vendor/FormalChem"
+roots = []
+globs = ["ComparatorChallenges.+"]
+
+# First import batch (2026-12-12), ported to v4.37.0-rc2; each vendor/<id>/PORTING.md lists the
+# upstream commit and every change. Options match each library's own build (the package default
+# autoImplicit = false is for Coelestis; these libraries were written with Lean's default).
+
+# lean_dft (hyllios/lean_dft 407549a) and the Physlib it pins (7d983883), ported together; see
+# vendor/lean_dft/PORTING.md and vendor/physlib/PORTING.md. Physlib's libraries are not default targets:
+# `lake build` compiles only the modules lean_dft and Englib import.
+[[lean_lib]]
+name = "ForMathlib"
+srcDir = "vendor/lean_dft"
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "QM"
+srcDir = "vendor/lean_dft"
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "DFT"
+srcDir = "vendor/lean_dft"
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Physlib"
+srcDir = "vendor/physlib"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+moreLeanArgs = ["-Dweak.says.verify=true"]
+
+[[lean_lib]]
+name = "PhyslibAlpha"
+srcDir = "vendor/physlib"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+moreLeanArgs = ["-Dweak.says.verify=true"]
+
+[[lean_lib]]
+name = "QuantumInfo"
+srcDir = "vendor/physlib"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+moreLeanArgs = ["-Dweak.says.verify=true"]
+
+[[lean_lib]]
+name = "Englib"
+srcDir = "vendor/Englib"
+
+[[lean_lib]]
+name = "Stoodfast"
+srcDir = "vendor/stoodfast-lean"
+
+[[lean_lib]]
+name = "WallpaperGroups"
+srcDir = "vendor/wallpaper-groups"
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+# FQChem without its integrations/ folder (needs packages we do not import; see its PORTING.md).
+[[lean_lib]]
+name = "FQChem"
+srcDir = "vendor/fqchem"
+roots = []
+globs = ["FQChem", "FQChem.Complexity.*", "FQChem.StatePrep.*", "FQChem.Dynamics.*",
+  "FQChem.Properties.*", "FQChem.Multiscale.*", "FQChem.Unproven.*"]
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "LeanCondensedMatter"
+srcDir = "vendor/LeanCondensedMatter"
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+# Second import batch (2026-12-12), ported to v4.37.0-rc2 in a scratch workspace and copied here; each
+# vendor/<id>/PORTING.md lists the upstream commit and every change. Only modules that supply catalogue
+# entries and their import closure are copied. autoImplicit = true where upstream used Lean's default.
+
+# crystallographic-restriction: library plus Solution.lean (which does not import Challenge.lean).
+[[lean_lib]]
+name = "CrystallographicRestriction"
+srcDir = "vendor/crystallographic-restriction"
+roots = ["Crystallographic", "Solution"]
+leanOptions = { autoImplicit = true }
+
+# CrooksJarzynskiLean: the umbrella's import closure minus PhyslibBridge, the two modules that do not port
+# (ContinuousTimeJumpFiniteDimensional, ContinuousTimeJumpDrivenEndpointExp) and their dependents
+# (ContinuousTimeJumpTwoStateInteriorTime and the umbrella itself); see PORTING.md.
+[[lean_lib]]
+name = "CrooksJarzynski"
+srcDir = "vendor/CrooksJarzynskiLean"
+roots = ["CrooksJarzynski.ContinuousTimeJump", "CrooksJarzynski.ContinuousTimeJumpConcat", "CrooksJarzynski.ContinuousTimeJumpConcatDensity", "CrooksJarzynski.ContinuousTimeJumpConcatLaw", "CrooksJarzynski.ContinuousTimeJumpConcatPathLaw", "CrooksJarzynski.ContinuousTimeJumpConcatPathLawBridge", "CrooksJarzynski.ContinuousTimeJumpDriven", "CrooksJarzynski.ContinuousTimeJumpDrivenBalance", "CrooksJarzynski.ContinuousTimeJumpDrivenBoundary", "CrooksJarzynski.ContinuousTimeJumpDrivenConcat", "CrooksJarzynski.ContinuousTimeJumpDrivenConnectedPath", "CrooksJarzynski.ContinuousTimeJumpDrivenDensity", "CrooksJarzynski.ContinuousTimeJumpDrivenEndpointLaw", "CrooksJarzynski.ContinuousTimeJumpDrivenGlobalCrooks", "CrooksJarzynski.ContinuousTimeJumpDrivenGlobalLaw", "CrooksJarzynski.ContinuousTimeJumpDrivenGlobalThreeStateTwoWindow", "CrooksJarzynski.ContinuousTimeJumpDrivenKL", "CrooksJarzynski.ContinuousTimeJumpDrivenMixture", "CrooksJarzynski.ContinuousTimeJumpDrivenPhysical", "CrooksJarzynski.ContinuousTimeJumpDrivenStationary", "CrooksJarzynski.ContinuousTimeJumpDrivenThreeStateTwoWindow", "CrooksJarzynski.ContinuousTimeJumpDrivenTwoState", "CrooksJarzynski.ContinuousTimeJumpDrivenTwoStateComparison", "CrooksJarzynski.ContinuousTimeJumpDrivenWindowBalance", "CrooksJarzynski.ContinuousTimeJumpDrivenWorkDistribution", "CrooksJarzynski.ContinuousTimeJumpDrivenWorkSum", "CrooksJarzynski.ContinuousTimeJumpFiniteGenerator", "CrooksJarzynski.ContinuousTimeJumpFiniteGeneratorBridge", "CrooksJarzynski.ContinuousTimeJumpFiniteGeneratorExp", "CrooksJarzynski.ContinuousTimeJumpFiniteGeneratorFullPath", "CrooksJarzynski.ContinuousTimeJumpFiniteGeneratorPathLaw", "CrooksJarzynski.ContinuousTimeJumpFiniteGeneratorRenewal", "CrooksJarzynski.ContinuousTimeJumpFull", "CrooksJarzynski.ContinuousTimeJumpFullPathReversal", "CrooksJarzynski.ContinuousTimeJumpHorizon", "CrooksJarzynski.ContinuousTimeJumpLocalBalance", "CrooksJarzynski.ContinuousTimeJumpRateCrooks", "CrooksJarzynski.ContinuousTimeJumpRateFull", "CrooksJarzynski.ContinuousTimeJumpRenewalIntegrals", "CrooksJarzynski.ContinuousTimeJumpSimplex", "CrooksJarzynski.ContinuousTimeJumpSimplexReversal", "CrooksJarzynski.ContinuousTimeJumpTrajectory", "CrooksJarzynski.ContinuousTimeJumpTrajectoryReversal", "CrooksJarzynski.ContinuousTimeJumpTwoState", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetric", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetricFixedInitial", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetricJarzynski", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetricNormalization", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetricParity", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetricParityFubini", "CrooksJarzynski.ContinuousTimeJumpTwoStateAsymmetricRenewalEquation", "CrooksJarzynski.ContinuousTimeJumpTwoStateFiniteGenerator", "CrooksJarzynski.ContinuousTimeJumpTwoStateFixedInitial", "CrooksJarzynski.ContinuousTimeJumpTwoStateGenerator", "CrooksJarzynski.ContinuousTimeJumpTwoStateNormalization", "CrooksJarzynski.ContinuousTimeJumpTwoStatePhysicalWork", "CrooksJarzynski.ContinuousTimeJumpTwoStateSemigroup", "CrooksJarzynski.ContinuousTimeJumpTwoStateThermodynamics", "CrooksJarzynski.Equilibrium", "CrooksJarzynski.Examples", "CrooksJarzynski.MathlibBridge", "CrooksJarzynski.MeasureProtocol", "CrooksJarzynski.MeasureProtocolFinite", "CrooksJarzynski.MeasureProtocolFiniteBridge", "CrooksJarzynski.MeasureProtocolFiniteCrooks", "CrooksJarzynski.MeasureProtocolGaussianExample", "CrooksJarzynski.MeasureProtocolGibbs", "CrooksJarzynski.MeasureProtocolMarginals", "CrooksJarzynski.MeasureProtocolMarked", "CrooksJarzynski.MeasureProtocolMarkedCrooks", "CrooksJarzynski.MeasureProtocolMarkedEndpoints", "CrooksJarzynski.MeasureProtocolMarkedMultiStep", "CrooksJarzynski.MeasureProtocolMarkedPhysical", "CrooksJarzynski.MeasureProtocolMetropolisExample", "CrooksJarzynski.MeasureProtocolPaths", "CrooksJarzynski.MeasureProtocolPhysical", "CrooksJarzynski.MeasureProtocolSecondLaw", "CrooksJarzynski.Probability", "CrooksJarzynski.Protocol", "CrooksJarzynski.ProtocolCore", "CrooksJarzynski.TimeReversal", "CrooksJarzynski.WorkConventionLimit"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+# BosonicLean: the import closure of BosonicLean.Fock.Ladder (supplies VR-03); see PORTING.md.
+[[lean_lib]]
+name = "BosonicLean"
+srcDir = "vendor/BosonicLean"
+roots = ["BosonicLean.Fock.Formal", "BosonicLean.Fock.Ladder"]
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+# lean-mechanics: the modules supplying catalogue entries and their import closure.
+[[lean_lib]]
+name = "LeanMechanics"
+srcDir = "vendor/lean-mechanics"
+roots = ["ClassicalMechanics.DimensionalAnalysis", "ClassicalMechanics.Hamiltonian", "ClassicalMechanics.LiouvilleFlow", "ClassicalMechanics.Noether", "ClassicalMechanics.NormalModes", "ClassicalMechanics.Particles", "ClassicalMechanics.SmallOscillations", "ClassicalMechanics.Vector", "ClassicalMechanics.Virial", "ContinuumMechanics.Elastostatics.Korn", "ContinuumMechanics.Elastostatics.NavierLame", "ContinuumMechanics.Elastostatics.Torsion", "ContinuumMechanics.Elastostatics.Variational", "ContinuumMechanics.Fluids.Ideal", "ContinuumMechanics.Fluids.Viscous"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+# crnt-lean: the modules supplying catalogue entries and their import closure.
+[[lean_lib]]
+name = "CRNT"
+srcDir = "vendor/crnt-lean"
+roots = ["CRNT.Algebra.DeficiencyIdeal", "CRNT.Algebra.SteadyStateIdeal", "CRNT.Analysis.LinearODE", "CRNT.Basic.Complex", "CRNT.Basic.Network", "CRNT.Basic.Reaction", "CRNT.Combinatorics.DigraphExcess", "CRNT.Decision.ConservationConeStrict", "CRNT.Decision.CriticalSiphonDecide", "CRNT.Decision.IsCriticalSiphonDecidable", "CRNT.Decision.Linkage", "CRNT.Decision.RationalFarkas", "CRNT.Decision.RationalFarkasDecide", "CRNT.Decision.Reachability", "CRNT.Decision.StrictConeRealization", "CRNT.Decision.StrongLinkage", "CRNT.Deficiency.ClassConservation", "CRNT.Deficiency.ClosedSetKernel", "CRNT.Deficiency.ComplexBalancedRatio", "CRNT.Deficiency.Consistent", "CRNT.Deficiency.ConsistentWR", "CRNT.Deficiency.CycleExactSequence", "CRNT.Deficiency.DeficiencyOne", "CRNT.Deficiency.DeficiencyOneDecomp", "CRNT.Deficiency.DeficiencyOneHypotheses", "CRNT.Deficiency.DeficiencyOneLine", "CRNT.Deficiency.DeficiencyOneLocalize", "CRNT.Deficiency.DeficiencyOneStructure", "CRNT.Deficiency.DeficiencyZeroConsistency", "CRNT.Deficiency.DeficientClassKernel", "CRNT.Deficiency.Definition", "CRNT.Deficiency.Drainage", "CRNT.Deficiency.ExactSequence", "CRNT.Deficiency.ExcessPositivity", "CRNT.Deficiency.IncidenceBlock", "CRNT.Deficiency.KernelDimension", "CRNT.Deficiency.KernelDimensionBound", "CRNT.Deficiency.KernelDimensionWR", "CRNT.Deficiency.KineticBlock", "CRNT.Deficiency.KineticExcess", "CRNT.Deficiency.LevelSetSign", "CRNT.Deficiency.LinkageDeficiency", "CRNT.Deficiency.LogMonomialRatio", "CRNT.Deficiency.PerClassKernel", "CRNT.Deficiency.PerClassKernelPos", "CRNT.Deficiency.PerClassKernelUnique", "CRNT.Deficiency.SignedDrainage", "CRNT.Deficiency.SteadyStateKernel", "CRNT.Deficiency.StructuredPreimage", "CRNT.Deficiency.TerminalKernelBound", "CRNT.Deficiency.TerminalKernelDimension", "CRNT.Deficiency.TerminalReachable", "CRNT.Deficiency.TerminalSLC", "CRNT.Deficiency.TerminalSLCKernel", "CRNT.Design.Antithetic", "CRNT.Design.MaxRPA", "CRNT.Dynamics.BoundaryOmegaSiphon", "CRNT.Dynamics.ButlerMcGehee", "CRNT.Dynamics.ClosedSetNagumo", "CRNT.Dynamics.ComplexBalanceCycleDecomposition", "CRNT.Dynamics.ComplexBalanceStoichFan", "CRNT.Dynamics.ComplexBalanceStoichFanInclusion", "CRNT.Dynamics.ConfinedInvariance", "CRNT.Dynamics.ConservationLaw", "CRNT.Dynamics.CriticalSiphonOmega", "CRNT.Dynamics.DifferentialInclusion", "CRNT.Dynamics.DissipationBound", "CRNT.Dynamics.EndotacticPermanence", "CRNT.Dynamics.EscapeSiphonFace", "CRNT.Dynamics.ExponentialDecay", "CRNT.Dynamics.ExponentialDichotomy", "CRNT.Dynamics.FaceCodimension", "CRNT.Dynamics.FaceDirectionCone", "CRNT.Dynamics.FacetRepulsionAndersonShiu", "CRNT.Dynamics.Fenichel", "CRNT.Dynamics.FenichelC1Manifold", "CRNT.Dynamics.FenichelComovingManifold", "CRNT.Dynamics.FenichelContinuousMovingTarget", "CRNT.Dynamics.FenichelGeneralDrift", "CRNT.Dynamics.FenichelLogisticInstance", "CRNT.Dynamics.FenichelManifold", "CRNT.Dynamics.FenichelMovingGeneralDrift", "CRNT.Dynamics.FenichelPersistence", "CRNT.Dynamics.FenichelPersistenceConcrete", "CRNT.Dynamics.FenichelPersistenceContracting", "CRNT.Dynamics.FenichelReductionPrinciple", "CRNT.Dynamics.FenichelSlowDrift", "CRNT.Dynamics.FirstExit", "CRNT.Dynamics.FirstOrderGAC", "CRNT.Dynamics.FlowConstruction", "CRNT.Dynamics.ForwardInvariance", "CRNT.Dynamics.GACConfinement", "CRNT.Dynamics.GACLowRank", "CRNT.Dynamics.GACNoCriticalSiphon", "CRNT.Dynamics.GACOmegaPositive", "CRNT.Dynamics.GACSeparatingCapstone", "CRNT.Dynamics.GACSeparatingRegion", "CRNT.Dynamics.GACSeparatingWitness", "CRNT.Dynamics.GenuineConfinement", "CRNT.Dynamics.GlobalAttractorTheorem", "CRNT.Dynamics.GlobalPermanence", "CRNT.Dynamics.GlobalPersistence", "CRNT.Dynamics.GlobalPersistenceCertificates", "CRNT.Dynamics.GlobalStability", "CRNT.Dynamics.GordanAlternative", "CRNT.Dynamics.GraphTransform", "CRNT.Dynamics.HighCodimensionSiphonFace", "CRNT.Dynamics.IsolatedInvariant", "CRNT.Dynamics.KnownGlobalPersistenceClasses", "CRNT.Dynamics.LaSalle", "CRNT.Dynamics.MassActionAlgebra", "CRNT.Dynamics.MassActionField", "CRNT.Dynamics.MichaelisMenten", "CRNT.Dynamics.Nagumo", "CRNT.Dynamics.NegativeInvariance", "CRNT.Dynamics.NoCriticalSiphonPersistence", "CRNT.Dynamics.NoDrainableSiphonPersistence", "CRNT.Dynamics.OrbitRegularity", "CRNT.Dynamics.Persistence", "CRNT.Dynamics.PersistenceConfined", "CRNT.Dynamics.PersistenceGAC", "CRNT.Dynamics.PersistenceTheorem", "CRNT.Dynamics.PolyRegionStrictInvariant", "CRNT.Dynamics.QSSA", "CRNT.Dynamics.ReactionConeDisplacement", "CRNT.Dynamics.RouthHurwitz", "CRNT.Dynamics.SingleLinkageGAC", "CRNT.Dynamics.SingleLinkageStructure", "CRNT.Dynamics.Siphon", "CRNT.Dynamics.SiphonAutocatalysis", "CRNT.Dynamics.SiphonConservation", "CRNT.Dynamics.SiphonDimensionDescent", "CRNT.Dynamics.SiphonFaceWeakReversibility", "CRNT.Dynamics.SiphonLinkage", "CRNT.Dynamics.SpectralSplitting", "CRNT.Dynamics.SpectralSplittingReal", "CRNT.Dynamics.StrictInflow", "CRNT.Dynamics.SublevelInvariant", "CRNT.Dynamics.SublevelNagumo", "CRNT.Dynamics.SupportDiniBridge", "CRNT.Dynamics.ThmBGenuine", "CRNT.Dynamics.Tikhonov", "CRNT.Dynamics.TikhonovLocal", "CRNT.Dynamics.ToricBarrierExplicit", "CRNT.Dynamics.ToricBarrierTrapping", "CRNT.Dynamics.ToricEmbedding", "CRNT.Dynamics.ToricEmbeddingOrder", "CRNT.Dynamics.ToricInclusion", "CRNT.Dynamics.VertexOmegaExclusion", "CRNT.Dynamics.Viability", "CRNT.Dynamics.ZeroSeparating", "CRNT.Equilibria.CompatibilityClass", "CRNT.Equilibria.ComplexBalanceGeometry", "CRNT.Equilibria.ComplexBalanceLinearStability", "CRNT.Equilibria.ComplexBalanceStructure", "CRNT.Equilibria.ComplexBalanced", "CRNT.Equilibria.DetailedBalanceEntropy", "CRNT.Equilibria.DetailedBalanceLinearStability", "CRNT.Equilibria.DetailedBalanceToric", "CRNT.Equilibria.DetailedBalanced", "CRNT.Equilibria.QuasiThermostatic", "CRNT.Equilibria.SteadyState", "CRNT.Equilibria.SteadyStateFlux", "CRNT.Equilibria.TreeConstantBinomials", "CRNT.Equilibria.TreeConstantCriterion", "CRNT.Equilibria.TreeConstantKernelBasis", "CRNT.Equilibria.TreeConstants", "CRNT.Equilibria.Wegscheider", "CRNT.Equilibria.WegscheiderConverse", "CRNT.Flux.Cone", "CRNT.Flux.Elementary", "CRNT.Flux.PSemiflow", "CRNT.Geometry.CompatibilityFaces", "CRNT.Geometry.ConeFace", "CRNT.Geometry.ConservativeCompatibility", "CRNT.Geometry.Endotactic", "CRNT.Geometry.EndotacticGlobal", "CRNT.Geometry.EndotacticStandard", "CRNT.Geometry.FaithfulCurve", "CRNT.Geometry.FaithfulCurve2D", "CRNT.Geometry.FanFaceLattice", "CRNT.Geometry.FanRefinement", "CRNT.Geometry.FanWallsCrossed", "CRNT.Geometry.FiniteConeClosed", "CRNT.Geometry.LogProjectiveFaceCompatibility", "CRNT.Geometry.LogProjectiveSection", "CRNT.Geometry.LogProjectiveSmoothSection", "CRNT.Geometry.PolyhedralBarrier", "CRNT.Geometry.PolyhedralFan", "CRNT.Geometry.ProjectedFaceDimensionCode", "CRNT.Geometry.SimplicialConeClosed", "CRNT.Geometry.SmoothBarrierGluing", "CRNT.Geometry.ToricFan", "CRNT.Geometry.ToricFieldPolar", "CRNT.Geometry.ToricStrictSupport", "CRNT.Geometry.ToricUniformWallMargin", "CRNT.Geometry.ToricWRStrictInward", "CRNT.Geometry.ZeroSeparatingCurve2D", "CRNT.Geometry.ZeroSeparatingInduction", "CRNT.Geometry.ZeroSeparatingSurface", "CRNT.Graph.CirculationDecomposition", "CRNT.Graph.Crossing", "CRNT.Graph.CycleCover", "CRNT.Graph.LinkageClass", "CRNT.Graph.PositiveCirculation", "CRNT.Graph.Reachability", "CRNT.Graph.Reversibility", "CRNT.Graph.WeakReversibility", "CRNT.Kinetics.Concentration", "CRNT.Kinetics.General", "CRNT.Kinetics.Generalized", "CRNT.Kinetics.MassAction", "CRNT.Kinetics.MassActionJacobian", "CRNT.LinearAlgebra.ConformalDecomposition", "CRNT.LinearAlgebra.FinrankSup", "CRNT.LinearAlgebra.LogSumInj", "CRNT.LinearAlgebra.OrientedMatroid", "CRNT.LinearAlgebra.OrthogonalComplement", "CRNT.LinearAlgebra.PerronFrobenius", "CRNT.LinearAlgebra.PowerProductMono", "CRNT.LinearAlgebra.PowerProductMonoFinset", "CRNT.LinearAlgebra.RationalDenominator", "CRNT.LinearAlgebra.SignVector", "CRNT.LinearAlgebra.Substochastic", "CRNT.Multistationarity.GaleNikaido", "CRNT.Multistationarity.GaleNikaidoBox", "CRNT.Multistationarity.GaleNikaidoUniv", "CRNT.Multistationarity.Injectivity", "CRNT.Multistationarity.JacobianInjectivity", "CRNT.Multistationarity.PMatrix", "CRNT.Multistationarity.PMatrixSchur", "CRNT.Multistationarity.PMatrixSignature", "CRNT.Multistationarity.PMatrixUnivalence", "CRNT.Oscillation.Basic", "CRNT.Oscillation.KineticBasic", "CRNT.Oscillation.MatrixCriteria", "CRNT.Oscillation.ParameterRich", "CRNT.Oscillation.StructuralCore", "CRNT.Oscillation.VassenaCriteria", "CRNT.Persistence.Arrangement", "CRNT.Persistence.Blueprint", "CRNT.Persistence.CirculationPairing", "CRNT.Persistence.ColumnSegments", "CRNT.Persistence.ComplexBalancedFloor", "CRNT.Persistence.FieldDecomposition", "CRNT.Persistence.LevelValidity", "CRNT.Persistence.LogConversion", "CRNT.Persistence.NestedEnvelope", "CRNT.Persistence.PathWalk", "CRNT.Persistence.RegionIndex", "CRNT.Persistence.SortReduction", "CRNT.Persistence.ZeroSeparatingRegion", "CRNT.Stochastic.CTMC", "CRNT.Stochastic.ComplexBalancedNonExplosion", "CRNT.Stochastic.DeficiencyZeroStochastic", "CRNT.Stochastic.ErgodicConvergence", "CRNT.Stochastic.ErgodicConvergenceGeneral", "CRNT.Stochastic.Ergodicity", "CRNT.Stochastic.ForwardCME", "CRNT.Stochastic.FosterLyapunov", "CRNT.Stochastic.Generator", "CRNT.Stochastic.HarrisTheorem", "CRNT.Stochastic.JahnkeHuisinga", "CRNT.Stochastic.JumpKernel", "CRNT.Stochastic.JumpReachabilityLift", "CRNT.Stochastic.Kernel", "CRNT.Stochastic.KernelInvariant", "CRNT.Stochastic.KernelIrreducible", "CRNT.Stochastic.KernelNormalized", "CRNT.Stochastic.KernelStationary", "CRNT.Stochastic.MinimalSemigroup", "CRNT.Stochastic.MinimalSemigroupChapmanKolmogorov", "CRNT.Stochastic.MinimalSemigroupDynkin", "CRNT.Stochastic.MinimalSemigroupErgodic", "CRNT.Stochastic.MinimalSemigroupErgodicInfinite", "CRNT.Stochastic.MinimalSemigroupFoster", "CRNT.Stochastic.MinimalSemigroupKrylovBogoliubov", "CRNT.Stochastic.MinimalSemigroupMinimality", "CRNT.Stochastic.MinimalSemigroupMoments", "CRNT.Stochastic.MinimalSemigroupNetwork", "CRNT.Stochastic.MinimalSemigroupNonExplosion", "CRNT.Stochastic.MinimalSemigroupStationary", "CRNT.Stochastic.MinimalSemigroupStochastic", "CRNT.Stochastic.MonomolecularLLN", "CRNT.Stochastic.ProductForm", "CRNT.Stochastic.ProductFormConvergence", "CRNT.Stochastic.ProductFormErgodic", "CRNT.Stochastic.ProductFormGeometric", "CRNT.Stochastic.ProductFormInvariance", "CRNT.Stochastic.RegionPrimitive", "CRNT.Stochastic.RegionStronglyConnected", "CRNT.Stochastic.StationaryIdentity", "CRNT.Stoich.RationalVector", "CRNT.Stoich.Subspace", "CRNT.Stoich.Transpose", "CRNT.Stoich.Vector", "CRNT.Subnetwork.ReactionRestriction", "CRNT.Theorems.DeficiencyOne.Existence", "CRNT.Theorems.DeficiencyOne.ExistenceDynamical", "CRNT.Theorems.DeficiencyOne.LogRatioUniqueness", "CRNT.Theorems.DeficiencyOne.Statement", "CRNT.Theorems.DeficiencyOne.ToricReduction", "CRNT.Theorems.DeficiencyOne.Uniqueness", "CRNT.Theorems.DeficiencyZero.AsymptoticStability", "CRNT.Theorems.DeficiencyZero.Birch", "CRNT.Theorems.DeficiencyZero.BirchExistence", "CRNT.Theorems.DeficiencyZero.Characterization", "CRNT.Theorems.DeficiencyZero.Confinement", "CRNT.Theorems.DeficiencyZero.Dissipation", "CRNT.Theorems.DeficiencyZero.Existence", "CRNT.Theorems.DeficiencyZero.HornCharacterization", "CRNT.Theorems.DeficiencyZero.Lyapunov", "CRNT.Theorems.DeficiencyZero.PositiveKernel", "CRNT.Theorems.DeficiencyZero.Stability", "CRNT.Theorems.DeficiencyZero.Statement", "CRNT.Theorems.DeficiencyZero.Toric"]
+leanOptions = { autoImplicit = true }
+
+# tang-kiang-lean: the modules supplying catalogue entries (CG-02, PS-01) and their import closure.
+[[lean_lib]]
+name = "TangKiang"
+srcDir = "vendor/tang-kiang-lean"
+roots = ["TangKiang.Curing1989", "TangKiang.Electrocyclic", "TangKiang.Polyaddition", "TangKiang.Polycondensation",
+  "TangKiang.Polyene", "TangKiang.PolyeneLevels", "TangKiang.Theorem1", "TangKiang.Theorem2"]
+leanOptions = { autoImplicit = true }
+
+# openmaterials-ai lean/bridge, Mathlib-only modules that supply catalogue entries (TH-09, PT-02, MR-08, MR-11,
+# NE-11, MR-13, EA-01) and their closure; see vendor/openmaterials-ai/PORTING.md.
+[[lean_lib]]
+name = "OMAIBridge"
+srcDir = "vendor/openmaterials-ai"
+roots = ["OMAICalphad", "OMAISommerfeldTransport", "OMAIStaticDielectric", "OMAIMDCorrelations",
+  "OMAIElectronicStatistics", "OMAICellElasticity", "OMAIAtomisticDerivatives", "OMAIElasticity"]
+leanOptions = { autoImplicit = true }
+
+# Third import batch (2026-12-12), ported to v4.37.0-rc2 in a scratch workspace and copied here; each
+# vendor/<id>/PORTING.md lists the upstream commit and every change. Only modules that supply catalogue
+# entries and their import closure are copied.
+
+# Lightlike: the closure (77 files) of the GR, cosmology and Raychaudhuri modules; Mathlib only.
+[[lean_lib]]
+name = "Lightlike"
+srcDir = "vendor/Lightlike"
+roots = []
+globs = ["Lightlike.Cosmology.BigBang", "Lightlike.Cosmology.BigBangEOS", "Lightlike.Cosmology.BigBangSingularity", "Lightlike.Cosmology.FLRW", "Lightlike.Cosmology.Raychaudhuri", "Lightlike.GR.Einstein", "Lightlike.GR.Kerr", "Lightlike.GR.KerrJet", "Lightlike.GR.KerrJetEntries", "Lightlike.GR.KerrRicci", "Lightlike.GR.Schwarzschild", "Lightlike.ODE.FlowDeriv", "Lightlike.ODE.Gronwall", "Lightlike.ODE.LocalFlow", "Lightlike.Regge.Conv3.JetCurvature", "Lightlike.Spacetime.BianchiSecond", "Lightlike.Spacetime.Causal.ConeConvex", "Lightlike.Spacetime.CausalLadder.ConeAlgebra", "Lightlike.Spacetime.ChartAgreement", "Lightlike.Spacetime.ChartConnection", "Lightlike.Spacetime.ChartCovariant", "Lightlike.Spacetime.ChartCurvature", "Lightlike.Spacetime.ChartTensor", "Lightlike.Spacetime.Connection", "Lightlike.Spacetime.ContractedBianchi", "Lightlike.Spacetime.Coordinates", "Lightlike.Spacetime.Curvature", "Lightlike.Spacetime.CurvatureSymmetries", "Lightlike.Spacetime.DivergenceFree", "Lightlike.Spacetime.EinsteinChart", "Lightlike.Spacetime.EinsteinEquations", "Lightlike.Spacetime.EnergyConditions", "Lightlike.Spacetime.EnergyConditionsField", "Lightlike.Spacetime.FLRWManifold", "Lightlike.Spacetime.FlatConnection", "Lightlike.Spacetime.HomogeneousIsotropic", "Lightlike.Spacetime.HomogeneousIsotropicCurved", "Lightlike.Spacetime.KillingOrbit", "Lightlike.Spacetime.KillingOrbitChart", "Lightlike.Spacetime.KillingOrbitFLRW", "Lightlike.Spacetime.LeviCivita", "Lightlike.Spacetime.LeviCivitaSmooth", "Lightlike.Spacetime.LieDerivation", "Lightlike.Spacetime.LieMetric", "Lightlike.Spacetime.Lorentzian", "Lightlike.Spacetime.Minkowski", "Lightlike.Spacetime.NondegMetricBase", "Lightlike.Spacetime.OpenCoordMetric", "Lightlike.Spacetime.OpenEinstein", "Lightlike.Spacetime.PalatiniAlgebra", "Lightlike.Spacetime.PalatiniCoord", "Lightlike.Spacetime.PoincareKilling", "Lightlike.Spacetime.Raychaudhuri.FocusingSEC", "Lightlike.Spacetime.Raychaudhuri.Hawking", "Lightlike.Spacetime.Raychaudhuri.HawkingManifold", "Lightlike.Spacetime.Raychaudhuri.HawkingSEC", "Lightlike.Spacetime.Raychaudhuri.Shifted", "Lightlike.Spacetime.RaychaudhuriAlgebra", "Lightlike.Spacetime.RaychaudhuriCoord", "Lightlike.Spacetime.RaychaudhuriFocusing", "Lightlike.Spacetime.RaychaudhuriManifold", "Lightlike.Spacetime.RaychaudhuriNull", "Lightlike.Spacetime.RaychaudhuriNullAlg", "Lightlike.Spacetime.RaychaudhuriShear", "Lightlike.Spacetime.RaychaudhuriSplit", "Lightlike.Spacetime.RiccatiFocusing", "Lightlike.Spacetime.RiemannSymmetry", "Lightlike.Spacetime.SchwarzschildManifold", "Lightlike.Spacetime.SpaceFormKilling", "Lightlike.Spacetime.StressEnergyConservation", "Lightlike.Spacetime.VariationChristoffel", "Lightlike.Spacetime.VariationCritical", "Lightlike.Spacetime.VariationDet", "Lightlike.Spacetime.VariationExchange", "Lightlike.Spacetime.VariationIntegral", "Lightlike.Spacetime.VariationInverse", "Lightlike.Spacetime.VariationRiemann"]
+leanOptions = { autoImplicit = false }
+
+# Ripple: CTMC.DTMC and CTMC.CTMC only (Kolmogorov equations, NE-08).
+[[lean_lib]]
+name = "Ripple"
+srcDir = "vendor/Ripple"
+roots = []
+globs = ["Ripple.CTMC.DTMC", "Ripple.CTMC.CTMC"]
+leanOptions = { autoImplicit = false }
+
+# hilbert6: Stone's theorem (QA-04) and Reeh-Schlieder (QF-10) with their closure (74 files).
+[[lean_lib]]
+name = "Hilbert6"
+srcDir = "vendor/hilbert6"
+roots = []
+globs = ["Hilbert6.AQFT.HaagKastler.EinsteinCausality", "Hilbert6.AQFT.HaagKastler.Isotony", "Hilbert6.AQFT.HaagKastler.LocalAlgebras", "Hilbert6.AQFT.HaagKastler.LocalCommutativity", "Hilbert6.AQFT.HaagKastler.LocalVonNeumann", "Hilbert6.AQFT.HaagKastler.LorentzCovariance", "Hilbert6.AQFT.HaagKastler.LorentzCovarianceAxiom", "Hilbert6.AQFT.HaagKastler.Net", "Hilbert6.AQFT.HaagKastler.QuasilocalAction", "Hilbert6.AQFT.HaagKastler.QuasilocalAlgebra", "Hilbert6.AQFT.HaagKastler.QuasilocalColimit", "Hilbert6.AQFT.HaagKastler.QuasilocalExistence", "Hilbert6.AQFT.HaagKastler.QuasilocalIntertwiner", "Hilbert6.AQFT.HaagKastler.QuasilocalObservable", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Additivity", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Correlations", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.CyclicSubspace", "Hilbert6.AQFT.HaagKastler.ReehSchlieder.Translations", "Hilbert6.AQFT.HaagKastler.VacuumState", "Hilbert6.AQFT.PositiveEnergy", "Hilbert6.AQFT.PositiveEnergyHolomorphic", "Hilbert6.Analysis.CStarCompletion", "Hilbert6.Analysis.CStarDenseExtend", "Hilbert6.Analysis.EdgeVanishing", "Hilbert6.Analysis.HorizontalLineRemovable", "Hilbert6.Analysis.StrongContinuity", "Hilbert6.GNS.Basic", "Hilbert6.GNS.CauchySchwarz", "Hilbert6.GNS.Construction", "Hilbert6.GNS.Covariance", "Hilbert6.GNS.ExtremeState", "Hilbert6.GNS.Irreducibility", "Hilbert6.GNS.RadonNikodym", "Hilbert6.GNS.UnitaryEquiv", "Hilbert6.GNS.UnitaryRepresentation", "Hilbert6.Geometry.PseudoRiemannian.Basic", "Hilbert6.Geometry.PseudoRiemannian.Flat", "Hilbert6.Geometry.PseudoRiemannian.LeviCivita", "Hilbert6.Operators.Conjugation", "Hilbert6.Operators.DensityTheorem", "Hilbert6.Operators.LpDiagonal", "Hilbert6.Operators.ReducingSubspace", "Hilbert6.Spacetime.AlongPath", "Hilbert6.Spacetime.Basic", "Hilbert6.Spacetime.CausalComplement", "Hilbert6.Spacetime.CausalStructure", "Hilbert6.Spacetime.Causality", "Hilbert6.Spacetime.Curves", "Hilbert6.Spacetime.LorentzCausality", "Hilbert6.Spacetime.LorentzianSpacetime", "Hilbert6.Spacetime.Minkowski", "Hilbert6.Spacetime.MinkowskiDirected", "Hilbert6.Spectral.Basic", "Hilbert6.Spectral.BorelCalculus", "Hilbert6.Spectral.BorelClasses", "Hilbert6.Spectral.ContinuousCalculus", "Hilbert6.Spectral.Forms", "Hilbert6.Spectral.OperatorIntegral", "Hilbert6.Spectral.ProjectionValuedMeasure", "Hilbert6.Spectral.SpectralTheorem", "Hilbert6.Spectral.Spectrum", "Hilbert6.Spectral.Stone.Basic", "Hilbert6.Spectral.Stone.Bounded", "Hilbert6.Spectral.Stone.Density", "Hilbert6.Spectral.Stone.Exponential", "Hilbert6.Spectral.Stone.Theorem", "Hilbert6.Spectral.Unbounded.AbstractCalculus", "Hilbert6.Spectral.Unbounded.Basic", "Hilbert6.Spectral.Unbounded.Cayley", "Hilbert6.Spectral.Unbounded.DirectSum", "Hilbert6.Spectral.Unbounded.FunctionalCalculus", "Hilbert6.Spectral.Unbounded.Integral", "Hilbert6.Spectral.Unbounded.Normal", "Hilbert6.Spectral.Unbounded.Spectrum"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+# biocore-lean: BioCore.Core only (conservation under reactions, FD-03).
+[[lean_lib]]
+name = "BioCore"
+srcDir = "vendor/biocore-lean"
+roots = []
+globs = ["BioCore.Core"]
+leanOptions = { autoImplicit = true }
+
+# PhotoLean: Forster and Sabatier modules only (SP-07, SF-07).
+[[lean_lib]]
+name = "PhotoLean"
+srcDir = "vendor/PhotoLean"
+roots = []
+globs = ["PhotoLean.Forster.Basic", "PhotoLean.Forster.Criterion", "PhotoLean.Sabatier.Basic", "PhotoLean.Sabatier.Criterion", "PhotoLean.Sabatier.Sharp"]
+leanOptions = { autoImplicit = true }
+
+# AxQMLib: the closure of the postulate modules, StateMajorization (QI-16), and detuned Rabi (AM-09).
+# CHSH files left out (Lean-QIT supplies QI-11). Built as two libraries, as upstream.
+[[lean_lib]]
+name = "AxQMToMathlib"
+srcDir = "vendor/AxQMLib"
+roots = []
+globs = ["ToMathlib.Analysis.Normed.Algebra.ExponentialInvolution", "ToMathlib.Analysis.Normed.Algebra.MatrixExponential", "ToMathlib.Algebra.BigOperators.Fin", "ToMathlib.Algebra.Ring.Equiv", "ToMathlib.Analysis.CStarAlgebra.ApproximateUnit", "ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral", "ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order", "ToMathlib.Analysis.CStarAlgebra.ContinuousLinearMap", "ToMathlib.Analysis.Convex.Function", "ToMathlib.Analysis.Convex.FunctionTopology", "ToMathlib.Analysis.Convex.Majorization", "ToMathlib.Analysis.Convex.SierpinskiMidpoint", "ToMathlib.Analysis.InnerProductSpace.Adjoint", "ToMathlib.Analysis.InnerProductSpace.CFC", "ToMathlib.Analysis.InnerProductSpace.CFCTensor", "ToMathlib.Analysis.InnerProductSpace.Density", "ToMathlib.Analysis.InnerProductSpace.Dual", "ToMathlib.Analysis.InnerProductSpace.EntanglementFidelity", "ToMathlib.Analysis.InnerProductSpace.EntanglementFidelityBound", "ToMathlib.Analysis.InnerProductSpace.EuclideanConjVec", "ToMathlib.Analysis.InnerProductSpace.GeometricMeanMaximality", "ToMathlib.Analysis.InnerProductSpace.HSPairing", "ToMathlib.Analysis.InnerProductSpace.IdempotentDensityOp", "ToMathlib.Analysis.InnerProductSpace.JointEigenspace", "ToMathlib.Analysis.InnerProductSpace.LiebConcavityRpow", "ToMathlib.Analysis.InnerProductSpace.LiebConcavityTrace", "ToMathlib.Analysis.InnerProductSpace.LinearMap", "ToMathlib.Analysis.InnerProductSpace.Matricization", "ToMathlib.Analysis.InnerProductSpace.NormalOperator", "ToMathlib.Analysis.InnerProductSpace.OperatorSum", "ToMathlib.Analysis.InnerProductSpace.OperatorSumDilation", "ToMathlib.Analysis.InnerProductSpace.POVM", "ToMathlib.Analysis.InnerProductSpace.PartialTraceAbstract", "ToMathlib.Analysis.InnerProductSpace.PiL2", "ToMathlib.Analysis.InnerProductSpace.PiTensorProduct", "ToMathlib.Analysis.InnerProductSpace.PiTensorProductDensity", "ToMathlib.Analysis.InnerProductSpace.PiTensorProductMap", "ToMathlib.Analysis.InnerProductSpace.Polar", "ToMathlib.Analysis.InnerProductSpace.PolarNormal", "ToMathlib.Analysis.InnerProductSpace.PolarUnitary", "ToMathlib.Analysis.InnerProductSpace.Positive", "ToMathlib.Analysis.InnerProductSpace.PostMeasurement", "ToMathlib.Analysis.InnerProductSpace.Purification", "ToMathlib.Analysis.InnerProductSpace.QuantumRelativeEntropy", "ToMathlib.Analysis.InnerProductSpace.RankOneProjector", "ToMathlib.Analysis.InnerProductSpace.RankOneSum", "ToMathlib.Analysis.InnerProductSpace.RankOneTrace", "ToMathlib.Analysis.InnerProductSpace.ReducedState", "ToMathlib.Analysis.InnerProductSpace.SchurComplement", "ToMathlib.Analysis.InnerProductSpace.SingularValues", "ToMathlib.Analysis.InnerProductSpace.Spectrum", "ToMathlib.Analysis.InnerProductSpace.TensorPower", "ToMathlib.Analysis.InnerProductSpace.TensorProduct", "ToMathlib.Analysis.InnerProductSpace.Trace", "ToMathlib.Analysis.InnerProductSpace.TraceNorm", "ToMathlib.Analysis.InnerProductSpace.Transpose", "ToMathlib.Analysis.InnerProductSpace.UnitaryExtension", "ToMathlib.Analysis.InnerProductSpace.UnitaryTwirl", "ToMathlib.Analysis.InnerProductSpace.VonNeumannEntropy", "ToMathlib.Analysis.Normed.Algebra.Spectrum", "ToMathlib.Analysis.RCLike.Basic", "ToMathlib.Analysis.SpecialFunctions.BinaryEntropy", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Order", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.GeometricMean", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order", "ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder", "ToMathlib.Analysis.SpecialFunctions.Log.Basic", "ToMathlib.Analysis.SpecialFunctions.Log.NegMulLog", "ToMathlib.Analysis.SpecialFunctions.Log.RpowTendsto", "ToMathlib.Analysis.SpecialFunctions.ShannonEntropy", "ToMathlib.Data.Fintype.EquivOfMultisetMap", "ToMathlib.InformationTheory.IIDConcentration", "ToMathlib.InformationTheory.TypicalSequence", "ToMathlib.LinearAlgebra.Eigenspace.Idempotent", "ToMathlib.LinearAlgebra.Matrix.Trace", "ToMathlib.LinearAlgebra.PiTensorProduct.Finiteness", "ToMathlib.LinearAlgebra.TensorPower.Endomorphism", "ToMathlib.LinearAlgebra.Trace", "ToMathlib.Topology.Algebra.Module.FiniteDimension", "ToMathlib.Topology.UniformSpace.LocallyUniformConvergence"]
+leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "AxQM"
+srcDir = "vendor/AxQMLib"
+roots = []
+globs = ["AxQM.Concrete.DetunedRabiAbsorption", "AxQM.Postulates.API.CompositeMeasurement", "AxQM.Postulates.API.Entropy", "AxQM.Postulates.API.EntropySpectral", "AxQM.Postulates.API.Evolution", "AxQM.Postulates.API.Fidelity", "AxQM.Postulates.API.GeneralMeasurementEnvironment", "AxQM.Postulates.API.MeasurementModel", "AxQM.Postulates.API.MeasurementOperation", "AxQM.Postulates.API.ProjectiveMeasurement", "AxQM.Postulates.API.PseudoInverse", "AxQM.Postulates.API.PureState", "AxQM.Postulates.API.Purity", "AxQM.Postulates.API.StateMajorization", "AxQM.Postulates.API.TensorPowState", "AxQM.Postulates.API.TypicalSubspace", "AxQM.Postulates.Composite", "AxQM.Postulates.Evolution", "AxQM.Postulates.Measurement", "AxQM.Postulates.Observable", "AxQM.Postulates.PartialTrace", "AxQM.Postulates.PiTensor", "AxQM.Postulates.PiTensorState", "AxQM.Postulates.QSystem", "AxQM.Postulates.StateSpace", "AxQM.Postulates.SystemIso"]
+leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3 }
+
+# Lean-QIT: the closure (24 files) of Bell, Tsirelson and PPT (QI-04, QI-11, QI-14).
+[[lean_lib]]
+name = "QIT"
+srcDir = "vendor/Lean-QIT"
+roots = []
+globs = ["QIT.Classical.Ensemble", "QIT.Core.Channel", "QIT.Core.Map", "QIT.Core.Measurement", "QIT.Core.POVMProbability", "QIT.Core.Pure", "QIT.Core.State", "QIT.Core.System", "QIT.Entanglement.MaximallyEntangled", "QIT.Entanglement.PPT", "QIT.Entanglement.Separable", "QIT.Init", "QIT.Nonlocality.Bell", "QIT.Nonlocality.Tsirelson", "QIT.Nonlocality.TwoQubit", "QIT.States.MaximallyEntangled", "QIT.States.MaximallyMixed", "QIT.States.PosSqrt", "QIT.States.Purification.Predicate", "QIT.States.Purification.ReferenceIsometry", "QIT.States.Schatten", "QIT.States.TraceNorm.Distance", "QIT.Util.Matrix", "QIT.Util.Matrix.PosSqrt"]
+leanOptions = { autoImplicit = false }
+
+# Lean-QECert: the closure (9 files) of the Knill-Laflamme criterion (QI-15).
+[[lean_lib]]
+name = "QEC"
+srcDir = "vendor/Lean-QECert"
+roots = []
+globs = ["QEC.Semantics.Channels.Choi", "QEC.Semantics.Channels.ChoiKraus", "QEC.Semantics.Channels.Core", "QEC.Semantics.Channels.Kraus", "QEC.Semantics.Channels.KrausKnillLaflamme", "QEC.Semantics.Core.Definitions", "QEC.Semantics.ErrorCorrection.CodeSupport", "QEC.Semantics.ErrorCorrection.KLRecovery", "QEC.Semantics.ErrorCorrection.KnillLaflamme"]
+leanOptions = { autoImplicit = false }
+
+# Fourth import batch (2026-12-12), ported in a scratch workspace and copied here (vendor/<id>/PORTING.md).
+
+# GRLab: GRLab.Birkhoff and the closure of GRLab.SSRicci (5 files), for GR-10 (partial).
+[[lean_lib]]
+name = "GRLab"
+srcDir = "vendor/GRLab"
+roots = ["GRLab.Birkhoff", "GRLab.SSRicci"]
+globs = ["GRLab.+"]
+leanOptions = { autoImplicit = true }
+
+# axiomatic-qft: the closure (54 files) of QFT.Wightman.BHW.SpinStatistics: Wightman PCT (QF-06) and
+# spin-statistics (QA-06), both partial. Library names are upstream's (`Math`, `QFT`).
+[[lean_lib]]
+name = "AQFTMath"
+srcDir = "vendor/axiomatic-qft"
+roots = []
+globs = ["Math.+"]
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "AQFT"
+srcDir = "vendor/axiomatic-qft"
+roots = ["QFT.Wightman.BHW.SpinStatistics"]
+globs = ["QFT.+"]
+leanOptions = { autoImplicit = true, maxSynthPendingDepth = 3 }
+
+# stereolib: the closure (651 files) of TetraStereo.OneCenter.LocalizedOrderedPhysicalMoleculeCorrectness,
+# CIP R/S assignment for acyclic single-bond molecules (OR-07, partial); see vendor/stereolib/PORTING.md.
+[[lean_lib]]
+name = "TetraStereo"
+srcDir = "vendor/stereolib"
+roots = ["TetraStereo.OneCenter.LocalizedOrderedPhysicalMoleculeCorrectness"]
+globs = ["TetraStereo.+"]
+leanOptions = { autoImplicit = true }
+
+# Gleason's theorem (QA-10, exact; finite-dim complex and separable versions); see vendor/gleason-theorem/PORTING.md.
+[[lean_lib]]
+name = "Gleason"
+srcDir = "vendor/gleason-theorem"
+roots = ["GleasonVerification", "Gleason.Finite.Theorem"]
+globs = ["GleasonStatement", "GleasonVerification", "Gleason.+", "SphericalHarmonics.+"]
+leanOptions = { autoImplicit = true }
+moreLeanArgs = ["-Dlinter.unnecessarySimpa=false", "-Dlinter.unusedSectionVars=false", "-Dlinter.unusedVariables=false",
+  "-Dlinter.unusedSimpArgs=false", "-Dlinter.unusedTactic=false", "-Dlinter.unreachableTactic=false",
+  "-Dlinter.unnecessarySeqFocus=false"]

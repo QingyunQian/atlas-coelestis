@@ -1,0 +1,186 @@
+\section{Setting, notation, and the functionals}
+\label{sec:setting}
+
+\subsection{Units, Hamiltonian, and the exact energy}
+
+All energies are in Hartree, lengths in Bohr. For $N$ electrons, physical spin $q=2$,
+and a single point nucleus of charge $Z$ ($M_{\mathrm{nuc}}=1$),
+\begin{equation}
+\Ham_{N,Z}\;=\;\sum_{i=1}^{N}\left(-\tfrac12\Delta_i-\frac{Z}{|\mathbf r_i|}\right)\;+\;\sum_{1\le i<j\le N}\frac{1}{|\mathbf r_i-\mathbf r_j|}
+\;\equiv\;\sum_i h^{(Z)}_i+\sum_{i<j}W_{ij},
+\label{eq:hamiltonian}
+\end{equation}
+acting on the antisymmetric subspace $\wedge^N L^2(\R^3;\C^2)$. The \emph{exact}
+ground-state energy is (by Lieb's variational principle \cite{Lieb1981})
+\begin{equation}
+\Eex(N,Z)\;=\;\inf_{\substack{\Psi\in\wedge^NL^2(\R^3;\C^2)\\ \norm{\Psi}=1}}\big\langle\Psi,\Ham_{N,Z}\Psi\big\rangle .
+\label{eq:E0}
+\end{equation}
+We write $h_1=-\tfrac12\Delta-1/|\mathbf r|$ for the hydrogenic operator at unit charge and
+$T=-\Delta$ for the kinetic operator, so that $h^{(Z)}=Z^2\big(-\tfrac12\Delta-1/|\mathbf r|\big)$
+under $\mathbf r\mapsto\mathbf r/Z$. Throughout, $t:=1/Z$ is the large-$Z$ scaling
+parameter, and the scaled core operator is
+\begin{equation}
+G\;:=\;h_1+\tfrac12\;=\;-\tfrac12\Delta-\frac{1}{|\mathbf r|}+\tfrac12 .
+\label{eq:G}
+\end{equation}
+Its spectrum is $\{-1/(2n^2)+\tfrac12\}_{n\ge1}\cup[\tfrac12,\infty)$, with $0\in\sigma(G)$
+the $1s$ eigenvalue and a gap $\lambda=3/8$ to the rest of the point spectrum; the
+$2s,2p$ shell sits at $3/8$ and the continuum starts at $1/2$. These numbers are the
+source of every constant in Section~\ref{sec:main}.
+
+\subsection{The admissible set}
+
+\begin{definition}[Admissible 1-RDMs]
+\label{def:admissible}
+For $N\in\N$ let
+\begin{equation}
+\mathcal A_N\;=\;\Big\{\gamma\in\mathcal B\big(L^2(\R^3;\C^2)\big):\;0\le\gamma\le\mathbb 1,\;\Tr\gamma=N,\;\Tr(T\gamma)<\infty\Big\}
+\label{eq:admissible}
+\end{equation}
+with $\mathbb 1$ the identity. Write $\gamma^{1/2}$ for the positive square root and
+$P$ for a rank-$N$ projection ($P^2=P=P^*$).
+\end{definition}
+
+The finite-kinetic condition $\Tr(T\gamma)<\infty$ is what makes \eqref{eq:muller}
+well defined on the whole admissible set and gives the functional its coercivity in the
+continuum; dropping it would allow occupation of arbitrarily high-kinetic states at zero
+cost. The set $\mathcal A_N$ is the natural form domain of RDMFT and contains every
+idempotent $P$.
+
+\subsection{The M\"uller functional}
+
+\begin{definition}[M\"uller functional]
+\label{def:muller}
+For $\gamma\in\mathcal A_N$,
+\begin{equation}
+\EM[\gamma]\;=\;\Tr(h^{(Z)}\gamma)\;+\;\tfrac12 D[\rho_\gamma]\;-\;\tfrac12\X(\gamma^{1/2}),
+\label{eq:mullerdef}
+\end{equation}
+with $D$ and $\X$ as in \eqref{eq:exchange}, and
+$\EM(N,Z):=\inf_{\gamma\in\mathcal A_N}\EM[\gamma]$.
+\end{definition}
+
+In a basis of natural spin orbitals $\{\phi_i\}$ with occupations $n_i\in[0,1]$
+(so $\gamma=\sum_i n_i|\phi_i\rangle\langle\phi_i|$), \eqref{eq:mullerdef} reads
+\begin{equation}
+\EM[\gamma]\;=\;\sum_i n_i\,h_{ii}\;+\;\tfrac12\sum_{ij}n_in_j\,(ii|jj)\;-\;\tfrac12\sum_{ij}\sqrt{n_in_j}\,(ij|ji),
+\label{eq:muller-orbitals}
+\end{equation}
+which makes the square-root replacement $n_in_j\mapsto\sqrt{n_in_j}$ explicit. The
+\emph{conjecture} under test is \eqref{eq:conjecture}: $\EM(N,Z)\le\Eex(N,Z)$.
+
+Two structural facts are used repeatedly.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item The map $\gamma\mapsto\X(\gamma^{1/2})$ is \emph{concave} in $\gamma$ (Lieb's
+concavity / Wigner--Yanase \cite{WignerYanase1963}), so the exchange term
+$-\tfrac12\X(\gamma^{1/2})$---and hence the full M\"uller functional $\EM[\gamma]$---is
+\emph{convex} in $\gamma$. This convexity is why the minimizer is the convex tangent and
+why the response to a shell is linear in its multiplicity. This is the theory developed in
+\cite{FLSS2007}.
+\item $\EM$ is exact for one-electron \emph{pure} states: for a rank-one projection
+$\gamma=|\varphi\rangle\langle\varphi|$ with $\lVert\varphi\rVert=1$, $\EM[\gamma]$ equals
+the one-particle expectation $\langle\varphi|h^{(Z)}|\varphi\rangle$. It reproduces
+$E_{\mathrm{HF}}$ for every one-determinant $\gamma$ only in the limit
+$\sqrt{n_in_j}=n_in_j$; for fractional occupations it lies strictly below
+$E_{\mathrm{HF}}$. Neither statement extends to a general ensemble 1-RDM: the exchange
+term is positively homogeneous of degree one in the occupation-number vector, the direct
+term quadratic in $\gamma$, so
+$\EM[\gamma]\le\EC[\gamma]$, and the neutral-hydrogen ensemble trial of
+Section~\ref{sec:chf} satisfies
+$\EM[\gamma]\le\EC[\gamma]<-0.50004<-1/2$, below the exact ground-state energy.
+\end{itemize}
+
+\subsection{The corrected Hartree--Fock functional}
+
+\begin{definition}[CHF functional]
+\label{def:chf}
+For $\gamma\in\mathcal A_N$ let $\Gamma=\gamma^{1/2}$ and set
+\begin{equation}
+\EC[\gamma]\;=\;\Tr(h^{(Z)}\gamma)\;+\;\tfrac12 D[\rho_\gamma]\;-\;\tfrac12\X(\gamma)\;-\;\tfrac12\X\big(\Gamma(\mathbb 1-\gamma)^{1/2}\big),
+\label{eq:chf}
+\end{equation}
+with $\EC(N,Z)=\inf_{\gamma\in\mathcal A_N}\EC[\gamma]$.
+\end{definition}
+
+For a spin-unpolarized idempotent $P$ the last term vanishes and $\EC=E_{\mathrm{HF}}$;
+for fractional occupations $0<\gamma<\mathbb 1$ the correction
+$\Gamma(\mathbb 1-\gamma)^{1/2}$ is nonzero and lowers the energy further. On the
+two-site ensemble used in Section~\ref{sec:chf} one has the exact identity
+\begin{equation}
+\sqrt{\gamma(\mathbb 1-\gamma)}=\gamma\qquad\text{when }\gamma^2=\tfrac12\gamma\ \text{(half-filled projection, eigenvalue }\tfrac12\text{ on the }\pm\text{ split)},
+\label{eq:sqrtid}
+\end{equation}
+i.e.\ the correction term coincides with the exchange term, which is what makes an
+ordinary (spin-restricted, ensemble) Hartree--Fock density matrix already optimal for
+CHF at half filling.
+
+\subsection{The power functionals}
+
+\begin{definition}[Power functional]
+\label{def:power}
+For $\alpha\in(0,1]$,
+\begin{equation}
+\EP[\gamma]\;=\;\Tr(h^{(Z)}\gamma)\;+\;\tfrac12 D[\rho_\gamma]\;-\;\tfrac12\X(\gamma^{\alpha}),
+\qquad \EP(N,Z;\alpha)=\inf_{\gamma\in\mathcal A_N}\EP[\gamma].
+\label{eq:power}
+\end{equation}
+\end{definition}
+The case $\alpha=1/2$ is the M\"uller functional, for which \eqref{eq:conjecture} holds at
+$N=2$ \cite[Prop.~12]{FLSS2007}; the case $\alpha=1$ is CHF without the correction term.
+Because $\gamma^{\alpha}\le\gamma^{\beta}$ for $\alpha\ge\beta$ on $[0,1]$ and
+$\X$ is a nonnegative quadratic form, $\X(\gamma^{\alpha})\le\X(\gamma^{\beta})$, so
+$\EP[\gamma;\alpha]\ge\EP[\gamma;\beta]$: the functional $\EP[\cdot;\alpha]$ is
+\emph{non-decreasing} in $\alpha$.
+
+\subsection{Integral notation, and two Coulomb integrals that are routinely confused}
+\label{sec:notation-integrals}
+
+We use the chemists' notation throughout, for real normalized hydrogenic orbitals
+$\phi_a,\phi_b,\phi_c,\phi_d$:
+\begin{equation}
+(ab|cd)\;:=\;\iint\frac{\phi_a(\mathbf r_1)\phi_b(\mathbf r_1)\,\phi_c(\mathbf r_2)\phi_d(\mathbf r_2)}{|\mathbf r_1-\mathbf r_2|}\dd\mathbf r_1\dd\mathbf r_2 ,
+\label{eq:chemists}
+\end{equation}
+so that $(ab|cd)$ is an \emph{ordered} pair of densities $\phi_a\phi_b$ and $\phi_c\phi_d$.
+Two distinct quantities appear in Sections~\ref{sec:chf}--\ref{sec:power} and must not be
+interchanged.
+
+\paragraph{The transition (exchange-type) coupling.} The off-diagonal double-excitation
+matrix element that governs the two-configuration drop is
+\begin{align}
+d&=\;\big\langle 1s\alpha\,1s\beta\,\big|\,W\,\big|\,2p_z\alpha\,2p_z\beta\big\rangle
+\;=\;(1s\,2p_z|1s\,2p_z)\;=\;\tfrac13\,G^1(1s,2p)\notag\\
+&=\;\frac{112}{6561}
+\;=\;0.017070568510897729\ldots
+\label{eq:d}
+\end{align}
+It is built from the \emph{transition density} $\phi_{1s}\phi_{2p_z}$ on each side, and it
+is the integral that couples the reference determinant to the doubly excited
+configuration $2p_z^2$ with one electron of each spin. The rational value
+\eqref{eq:d} follows from the radial algebra
+$\big[120/(\tfrac32\cdot3^6)+24/((\tfrac32)^2\cdot3^5)\big]/9=112/729/9=112/6561$ and was
+independently reproduced by two-dimensional quadrature in our audit trail.
+
+\paragraph{The direct inter-orbital repulsion.} The quantity
+\begin{equation}
+F^0(1s,2p)\;=\;(1s\,1s|2p_z\,2p_z)\;=\;\frac{59}{243}
+\label{eq:F0}
+\end{equation}
+is the \emph{direct} Coulomb repulsion between the two orbital densities. It is a
+different matrix element: it uses $\phi_{1s}^2$ on one side and $\phi_{2p_z}^2$ on the
+other, and it does \emph{not} couple the closed-shell reference to the $1s^2\to2p_z^2$
+double excitation. In the Slater--Condon convention, \eqref{eq:d} is $\tfrac13G^1$ and
+\eqref{eq:F0} is $F^0$; the two differ by a factor $59/243\cdot6561/112\approx13.8$ and by
+their entire angular structure. Every occurrence of a coupling constant in
+Sections~\ref{sec:chf}--\ref{sec:power} refers to \eqref{eq:d}, never to \eqref{eq:F0}.
+
+\begin{remark}[Why the distinction matters for the proof]
+\label{rem:d-vs-F0}
+The two-configuration variational upper bound of Section~\ref{sec:power} drops the energy
+by $g=d^2/24=1568/129140163$. Had the coefficient been $F^0=59/243$ instead of
+$d=112/6561$, the drop would be larger by two orders of magnitude and the thresholds
+$Z_0(\alpha)$ would be correspondingly smaller. The conservative direction of our
+arguments is therefore preserved: using the smaller, correct matrix element can only
+weaken our bounds, never strengthen them.
+\end{remark}

@@ -1,0 +1,6 @@
+#nocturne svg {width:31px;vertical-align:middle;flex-shrink:0}
+@media(prefers-reduced-motion:no-preference){
+  #nocturne svg {animation:record-spin 14s linear infinite paused}
+  #nocturne.spinning svg {animation-play-state:running}
+  @keyframes record-spin {to {transform:rotate(1turn)}}
+}

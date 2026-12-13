@@ -1,0 +1,106 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the theorem says, and what it does not}
+
+Theorem~\ref{thm:main} is a statement about the mathematical structure of the M\"uller
+functional, not about the computability of any particular atom. Its content is:
+
+\begin{quote}
+Minimizing $\EM$ over all admissible 1-RDMs of the Neon-like atom yields an energy strictly
+above the true ground-state energy for every integer $Z\ge933{,}035{,}176{,}847$, by at
+least $0.0064842539$ Ha.
+\end{quote}
+
+Consequently $\EM$ is not a one-sided bound in the physical setting, and an RDMFT
+calculation with $\EM$ cannot be given a certified lower error bar. This is the practical
+consequence, and it holds regardless of the size of $Z_{0}$.
+
+Equally important is what the theorem does \emph{not} say.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item It does not say that $\EM$ fails at $Z=10$, $26$, or $92$. The threshold
+$9.33\times10^{11}$ is what the certified inequalities deliver, and the finite-$Z$
+diagnostics (Section~\ref{sec:exploratory}) are consistent with failure at $Z=300$, but no
+proof covers those values. A reader who needs the sign at $Z=92$ will not find it here.
+\item It does not say that the failure is large in absolute terms at realistic $Z$. At
+$Z=300$ the Galerkin diagnostic gives $0.0103$ Ha in scaled units; the unscaled effect is
+$O(Z^{0})$, i.e.\ a few hundredths of a Hartree in absolute terms. The failure is
+qualitative---a wrong sign---not catastrophic in magnitude.
+\item It does not say that $\EM$ is useless. The functional recovers $96.0\%$ of the
+$Z^{0}$-order virtual-space correlation in the Neon-like shell (Table~\ref{tab:sturmian});
+it simply does not recover enough to stay below the exact energy once the shell multiplicity
+is $\ge2$.
+\end{itemize}
+
+\subsection{\texorpdfstring{The size of $Z_{0}$ is a proof artefact}{The size of Z\_0 is a
+proof artefact}}
+
+We have been explicit in Remark~\ref{rem:constants} that $Z_{0}$ is dominated by the
+localisation constant $1100^{2}$, which is a deliberately slack estimate, and by the
+conservative certified gap. The best conceivable improvement of this strategy gives
+$Z_{0}\sim10^{9}$. Closing the gap to $Z\sim10^{2}$ would require a genuinely different
+argument: the $Z^{-1}$-order remainder must be controlled to a relative precision of
+$10^{-2}$ of the $Z^{0}$-order effect at $Z=300$, i.e.\ to about $10^{-4}$ Ha, which is
+beyond what localisation estimates can do.
+
+We consider this an honest and instructive feature of the result. The physics is a
+$Z^{0}$-order effect; the certification of its sign at small $Z$ is a hard analysis problem,
+not a numerical one.
+
+\subsection{Relation to the multi-centre counterexample}
+
+Yang \cite{Yang2026} and the present work answer the same question by opposite routes.
+Yang's construction is geometric and non-constructive: $M_{\mathrm{nuc}}\gg3$ unit nuclei are
+placed to create a cavity in which the exchange structure is starved, and the existence of a
+defeating configuration is shown without constants. It establishes that the conjecture fails
+for some multi-nuclear potential, at some (unspecified) configuration.
+
+Our construction is analytic and explicit: a single nucleus, a closed shell of multiplicity
+$K\ge2$, a threshold, and a rational gap. It establishes failure at a specified $Z$, with a
+specified margin, and it does so where the cavity mechanism is unavailable
+($M_{\mathrm{nuc}}=1$).
+
+Neither implies the other, and they should be cited together as the two currently known
+routes to failure: one through geometry and many nuclei, one through shell multiplicity and
+one nucleus. A natural open question is whether a construction combining both would lower
+the atomic threshold substantially.
+
+\subsection{Open problems}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+\item \textbf{Lower the threshold.} Is there an explicit $Z$ of chemical magnitude (say
+$Z\le100$) for which $\EM(10,Z)>\Eex(10,Z)$ is proved? The finite-$Z$ diagnostics suggest
+yes, but no method in hand certifies it.
+\item \textbf{All closed shells.} Theorem~\ref{thm:main} is stated for $N=10$. The mechanism
+predicts failure for every closed shell with a degenerate subshell of multiplicity $K\ge2$
+($np$ shells, $nd$ shells), with increasingly large gaps; the operator chain would need
+re-running for each $N$ because the core projection, the gap $5/72$ and the core Coulomb
+constants all change. The $N=28$ and $N=60$ partial-wave values
+($+0.0688$ and $+0.1469$ Ha) suggest the thresholds would not be worse.
+\item \textbf{The two-electron and single-shell regimes.} At $N=2$ the conjecture holds
+\cite{FLSS2007}, and our mechanism respects this via $K=1$. Is there a sharp structural
+characterisation---``$\EM$ is a lower bound if and only if every shell has multiplicity
+one''---that is provable? The present paper gives one direction in the continuum and the
+other at the level of the model identity of Proposition~\ref{prop:deficit}.
+\item \textbf{Repairing the functional.} Which modification restores the lower bound while
+retaining the $K(2K-1)$ channel count? The power functionals fail for every $\alpha>1/2$ and
+the square-root choice $\alpha=1/2$ is the boundary case, so no exponent repair works in
+this family. A term explicitly proportional to the pair count, or a correction of the
+tangent construction, would be the natural candidate. Nothing in this paper addresses it.
+\item \textbf{Formalisation of the continuum.} The Tier A modules treat the continuum
+operator inequalities as interfaces. A full formalisation would require a Lean library of
+Schr\"odinger operator theory (Hardy inequalities, IMS localisation, Ky Fan's principle) that
+does not yet exist. Until then, the trust boundary of Table~\ref{tab:trust} is the correct
+description of what has been machine-checked.
+\end{enumerate}
+
+\subsection{Methodological remark}
+
+The evidence architecture of this paper---statement in a kernel, constants in directed
+interval arithmetic, operator inequalities in prose with every step named, and numerical
+replay as a sanity check rather than as evidence---is, we believe, the right template for
+computational mathematics that makes claims about continuum objects. Each tier is checkable
+by a different community: the Lean module by proof engineers, the interval certificate by
+numerical analysts, the operator chain by mathematical physicists, the replay by anyone who
+can run a script. The claim survives if and only if all four are internally consistent, and
+the failure of any one is immediately visible.

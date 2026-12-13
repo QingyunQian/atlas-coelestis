@@ -1,0 +1,91 @@
+import LeanCondensedMatter.Math.Analysis.ODE
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Tactic.NoncommRing
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Tactic.Abel
+
+set_option linter.style.header false
+
+/-! # Exponential conjugation and commutator intertwining
+
+A continuous linear map intertwining commutators with two fixed generators also intertwines
+their exponential conjugations. Multiplicativity of the map is not required.
+-/
+
+open NormedSpace MeasureTheory
+open scoped Interval
+open scoped Topology
+
+noncomputable section
+
+variable {A B : Type*}
+variable [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
+
+/-- Exponential conjugation solves the commutator evolution equation. -/
+theorem hasDerivAt_exp_conjugate (a b : A) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => exp (s • a) * b * exp (-(s • a)))
+      (a * (exp (t • a) * b * exp (-(t • a))) -
+        (exp (t • a) * b * exp (-(t • a))) * a) t := by
+  have hc : Commute a (exp (-(t • a))) :=
+    (((Commute.refl a).smul_right t).neg_right).exp_right
+  have h := ((hasDerivAt_exp_smul_const' a t).mul_const b).mul
+    (hasDerivAt_exp_smul_const' (-a) t)
+  simp only [smul_neg] at h
+  convert h using 1
+  rw [neg_mul, hc.eq]
+  noncomm_ring
+
+/-- The exponential of the bounded commutator operator acts by conjugation. -/
+private theorem exp_commutator_apply (a b : A) (t : ℝ) :
+    exp (t • (ContinuousLinearMap.mul ℝ A a - (ContinuousLinearMap.mul ℝ A).flip a)) b =
+      exp (t • a) * b * exp (-(t • a)) := by
+  let D := ContinuousLinearMap.mul ℝ A a - (ContinuousLinearMap.mul ℝ A).flip a
+  let X (s : ℝ) := exp (s • a) * b * exp (-(s • a))
+  have hX (s : ℝ) : HasDerivAt X (D (X s) + 0) s := by
+    change HasDerivAt X (a * X s - X s * a + 0) s
+    simpa only [X, add_zero] using hasDerivAt_exp_conjugate a b s
+  have h := (hasDerivAt_apply_add_iff_exp_add_integral D b X
+    (fun _ => 0) 0 continuous_const).mp ⟨by simp [X], hX⟩ t
+  simpa only [X, D, sub_zero, map_zero, intervalIntegral.integral_zero, add_zero] using h.symm
+
+/-- Integrated interaction-picture equation for a forced commutator flow.
+The integrability hypothesis concerns only the transformed source; no
+long-time limit is assumed. -/
+theorem exp_conjugate_eq_initial_add_integral_of_forced_commutator
+    (a : A) (X F : ℝ → A) (t₀ t : ℝ)
+    (hX : ∀ s, HasDerivAt X (a * X s - X s * a + F s) s)
+    (hF : IntervalIntegrable (fun s : ℝ =>
+      exp (s • (-a)) * F s * exp (s • a)) MeasureTheory.volume t₀ t) :
+    exp (t • (-a)) * X t * exp (t • a) =
+      exp (t₀ • (-a)) * X t₀ * exp (t₀ • a) +
+        ∫ s in t₀..t, exp (s • (-a)) * F s * exp (s • a) := by
+  let D := ContinuousLinearMap.mul ℝ A a - (ContinuousLinearMap.mul ℝ A).flip a
+  have he (s : ℝ) (x : A) : exp ((-s) • D) x =
+      exp (s • (-a)) * x * exp (s • a) := by
+    simpa only [D, neg_smul, smul_neg, neg_neg] using exp_commutator_apply a x (-s)
+  have h := exp_neg_apply_eq_initial_add_integral_of_hasDerivAt D X F t₀ t
+    (fun s => hX s) (by simpa only [he] using hF)
+  simpa only [he] using h
+
+/-- Intertwining commutators with fixed generators implies intertwining their exponential
+conjugations. This applies to continuous realizations of Lie algebra homomorphisms. -/
+theorem ContinuousLinearMap.map_exp_conjugate_of_commutator
+    (F : A →L[ℝ] B) (a : A) (c : B)
+    (hF : ∀ x, F (a * x - x * a) = c * F x - F x * c)
+    (b : A) (t : ℝ) :
+    F (exp (t • a) * b * exp (-(t • a))) =
+      exp (t • c) * F b * exp (-(t • c)) := by
+  let D := ContinuousLinearMap.mul ℝ B c - (ContinuousLinearMap.mul ℝ B).flip c
+  let X (s : ℝ) := F (exp (s • a) * b * exp (-(s • a)))
+  have hX (s : ℝ) : HasDerivAt X (D (X s) + 0) s := by
+    have h := F.hasFDerivAt.comp_hasDerivAt s (hasDerivAt_exp_conjugate a b s)
+    change HasDerivAt X (c * X s - X s * c + 0) s
+    simpa only [X, Function.comp_def, hF, add_zero] using h
+  have h := (hasDerivAt_apply_add_iff_exp_add_integral D (F b) X
+    (fun _ => 0) 0 continuous_const).mp ⟨by simp [X], hX⟩ t
+  simpa only [X, D, sub_zero, map_zero, intervalIntegral.integral_zero, add_zero,
+    exp_commutator_apply] using h
+
+end

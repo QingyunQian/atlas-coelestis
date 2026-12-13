@@ -1,0 +1,112 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Burnside(1897)]{burnside1897}
+William Burnside.
+\newblock \emph{Theory of Groups of Finite Order}.
+\newblock Cambridge University Press, Cambridge, 1897.
+
+\bibitem[de~Moura and Ullrich(2021)]{demoura2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Eckart and Young(1936)]{eckartyoung1936}
+Carl Eckart and Gale Young.
+\newblock The approximation of one matrix by another of lower rank.
+\newblock \emph{Psychometrika}, 1\penalty0 (3):\penalty0 211--218, 1936.
+\newblock \doi{10.1007/BF02288367}.
+
+\bibitem[Gershgorin(1931)]{gershgorin1931}
+S.~Gershgorin.
+\newblock \"uber die abgrenzung der eigenwerte einer matrix.
+\newblock \emph{Izvestiya Akademii Nauk SSSR. Otdelenie Fiziko-Matematicheskikh Nauk}, 1931\penalty0 (6):\penalty0 749--754, 1931.
+
+\bibitem[Hoare and McInnes(1976)]{hoare1976}
+M.~R. Hoare and J.~McInnes.
+\newblock Statistical mechanics and morphology of very small atomic clusters.
+\newblock \emph{Faraday Discussions of the Chemical Society}, 61:\penalty0 12--24, 1976.
+\newblock \doi{10.1039/DC9766100012}.
+
+\bibitem[Hoare and Pal(1971)]{hoare1971}
+M.~R. Hoare and P.~Pal.
+\newblock Physical cluster mechanics: Statics and energy surfaces for monatomic systems.
+\newblock \emph{Advances in Physics}, 20\penalty0 (84):\penalty0 161--196, 1971.
+\newblock \doi{10.1080/00018737100101231}.
+
+\bibitem[Jones(1924)]{lennardjones1924}
+J.~E. Jones.
+\newblock On the determination of molecular fields.---ii. from the equation of state of a gas.
+\newblock \emph{Proceedings of the Royal Society of London. Series A}, 106\penalty0 (738):\penalty0 463--477, 1924.
+\newblock \doi{10.1098/rspa.1924.0082}.
+
+\bibitem[Krawczyk(1969)]{krawczyk1969}
+R.~Krawczyk.
+\newblock Newton-algorithmen zur bestimmung von nullstellen mit fehlerschranken.
+\newblock \emph{Computing}, 4\penalty0 (3):\penalty0 187--201, 1969.
+\newblock \doi{10.1007/BF02234767}.
+
+\bibitem[Lasserre(2001)]{lasserre2001}
+Jean~B. Lasserre.
+\newblock Global optimization with polynomials and the problem of moments.
+\newblock \emph{SIAM Journal on Optimization}, 11\penalty0 (3):\penalty0 796--817, 2001.
+\newblock \doi{10.1137/S1052623400366802}.
+
+\bibitem[Li(2026)]{xinzeli2026}
+Xinze Li.
+\newblock Exact global optimality and uniqueness of six- and seven-particle {L}ennard--{J}ones clusters via spectral {G}ram relaxations.
+\newblock \emph{arXiv preprint}, 2026.
+\newblock arXiv:2611.37098v1.
+
+\bibitem[Maranas and Floudas(1994)]{maranas1994}
+Costas~D. Maranas and Christodoulos~A. Floudas.
+\newblock Global minimum potential energy conformations of small molecules.
+\newblock \emph{Journal of Global Optimization}, 4\penalty0 (2):\penalty0 135--170, 1994.
+\newblock \doi{10.1007/BF01096720}.
+
+\bibitem[Neumaier(1990)]{neumaier1990}
+Arnold Neumaier.
+\newblock \emph{Interval Methods for Systems of Equations}, volume~37 of \emph{Encyclopedia of Mathematics and its Applications}.
+\newblock Cambridge University Press, Cambridge, 1990.
+
+\bibitem[Sch\"onemann(1966)]{schonemann1966}
+Peter~H. Sch\"onemann.
+\newblock A generalized solution of the orthogonal {P}rocrustes problem.
+\newblock \emph{Psychometrika}, 31\penalty0 (1):\penalty0 1--10, 1966.
+\newblock \doi{10.1007/BF02289451}.
+
+\bibitem[Shen(2026)]{lishen2026}
+Li~Shen.
+\newblock On the seven-particle clusters of {L}ennard-{J}ones and {T}homson.
+\newblock \emph{arXiv preprint}, 2026.
+\newblock arXiv:2611.09925v1.
+
+\bibitem[Sherali and Adams(1990)]{sheraliadams1990}
+Hanif~D. Sherali and Warren~P. Adams.
+\newblock A hierarchy of relaxations between the continuous and convex hull representations for zero-one programming problems.
+\newblock \emph{SIAM Journal on Discrete Mathematics}, 3\penalty0 (3):\penalty0 411--430, 1990.
+\newblock \doi{10.1137/0403036}.
+
+\bibitem[{The mathlib Community}(2020)]{mathlib2020}
+{The mathlib Community}.
+\newblock The {L}ean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, pages 367--381. ACM, 2020.
+\newblock \doi{10.1145/3372885.3373824}.
+
+\bibitem[Wales(2003)]{wales2003}
+David~J. Wales.
+\newblock \emph{Energy Landscapes: Applications to Clusters, Biomolecules and Glasses}.
+\newblock Cambridge University Press, Cambridge, 2003.
+
+\bibitem[Wales and Doye(1997)]{walesdoye1997}
+David~J. Wales and Jonathan P.~K. Doye.
+\newblock Global optimization by basin-hopping and the lowest energy structures of {L}ennard-{J}ones clusters containing up to 110 atoms.
+\newblock \emph{The Journal of Physical Chemistry A}, 101\penalty0 (28):\penalty0 5111--5116, 1997.
+\newblock \doi{10.1021/jp970984n}.
+
+\end{thebibliography}

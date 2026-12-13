@@ -1,0 +1,201 @@
+import LeanCondensedMatter.Math.Analysis.InfiniteSum.Normalization
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.Analysis.Complex.Exponential
+
+/-!
+# Gibbs–Boltzmann weights and partition function
+
+The Boltzmann weight, its partition sum, the normalized Gibbs probabilities, and their
+summability requirements depend only on a family of real energies and inverse temperature.
+No Hilbert basis, bounded Hamiltonian, or density operator is required.
+
+The explicit summability hypothesis supports countable energy families; integrability of
+energy-weighted probabilities is a separate condition for finite mean energy.
+Under that condition, the Shannon entropy sum is also finite and obeys the scalar Gibbs identity.
+-/
+
+noncomputable section
+
+namespace Complex
+
+/-- A complex exponential of a real number has positive real value, so its
+sum with one never vanishes. No condition on the sign of the exponent is needed. -/
+theorem one_add_exp_ofReal_ne_zero (x : ℝ) :
+    (1 : ℂ) + Complex.exp (x : ℂ) ≠ 0 := by
+  have hr : (1 : ℝ) + Real.exp x ≠ 0 :=
+    ne_of_gt (add_pos (by norm_num) (Real.exp_pos x))
+  have hc : (((1 : ℝ) + Real.exp x : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast hr
+  simpa only [Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_exp] using hc
+
+end Complex
+
+namespace QuantumTheory
+
+variable {ι : Type*}
+
+/-- The positive real Boltzmann weight `exp (-β Eᵢ)` of an energy level. -/
+noncomputable def eigenbasisBoltzmannWeight (E : ι → ℝ) (β : ℝ) (i : ι) : ℝ :=
+  Real.exp (-β * E i)
+
+theorem eigenbasisBoltzmannWeight_pos (E : ι → ℝ) (β : ℝ) (i : ι) :
+    0 < eigenbasisBoltzmannWeight E β i := by
+  simpa [eigenbasisBoltzmannWeight] using Real.exp_pos (-β * E i)
+
+theorem eigenbasisBoltzmannWeight_nonneg (E : ι → ℝ) (β : ℝ) (i : ι) :
+    0 ≤ eigenbasisBoltzmannWeight E β i :=
+  (eigenbasisBoltzmannWeight_pos E β i).le
+
+
+/-- Adding a common energy offset multiplies each Boltzmann weight by the
+same positive factor. -/
+theorem eigenbasisBoltzmannWeight_add_const (E : ι → ℝ) (β c : ℝ) (i : ι) :
+    eigenbasisBoltzmannWeight (fun j => E j + c) β i =
+      Real.exp (-β * c) * eigenbasisBoltzmannWeight E β i := by
+  simp only [eigenbasisBoltzmannWeight]
+  rw [show -β * (E i + c) = -β * c + -β * E i by ring, Real.exp_add]
+
+/-- Absolute Boltzmann summability. This guarantees a finite partition function and, when
+combined with a Hilbert basis, a trace-class Gibbs density operator. -/
+def EigenbasisGibbsSummable (E : ι → ℝ) (β : ℝ) : Prop :=
+  Summable fun i => ‖eigenbasisBoltzmannWeight E β i‖
+
+
+/-- A common energy offset preserves absolute Boltzmann summability. -/
+theorem eigenbasisGibbsSummable_add_const (E : ι → ℝ) (β c : ℝ)
+    (hsum : EigenbasisGibbsSummable E β) :
+    EigenbasisGibbsSummable (fun i => E i + c) β := by
+  change Summable (fun i =>
+    ‖eigenbasisBoltzmannWeight (fun j => E j + c) β i‖)
+  have h : Summable (fun i =>
+      Real.exp (-β * c) * ‖eigenbasisBoltzmannWeight E β i‖) :=
+    hsum.mul_left (Real.exp (-β * c))
+  apply h.congr
+  intro i
+  rw [eigenbasisBoltzmannWeight_add_const, norm_mul]
+  simp only [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+
+/-- The partition function `Z(β) = ∑ᵢ exp (-β Eᵢ)`. -/
+noncomputable def eigenbasisPartitionFunction (E : ι → ℝ) (β : ℝ) : ℝ :=
+  ∑' i, eigenbasisBoltzmannWeight E β i
+
+/-- Absolute Boltzmann summability implies ordinary summability of the positive weights. -/
+theorem eigenbasisBoltzmannWeight_summable (E : ι → ℝ) (β : ℝ)
+    (hsum : EigenbasisGibbsSummable E β) :
+    Summable (eigenbasisBoltzmannWeight E β) :=
+  Summable.of_norm hsum
+
+/-- For a nonempty energy index, a summable family of strictly positive Boltzmann weights
+has a strictly positive partition function. -/
+theorem eigenbasisPartitionFunction_pos [Nonempty ι] (E : ι → ℝ) (β : ℝ)
+    (hsum : EigenbasisGibbsSummable E β) :
+    0 < eigenbasisPartitionFunction E β := by
+  classical
+  let i : ι := Classical.choice (inferInstance : Nonempty ι)
+  rw [eigenbasisPartitionFunction]
+  exact (eigenbasisBoltzmannWeight_summable E β hsum).tsum_pos
+    (fun j => eigenbasisBoltzmannWeight_nonneg E β j) i
+    (eigenbasisBoltzmannWeight_pos E β i)
+
+/-- The normalized Gibbs probability of an energy level. -/
+noncomputable def eigenbasisGibbsProbability (E : ι → ℝ) (β : ℝ) (i : ι) : ℝ :=
+  (eigenbasisPartitionFunction E β)⁻¹ * eigenbasisBoltzmannWeight E β i
+
+
+/-- The normalized Gibbs distribution is insensitive to a common energy
+offset whenever the Boltzmann weights are defined. -/
+theorem eigenbasisGibbsProbability_add_const (E : ι → ℝ) (β c : ℝ) (i : ι) :
+    eigenbasisGibbsProbability (fun j => E j + c) β i =
+      eigenbasisGibbsProbability E β i := by
+  change Real.normalizedWeight
+      (eigenbasisBoltzmannWeight (fun j => E j + c) β) i =
+    Real.normalizedWeight (eigenbasisBoltzmannWeight E β) i
+  have hweights :
+      eigenbasisBoltzmannWeight (fun j => E j + c) β =
+        (fun j => Real.exp (-β * c) * eigenbasisBoltzmannWeight E β j) := by
+    funext j
+    exact eigenbasisBoltzmannWeight_add_const E β c j
+  rw [hweights]
+  exact Real.normalizedWeight_mul_left _ _ (Real.exp_pos _).ne' i
+
+
+/-- The ratio-free detailed-balance identity for any two energy labels. This
+requires neither a finite spectrum nor a nonzero partition sum. -/
+theorem eigenbasisGibbsProbability_eq_exp_gap_mul
+    (E : ι → ℝ) (β : ℝ) (m n : ι) :
+    eigenbasisGibbsProbability E β n =
+      Real.exp ((E m - E n) * β) * eigenbasisGibbsProbability E β m := by
+  simp only [eigenbasisGibbsProbability, eigenbasisBoltzmannWeight]
+  rw [mul_left_comm, ← Real.exp_add]
+  congr 2
+  ring
+
+theorem eigenbasisGibbsProbability_nonneg (E : ι → ℝ) (β : ℝ) (i : ι) :
+    0 ≤ eigenbasisGibbsProbability E β i := by
+  change 0 ≤ Real.normalizedWeight (eigenbasisBoltzmannWeight E β) i
+  exact Real.normalizedWeight_nonneg _
+    (eigenbasisBoltzmannWeight_nonneg E β) i
+
+/-- The normalized Gibbs probabilities sum to one. -/
+theorem hasSum_eigenbasisGibbsProbability [Nonempty ι] (E : ι → ℝ) (β : ℝ)
+    (hsum : EigenbasisGibbsSummable E β) :
+    HasSum (eigenbasisGibbsProbability E β) 1 := by
+  exact
+    Real.hasSum_normalizedWeight (eigenbasisBoltzmannWeight E β)
+      (eigenbasisBoltzmannWeight_summable E β hsum)
+      (eigenbasisPartitionFunction_pos E β hsum).ne'
+
+/-- Absolute integrability of energy with respect to the Gibbs probabilities. Existence of the
+normalized probabilities alone does not imply finite mean energy. -/
+def EigenbasisGibbsEnergyIntegrable (E : ι → ℝ) (β : ℝ) : Prop :=
+  Summable fun i => ‖eigenbasisGibbsProbability E β i * E i‖
+
+/-- Thermal expectation of potentially unbounded pure-point energy data. -/
+noncomputable def eigenbasisGibbsEnergyExpectation (E : ι → ℝ) (β : ℝ) : ℝ :=
+  ∑' i, eigenbasisGibbsProbability E β i * E i
+
+/-- Energy integrability gives the expected absolutely convergent spectral series. -/
+theorem hasSum_eigenbasisGibbsEnergyExpectation
+    (E : ι → ℝ) (β : ℝ) (hint : EigenbasisGibbsEnergyIntegrable E β) :
+    HasSum (fun i => eigenbasisGibbsProbability E β i * E i)
+      (eigenbasisGibbsEnergyExpectation E β) := by
+  exact (Summable.of_norm hint).hasSum
+
+/-- The pointwise Shannon-entropy identity for normalized pure-point Gibbs weights. -/
+private theorem negMulLog_eigenbasisGibbsProbability [Nonempty ι]
+    (E : ι → ℝ) (β : ℝ) (hsum : EigenbasisGibbsSummable E β) (i : ι) :
+    Real.negMulLog (eigenbasisGibbsProbability E β i) =
+      β * (eigenbasisGibbsProbability E β i * E i) +
+        Real.log (eigenbasisPartitionFunction E β) *
+          eigenbasisGibbsProbability E β i := by
+  have hZpos := eigenbasisPartitionFunction_pos E β hsum
+  have hlog :
+      Real.log (eigenbasisGibbsProbability E β i) =
+        -β * E i - Real.log (eigenbasisPartitionFunction E β) := by
+    rw [eigenbasisGibbsProbability, eigenbasisBoltzmannWeight,
+      Real.log_mul (inv_ne_zero hZpos.ne') (Real.exp_ne_zero _),
+      Real.log_inv, Real.log_exp]
+    ring
+  rw [Real.negMulLog, hlog]
+  ring
+
+/-- Absolute energy integrability gives the Shannon entropy sum of the Gibbs probabilities. -/
+theorem hasSum_negMulLog_eigenbasisGibbsProbability [Nonempty ι]
+    (E : ι → ℝ) (β : ℝ) (hsum : EigenbasisGibbsSummable E β)
+    (hint : EigenbasisGibbsEnergyIntegrable E β) :
+    HasSum (fun i => Real.negMulLog (eigenbasisGibbsProbability E β i))
+      (β * eigenbasisGibbsEnergyExpectation E β +
+        Real.log (eigenbasisPartitionFunction E β)) := by
+  simpa only [mul_one] using HasSum.congr_fun
+    (((hasSum_eigenbasisGibbsEnergyExpectation E β hint).mul_left β).add
+      ((hasSum_eigenbasisGibbsProbability E β hsum).mul_left
+        (Real.log (eigenbasisPartitionFunction E β))))
+    (fun i => negMulLog_eigenbasisGibbsProbability E β hsum i)
+
+/-- On a finite energy index, the Boltzmann summability hypothesis is automatic. -/
+theorem eigenbasisGibbsSummable_of_finite [Finite ι] (E : ι → ℝ) (β : ℝ) :
+    EigenbasisGibbsSummable E β := by
+  exact Summable.of_finite
+
+end QuantumTheory

@@ -1,0 +1,145 @@
+/* The alternate chart uses pigment on ivory. The manuscripts retain their native palette. */
+body.ivory-map {
+  background:radial-gradient(ellipse at 53% 42%,#fff6e5bb,#e3ceb088 76%,#ba91668a),
+    repeating-linear-gradient(94deg,#95714109 0 1px,transparent 1px 4px),#ede1c8;
+}
+.ivory-map .celestial-veil {background:url(../assets/galactic-dust.webp) center/cover;opacity:.14;filter:grayscale(1) invert(1);mix-blend-mode:multiply}
+.ivory-map #sky,.ivory-map .legend canvas {filter:invert(1) hue-rotate(180deg) saturate(.8) contrast(1.12);mix-blend-mode:multiply}
+.ivory-map :is(.controls,.masthead,.legend,#zoom,.observatory,#tip) {
+  color-scheme:light; --gold:#70421d;--starlight:#132e43;--muted:#414746;--faint:#4f514f;
+  --gold-soft:#8b633e8a;--rule:#8962386b;color:var(--starlight);text-shadow:0 1px 3px #fff4da;
+}
+.ivory-map .masthead img {mix-blend-mode:normal;filter:brightness(1.25);mask-image:radial-gradient(closest-side,#000 84%,transparent 88%)}
+.ivory-map .masthead h1,.ivory-map #tagline,.ivory-map .observatory small {color:#203b50}
+.ivory-map #phases button {background:#f7e9d491}
+.ivory-map :is(.controls,#zoom) .btn,.ivory-map :is(.search input,.results,#modePick,.observatory select,#tip) {
+  color:#283b43;background:#faf0dbf2;border-color:#906d44a8;box-shadow:0 3px 12px #55381824;
+}
+.ivory-map #zoom button {color:var(--gold)}
+.ivory-map .observatory {background:#fbefdbe8; padding-inline:11px}
+.ivory-map :is(#phases,.controls,.observatory,#zoom) button:is(:hover,:focus-visible) {color:#602914;background:#ffe4b7}
+.ivory-map .legend {background:#fff2daba;border-radius:4px;box-shadow:0 0 9px 5px #fff2daba}
+.ivory-map .voyage-quote {color:#1c3348;background:#fff4dfd9;text-shadow:0 1px 2px #fff}
+.orbis-small {
+  position:absolute;top:22px;left:144px;padding:0;background:none;cursor:pointer;border:0;
+  color:var(--gold);width:48px;border-radius:50%;
+}
+.orbis-small svg,.orbis-luna svg {width:100%;display:block}
+.reading .orbis-small {display:none}
+@media(max-height:720px){.orbis-small {left:85px;top:9px;width:40px}}
+@media(max-width:900px),(max-height:560px){.orbis-small {display:none}}
+
+.orbis {
+  color:var(--ivory);width:min(910px,94vw);max-width:none;
+  max-height:94dvh;overflow:auto;padding:12px;
+  font:15px/1.45 var(--serif);text-align:center;
+}
+.orbis header {position:relative;padding:6px 44px 11px}
+.orbis header small {letter-spacing:.32em;color:var(--brass);font:11px Georgia}
+.orbis h2,.orbis h3 {margin:0;font:35px/1.28 var(--script);text-wrap:balance}
+.orbis button,.orbis input {font:inherit;cursor:pointer;min-height:40px;accent-color:var(--brass)}
+.orbis button {padding:4px 12px;border:1px solid #aa845773;color:var(--gold);background:transparent}
+.orbis button:is(:hover,:focus-visible) {outline:1px solid currentColor}
+.orbis [data-close] {position:absolute;top:0;right:0;border:0;font:24px Georgia}
+.orbis-fold {display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.orbis-sphere {display:flex;align-items:center;flex-direction:column;justify-content:center;padding:0 18px 14px}
+.armillary {width:100%;max-height:min(47vh,395px);display:block;cursor:grab;touch-action:none;user-select:none}
+.armillary:active {cursor:grabbing}
+.orbis-sphere label {width:100%;display:flex;gap:12px;align-items:center;color:var(--gold)}
+.orbis-sphere input {flex:1;min-width:20px;margin:0}
+.orbis-sphere b {font:14px var(--mono);width:48px;text-align:right}
+.orbis p {font:14px/1.55 var(--serif);margin:7px 0;text-wrap:pretty}
+.orbis-sphere p {color:#d4d9e1}
+.orbis [data-home] {margin-top:6px}
+.orbis-page {
+  color-scheme:light;color:#203348;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;background:linear-gradient(90deg,#7c492323,transparent 15%,#fffaed47 60%,#9e793415),
+    url(../assets/notebook-leaf.webp) center/cover #ebd8b8;
+  border:1px solid #c8b083;outline:1px solid #96684270;outline-offset:-10px;padding:20px clamp(22px,3vw,32px);
+}
+.orbis-page h3 {font-size:30px;color:#772e20}
+.orbis-luna {width:clamp(106px,16vh,162px);margin:9px auto;color:#603e20}
+.orbis-page time {font:20px/1.3 var(--serif)}
+.orbis-page output {font-size:14px;margin:6px 0 12px}
+.orbis-page button,.orbis-page input {color:#1a3449;border:1px solid #8961387d;background:#fffaf042;padding:3px 9px;box-sizing:border-box}
+.orbis-page :is(button,input):focus-visible {outline-color:#793a23}
+.orbis-date,.orbis-swatches {display:flex;justify-content:center;align-items:center;gap:6px}
+.orbis-date {width:100%}
+.orbis-date input {min-width:0;max-width:70%;font:16px var(--serif)}
+.orbis-date button {font-size:22px;width:40px}
+.orbis-page [data-today] {border:0;color:#772e20;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.orbis-page p {font-size:13px;border-bottom:1px solid #89613870;margin:0 0 10px;padding-bottom:12px}
+.orbis-swatches {margin-top:8px}
+.orbis-swatches [aria-pressed=true] {background:#15324a;color:#ffedbe;border-color:#946a3d}
+@media(max-width:690px) {
+  .orbis {padding:10px;max-height:95dvh}
+  .orbis header {padding:7px 30px 10px;position:sticky;top:-10px;background:#07172afb;z-index:1;border-bottom:1px solid var(--gold-soft)}
+  .orbis h2 {font-size:29px}
+  .orbis-fold {grid-template-columns:minmax(0,1fr)}
+  .orbis-sphere {padding:0 10px 6px}
+  .armillary {max-height:33vh}
+  .orbis-page {padding:18px}
+}
+
+/* Each plate and its key use the same pigments. Dialogues keep their own paper. */
+body[data-palette="aurora"] {
+  background:radial-gradient(ellipse at 68% 24%,#fef4ebbd,transparent 52%),
+    linear-gradient(126deg,#f9efe3,#e4d5eb 63%,#f1c9bb),url(../assets/nebula.webp) center/cover;
+  background-blend-mode:normal,screen,normal;
+}
+[data-palette="aurora"] .celestial-veil {filter:invert(1) sepia(.4) hue-rotate(230deg);opacity:.24}
+[data-palette="aurora"] :is(.masthead,.legend,.controls,#zoom,.observatory) {--gold:#833f35;--rule:#9a524d73}
+[data-palette="aurora"] :is(.legend,.observatory) {background:#fff6efa8;box-shadow:0 0 15px 6px #fff6efa8}
+body[data-palette="vesper"] {
+  background:radial-gradient(ellipse at 68% 42%,#a74f2b66,#440f23aa 56%,#1a0d12ed),
+    url(../assets/nebula.webp) center/cover #351320;
+  --gold:#ffce94;--rule:#e69f685e;--starlight:#fbe6d5;--muted:#dcb7a2;
+}
+[data-palette="vesper"] :is(#sky,.legend canvas) {filter:sepia(.45) saturate(1.25)}
+[data-palette="vesper"] :is(.controls .btn,#zoom .btn,.search input,.results,#tip,.observatory,#modePick) {
+  background:#271018ed;color:#f6d5b3;border-color:#cf905d8c;
+}
+body[data-palette="charta"] {
+  background:linear-gradient(90deg,#f5e5cce0,#f8e7cdbd 70%,#e1c7a7aa),url(../assets/notebook-leaf.webp) center/cover #ebd9ba;
+}
+[data-palette="charta"] :is(#sky,.legend canvas) {filter:invert(1) sepia(.87) contrast(1.25)}
+[data-palette="charta"] :is(.masthead h1,#tagline,.legend,.observatory small,#zoom button) {color:#842d1e}
+.orbis-page .orbis-swatches {display:grid;grid-template-columns:repeat(2,1fr);width:min(100%,285px)}
+.orbis-swatches button {display:flex;align-items:center;gap:7px;justify-content:center;padding-inline:5px}
+.orbis-swatches i {
+  display:grid;place-items:center;color:#f4d09c;font:15px Georgia;
+  width:23px;height:23px;border-radius:50%;border:1px solid #b48c60;
+  background:radial-gradient(at 75% 25%,#416381,#08182d 75%);
+}
+.orbis-swatches [data-theme="aurora"] i {background:linear-gradient(140deg,#fbdfb9,#dbb6dc);color:#874a42}
+.orbis-swatches [data-theme="vesper"] i {background:radial-gradient(at 75% 25%,#984838,#391322 75%)}
+.orbis-swatches [data-theme="charta"] i {background:linear-gradient(140deg,#f8e6cd,#c6a677);color:#4c2817}
+
+/* A running head in two inks, with the leaf number on the fore edge. */
+.folio .leaf .eyebrow {align-items:center;gap:10px;color:var(--rubric)}
+.folio .leaf .eyebrow::before {content:"";order:1;flex:1;height:2px;border-block:1px solid #80472757}
+.folio .leaf .eyebrow span:last-child {order:2;letter-spacing:.085em;font-variant-caps:small-caps}
+.folio .leaf h2 {font-kerning:normal;font-variant-ligatures:common-ligatures discretionary-ligatures;text-wrap:balance}
+.folio .leaf .ornament {letter-spacing:.14em;text-shadow:0 1px #ffefd0}
+.folio .leaf dd {font-variant-numeric:oldstyle-nums}
+
+.roam-course:not([hidden]) {
+  position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;align-items:center;text-align:center;gap:6px;width:min(440px,92vw);
+  background:linear-gradient(90deg,transparent,#081425ee 15% 85%,transparent);
+  color:#fff1d5;--tint:#edce99; padding:7px 0;text-shadow:0 1px 4px #031224;
+}
+.roam-course div {flex:1;min-width:0}
+.roam-course small {display:block;color:var(--tint);font:small-caps 13px/1.55 var(--serif);letter-spacing:.12em}
+.roam-course strong {display:block;font:italic 19px/1.24 var(--serif);text-wrap:balance}
+.roam-course button {
+  color:var(--tint);font:27px Georgia;border-radius:50%;width:42px;height:42px;cursor:pointer;
+  background:#101d2eeb;border:1px solid #caab78a1;
+}
+.roam-course button:is(:hover,:focus-visible) {outline:1px solid var(--tint);outline-offset:2px}
+.ivory-map .roam-course:not([hidden]) {
+  color:#2c2631;--tint:#87391e;text-shadow:none;background:linear-gradient(90deg,transparent,#fff2dfee 15% 85%,transparent);
+}
+.ivory-map .roam-course button {background:#fff2dfed;border-color:#7f4c2d}
+[data-palette="vesper"] .roam-course:not([hidden]) {background:linear-gradient(90deg,transparent,#271018ed 15% 85%,transparent)}
+[data-palette="vesper"] .roam-course button {background:#351520}

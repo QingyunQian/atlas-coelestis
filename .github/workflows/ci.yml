@@ -1,0 +1,119 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      comparator:
+        description: 'Run the sandboxed proof comparator'
+        type: boolean
+        default: false
+      full_build:
+        description: 'Run the full Lean build and snapshot checks'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proposition-history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test proposition history checks
+        run: python3 -m unittest discover -s tests -p 'test_proposition*.py'
+      - name: Test comparator selection
+        run: python3 -m unittest discover -s tests -p 'test_comparator_selection.py'
+      - name: Test check script failure handling
+        run: python3 -m unittest discover -s tests -p 'test_check_script.py'
+      - name: Test lightweight tooling edge cases
+        run: python3 -m unittest discover -s tests -p 'test_site_tooling.py'
+      - name: Test source export and archive selection
+        run: |
+          python3 -m unittest discover -s tests -p 'test_export_sky.py'
+          python3 -m unittest discover -s tests -p 'test_prepare_archive.py'
+          python3 -m unittest discover -s tests -p 'test_build_pages_preflight.py'
+      - name: Check permanent proposition IDs
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/check_proposition_history.py --base "$BASE_REV" --head HEAD
+
+  # Mathlib must be present before catalogue paths are checked.
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: bash scripts/check.sh
+      - name: Test concept export
+        run: |
+          python3 -m unittest discover -s tests -p 'test_concepts.py'
+      - name: Check generated files are current
+        run: git diff --exit-code -- site/sky.json site/collections.json site/concepts.json site/formalchem.gz site/explain.json census/sources.json docs/census.md docs/libraries.md README.md README.zh-CN.md docs/assets/progress-en.svg docs/assets/progress-zh.svg docs/assets/libraries-en.svg docs/assets/libraries-zh.svg
+      - name: Check frontend JavaScript syntax
+        run: for file in site/js/*.js; do node --check "$file"; done
+      - name: Test browser storage
+        run: node --test tests/frontend/test_library.cjs tests/frontend/test_browser_storage.cjs tests/frontend/test_atomic_storage.cjs tests/frontend/test_manuscript_atomic.cjs tests/frontend/test_journal_atomic.cjs
+      - name: Test spatial navigation
+        run: node tests/frontend/test_spatial.cjs
+
+  comparator:
+    if: github.event_name == 'workflow_dispatch' && inputs.comparator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: python3 scripts/comparator.py --run
+
+  # Full clean build is explicitly requested only.
+  build:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_build
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: leanprover/lean-action@v1
+      - name: No sorry or admit
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -qE "declaration uses .sorry." build.log; then echo "sorry found"; exit 1; fi
+          if grep -rnE "^\s*axiom\s" Coelestis CoelestisStatements CoelestisTest; then echo "axiom declared"; exit 1; fi
+      - name: Statements elaborate
+        run: |
+          set -o pipefail
+          lake build CoelestisStatements 2>&1 | tee statements.log
+          if grep -qE '^(✖|error)' statements.log; then exit 1; fi
+      - name: Build statement tests
+        run: lake build CoelestisTest
+      - name: Verify proof and history snapshots
+        run: |
+          python3 scripts/export_interior.py
+          python3 scripts/export_anatomia.py
+          python3 scripts/export_editions.py
+          git diff --exit-code -- site/interior.gz site/anatomia.json site/editions.json

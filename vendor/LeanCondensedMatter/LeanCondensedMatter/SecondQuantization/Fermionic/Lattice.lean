@@ -1,0 +1,13 @@
+import LeanCondensedMatter.SecondQuantization.Fermionic.Lattice.Bounded
+import LeanCondensedMatter.SecondQuantization.Fermionic.Lattice.PeierlsContact
+import LeanCondensedMatter.SecondQuantization.Fermionic.Lattice.GeometricCurrent
+
+set_option linter.style.header false
+
+/-!
+# Fermionic lattice operators
+
+Second-quantized hopping Hamiltonians, bounded finite-lattice realizations and evolution,
+Peierls currents and contacts, rank-one operators, and geometric current aggregation.
+One-particle hopping geometry is provided by `Geometry.Lattice.Discrete`.
+-/

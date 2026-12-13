@@ -1,0 +1,1815 @@
+{
+ "area": "CHEMISTRY — Atlas directions 1-31 (phase 1 theoretical chemistry, phase 2 general chemistry), excluding FormalChem",
+ "searched": "2026-12-12 (UTC 2026-12-11). Local: lean_dft @407549a (full module walk, docs/MAIN_RESULTS.md, grep for sorry/admit), Physlib v4.36.0 (StatisticalMechanics, Thermodynamics, QuantumMechanics, Units), Mathlib at the Atlas pin. GitHub: `gh search repos <kw> --language=Lean` for ~70 keywords (chemistry, chemical, molecule/molecular, reaction network, thermodynamics, statistical mechanics, entropy, kinetics, quantum chemistry, density functional, Hartree, Huckel, point group, stereo, spectroscopy, electrochemistry, crystallography, polymer, Jarzynski, Fock space, Clebsch, Wigner, Marcus, Arrhenius, Michaelis, Nernst, Langmuir, adsorption, vibration, symplectic, Monte Carlo, units, Wiener index, graph energy, aromatic, coupled cluster, Gibbs, Kohn, etc.); gh api for licence/toolchain/tree/README; gh code search for 'sorry' counts (upper bounds). Literature: OpenAlex search (2020+) for ~30 queries ('Lean theorem prover chemistry', 'Lean 4 formalization <topic>'), DOI lookups for every cited paper; one web search; Zenodo API and Reservoir search page were unavailable. No cloning or building.",
+ "entries": [
+  {
+   "name": "lean_dft (hyllios/lean_dft)",
+   "url": "https://github.com/hyllios/lean_dft",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-10",
+   "size": "1091 .lean files / ~229k lines (local copy at commit 407549a)",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "finite-dim ground states as Rayleigh-quotient minimisers (QM/Finite/GroundState, proved)",
+      "Ritz interlacing, Temple and Kato-Temple bounds, ground Ritz error (QM/Finite/Galerkin/{Ritz,Residual,GroundError}, proved)",
+      "Hellmann-Feynman for isolated eigenvalues, local smooth eigenvector (QM/Finite/HellmannFeynman: hellmann_feynman_of_gap, proved)",
+      "TDSE propagator, Heisenberg picture, Ehrenfest theorem (QM/Finite/{Propagator,Evolution}, proved)",
+      "adiabatic theorem ||(1-P(1))U_eps(1)P(0)|| <= C eps, transition probability (QM/Finite/Adiabatic, proved)",
+      "su(2) ladder theorem, spin-j representation, Clebsch-Gordan series and coefficients (Racah formula), Wigner 3j/6j/9j, Biedenharn-Elliott identity (QM/AngularMomentum/*, proved)",
+      "orbital angular momentum on harmonic polynomials and Schwartz functions; spherical harmonics orthonormal, Hilbert basis, addition theorem (QM/AngularMomentum/{Orbital,Schwartz,SphericalHarmonics}, proved)",
+      "spin algebra of N spin-1/2 particles, S^2 for 2 and 3 spins (QM/Spin/*, proved)",
+      "kinetic energy essentially self-adjoint; Coulomb potential infinitesimally T-bounded via Hardy; Kato-Rellich theorem and lower bound; hydrogen-like and molecular Hamiltonians self-adjoint (Kato's theorem) (QM/Schrodinger/{Kinetic,Coulomb,KatoRellich*,Hydrogen,Molecular}, proved)",
+      "HVZ theorem, Zhislin theorem, molecular ground-state existence, min-max for molecular/fermionic Hamiltonians (QM/Schrodinger/HVZ, 34 files, proved)",
+      "Kato electron and nuclear cusp conditions, Kato regularity (QM/Schrodinger/Kato, proved)",
+      "uniform coordinate scaling of fermionic H^1 states (QM/ManyBody/CoordinateScaling; virial theorem itself not found)"
+     ]
+    },
+    {
+     "n": 2,
+     "items": [
+      "fermionic Fock space of M modes, CAR, number and one-body operators, mode rotations U(u) (QM/ManyBody/{Fock,Number,OneBody,ModeRotation}, proved)",
+      "Slater determinants (first and second quantisation), (anti)symmetrizer, particle-hole transformation (QM/ManyBody/{Slater,Symmetrizer,ParticleHole}, proved)",
+      "Wick's theorem for Slater and mixed quasi-free states, number fluctuations (QM/ManyBody/QuasiFree*, wick_of_proj, wick_quasiFree, proved)",
+      "1- and 2-RDMs, contraction, natural orbitals, pairing matrix / generalized 1-RDM (QM/ManyBody/{RDM,RDM2,NaturalOrbitals,Pairing}, proved)",
+      "pure-state N-representability: Borland-Dennis, Klyachko inequalities up to 7 orbitals, pinning/quasipinning, particle-hole symmetry (QM/ManyBody/Klyachko, 36 files, proved)",
+      "ensemble 1-RDM N-representability (Coleman) and quasi-free characterisation (DFT/Lattice/RDMFT/{Coleman,QuasiFree}, proved)",
+      "Schmidt decomposition of bipartite vectors (QM/Finite/Schmidt, proved)",
+      "Wick expansion for Green's functions (QM/Green/Wick, 10 files, proved); eta-pairing ODLRO (QM/ManyBody/EtaPairing)"
+     ]
+    },
+    {
+     "n": 3,
+     "items": [
+      "Lieb's variational principle and existence of Hartree-Fock minimisers (QM/ManyBody/HartreeFock: lieb_variational, exists_hf_minimizer, proved)",
+      "no unfilled shells (Bach-Lieb-Loss-Solovej) (QM/ManyBody/HartreeFockAufbau: hf_aufbau, proved)",
+      "Koopmans' theorem for frozen orbitals (QM/ManyBody/Koopmans: koopmans_addition/removal, proved)",
+      "Brillouin theorem, Fock matrix vanishing at stationarity (QM/ManyBody/Wavefunction/Brillouin, proved)",
+      "Slater-Condon rules diag/single/double/zero (QM/ManyBody/Wavefunction/SlaterCondon, proved)",
+      "optimal-damping SCF: energy antitone, stationary points (QM/ManyBody/SCF/OptimalDamping, proved)",
+      "Roothaan-Hall and HF stability analysis: not found"
+     ]
+    },
+    {
+     "n": 4,
+     "items": [
+      "exponential cluster ansatz: cluster operators commute, nilpotent, exp bijective, CC eigen-equation equivalence (QM/ManyBody/Wavefunction/Exponential, proved)",
+      "size consistency of CC; CID not size-consistent (Hubbard-dimer counterexample) (QM/ManyBody/Wavefunction/SizeConsistency, proved)",
+      "ring-CCD Riccati equation existence/uniqueness, ring-CCD energy, Casida eigenproblem (QM/ManyBody/Response/RingRiccati, proved)",
+      "Galitskii-Migdal formula, Luttinger-Ward / GW stationarity <=> Dyson equation, self-energy and moments (QM/Green/*, proved)",
+      "Moller-Plesset PT, linked-cluster theorem, MCSCF: not found"
+     ]
+    },
+    {
+     "n": 5,
+     "items": [
+      "lattice Hohenberg-Kohn and its failures; generic HK (exceptional potentials nowhere dense, non-uv densities codim >= 2), spin-resolved (DFT/Lattice/{HK,GenericHK,Genericity,Spin}, proved)",
+      "lattice Kohn-Sham: KS potential existence, generic uniqueness, regularised KS iteration convergence, Janak theorem, fractional particle number (convex envelope), adiabatic connection, ACFD, fundamental gap, Sham-Schlueter, static response Dyson/xc kernel (DFT/Lattice/KohnSham, 20 files, proved)",
+      "Lieb duality F = sup, purification, ensemble/pure ranges, strong HK in a unified finite-dim 'Scope' framework (DFT/Scope, proved)",
+      "RDMFT as a Scope instance (DFT/Lattice/RDMFT, proved)",
+      "lattice TDDFT: existence/uniqueness (van Leeuwen), TD Kohn-Sham, counterexample to a published theorem (DFT/Lattice/TDDFT, 18 files, proved)",
+      "continuum HK conditional on unique continuation; on the line and in a box unconditionally; exact KS with Neumann walls (DFT/Continuum/{General,Line}, proved)",
+      "molecular Coulomb DFT: Levy-Lieb constrained-search minimiser existence, lower semicontinuity, ensemble Levy-Lieb = Lieb functional (DFT/Continuum/Coulomb, proved)",
+      "torus: density inversion, ensemble v-representability, KS uniqueness, thermal (Mermin) DFT on the ring, TD v-representability (DFT/Continuum/Torus, 301 files, proved)",
+      "HEG: Lindhard multiplier bound, kinetic/exchange gradient expansions, Hoffmann-Ostenhof inequality (DFT/Continuum/{HEG,General}, proved)"
+     ]
+    },
+    {
+     "n": 6,
+     "items": [
+      "Schmidt decomposition only (QM/Finite/Schmidt); local Green's function and Hubbard-dimer Green's functions (QM/Green/{LocalGreen,HubbardDimer}); no DMET/DMFT/bootstrap/projection embedding"
+     ]
+    },
+    {
+     "n": 7,
+     "items": [
+      "Kramers degeneracy via time reversal (QM/Finite/Kramers, proved) and Pauli spin action (QM/Spin/Pauli); nothing relativistic (no Dirac/Breit/DKH/X2C)"
+     ]
+    },
+    {
+     "n": 8,
+     "items": [
+      "Kubo linear response for continuous drive (QM/Finite/Kubo, proved)",
+      "fluctuation-dissipation (finite T and zero-T imaginary frequency), KMS condition, thermal f-sum rule, retarded susceptibility as gap sum (QM/Finite/{FluctuationDissipation,ImaginaryResponse,KMS,ThermalSpectrum}, proved)",
+      "Matsubara formalism and continuation G^M(i w_n)=G^R(mu+i w_n) (QM/Finite/Matsubara, QM/Green/Matsubara, proved)",
+      "Peierls phases and gauge invariance on lattices / minimal coupling on a ring (QM/Finite/Peierls, QM/ManyBody/Torus/Ring, proved)",
+      "polarizabilities, magnetic properties, gauge-origin problem: not found"
+     ]
+    },
+    {
+     "n": 9,
+     "items": [
+      "two-level conical intersection: crossing iff, eigenvector sign change (QM/Finite/ConicalIntersection, proved)",
+      "adiabatic theorem and transition probability along a prescribed nuclear path (QM/Finite/Adiabatic, proved)",
+      "discrete Berry phase (QM/Finite/Topology/DiscreteBerryPhase, proved)",
+      "Casida excitation frequencies (QM/ManyBody/Response/RingRiccati, proved)",
+      "Born-Huang, non-crossing rule, Landau-Zener: not found"
+     ]
+    },
+    {
+     "n": 10,
+     "items": [
+      "TDSE propagator existence, Heisenberg/Ehrenfest (QM/Finite/{Propagator,Evolution}, proved); TDDFT (above). Dirac-Frenkel, MCTDH, path integrals, WKB: not found"
+     ]
+    },
+    {
+     "n": 11,
+     "items": [
+      "tight-binding Bloch matrices, nearsightedness, Wannier centres (QM/Finite/Bands, QM/Finite/Topology, proved); Hubbard dimer/trimer exact functionals (DFT/Lattice/Bridge, proved). No Heitler-London/VB or conceptual DFT (Fukui, hardness)"
+     ]
+    },
+    {
+     "n": 12,
+     "items": [
+      "pairwise London dispersion between parallel wires and sheets (QM/Dispersion/London, proved). No multipole expansion or solvation models"
+     ]
+    },
+    {
+     "n": 13,
+     "items": [
+      "SU(2) representation theory: ladder theorem, Clebsch-Gordan, Wigner 3j/6j/9j, Racah, Biedenharn-Elliott (QM/AngularMomentum, proved)",
+      "Kramers degeneracy (QM/Finite/Kramers, proved)",
+      "point groups, character tables, projection operators, Wigner-Eckart, Jahn-Teller: not found"
+     ]
+    },
+    {
+     "n": 14,
+     "items": [
+      "Lieb flux-phase theorem on graphs: ladders, cylinders, tori, outerplanar graphs, theta-graph counterexample (QM/ManyBody/Lattice/FluxPhase*, proved)",
+      "Lieb's theorem for the Hubbard model on bipartite graphs, attractive Hubbard uniqueness, Marshall sign rule (QM/ManyBody/Lattice/{Lieb,LiebAttractive,Marshall}, proved)",
+      "no Hueckel/Coulson-Rushbrooke/Sachs/Kekule counts as such"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "finite-dim Gibbs states, partition function, Gibbs variational principle (QM/Finite/{Gibbs,GibbsVariational}, proved)",
+      "thermal DFT on the ring: Gibbs uniqueness, Helmholtz minimum, partition bounds, heat-trace (DFT/Continuum/Torus/Thermal, QM/ManyBody/Torus/Ring, proved)",
+      "no fluctuation relations / Jarzynski / Crooks"
+     ]
+    },
+    {
+     "n": 16,
+     "items": [
+      "nothing"
+     ]
+    },
+    {
+     "n": 17,
+     "items": [
+      "nothing"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "only via Gibbs/Helmholtz variational principles (direction 15)"
+     ]
+    },
+    {
+     "n": 19,
+     "items": [
+      "angular momentum / spherical harmonics only (rotor-relevant); no normal modes, Eckart, Franck-Condon"
+     ]
+    },
+    {
+     "n": 20,
+     "items": [
+      "nothing"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "Bloch theory, lattice Chern number, SSH Berry phase, Wannier centres (QM/Finite/Bands, QM/Finite/Topology, proved) — outside chemistry area"
+     ]
+    }
+   ],
+   "paper": "arXiv:2611.32370 (Marques, D'Amico, Pittalis 2026, 'AI-assisted formal proofs for static and time-dependent density functional theory on lattices'; verified via OpenAlex)",
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/README.md",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/docs/MAIN_RESULTS.md",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/DFT",
+    "https://api.openalex.org/works/doi:10.48550/arxiv.2611.32370"
+   ],
+   "notes": "Local grep: 0 'sorry'; the 7 'admit' hits are English prose in docstrings; README states standard axioms only. docs/MAIN_RESULTS.md lists 465 headline declarations, checked by CI. Requires Physlib and QuantumInfo (Lean-QuantumInfo) as dependencies. Directions 16, 17, 20 untouched; 6, 7, 10-13 thin. The README map and module docstrings were both read; per-module status above is from docstrings/MAIN_RESULTS, not a build."
+  },
+  {
+   "name": "fqchem (the-matter-lab/fqchem)",
+   "url": "https://github.com/the-matter-lab/fqchem",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0-rc2",
+   "last_push": "2026-11-30",
+   "size": "292 .lean files / ~1.9 MB (FQChem 219 files + integrations)",
+   "sorry": "1 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs); FQChem/Unproven holds open-conjecture statements)",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "Rayleigh-Ritz minimum (StatePrep/VariationalOptimization/RayleighRitz, proved, README)",
+      "Cauchy interlacing, Ritz-Galerkin, Krylov subspace (StatePrep/SubspaceDiagonalization, proved per file names)",
+      "nondegenerate Rayleigh-Schroedinger 2nd-order coefficients (StatePrep/PerturbationTheory/RayleighSchrodinger, read: formal coefficient equations, convergence explicitly out of scope)",
+      "adiabatic theorem incl. gapless variant (StatePrep/AdiabaticPreparation, 16 KB)",
+      "Hellmann-Feynman (Properties/ResponseAndEstimation/HellmannFeynman)",
+      "Lueders measurement repeatability (Properties/MeasurementTheory)"
+     ]
+    },
+    {
+     "n": 2,
+     "items": [
+      "Coleman one-particle N-representability, Slater occupations (Properties/NRepresentability, proved per README)",
+      "fermionic marginal verification complexity (Complexity/FermionicMarginals)"
+     ]
+    },
+    {
+     "n": 3,
+     "items": [
+      "Slater-determinant energy, Coulomb/kinetic integrals, NP-hardness reduction from 3-SAT (Complexity/Slater*)",
+      "independent-orbital PT (StatePrep/PerturbationTheory/IndependentOrbitals)"
+     ]
+    },
+    {
+     "n": 4,
+     "items": [
+      "CC similarity transform: transformed eigen-equation <=> Schroedinger eq. for exp(T) ansatz (StatePrep/PerturbationTheory/CoupledCluster, read: short matrix identity, proved)",
+      "CC replicas, truncation scaling, multireference, CI (small files)",
+      "polynomial-cost single-reference CC conjecture (Unproven/CoupledCluster, statement only)"
+     ]
+    },
+    {
+     "n": 5,
+     "items": [
+      "conditional molecular Hohenberg-Kohn (potential uniqueness) and constrained search (StatePrep/VariationalOptimization/DensityFunctionals, proved per README)"
+     ]
+    },
+    {
+     "n": 6,
+     "items": [
+      "ONIOM two-layer forces (Multiscale/ChoosingLayers/ClassicalEnvironments, read: derivative of subtractive energy, proved), fragments, frozen density, embedded solvers, layered QM error propagation (Multiscale, 12 files, mostly 1-4 KB)"
+     ]
+    },
+    {
+     "n": 8,
+     "items": [
+      "molecular response as linear system, HHL (Properties/LinearSystems)"
+     ]
+    },
+    {
+     "n": 10,
+     "items": [
+      "Schroedinger group, split-operator, Krylov propagation, TD-CI, variational evolution, ring polymer, path sampling, OTOCs (Dynamics/RealTimePropagation, 1-7 KB each)",
+      "Born-Oppenheimer Newton trajectory conserves energy (read: 1-D calculus lemma, proved)"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "VMC energy bound, DMC, FCIQMC, AFQMC Hubbard-Stratonovich identity, Metropolis mixing for ferromagnets, sign problem (StatePrep/ImaginaryTimeProjection, 46 files)"
+     ]
+    },
+    {
+     "n": 20,
+     "items": [
+      "Monte Carlo estimators (above)"
+     ]
+    },
+    {
+     "n": 46,
+     "items": [
+      "Lie-Trotter, LCU, qubitization (Low-Chuang), truncated Taylor, VQE, phase estimation, classical shadows, Aaronson-Ambainis — quantum computing, outside area"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/the-matter-lab/fqchem (README, git tree)",
+    "FQChem/StatePrep/PerturbationTheory/{CoupledCluster,RayleighSchrodinger}.lean, Dynamics/RealTimePropagation/BornOppenheimer.lean, Multiscale/ChoosingLayers/ClassicalEnvironments.lean, Unproven/CoupledCluster.lean via gh api"
+   ],
+   "notes": "Breadth over depth: many modules are 1-2 KB single-lemma files (e.g. CC, BO, ONIOM are short algebra/calculus identities). Release v0.1.0 requirable. rc2 toolchain. README links lean_dft for DFT proofs."
+  },
+  {
+   "name": "crnt-lean (marpaia/crnt-lean)",
+   "url": "https://github.com/marpaia/crnt-lean",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "leanprover/lean4:v4.34.0",
+   "last_push": "2026-11-03",
+   "size": "1280 .lean files / ~18.8 MB",
+   "sorry": "unchecked (README: default `import CRNT` sorry-free, CI axiom audit; code search returns >=100 files mentioning 'sorry', incl. research/Scaffold/test and comments)",
+   "directions": [
+    {
+     "n": 16,
+     "items": [
+      "networks, complexes, linkage classes, weak reversibility, stoichiometric subspace, conservation laws, deficiency (field map F1-F6, proved)",
+      "mass action, forward invariance of the orthant, general and generalized (power-law) kinetics (F8-F10)",
+      "detailed balance and Wegscheider conditions + converse (S1, S22)",
+      "toric structure and uniqueness of complex-balanced equilibria, Horn/Feinberg characterisation, Birch's theorem (S2-S9, proved)",
+      "Deficiency Zero and Deficiency One theorems, Boros existence for weakly reversible networks, ACR (Shinar-Feinberg) (S10-S13, proved)",
+      "matrix-tree theorem for the kinetic Laplacian, King-Altman formula (F12, F17, S21)",
+      "species-reaction graph, DSR, concordance, Deficiency One / Advanced Deficiency algorithms, Brouwer degree (M1-M13)",
+      "relative-entropy Lyapunov decrease, LaSalle, local stability, Global Attractor Theorem (conditional route), single-linkage-class GAC, siphons/persistence, endotactic permanence (D2-D10)",
+      "stochastic CME count generator, complex-balanced product-form stationary law (Anderson-Craciun-Kurtz), Foster-Lyapunov recurrence (Stochastic section)"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "elementary flux modes = extreme rays of the flux cone (F14)",
+      "Michaelis-Menten QSSA error bound, Hill kinetics (F11)"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "thermodynamic (Wegscheider-potential) consistency only (CRNT/Thermo, 3 files)"
+     ]
+    }
+   ],
+   "paper": "Zenodo 10.5281/zenodo.21288079 (Arpaia 2026, 'Chemical Reaction Network Theory in Lean 4: Verifiable Verdicts and a Formalized Frontier'; verified via OpenAlex)",
+   "evidence": [
+    "https://github.com/marpaia/crnt-lean (README)",
+    "https://github.com/marpaia/crnt-lean/blob/master/docs/field-map.md"
+   ],
+   "notes": "Field map lists 99 areas with status proved/partial; open frontier (Hirsch convergence, Hopf orbits of the full field, general persistence) carried as typed hypotheses. Most complete CRNT library found."
+  },
+  {
+   "name": "Ripple (zinan-huang/Ripple)",
+   "url": "https://github.com/zinan-huang/Ripple",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.33.0",
+   "last_push": "2026-11-27",
+   "size": "2418 .lean files / ~60 MB",
+   "sorry": "unchecked (README: zero sorry, no named axioms, no native_decide; code search hits >=100 files, likely prose)",
+   "directions": [
+    {
+     "n": 16,
+     "items": [
+      "real-time CRN-computable real numbers and GPAC/polynomial-ODE equivalence, dual-rail compiler",
+      "Kurtz mean-field theorem (stochastic -> deterministic CRN limit), CTMC layer",
+      "population-protocol majority algorithms, Turing-universality constructions for stochastic CRNs"
+     ]
+    }
+   ],
+   "paper": "arXiv:2607.13531 (Chen & Huang 2026, verified via OpenAlex; README notes an erratum vs current tree)",
+   "evidence": [
+    "https://github.com/zinan-huang/Ripple (README, tree)",
+    "https://api.openalex.org/works/doi:10.48550/arxiv.2607.13531"
+   ],
+   "notes": "Molecular-programming/computability side of CRNs rather than chemical kinetics proper; Kurtz theorem is the chemistry-relevant piece."
+  },
+  {
+   "name": "CRNT result repos (Palomar/AI-assisted, small)",
+   "url": "https://github.com/mmislan/palomar-endotactic-permanence",
+   "kind": "paper-artifact",
+   "license": "mixed (see notes)",
+   "lean_version": "4.35-4.37-rc1 / unknown",
+   "last_push": "2026-09 to 2026-12",
+   "size": "1-163 .lean files each",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 16,
+     "items": [
+      "uniform permanence of endotactic networks with measurable rates (mmislan/palomar-endotactic-permanence, Apache-2.0, 4.35.0-rc2, 93 files)",
+      "5-reaction counterexample to Telek-Feliu contractibility conjecture (lixiviant-ai/telek-feliu-counterexample, Apache-2.0, 4.35.0)",
+      "three-species quadratic zero-one CRN tristability bounds (chanhopk/zero-one-crnt-3species, MIT)",
+      "one-species multistationarity regions connected for r<=5 (pw/crnt-connectivity, MIT)",
+      "BKK-tight tristability; non-mass-action (Arrhenius/Hill/MM) multistability (ivan-fr/crnt-multistationarity, ivan-fr/crnt-nonmass-action, no licence)",
+      "contractivity vs monotonicity (alon-duvall/..., no licence); balanced CRN molecularity bounds (Logic1311/balanced-crn-molecularity, no licence)",
+      "classification of multistationary fully open bimolecular networks (Campozano, Zenodo 10.5281/zenodo.24885362, verified via OpenAlex; repo not located)"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "RAF autocatalytic sets / template-free chemical heredity (mmislan/palomar-p0xx-raf-*, mmislan/palomar-template-free-heredity, Apache-2.0)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/<o>/<r> for each",
+    "https://api.openalex.org/works/doi:10.5281/zenodo.24885362"
+   ],
+   "notes": "Single-result research artifacts; useful as examples, not as reusable theory. Licence varies; unlicensed ones are not importable."
+  },
+  {
+   "name": "crnt-open-problems (elie-baaklini)",
+   "url": "https://github.com/elie-baaklini/crnt-open-problems",
+   "kind": "benchmark",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.37.0-rc1",
+   "last_push": "2026-12-01",
+   "size": "163 .lean files / ~154 KB",
+   "sorry": "0 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 16,
+     "items": [
+      "69 CRNT statements as Lean Props: 11 open conjectures (Boundedness, Extended Permanence/Persistence, Nondegeneracy...), 3 proposed proofs, 55 known theorems without Lean proof"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/elie-baaklini/crnt-open-problems (README)"
+   ],
+   "notes": "Statements only; same toolchain family as Atlas (rc1)."
+  },
+  {
+   "name": "ChemicalReactionNetworkTheory (mdnestor)",
+   "url": "https://github.com/mdnestor/ChemicalReactionNetworkTheory",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.13.0-rc3",
+   "last_push": "2024-10-16",
+   "size": "3 .lean files / ~5 KB",
+   "sorry": "0 (GitHub code-search hits)",
+   "directions": [
+    {
+     "n": 16,
+     "items": [
+      "basic CRN definitions only (README: 'attempt')"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/mdnestor/ChemicalReactionNetworkTheory"
+   ],
+   "notes": "Tiny, unlicensed; superseded by crnt-lean."
+  },
+  {
+   "name": "LeanChemicalTheories (ATOMSLab, Lean 3)",
+   "url": "https://github.com/ATOMSLab/LeanChemicalTheories",
+   "kind": "lean3",
+   "license": "none",
+   "lean_version": "leanprover-community/lean:3.51.1 (leanpkg.toml)",
+   "last_push": "2024-03-12",
+   "size": "15 .lean files / ~90 KB",
+   "sorry": "0 (grep of all files via gh api)",
+   "directions": [
+    {
+     "n": 23,
+     "items": [
+      "Langmuir single-site isotherm derived from adsorption/desorption kinetics (adsorption/langmuir_kinetics, proved)",
+      "BET infinite-layer isotherm (adsorption/BETInfinite, proved)"
+     ]
+    },
+    {
+     "n": 21,
+     "items": [
+      "SI dimensions as type classes (dimensional_analysis/basic)",
+      "Buckingham pi: only `number_of_dimensionless_parameters := n - rank` definition, no theorem"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "thermo_system structure, isobaric/isothermal/adiabatic predicates, Boyle's law (thermodynamics/*, proved)"
+     ]
+    },
+    {
+     "n": 12,
+     "items": [
+      "Lennard-Jones potential minimum radius, translation invariance (molecular_mechanics/*, proved)"
+     ]
+    },
+    {
+     "n": 32,
+     "items": [
+      "constant-acceleration kinematic equations from derivatives (physics/kinematic_equations)"
+     ]
+    }
+   ],
+   "paper": "doi:10.1039/D3DD00077J (Bobbin, Sharlin, Feyzishendi, Dang, Wraback, Josephson, Digital Discovery 2024; verified via OpenAlex)",
+   "evidence": [
+    "https://github.com/ATOMSLab/LeanChemicalTheories (tree, leanpkg.toml, source of all .lean files)"
+   ],
+   "notes": "Lean 3 + no licence: not importable; would need porting and permission."
+  },
+  {
+   "name": "LeanBET (ATOMSLab)",
+   "url": "https://github.com/ATOMSLab/LeanBET",
+   "kind": "paper-artifact",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.27.0-rc1",
+   "last_push": "2026-11-23",
+   "size": "17 .lean files / ~124 KB",
+   "sorry": "0 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 23,
+     "items": [
+      "verified BETSI-style BET surface-area pipeline: window enumeration, monotonicity checks, knee selection, linear regression; Float implementation with correctness proofs over R (per paper abstract)"
+     ]
+    },
+    {
+     "n": 25,
+     "items": [
+      "regression/data-analysis correctness for an analytical method"
+     ]
+    }
+   ],
+   "paper": "LeanBET, DOI 10.13016/m2xfs5-iafx as indexed by OpenAlex (Ugwuanyi, Jones, Velkey, Josephson 2026; OpenAlex labels it arXiv) — verified title/authors, venue string odd",
+   "evidence": [
+    "https://github.com/ATOMSLab/LeanBET (metadata)",
+    "https://api.openalex.org/works/doi:10.13016/m2xfs5-iafx"
+   ],
+   "notes": "No licence."
+  },
+  {
+   "name": "LeanSMILES (ATOMSLab)",
+   "url": "https://github.com/ATOMSLab/LeanSMILES",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.30.0-rc1",
+   "last_push": "2026-12-04",
+   "size": "132 .lean files / ~2.5 MB",
+   "sorry": "0 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 14,
+     "items": [
+      "Molecule n as Mathlib simple graph / matrix views, charges (LeanSMILES/Chem)",
+      "one canonical SMILES for all Kekule structures (KekuleClass, proved per README); canonical SMILES canonicity proof"
+     ]
+    },
+    {
+     "n": 26,
+     "items": [
+      "RDKit-compatible aromaticity perception, ring set, kekulization; invariance/resonance results 'partly proved' (LeanSMILES/Aromaticity, 45 files)",
+      "Morgan fingerprints with order-invariance proof"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/ATOMSLab/LeanSMILES (README, tree)"
+   ],
+   "notes": "Cheminformatics representation layer plus LeanLearn regression proofs; FormalChem-adjacent (same group as LeanChemicalTheories)."
+  },
+  {
+   "name": "stereolib (graviterra)",
+   "url": "https://github.com/graviterra/stereolib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.28.0",
+   "last_push": "2026-12-11",
+   "size": "5305 .lean files / ~81 MB (mostly generated examples/replays)",
+   "sorry": "0 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 26,
+     "items": [
+      "CIP R/S assignment: whole-report correctness for admitted acyclic single-bond molecules (proved per README)",
+      "characterisation of the tetrahedral ring evaluator; spiro example where duplicate-atom metric choice flips R/S",
+      "what SMILES/InChI encodings preserve; isotope placement"
+     ]
+    },
+    {
+     "n": 14,
+     "items": [
+      "ring constitution / relabelling reductions"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/graviterra/stereolib (README)"
+   ],
+   "notes": "README states chemical correctness for all rings in the IUPAC domain remains open. Old pin 4.28."
+  },
+  {
+   "name": "tang-kiang-lean (libinchen-research)",
+   "url": "https://github.com/libinchen-research/tang-kiang-lean",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.15.0",
+   "last_push": "2026-12-06",
+   "size": "13 .lean files / ~122 KB",
+   "sorry": "unchecked (README: sorry-free, standard axioms)",
+   "directions": [
+    {
+     "n": 14,
+     "items": [
+      "Tang-Kiang graph theory of molecular orbitals (1976) Theorems 1, 2, 3 case 1; polyene secular equations; graphical rules (bridge rule, ring-bond rule) for Hueckel characteristic polynomials"
+     ]
+    },
+    {
+     "n": 26,
+     "items": [
+      "Tang 1975 electrocyclic secular polynomial = characteristic polynomial of the rotation-dependent Hueckel matrix for all n >= 4, con- and disrotatory"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "Flory distribution solves polycondensation-cleavage kinetics (1956); AaBb curing theory (1989); addition polymerisation, gelation range, sol-gel partition"
+     ]
+    },
+    {
+     "n": 16,
+     "items": [
+      "infinite kinetic systems for chain growth"
+     ]
+    }
+   ],
+   "paper": "Zenodo 10.5281/zenodo.24901753, 10.5281/zenodo.24902533, 10.5281/zenodo.24908306, 10.5281/zenodo.24908241 (Libin Chen 2026; verified via OpenAlex)",
+   "evidence": [
+    "https://github.com/libinchen-research/tang-kiang-lean (README)",
+    "https://api.openalex.org/works/doi:10.5281/zenodo.24901662"
+   ],
+   "notes": "Old pin 4.15.0. One of the few Hueckel/graph-MO formalisations."
+  },
+  {
+   "name": "Chemical graph index results (small repos)",
+   "url": "https://github.com/p1us-chh/subcubic-huckel-nullity-lean4",
+   "kind": "paper-artifact",
+   "license": "mixed (see notes)",
+   "lean_version": "4.19.0-4.36.0",
+   "last_push": "2026-10 to 2026-12",
+   "size": "1-94 .lean files each",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 14,
+     "items": [
+      "Hueckel nullity of end-rung ladders and oriented theta rings (p1us-chh/subcubic-huckel-nullity-lean4, MIT, 4.36.0; Zenodo 10.5281/zenodo.24735769 [UNVERIFIED])",
+      "maximal Euler-Sombor index of chemical trees (sntntHb/euler-sombor-chemical-trees-lean4, MIT, 4.36.0)",
+      "extremal degree-multiplicity classification for chemical graphs (Aurantium-47/chemical-graph-sigma-extremizers, no licence)",
+      "Wiener-index threshold for double brooms (YoumuKonpakuuz/wiener-threshold, NOASSERTION); Randic energy bound (din-G-ZHen/randic-energy-lean4, Apache-2.0, 4.19.0); Akbari-Hosseinzadeh graph-energy conjecture (sntntHb/akbari-hosseinzadeh-energy-lean4)",
+      "aromatic sextet (Clar/Aihara) discrepancy for benzenoids (lacon909-afk/aihara-sextet-discrepancy-lean, no licence)",
+      "Heilmann-Lieb theorem: matching polynomial real-rooted with Ramanujan-band bound (Marin Munoz, Zenodo 10.5281/zenodo.20561831, verified via OpenAlex; repo not located)"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "Pauling residual entropy estimate for regular graphs (sntntHb/pauling-entropy-regular-lean4, MIT); ice Ic/Ih residual entropy (SUPERkelesss/ice-residual-entropy, no licence)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/<o>/<r> and READMEs",
+    "https://api.openalex.org/works/doi:10.5281/zenodo.20561831"
+   ],
+   "notes": "Single-result artifacts; no general chemical-graph-theory library (Sachs, Coulson-Rushbrooke, Kekule counting) found."
+  },
+  {
+   "name": "assay / ChemLean (0jz)",
+   "url": "https://github.com/0jz/assay",
+   "kind": "benchmark",
+   "license": "MIT",
+   "lean_version": "unknown",
+   "last_push": "2026-12-07",
+   "size": "14 .lean files / ~34 KB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 14,
+     "items": [
+      "graph indices (Wiener, Randic, diameter) with computable versions proved equal to Mathlib definitions; open chemical-graph problems stated as Props"
+     ]
+    },
+    {
+     "n": 12,
+     "items": [
+      "certified Lennard-Jones cluster energy bounds (LJ13/38/55) via interval arithmetic"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/0jz/assay (README)"
+   ],
+   "notes": "Problem catalogue + checker; small Lean core."
+  },
+  {
+   "name": "PhotoLean (JGong-CatenaryGong/photolean)",
+   "url": "https://github.com/JGong-CatenaryGong/photolean",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "leanprover/lean4:v4.17.0",
+   "last_push": "2026-11-11",
+   "size": "195 .lean files / ~2.35 MB",
+   "sorry": "unchecked (README: no sorry, standard axioms)",
+   "directions": [
+    {
+     "n": 24,
+     "items": [
+      "17 phenomenological photochemistry/photophysics theories on a shared kernel, with machine-checked relations for all 136 pairs (equivalence, entailment, composition, adjudication)"
+     ]
+    },
+    {
+     "n": 9,
+     "items": [
+      "nonradiative decay / conical-intersection-related theories (per paper)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2609.32251 (Gong, Qiu, Tang 2026, 'The Same and Not the Same: A Machine-Checked Genealogy of Photochemical Theory'; verified via OpenAlex)",
+   "evidence": [
+    "https://github.com/JGong-CatenaryGong/photolean (README)"
+   ],
+   "notes": "Old pin 4.17.0. Specific theory list not read from source."
+  },
+  {
+   "name": "RACI-Lean (JGong-CatenaryGong)",
+   "url": "https://github.com/JGong-CatenaryGong/RACI-Lean",
+   "kind": "paper-artifact",
+   "license": "NOASSERTION",
+   "lean_version": "leanprover/lean4:v4.17.0",
+   "last_push": "2026-09-19",
+   "size": "12 .lean files / ~42 KB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 9,
+     "items": [
+      "two-state conical-intersection algebra, branching-space codimension 2, local CI seam via implicit function theorem",
+      "Longuet-Higgins sign change (geometric phase) on a loop",
+      "monotonicity of Landau-Zener and barrier-type nonradiative rates"
+     ]
+    },
+    {
+     "n": 24,
+     "items": [
+      "AIE competition criterion k_nr,agg k_r,sol < k_nr,sol k_r,agg (Jablonski model)"
+     ]
+    }
+   ],
+   "paper": "doi:10.26434/chemrxiv.15007804/v1 (Gong, Zhao, Qiu, Tang 2026; verified via OpenAlex)",
+   "evidence": [
+    "https://github.com/JGong-CatenaryGong/RACI-Lean (README)"
+   ],
+   "notes": "Licence unclear (NOASSERTION)."
+  },
+  {
+   "name": "thermodynamics-alpha (w-o-lambert)",
+   "url": "https://github.com/w-o-lambert/thermodynamics-alpha",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.34.1",
+   "last_push": "2026-10-16",
+   "size": "242 .lean files / ~787 KB",
+   "sorry": "3 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 18,
+     "items": [
+      "equations of state: ideal gas, van der Waals, Redlich-Kwong, Peng-Robinson, Berthelot (pure and mixtures) with stability, criticality, coexistence",
+      "dilute solutions: Raoult, Henry, osmotic pressure, freezing-point depression; Margules, regular and ideal mixtures",
+      "Legendre transforms, convex conjugates, Schwarz mixed partials; DeVoe 2020 chemical equilibrium, Kirkwood-Oppenheim 1961 solutions"
+     ]
+    },
+    {
+     "n": 51,
+     "items": [
+      "binary alloy, composition strain, Landau model (Models/SolidState)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/w-o-lambert/thermodynamics-alpha (README, tree)"
+   ],
+   "notes": "Most substantial classical-thermodynamics library found, but no licence (not importable without permission)."
+  },
+  {
+   "name": "ThermodynamicsLean (or4nge19)",
+   "url": "https://github.com/or4nge19/ThermodynamicsLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.24.0-rc1",
+   "last_push": "2026-01-01",
+   "size": "12 .lean files / ~320 KB",
+   "sorry": "1 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 18,
+     "items": [
+      "Lieb-Yngvason axioms A1-A6 of adiabatic accessibility, recombination lemma, cancellation law (complete per README), construction of canonical entropy function (README: partial/ongoing)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/or4nge19/ThermodynamicsLean (README)"
+   ],
+   "notes": "Axiomatic entropy; licensed and small."
+  },
+  {
+   "name": "Older thermodynamics repos",
+   "url": "https://github.com/allofphysicsgraph/thermodynamics.lean",
+   "kind": "library",
+   "license": "Apache-2.0 / none",
+   "lean_version": "unknown / v4.5.0",
+   "last_push": "2022-10-21 / 2024-09-07",
+   "size": "6 and 7 .lean files",
+   "sorry": "0 (GitHub code-search hits, both repos)",
+   "directions": [
+    {
+     "n": 18,
+     "items": [
+      "basic thermodynamic definitions (allofphysicsgraph/thermodynamics.lean, Apache-2.0); Youjack/thermodynamics.lean (no licence, Lean 4.5.0)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/allofphysicsgraph/thermodynamics.lean",
+    "gh api repos/Youjack/thermodynamics.lean"
+   ],
+   "notes": "Stale, minimal."
+  },
+  {
+   "name": "CrooksJarzynskiLean (kiyo-e)",
+   "url": "https://github.com/kiyo-e/CrooksJarzynskiLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.32.0",
+   "last_push": "2026-08-30",
+   "size": "90 .lean files / ~1.28 MB",
+   "sorry": "4 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 15,
+     "items": [
+      "Crooks fluctuation theorem (path-space and work-distribution), Jarzynski equality, average-work second law for finite-state discrete- and continuous-time Markov jump processes",
+      "non-explosive CTMC path laws with marginals exp(tQ), Chapman-Kolmogorov",
+      "measure-theoretic discrete-time theory on general state spaces"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "stochastic thermodynamics (overlaps physics area)"
+     ]
+    }
+   ],
+   "paper": "Zenodo 10.5281/zenodo.22176567 (Endo 2026; verified via OpenAlex)",
+   "evidence": [
+    "https://github.com/kiyo-e/CrooksJarzynskiLean (README)"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "Gibbs variational / relative entropy / cluster expansion (small libs)",
+   "url": "https://github.com/abenenson/finite-relative-entropy",
+   "kind": "library",
+   "license": "Apache-2.0 / NOASSERTION",
+   "lean_version": "4.30.0-4.33.1",
+   "last_push": "2026-06 to 2026-11",
+   "size": "4-20 .lean files each",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 15,
+     "items": [
+      "finite KL divergence, Gibbs variational identities (abenenson/finite-relative-entropy, Apache-2.0)",
+      "Gibbs/Donsker-Varadhan variational principle (mrdouglasny/gibbs-variational, Apache-2.0, 4.30.0, 4 files)",
+      "abstract polymer cluster expansion, Dobrushin criterion, sorry-free per description (24high/cluster-expansion-lean, NOASSERTION, 4.33.1)",
+      "Non-equilibrium stochastic thermodynamics: Pauli master equation, Schnakenberg entropy production, TUR, Jarzynski/Crooks (Callens, Zenodo 10.5281/zenodo.23510018, verified via OpenAlex; repo not located; self-reported audit caveats)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api metadata",
+    "https://api.openalex.org/works/doi:10.5281/zenodo.23510018"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "stat-mech (hxrts)",
+   "url": "https://github.com/hxrts/stat-mech",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.26.0",
+   "last_push": "2026-06-28",
+   "size": "268 .lean files / ~1.1 MB",
+   "sorry": "11 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 15,
+     "items": [
+      "Hamiltonian layer (convex energies, damped flows, Legendre duality, Lyapunov stability); mean-field population dynamics on the simplex with stoichiometric drift (Picard-Lindelof); nonlocal continuum fields"
+     ]
+    },
+    {
+     "n": 16,
+     "items": [
+      "stoichiometric-rule mean-field ODEs (weak)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/hxrts/stat-mech (README)"
+   ],
+   "notes": "Motivated by session types; marginal chemistry relevance; no licence."
+  },
+  {
+   "name": "MolecularDynamicsFormalization (zhuanxv-G)",
+   "url": "https://github.com/zhuanxv-G/MolecularDynamicsFormalization",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.34.0",
+   "last_push": "2026-10-30",
+   "size": "1367 .lean files incl. blueprint (~290 under MolecularDynamics/) / ~45 MB",
+   "sorry": "0 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs); repo check script scans for sorry/admit/axiom)",
+   "directions": [
+    {
+     "n": 20,
+     "items": [
+      "Leimkuhler-Matthews 'Molecular Dynamics': N-body equations, first integrals, energy conservation (Ch1, 66 files)",
+      "Liouville volume preservation, symplectic Euler, composition/splitting methods, splitting error (Ch2)",
+      "Lie-Poisson identities, modified Hamiltonian bounds and energy drift (backward error, Ch3, partial)",
+      "constrained (SHAKE/RATTLE-type) integrators and symplecticity (Ch4, partial)",
+      "Brownian/Langevin generators, Dynkin formula, ergodic tools (Ch6, 184 files)",
+      "thermostat densities and Hoermander condition (Ch8)",
+      "Ch5 (stat-mech ensembles) not started per STATUS"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/zhuanxv-G/MolecularDynamicsFormalization (README, STATUS.md, tree)"
+   ],
+   "notes": "Only sizable direction-20 library found; no licence (not importable)."
+  },
+  {
+   "name": "MCMC libraries",
+   "url": "https://github.com/or4nge19/MCMC",
+   "kind": "library",
+   "license": "Apache-2.0 / MIT",
+   "lean_version": "4.34.1 / unknown",
+   "last_push": "2026-11-27 / 2026-09-29",
+   "size": "97 and 240 .lean files",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 20,
+     "items": [
+      "Markov chain Monte Carlo, Perron-Frobenius, Krein-Rutman (or4nge19/MCMC, Apache-2.0)",
+      "correctness proofs for MCMC algorithms (xukai92/mcmc-lean, MIT)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api metadata"
+   ],
+   "notes": "Generic sampling theory, not chemistry-specific."
+  },
+  {
+   "name": "stoodfast-lean (mark-hallam)",
+   "url": "https://github.com/mark-hallam/stoodfast-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-10",
+   "size": "162 .lean files / ~1.65 MB (README: ~1536 theorems)",
+   "sorry": "0 (GitHub code-search file hits for 'sorry' (upper bound; includes comments/docs))",
+   "directions": [
+    {
+     "n": 21,
+     "items": [
+      "SI dimensions as a commutative group with rational exponents, dimensional homogeneity, Buckingham pi theorem (Units/*, per README)"
+     ]
+    },
+    {
+     "n": 16,
+     "items": [
+      "mass action, reversible, consecutive and second-order kinetics, reaction networks, linear conservation laws (Physics/Kinetics, Physics/ODE)"
+     ]
+    },
+    {
+     "n": 17,
+     "items": [
+      "Arrhenius, transition-state formula (Physics/Kinetics/Arrhenius, Chemistry/TransitionState)"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "Gibbs-Helmholtz, heat capacity, van der Waals, phase equilibrium, heat engines, colligative properties, Henry's law (Physics/Thermodynamics, Chemistry/*)"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "canonical ensemble, partition functions, Fermi-Dirac integrals and limits, Sommerfeld expansion, Planck, oscillator, paramagnet (Physics/StatMech)"
+     ]
+    },
+    {
+     "n": 22,
+     "items": [
+      "Butler-Volmer, Nernst-type electrochemistry, Marcus-Hush-Chidsey, Debye-Hueckel, Donnan, Grahame, Levich, Bjerrum, electrolytes (Chemistry/*)"
+     ]
+    },
+    {
+     "n": 23,
+     "items": [
+      "BET, Deal-Grove oxidation (Chemistry/{BET,DealGrove})"
+     ]
+    },
+    {
+     "n": 25,
+     "items": [
+      "acid-base, buffers, de Levie (Chemistry/AcidBase, Biochemistry/Buffers)"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "enzyme kinetics, binding, membranes (Biochemistry/*)"
+     ]
+    },
+    {
+     "n": 31,
+     "items": [
+      "mass transfer, heat exchangers, Boltzmann transport (Transport/*)"
+     ]
+    },
+    {
+     "n": 29,
+     "items": [
+      "alpha decay (Fields/Nuclear)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/mark-hallam/stoodfast-lean (README, tree)"
+   ],
+   "notes": "Formula-level ('formulas of science, units checked'); depth per theorem not inspected. Same toolchain as FormalChem/lean_dft."
+  },
+  {
+   "name": "Science/Physics in Lean suite (richardsondx)",
+   "url": "https://github.com/richardsondx/lean-chemistry",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0 (one at v4.23.0)",
+   "last_push": "2026-12-01 to 2026-12-04",
+   "size": "2-4 .lean files each, 7-124 KB",
+   "sorry": "lean-chemistry 4 code-search file hits; others unchecked",
+   "directions": [
+    {
+     "n": 21,
+     "items": [
+      "elements, bonds, reactions, amounts (lean-chemistry)"
+     ]
+    },
+    {
+     "n": 14,
+     "items": [
+      "Hueckel algebra for benzene (lean-quantum-chemistry; README: classes 'stated')"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "Boltzmann weights, entropy, free energy, ideal gas (lean-thermodynamics-statmech)"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "Michaelis-Menten algebra (lean-biophysics)"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "entropy production, TUR algebra (lean-stochastic-thermodynamics)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api metadata + README of lean-chemistry"
+   ],
+   "notes": "Very shallow ('recorded class', 'stated'); low priority."
+  },
+  {
+   "name": "biocore-lean (BogdanDidenko)",
+   "url": "https://github.com/BogdanDidenko/biocore-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-11-23",
+   "size": "193 .lean files / ~7.7 MB (no Mathlib)",
+   "sorry": "11 (GitHub code-search file hits, upper bound)",
+   "directions": [
+    {
+     "n": 21,
+     "items": [
+      "element and charge balance of reactions, firing rule (kernel 0.2)"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "Rhea reaction library balance, protein site modifications"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "README"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "Units-of-measure libraries",
+   "url": "https://github.com/nasa-jpl/PropertyKindCalculus",
+   "kind": "library",
+   "license": "mixed (see notes)",
+   "lean_version": "4.24.0-4.36.0",
+   "last_push": "2025-10 to 2026-12",
+   "size": "40-594 .lean files",
+   "sorry": "PropertyKindCalculus 89 code-search file hits (upper bound, incl. docs); others unchecked",
+   "directions": [
+    {
+     "n": 21,
+     "items": [
+      "Dybkaer ontology of property + Flater kinds-of-quantity calculus (nasa-jpl/PropertyKindCalculus, 594 files, v4.36.0; README says Apache-2.0, GitHub API NOASSERTION)",
+      "SI unit system (ecyrbe/lean-units, MIT, v4.24.0)",
+      "units calculus with conversion (ericeallen/lambda-s, Apache-2.0, v4.33.0)",
+      "Physlib Units/Dimension (see Physlib entry)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api metadata, PropertyKindCalculus README"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "DFT / HF research artifacts (Csirik, Laestadius, Fei)",
+   "url": "https://github.com/ERC-REGAL/mag_hk",
+   "kind": "paper-artifact",
+   "license": "mixed (see notes)",
+   "lean_version": "unknown",
+   "last_push": "2026-10 to 2026-12",
+   "size": "132-1281 .lean files each",
+   "sorry": "0 code-search hits each for felixfei, ERC-REGAL/mag_hk, xyzw/tsga_sdft (others unchecked)",
+   "directions": [
+    {
+     "n": 5,
+     "items": [
+      "counterexamples to the total-current Hohenberg-Kohn conjecture (ERC-REGAL/mag_hk, NOASSERTION, 141 files; background operator-theory results entered as hypotheses)",
+      "QEDFT for the Pauli-Fierz Hamiltonian, unique continuation for Pauli-Fierz, transverse spin-gradient approximation in noncollinear SDFT (xyzw/qedft_pf_pub, xyzw/pf_ucp, xyzw/tsga_sdft; no licence; 300-1300 files)"
+     ]
+    },
+    {
+     "n": 3,
+     "items": [
+      "Coulombic disproof of the Hartree-Fock kinetic-energy conjecture (felixfei-research/hartree-fock-kinetic-energy, Apache-2.0, 132 files; Zenodo 10.5281/zenodo.24629773 verified via OpenAlex)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "READMEs via gh api",
+    "https://api.openalex.org/works?search=Hartree-Fock kinetic-energy conjecture"
+   ],
+   "notes": "lean_dft cites xyzw/pf_ucp for marginal positivity lemmas."
+  },
+  {
+   "name": "four-electron-ccd-conjectures (CXY-one)",
+   "url": "https://github.com/CXY-one/four-electron-ccd-conjectures",
+   "kind": "paper-artifact",
+   "license": "MIT",
+   "lean_version": "Lean 4.19.0 (per README)",
+   "last_push": "2026-12-01",
+   "size": "25 .lean files / ~750 KB",
+   "sorry": "unchecked (README: zero sorry)",
+   "directions": [
+    {
+     "n": 4,
+     "items": [
+      "algebraic geometry of four-electron CCD equations: resolves Faulstich-Galgano-Neuhaus-Portakal conjectures 2.8, 4.2, 4.3 with 194 Lean certificates (complete intersection, normality, CC degrees)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "README"
+   ],
+   "notes": "Lean part is certificates; main proof is on paper."
+  },
+  {
+   "name": "many-body-schrodinger (open-many-body-research)",
+   "url": "https://github.com/open-many-body-research/many-body-schrodinger",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "unknown",
+   "last_push": "2026-11-13",
+   "size": "862 .lean files / ~2.75 MB",
+   "sorry": "0 (GitHub code-search hits)",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "evidence-tiered record of rigorous results on the electronic molecular Hamiltonian: Lean proofs, exact energy-interval certificates, open problems"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "README"
+   ],
+   "notes": "Mix of Lean results and certificates; scope not inspected."
+  },
+  {
+   "name": "BosonicLean / PolaronLibrary",
+   "url": "https://github.com/etjoa002/BosonicLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0-rc1 / rc",
+   "last_push": "2026-11-09 / 2026-12-09",
+   "size": "78 .lean files (BosonicLean)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 2,
+     "items": [
+      "bosonic Fock space, CCR algebra, Gaussian states and channels, covariance-matrix admissibility (BosonicLean)",
+      "Froehlich polaron full/fiber Hamiltonians on bosonic Fock space (PolaronLibrary)"
+     ]
+    },
+    {
+     "n": 19,
+     "items": [
+      "Gaussian (harmonic) modes only, no molecular normal modes"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "READMEs"
+   ],
+   "notes": "Mainly physics (dirs 36/43); already listed in imports.md."
+  },
+  {
+   "name": "SPG Spin Point Groups (yihtseu / tsurumi-yizhou)",
+   "url": "https://github.com/yihtseu/SPG",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.29.0-rc4",
+   "last_push": "2026-03-10",
+   "size": "23 .lean files / ~59 KB",
+   "sorry": "0 (GitHub code-search hits)",
+   "directions": [
+    {
+     "n": 13,
+     "items": [
+      "exact (Q) generation of magnetic/spin point groups from generators, invariant k.p Hamiltonian terms, allowed polarisation/magnetisation — computational (#eval) more than proofs"
+     ]
+    },
+    {
+     "n": 48,
+     "items": [
+      "magnetic point groups"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "README",
+    "https://reservoir.lean-lang.org/@tsurumi-yizhou/SPG"
+   ],
+   "notes": "Only point-group code found; condensed-matter oriented, not molecular character tables."
+  },
+  {
+   "name": "chemical-grand-challenges-lean (lycdjc)",
+   "url": "https://github.com/lycdjc/chemical-grand-challenges-lean",
+   "kind": "paper-artifact",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.19.0",
+   "last_push": "2026-11-30",
+   "size": "27 .lean files / ~108 KB",
+   "sorry": "0 (GitHub code-search hits)",
+   "directions": [
+    {
+     "n": 5,
+     "items": [
+      "two-site two-electron Hubbard exact density functional as 1-D minimisation, closed form at half filling"
+     ]
+    },
+    {
+     "n": 48,
+     "items": [
+      "Bloom 6-point homometric counterexample, reference-assisted phase recovery"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "README"
+   ],
+   "notes": "Notes + small proofs, Chinese; no licence."
+  },
+  {
+   "name": "keeling-lean (cohler)",
+   "url": "https://github.com/cohler/keeling-lean",
+   "kind": "paper-artifact",
+   "license": "none",
+   "lean_version": "leanprover/lean4:v4.35.0",
+   "last_push": "2026-12-02",
+   "size": "9 .lean files / ~22 KB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 30,
+     "items": [
+      "Keeling-intercept isotope mixing argument"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api metadata"
+   ],
+   "notes": "Contested-claim paper artifact; no licence."
+  },
+  {
+   "name": "Physlib — chemistry-relevant parts",
+   "url": "https://github.com/leanprover-community/physlib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "local copy; relevant dirs ~20 files",
+   "sorry": "0 in StatisticalMechanics/Thermodynamics/QM files listed (local grep)",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "hydrogen atom, regularised Laplace-Runge-Lenz vector, Rydberg formula and spectral series (QuantumMechanics/Hydrogen)",
+      "SpaceDQuantumSystem used by lean_dft"
+     ]
+    },
+    {
+     "n": 19,
+     "items": [
+      "d-dim quantum harmonic oscillator eigenstates, ladder and number operators (QuantumMechanics/HarmonicOscillator)"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "measure-theoretic canonical ensemble: partition function, Helmholtz free energy, entropy identities, mean energy = -d log Z/d beta, energy variance and heat capacity (fluctuation-dissipation) (StatisticalMechanics/CanonicalEnsemble/{Basic,Lemmas,Finite,TwoState})",
+      "microcanonical ensemble, ideal gas (MicroCanonicalEnsemble)"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "monatomic ideal gas entropy and adiabatic relations (Thermodynamics/IdealGas); Thermodynamics/Basic is a placeholder"
+     ]
+    },
+    {
+     "n": 21,
+     "items": [
+      "dimensions, unit systems, SI constants (Units/*)"
+     ]
+    },
+    {
+     "n": 24,
+     "items": [
+      "Rydberg spectral series; Blackbody dir in QuantumMechanics"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/StatisticalMechanics",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/Thermodynamics",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QuantumMechanics"
+   ],
+   "notes": "Full Physlib mapping belongs to the physics census; listed here only for directions 1, 15, 18, 19, 21, 24."
+  },
+  {
+   "name": "Formal Papers (google-deepmind/formal-papers-2022 and siblings)",
+   "url": "https://github.com/google-deepmind/formal-papers-2022",
+   "kind": "benchmark",
+   "license": "Apache-2.0",
+   "lean_version": "unknown",
+   "last_push": "2026-12-11",
+   "size": "26,485 .lean files / ~1.3 GB (2022 repo alone)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 22,
+     "items": [
+      "'Equilibria in Electrochemistry and Maximal Rates of Reaction' (arXiv:2209.12363)"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "Michaelis-Menten QSSA papers (several)"
+     ]
+    },
+    {
+     "n": 3,
+     "items": [
+      "'On the Hartree-Fock Eigenvalue Problem' (arXiv:2408.07708) and other HF papers"
+     ]
+    },
+    {
+     "n": 5,
+     "items": [
+      "'One-body RDMFT for the canonical ensemble' (arXiv:2209.11663)"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "several stat-mech papers"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://api.openalex.org/works/W7248457242 (landing page in formal-papers-2022)",
+    "OpenAlex source 'Formal Papers' search results"
+   ],
+   "notes": "Per-paper autoformalizations of arXiv papers indexed by OpenAlex as source 'Formal Papers' (Google DeepMind). Per-paper depth/faithfulness unknown; titles from 2024-2025 arXiv suggest further year repos. Treat as a lookup index, not a library."
+  },
+  {
+   "name": "Bobbin et al. 2024 (paper)",
+   "url": "https://doi.org/10.1039/D3DD00077J",
+   "kind": "paper-artifact",
+   "license": "n/a",
+   "lean_version": "Lean 3",
+   "last_push": "2024",
+   "size": "n/a",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 23,
+     "items": [
+      "Langmuir and BET derivations"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "gas laws"
+     ]
+    },
+    {
+     "n": 21,
+     "items": [
+      "dimensional analysis"
+     ]
+    }
+   ],
+   "paper": "doi:10.1039/D3DD00077J (verified via OpenAlex)",
+   "evidence": [
+    "https://api.openalex.org/works/doi:10.1039/d3dd00077j"
+   ],
+   "notes": "Code = ATOMSLab/LeanChemicalTheories (entry above)."
+  },
+  {
+   "name": "Other chemistry-in-Lean papers seen (no code inspected)",
+   "url": "https://doi.org/10.21203/rs.3.rs-10086537/v1",
+   "kind": "paper-artifact",
+   "license": "n/a",
+   "lean_version": "unknown",
+   "last_push": "2026",
+   "size": "n/a",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 28,
+     "items": [
+      "K-Lean: sorry-free Lean 4 library for kinetic models/survival functions in computational biology (Jorgen, Research Square, doi:10.21203/rs.3.rs-10086537/v1, verified via OpenAlex; repo not located)"
+     ]
+    },
+    {
+     "n": 16,
+     "items": [
+      "sharp multistability, tetrastability and fold bifurcations in non-mass-action CRNs incl. Arrhenius CSTRs (Besevic, Zenodo 10.5281/zenodo.24856289, verified via OpenAlex)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "OpenAlex works records"
+   ],
+   "notes": "UMR (arXiv:2611.36803) is a 'Lean-style' mechanism language, not Lean; FormalGen (arXiv:2611.41809) is materials design — both excluded."
+  },
+  {
+   "name": "Mathlib: spectral theorem / Rayleigh quotient",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "spectral theorem for self-adjoint operators on finite-dim inner-product spaces; Rayleigh quotient (Analysis/InnerProductSpace/Rayleigh)"
+     ]
+    },
+    {
+     "n": 3,
+     "items": [
+      "Hermitian matrix diagonalisation (Analysis/Matrix/Spectrum, HermitianFunctionalCalculus)"
+     ]
+    },
+    {
+     "n": 14,
+     "items": [
+      "eigenvalues of adjacency matrices"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Spectrum.lean"
+   ],
+   "notes": "Base of lean_dft QM/Finite."
+  },
+  {
+   "name": "Mathlib: exterior and Clifford algebras, alternating maps",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/LinearAlgebra/ExteriorAlgebra",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 2,
+     "items": [
+      "exterior algebra (fermionic Fock space model), alternating multilinear maps, determinants (Slater)"
+     ]
+    },
+    {
+     "n": 7,
+     "items": [
+      "Clifford algebra (Dirac matrices) — no Dirac equation built on it"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorAlgebra"
+   ],
+   "notes": "fqchem uses exterior powers for excitation operators."
+  },
+  {
+   "name": "Mathlib: group representation theory and characters",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/RepresentationTheory",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 13,
+     "items": [
+      "Representation, FDRep, characters (char_one, char_tensor, char_iso), orthonormality of irreducible characters (char_orthonormal, documented in RepresentationTheory/Character.lean), Maschke's theorem"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/RepresentationTheory"
+   ],
+   "notes": "No point groups, character tables or projection operators for molecules; dihedral groups exist in GroupTheory/SpecificGroups/Dihedral."
+  },
+  {
+   "name": "Mathlib: simple graphs and their matrices",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Combinatorics/SimpleGraph",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 14,
+     "items": [
+      "adjacency, incidence and Laplacian matrices (AdjMatrix, IncMatrix, LapMatrix), matchings (Matching), Hamiltonian paths; Gershgorin (LinearAlgebra/Matrix/Gershgorin)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph"
+   ],
+   "notes": "Enough for Hueckel spectra and Kekule structures as perfect matchings."
+  },
+  {
+   "name": "Mathlib: ODE theory",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/ODE",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 16,
+     "items": [
+      "Picard-Lindelof existence/uniqueness, Gronwall (continuous and discrete)"
+     ]
+    },
+    {
+     "n": 17,
+     "items": [
+      "rate equations"
+     ]
+    },
+    {
+     "n": 20,
+     "items": [
+      "flows of Hamiltonian vector fields"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/Analysis/ODE"
+   ],
+   "notes": "Used by crnt-lean and stoodfast."
+  },
+  {
+   "name": "Mathlib: probability kernels and Markov theory",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Probability/Kernel",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 15,
+     "items": [
+      "kernels, conditional distributions, moments"
+     ]
+    },
+    {
+     "n": 16,
+     "items": [
+      "building blocks for chemical master equations (no CTMC library in Mathlib)"
+     ]
+    },
+    {
+     "n": 20,
+     "items": [
+      "Monte Carlo foundations"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/Probability/Kernel"
+   ],
+   "notes": "CTMC/jump processes are built locally by CrooksJarzynskiLean and Ripple."
+  },
+  {
+   "name": "Mathlib: convex analysis and constrained optimisation",
+   "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/Convex",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "Atlas pin (Mathlib 0c200c9b)",
+   "last_push": "n/a",
+   "size": "n/a",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 5,
+     "items": [
+      "convex functions, Jensen, cones (Legendre-Fenchel duality built locally in lean_dft ForMathlib/Analysis/Convex)"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "Lagrange multipliers (Analysis/Calculus/LagrangeMultipliers) for equilibrium; convexity of thermodynamic potentials"
+     ]
+    },
+    {
+     "n": 28,
+     "items": [
+      "polyhedral cones for flux analysis (Analysis/Convex/Cone)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    ".lake/packages/mathlib/Mathlib/Analysis/Convex"
+   ],
+   "notes": ""
+  }
+ ],
+ "gaps": [
+  {
+   "n": 6,
+   "note": "No DMET, DMFT, bootstrap or projection embedding in Lean; only Schmidt decomposition (lean_dft QM/Finite/Schmidt) and fqchem's 1-4 KB ONIOM/layered-QM lemmas."
+  },
+  {
+   "n": 7,
+   "note": "Nothing relativistic: no Dirac equation, Breit, spin-orbit coupling, DKH or X2C. Only Kramers degeneracy and Pauli spin action (lean_dft); Mathlib has Clifford algebras."
+  },
+  {
+   "n": 9,
+   "note": "Partial: conical intersection (lean_dft, RACI-Lean), adiabatic theorem, Berry phase. No Born-Huang expansion or non-crossing rule proof; Landau-Zener only as a rate-monotonicity statement in RACI-Lean."
+  },
+  {
+   "n": 10,
+   "note": "Partial: TDSE propagators and TDDFT (lean_dft); fqchem has short split-operator/Krylov/TD-CI/variational-evolution files. No MCTDH, path-integral or WKB theory."
+  },
+  {
+   "n": 11,
+   "note": "No valence-bond/Heitler-London or conceptual DFT (electronegativity, hardness, Fukui). Only Hueckel graph theory (tang-kiang-lean, Hueckel nullity) and tight-binding Bloch matrices."
+  },
+  {
+   "n": 12,
+   "note": "Only London dispersion between wires/sheets (lean_dft) and Lennard-Jones lemmas (LeanChemicalTheories, assay). No multipole expansion, Born or Onsager solvation, continuum solvation."
+  },
+  {
+   "n": 13,
+   "note": "No molecular point groups, character tables, projection operators, Wigner-Eckart or Jahn-Teller. Available: SU(2) recoupling (lean_dft), Mathlib character theory, SPG magnetic point groups (computational)."
+  },
+  {
+   "n": 17,
+   "note": "Only formula-level Arrhenius / TST / Marcus-Hush-Chidsey in stoodfast-lean and FormalChem. No collision theory derivation, RRKM, Kramers escape-rate or Marcus theory proofs."
+  },
+  {
+   "n": 19,
+   "note": "No normal-mode analysis, Eckart conditions, rigid-rotor spectra or Franck-Condon factors. Quantum harmonic oscillator only (Physlib); BosonicLean has Gaussian modes."
+  },
+  {
+   "n": 20,
+   "note": "Only MolecularDynamicsFormalization (unlicensed, partial Leimkuhler-Matthews) and generic MCMC libraries; no free-energy methods (FEP, TI, umbrella sampling)."
+  },
+  {
+   "n": 24,
+   "note": "PhotoLean/RACI-Lean cover photophysics phenomenology; no Einstein-coefficient, Fermi golden rule or sum-rule library beyond lean_dft's thermal f-sum rule and FormalChem."
+  },
+  {
+   "n": 25,
+   "note": "Beyond FormalChem only stoodfast acid-base/buffer formulas and LeanBET regression; no chromatography theory or error-propagation library outside FormalChem."
+  },
+  {
+   "n": 26,
+   "note": "Stereodescriptors (stereolib, LeanSMILES aromaticity) and Tang's electrocyclic polynomial only; no LFER/Hammett, general Woodward-Hoffmann rules or Curtin-Hammett."
+  },
+  {
+   "n": 27,
+   "note": "Nothing found for crystal/ligand-field theory, 18-electron rule, Wade's rules or Tanabe-Sugano."
+  },
+  {
+   "n": 29,
+   "note": "Only an alpha-decay formula file (stoodfast) beyond FormalChem's radiocarbon dating; no decay-chain/Bateman or mass-formula library."
+  },
+  {
+   "n": 30,
+   "note": "Only keeling-lean (unlicensed, single argument) beyond FormalChem; no Pourbaix/carbonate-system library elsewhere."
+  },
+  {
+   "n": 31,
+   "note": "Beyond FormalChem, only stoodfast Transport/MassTransfer and heat-exchanger formulas; no reactor-design or separations library."
+  },
+  {
+   "n": 22,
+   "note": "Covered only at formula level (stoodfast: Butler-Volmer, Nernst, MHC, Debye-Hueckel) besides FormalChem; Formal Papers has one electrochemistry paper. No double-layer (Gouy-Chapman) theory beyond Grahame formula."
+  },
+  {
+   "n": 23,
+   "note": "Adsorption isotherms well covered (LeanChemicalTheories Lean 3, LeanBET, stoodfast BET, FormalChem); no Sabatier/scaling-relation formalisation found."
+  },
+  {
+   "n": 21,
+   "note": "Covered by Physlib Units, stoodfast Units (incl. Buckingham pi), PropertyKindCalculus, lean-units, lambda-s; LeanChemicalTheories has only a pi-count definition."
+  }
+ ]
+}

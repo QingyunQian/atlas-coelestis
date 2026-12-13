@@ -1,0 +1,102 @@
+.masthead h1{position:relative;width:fit-content}
+.masthead .atlas-help,#instrument-desk .hall-bar .atlas-help,.folio-tools .atlas-help{
+  display:inline-grid;place-items:center;box-sizing:border-box;cursor:help;
+  color:inherit;background:none;font:italic 17px Georgia;min-height:var(--touch);width:var(--touch);
+  padding:0;border:0;flex:none;vertical-align:middle;position:relative
+}
+.atlas-help::before{content:"";position:absolute;inset:6px;border:1px solid currentColor;border-radius:50%;opacity:.58;pointer-events:none}
+.atlas-help:is(:hover,:focus-visible)::before{opacity:1}
+.masthead .atlas-help{position:absolute;left:100%;top:50%;transform:translateY(-50%);color:var(--gold)}
+.reading .masthead .atlas-help{visibility:hidden}
+#atlas-gloss{
+  position:fixed;z-index:10000;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));
+  padding:10px 14px;background:var(--ink);border:1px solid var(--brass);border-radius:4px;
+  color:var(--ivory);font:15px/1.55 var(--serif);text-align:left;text-shadow:none;letter-spacing:normal;
+  box-shadow:0 5px 22px #02071382;overflow-wrap:anywhere
+}
+#atlas-guide{
+  width:min(570px,94vw);max-width:none;box-sizing:border-box;max-height:86dvh;
+  padding:8px var(--gutter) 24px;
+}
+#atlas-guide header{margin-bottom:12px}
+#atlas-guide [data-replay]{margin-bottom:8px}
+#atlas-guide .guide-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+#atlas-guide .guide-shortcuts button{font-size:14px}
+.atlas-route .route-progress{color:var(--accent);font:small-caps 13px/1.6 var(--serif);letter-spacing:.06em;margin-bottom:4px}
+.atlas-route [data-route-end]{margin-inline-start:auto}
+.atlas-route .route-actions [data-route-end]{border-color:transparent;background:transparent}
+.atlas-route a.atlas-action{display:inline-flex;align-items:center;text-underline-offset:3px}
+.research [data-guide-symbol]{outline:2px solid var(--rubric);outline-offset:2px}
+.atlas-route .route-actions :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#atlas-guide summary{cursor:pointer;color:var(--gold);padding:11px 0;border-top:1px solid var(--rule)}
+#atlas-guide p{margin:0 0 15px}
+#atlas-guide dl{margin:0 0 18px;display:grid;grid-template-columns:30% 1fr;gap:12px;font-size:15px}
+#atlas-guide dt{color:var(--gold);overflow-wrap:anywhere}
+#atlas-guide dd{margin:0}
+
+/* The gloss already names the object. Keep the painted labels on touch screens. */
+@media(hover:hover){
+  .stacks-object[data-gloss] em{display:none}
+}
+
+.atlas-route{
+  --accent:var(--rubric);--edge:#70482180;--well:#fff7df54;--wash:#9e612720;
+  box-sizing:border-box;margin:12px 0;padding:8px 12px;border-inline-start:2px solid var(--edge);
+  background:var(--well);color:var(--ink-page);font:15px/1.45 var(--serif);
+}
+.atlas-route h3{margin:0 0 4px;color:var(--accent);font:600 16px/1.3 var(--serif)}
+.atlas-route p{margin:0 0 8px}
+.atlas-route .route-actions{display:flex;flex-wrap:wrap;gap:6px}
+.atlas-route .atlas-action{color:var(--accent);border:1px solid var(--edge);background:var(--well);min-height:var(--touch);padding:5px 9px;font:14px/1.3 var(--serif)}
+.atlas-route .atlas-action:hover{color:var(--accent);background:var(--wash);border-color:var(--accent)}
+.atlas-route [data-route-open]{border-color:var(--accent)}
+#atlas-first-route{
+  --accent:var(--gold);--edge:var(--gold-soft);--well:#03132480;--wash:#dfbd7e26;
+  position:fixed;inset:auto 3% 76px auto;z-index:4;width:min(300px,calc(100vw - 32px));
+  max-height:calc(100dvh - 180px);overflow:auto;margin:0;padding:12px 14px;border:1px solid var(--brass);border-radius:3px;
+  background:var(--night-ground);color:var(--ivory);box-shadow:0 8px 28px #01060db3;
+}
+body:is(.quiet,.reading,.observing,:has(#panel:not([hidden]),#results:not([hidden]))) #atlas-first-route{display:none}
+.atlas-route~.folio-tools button[data-tool=formula]{box-shadow:inset 0 -2px var(--rubric);background:#9e61271c}
+@media(max-width:900px),(max-height:560px){
+  .reading .panel:not(.covered,.expanded):has(.atlas-route){height:min(70dvh,calc(100% - 126px))}
+  .masthead h1{display:flow-root;width:fit-content}
+  .masthead .atlas-help{position:relative;inset:auto;transform:none}
+  #atlas-first-route{inset:124px 16px auto auto;max-height:calc(100dvh - 200px)}
+}
+@media(max-height:410px) and (orientation:landscape){
+  #atlas-first-route{inset:124px auto auto 16px;width:min(330px,45vw);padding:8px 12px;font-size:14px;max-height:calc(100dvh - 190px)}
+}
+
+/* A loose leaf, available without leaving the visitor guide. */
+#atlas-first-route .letter-invite,#atlas-guide .letter-invite{
+  display:block;width:100%;background:none;color:var(--gold);cursor:pointer;
+  font:italic 15px/1.45 var(--serif);padding:8px 0;border:0;border-top:1px solid var(--gold-soft);
+  min-height:var(--touch);margin-top:8px;text-align:left
+}
+#atlas-guide .letter-invite{margin:0 0 12px;border-bottom:1px solid var(--gold-soft)}
+.letter-invite:hover{text-decoration:underline;text-underline-offset:4px}
+#atlas-letter{
+  box-sizing:border-box;width:min(540px,94vw);max-height:90dvh;overflow:auto;
+  margin:auto;padding:clamp(24px,5vw,46px) clamp(24px,6vw,54px);
+  background:var(--paper-ground);color:var(--ink-page);border:1px solid #856443;
+  outline:1px solid #905d354d;outline-offset:-10px;box-shadow:0 18px 70px #0009;
+  font:17px/1.75 var(--serif);text-align:left;overscroll-behavior:contain
+}
+#atlas-letter::backdrop{background:#020a18bf}
+#atlas-letter button{position:absolute;right:12px;top:12px;color:var(--rubric);background:none;
+  border:0;font:24px var(--serif);width:var(--touch);height:var(--touch);cursor:pointer}
+#atlas-letter .letter-mark{text-align:center;color:var(--rubric)}
+#atlas-letter h2{font:normal 30px/1.35 var(--script);color:var(--ink-page);margin:8px 0}
+#atlas-letter p{margin:0 0 .85em}
+#atlas-letter .letter-dedication{margin:2px 0 1em;text-align:center;color:var(--rubric);font:italic 18px/1.5 var(--serif)}
+#atlas-letter .letter-dedication span{display:inline-block}
+#atlas-letter .letter-dedication:lang(zh){font:normal 19px/1.5 MaShan,var(--serif);letter-spacing:.12em}
+#atlas-letter .letter-quote{text-align:center;color:var(--rubric);font-style:italic}
+#atlas-letter .letter-farewell{font:normal 21px/1.6 MaShan,var(--serif);color:var(--rubric);margin:1.2em 0}
+#atlas-letter footer{text-align:right;font:italic 16px/1.55 var(--serif)}
+#atlas-letter footer em{display:block;font:normal 32px/1.4 var(--script)}
+@media(max-width:480px){
+  #atlas-letter{font-size:16px}
+  #atlas-letter .letter-farewell{font-size:clamp(16px,4.8vw,20px)}
+}

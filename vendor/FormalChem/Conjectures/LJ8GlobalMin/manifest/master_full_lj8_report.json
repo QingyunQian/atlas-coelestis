@@ -1,0 +1,5295 @@
+{
+  "status": "verified",
+  "scope": "LJ8 global optimality and uniqueness modulo isometries and relabeling",
+  "threshold": "-396429783843/20000000000",
+  "combinatorial_completeness": {
+    "unlabeled_graphs_before_filters": 1501,
+    "unlabeled_graphs": 1056,
+    "incident_edge_caps": {
+      "1": 4,
+      "2": 7,
+      "3": 9
+    },
+    "incident_filter_exclusions_by_deletion_size": {
+      "1": 367,
+      "2": 60,
+      "3": 18
+    },
+    "incident_filter_exclusions": [
+      {
+        "mask": 220332032,
+        "automorphism_order": 240,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 52564032,
+        "automorphism_order": 240,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 186781696,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220336128,
+        "automorphism_order": 720,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 253886464,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 111284288,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 128061440,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 178393152,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 186781760,
+        "automorphism_order": 120,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 206704704,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220336192,
+        "automorphism_order": 5040,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 223481856,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225574912,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 235278400,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 245501952,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 253890560,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 262275072,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 57806912,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 91295808,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 91426816,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 126947392,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 127012928,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 128061504,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 129044480,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129110016,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129171456,
+        "automorphism_order": 96,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 157880384,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 182587456,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 189927488,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 192024576,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 193597504,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220497984,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220628992,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 223416384,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 223481920,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225444032,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225513472,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225579008,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225640448,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 227086400,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 229675008,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 240259136,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 244453440,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 245502016,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 249696256,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 253890624,
+        "automorphism_order": 240,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 257036288,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 259129344,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 260059200,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 261230592,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 262279168,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 263323648,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266469376,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 23795776,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 49483840,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 52860992,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 57870400,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 57872448,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 57874432,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 62063680,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 86415392,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 91424832,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 91426880,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 91428864,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 95618112,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 116461632,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 116527168,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 116592640,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 124850240,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 124981248,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129009728,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129044544,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129110080,
+        "automorphism_order": 36,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 129171457,
+        "automorphism_order": 96,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129172480,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129175552,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 131141696,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131207232,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 133238784,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 133304320,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 133365760,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 149622848,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 153523232,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 158009408,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 158013440,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 158532672,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 178688064,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 182595648,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 183636032,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 187074624,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 187078656,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 187106368,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191434816,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191959104,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 192024640,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 192090112,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 196120640,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 212272192,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 215617600,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 216600640,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 216731648,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220629024,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220629056,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 220633088,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 220660768,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 221446672,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 224987200,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225118208,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225478720,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225511488,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225513536,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225579072,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 225640449,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225642496,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225644544,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 229673024,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 229675072,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 229835776,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 231280704,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232394752,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 233377792,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 233504768,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 234487808,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 240521280,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 241504320,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 241635328,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 242241600,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 248647744,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 249696320,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 250744832,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 253251648,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254052416,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254119936,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254183424,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254298176,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254476800,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 256970816,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 257036352,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 258998464,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 259067904,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 259133440,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 259194880,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 260640832,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 261165120,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 261230656,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 262279232,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 263192768,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263229440,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263262208,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263327744,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 263389184,
+        "automorphism_order": 96,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 264253504,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 265424896,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266350592,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266473472,
+        "automorphism_order": 36,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 266477568,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 267517952,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 15374432,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 15407200,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 23795808,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 31103040,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 32151584,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 33132608,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 33196096,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 33200128,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 33263616,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 44472416,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 48961600,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 52861024,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 57350208,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 57874448,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 57874496,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 64688192,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 65734720,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 65736768,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 65738752,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 66257984,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 66654272,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 66719808,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 66785280,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 76978272,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 81467456,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 82516032,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 86415456,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 90904608,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 91428896,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 91428928,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 95623184,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 98242624,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 99289152,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 99293184,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 100208704,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 100339712,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 106371136,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 107419712,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 108206088,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 110532672,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 111515712,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 111581248,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 111613968,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 111876104,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 115019840,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 116066368,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 116070400,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 116592704,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 119904320,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 119969824,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 120264712,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 124979264,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 124981312,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 124983296,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 126814272,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 126816320,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 126818304,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 127242304,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 127305792,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 127307840,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 127309824,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 127337536,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 128354368,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 128358400,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129171984,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129172544,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129173568,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129175616,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 129177600,
+        "automorphism_order": 240,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 129271872,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129339392,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129434624,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 129466368,
+        "automorphism_order": 32,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131149888,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131213376,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131215424,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 131217408,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131268928,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131665984,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 131796992,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 132261952,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 132265984,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 132317504,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 133204032,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 133238848,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 133304384,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 133365761,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 133369856,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 133763072,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 133890048,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 140941408,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 145134688,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 148543552,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 149042272,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 149624848,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 149624896,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 157980704,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 158013472,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 158013504,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 158537744,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 165253184,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 165316672,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 165320704,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 165348416,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 166365248,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 166921232,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 167282752,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 167350272,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 167445504,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 167477248,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          5,
+          6,
+          7
+        ],
+        "incident_weak_edges": 10,
+        "certified_lower_bound": "-153155097/7812500"
+      },
+      {
+        "mask": 178401872,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 178690112,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 182587588,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 182597696,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 183142464,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          5,
+          7
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 183177280,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 183701568,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 187077664,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 187078688,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 187078720,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 187111440,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191268928,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191563840,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191567872,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191696960,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 191827968,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 192087104,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 192088128,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 192090176,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 192092160,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 196281408,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 198840384,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 199823424,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 199954432,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 200314944,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 200937472,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 206510144,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 207001664,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 207984704,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 208050208,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 208345096,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 212243488,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 212277264,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 215584832,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          5,
+          6
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 215683136,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 216729664,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 216731712,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 216733696,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 217252928,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 219846664,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220564544,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220566560,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 220633120,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 220633152,
+        "automorphism_order": 48,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 220665872,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 223283264,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 223287296,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 223711296,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 223774784,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 223778816,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 224823328,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 224855072,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225118240,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225118272,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225122304,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225249344,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225380352,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225641504,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225642560,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225644608,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 225646592,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 225740864,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225808384,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225871872,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 225935360,
+        "automorphism_order": 20,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 227444800,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 229835792,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 229835840,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 231288896,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 231352384,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 231356416,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 231407936,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232329280,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232361984,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          5,
+          6
+        ],
+        "incident_weak_edges": 8,
+        "certified_lower_bound": "-5066/257"
+      },
+      {
+        "mask": 232394816,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 232460288,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232882496,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232924192,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232926208,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 232948000,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 233375808,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 233377856,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 233504769,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 233506816,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 233508864,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 233867328,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 234030080,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 234356928,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 234426368,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 234487936,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 234491904,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 234553344,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 235821120,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 237390912,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 237392928,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 237410312,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 240267840,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 240521408,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 240586816,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 241316384,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 241317896,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 241633344,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 241635392,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 241637376,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 242418240,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 244748352,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 245731392,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 245794880,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 245798912,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 245826624,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 246088256,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 249172032,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 250155072,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 250286080,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 250679360,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 250744896,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 250810368,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 252327944,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 253428288,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 253897736,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254117952,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254120000,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 254121984,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254166048,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254183456,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254183488,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 254187520,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 254215200,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254476832,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 254476864,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 255001104,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 258541632,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 258672640,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 259033152,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 259067968,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 259133504,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 259194881,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 259198976,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 260902976,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 261033984,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 261394496,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 261525504,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 262441024,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 262572032,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 262603776,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263210048,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263227456,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263229504,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 263262272,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263327808,
+        "automorphism_order": 36,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 263389185,
+        "automorphism_order": 96,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263390208,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263393280,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263491584,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 263618560,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 264380736,
+        "automorphism_order": 6,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 264384768,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 264835136,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 265302080,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 265359424,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 265424960,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 265433088,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 265949184,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266348608,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266350656,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 266469508,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266473536,
+        "automorphism_order": 144,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 7,
+        "certified_lower_bound": "-182553841681/10000000000"
+      },
+      {
+        "mask": 266477569,
+        "automorphism_order": 24,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266479616,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266481664,
+        "automorphism_order": 12,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 266535168,
+        "automorphism_order": 2,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 266932224,
+        "automorphism_order": 1,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 267059200,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 267387072,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 267456512,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 267522048,
+        "automorphism_order": 4,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 6,
+        "certified_lower_bound": "-190053841681/10000000000"
+      },
+      {
+        "mask": 267583488,
+        "automorphism_order": 16,
+        "deleted_vertices": [
+          6
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      },
+      {
+        "mask": 268042240,
+        "automorphism_order": 8,
+        "deleted_vertices": [
+          7
+        ],
+        "incident_weak_edges": 5,
+        "certified_lower_bound": "-197553841681/10000000000"
+      }
+    ],
+    "labeled_graphs": 24821333,
+    "by_edges": {
+      "0": {
+        "unlabeled": 1,
+        "orbit_size_sum": 1,
+        "binomial": 1,
+        "after_incident_filters_unlabeled": 1,
+        "after_incident_filters_labeled": 1
+      },
+      "1": {
+        "unlabeled": 1,
+        "orbit_size_sum": 28,
+        "binomial": 28,
+        "after_incident_filters_unlabeled": 1,
+        "after_incident_filters_labeled": 28
+      },
+      "2": {
+        "unlabeled": 2,
+        "orbit_size_sum": 378,
+        "binomial": 378,
+        "after_incident_filters_unlabeled": 2,
+        "after_incident_filters_labeled": 378
+      },
+      "3": {
+        "unlabeled": 5,
+        "orbit_size_sum": 3276,
+        "binomial": 3276,
+        "after_incident_filters_unlabeled": 5,
+        "after_incident_filters_labeled": 3276
+      },
+      "4": {
+        "unlabeled": 11,
+        "orbit_size_sum": 20475,
+        "binomial": 20475,
+        "after_incident_filters_unlabeled": 11,
+        "after_incident_filters_labeled": 20475
+      },
+      "5": {
+        "unlabeled": 24,
+        "orbit_size_sum": 98280,
+        "binomial": 98280,
+        "after_incident_filters_unlabeled": 23,
+        "after_incident_filters_labeled": 98112
+      },
+      "6": {
+        "unlabeled": 56,
+        "orbit_size_sum": 376740,
+        "binomial": 376740,
+        "after_incident_filters_unlabeled": 52,
+        "after_incident_filters_labeled": 373156
+      },
+      "7": {
+        "unlabeled": 115,
+        "orbit_size_sum": 1184040,
+        "binomial": 1184040,
+        "after_incident_filters_unlabeled": 103,
+        "after_incident_filters_labeled": 1147576
+      },
+      "8": {
+        "unlabeled": 221,
+        "orbit_size_sum": 3108105,
+        "binomial": 3108105,
+        "after_incident_filters_unlabeled": 185,
+        "after_incident_filters_labeled": 2866437
+      },
+      "9": {
+        "unlabeled": 402,
+        "orbit_size_sum": 6906900,
+        "binomial": 6906900,
+        "after_incident_filters_unlabeled": 298,
+        "after_incident_filters_labeled": 5737060
+      },
+      "10": {
+        "unlabeled": 663,
+        "orbit_size_sum": 13123110,
+        "binomial": 13123110,
+        "after_incident_filters_unlabeled": 375,
+        "after_incident_filters_labeled": 8545726
+      }
+    },
+    "stage2_census_match": true,
+    "stage2_deletion_filter_count": 405,
+    "stage2_root_count": 651,
+    "m_at_least_11_lower": "-79/4",
+    "m_at_least_11_margin": "1429783843/20000000000",
+    "seconds": 4.772781754843891
+  },
+  "cs_upper_bound_witness": {
+    "mask": 223711232,
+    "exact_energy": "-77849684471883448957464938772783743485282589895288654347608528950357260290960267611556083624529975731977048930458137137942907253600828847931733595437087734007978032926236165543813989781831056689189957098452822506997960162741410663896976464874405580828998023515025815334862969733499919778616372260436050780340280527989098960770198231341899519861219576235902488640346991564247310702351500269336648183515109085678824089599380405088266309232480612059465336069411742224738510408005509341614867630824900337882712623222842295854074370332531941697975476289505887556218300661638530801449658706303723896538269077307792867933219326102020993283038478422165906487069582191123825711641734191640553726141325513715002916194746510728618988804311588952948316936550352837226809326200098558320279460985172796462879388251579273636877135580447400080790343140165571078575035255163718233049921388335560603407879285954868136713666629609757731543604668656735327441279382617227767532008156946423266433112739224189662229336313607165913442051871066549706920092340637405436139962096070402236994568570275061446099830619150777935185300344692172148637837728524220237784733751130741044117874035616148360748887395173827341628247242843215265599454477552181422088687845599878567517164098138078272882423593686375469780326744842755315463551368588867974548249313943755551740541119015839074727188484499139921853654629942640778055934854190177083692746398150903796588274377274672494791282519151494233768241727991155140627544152670039706720961153242147742215398523708824042740570411269497555679474478262975888321391067899485615218674821769253389736818605637324658621469536367612372578840182987818735770842029089589858924199166411451333045111932166384325934932112251162072311652087224723526751729605990904007276699182696702053301928112501813414921219439776248157311086673483132707387331152765684315089477150388500367181479560075726082069741114787518129428624481934072822005320725076105513413019986921120391406775273022714796924834332966527905806934808456457701707054005169334183955180293502002499152190373313247934530485422136270792251317117499598950299671353032119280462473342245020007743981058510050600326735856195283652595405023707432884554566470071649207713107450080247548674779506030757563644106850998452405437210145340241314721054776708253136171586381595125540787557144888407920152660970511661901408565211730299757778935397713536721640192050443036470372449895089801907437898684415550630899273465034703553792398832334013075093031287244577263542665542458993998376833587723066953224400894035634496596377878605295876593949630620750281994042123444008555193572411765532641721155463223941632214854180597864331650235176175342889619666567530884923986011193871768808461610359801407489855222949614912401559114527242761516588457829741932935803912829251914911027662414064821192088408978009170047855247551559327527503045455147301440751682646295449821709190969661495270280376890990526799307766264480040408086196910522705971438243141950580449683761603450423952543663047319070410934768825043906717769896731894468592685049046906335659284185487917001429714621777412812195647706840657165806372511960299253197453745136415709169533118149389979860358991777987591317125328217106936621361051075278259260058570543616675858656870679472062204440886652083361476134439090139045393202859638099154281123593965403480061550554693852843037223401415647411745359562091645668814132428869690857881527259495177573028882170730577657884835305996473563168470498812861324245584252301861657250178198684308953882060670810309821238182813998872345741515471457177021743657595112702393750099054827119590038531641725917266696257797654821285729810723646812539266211528847584311868728461834899358738518572951951738859014290617409880687553620691472697808152253422686019733097462738803850391383173066564787992327180073994971527924282918018081116851728494429383482684088804607948692514742284518864906894632922989385707933095670491851634284572519451982031410469176334377240294945709854701170258224308405169155108130758823736793199288071847314330090459772688357620923139576935089252178596717509580441370193002634891773047506498480579193584643344239571701394730803427564365670764740615203714482495727841775845364165057675653206889075931577860308589607334794826006045739136946804311995141074203584673821557103809485009698789209883334030081119839607714047880054711722771111800188153705949991191412437705857828712742023598848079103647613384323118736623629806073683807303706172983530279422413991193898808659998984246681803010629351478372240236859389075141782537185732522889009186392807363866578927377985933038545246309274775119282436022146834199924174624836760792121088117048039469571817743232953130324667023522791365118609148366699545536371560456473055449753862823566098957642584040914178302933982814931468389240987078255713127564330704167944159166498024265637931859530947478787073557621756898375204583632738730360149267575175363910982299381486912318027788546768405419832718782153671773557235017931618684281422773996706601991398463572220731325885582285322609525744262779298785270405887481539463132633259687314083372929593275890815978946261588409930242771973300783484187192726945582243278388730607727471130827139249771730019627577678039427875957049904943914771756398209497584420629170797720440640798847234588168716670039851233952092576203337442900876668016861479424702363164543739968900571291258285470006149882974688671423110979711327451813024334387372417255203954901274202622657526632784759936387862308900895669411856609643774108104598657326993116944829490163038933888545838725122482342569881098363972172134964342516167846672435548402423690358713900595518044687732473203995016987539420804692145849183228442225528434060479526715840499512875955557516135899640790130183468902429164471046999423994122856649151359912906265792739270875521588432785138401589823407273760268673950642994501796662976331808784000989158771403967585945099018893492932698742043217124333521840889855003299711593389836628936786504795044338649771253723135057184631509907404398985429323126557043019887821980996547343334489151384805783140719260924571142412319091239777530714382421993414280980889105566552935611415854628665441775405949710636232566474728517985190139503781722822420041639059205577064464182442395038294268387383747006595628441536068116285462206393014818769918960062499872157230447286447753100365992357971624393782175830941582686879896112751381381247800046407644819889479700297939877487582164081160722742158005129408828918531809743797808363005201294903793524833017857566486108153001317890552842789769227768340203279839103761398564938495452452546440271213404374407814975720463780134589834326250246036393687022532277893756241508969677406170891318116854338692329739510543212640383782148110147147590102756263802527212845094189992701008019615796239037373120566906764612445672549866984311616461212224943465617569347385756975202711910562470292420791586617357649718839852839362997734032564953292612816222409756451770507422895402224493629791418841474382466341805503898047900631620512158915536538848499898370042734041220499724658909562180608140604383943263269626430609416290571172041367416806926690423235493161207576767066773900717217621369186623911774791438772907013097378783947335156707933231782562296039881064038835215194570208638902382657905123572667747660839720301498646505593365515579495918029741654473186926655814626404597304421873101208499714384728909028646222719786382566460909620578875914677490828505392033455660254461693732633663896478580800875054028473322440210617986095748441739910185392281655437605644608652178502190896297542775929729026059471412784297261250419185976878153406721191007605611422917913303640128142511010985044792261622345104033419220058943353270039927851742650756090935541630430203263641319399773259629597963139081659263630847879346648953236234687981126083576061122056409834000094201784396790539680656248187714268438761796813619378883650411703406421042475704815755830629320942908304082124057340006419851694404945656687144991533422685234546541173010191369558966622465944431849110742916410343311095073239899758732295972674278369785310441160666805597870475648433009785806538612908916002068083369464615326185448027566194803070447338663763557192724530833273930156696993650698690897065223677194938940115806229317240885635225072317184720251220117688179016113281250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/3927539637268825266798654533586475568850690524644527936564353144728394831570095928404688410827968136138268431414427683889669657934910365901815814126568989476364736389217652540564001413913620369316570526325085921687792083524702654434229797118407382681439216808527349326025167305116463588988038375326367423809598692971422769582029652609230917849483692624280145937376556856967748788457685046422104830810695514181087284524841701378978866712393849123571598519067145882750700276031877250129608467629271346063812332869216083529771876187178799972436492421392526140694479597245656822239735729284885824869196063575045537245653200968875097122759424021573784446677738229395341688438620730237816570544396401400270456108129986863258127427899105449641280328234743357492617171980013618950321215691656886238174245935187083508674393123123435687410418808476799051629307053704590961973028304063720657818288690743503476762557740562357228466271984608526704306194256521238363091366927349162333019341934761318142654858044539891448137815923501841107582313294149795106849312561023362108334015559030856179594777083306576477857391795529702265437139372354141182162509149165650174239029011889623837576045993694731377926479238218512272807637357635958381805994093086254862314142821399603150594798649039469056463283795732204460128267967528218858768360423226570044384687775053096286265615148866701360888476828353028226822912835048134495206475260712892152315163306334628554418787697375285451521622388115071007294097925086344432607918118835717002772307192968148982034547660683012905104024700903646201886915648327435799943946662969603248388482735465476142734478538210725869357644249583339412459000874193185198620496475098165475139103470690393499664102016888459653942665093300007199434131030406746602485353954232640445817713118211790247628309434412147303939634508972162070210363737615767236713620187596125753774729515980523207980499458341464716525701069731377462995547883679356612437651747919752337456205691131913613187976872510234148906084832279758765212945460121544914566831399711414810572974886267201062750513345496052519574930166061484048096594619147587183057732430737957086310076223960633610384825950714252384180655177334028062923622282744078994855819254609965301809626244603450987674998577029291414016619969532394093594529115646903638083206013261343183804930434031750144965114808093704191346792592243858429207284604905754246562914960658043942228645587152516512940559737668207887875439998970396197394051125813283495226630892395378835063866016943482113410167563363237404268726199941967304981404790988063940291012731884037552229939639466581702642890879000493790954311678959986600398848871187304905014863630995003092495882044022527571017475528491241689448558054436995795268776684973435379611454295710863674091317307368352469039581955867681330531579321524682652718232688053984778972552669772320284137256203263345295302514708413737014274099270025260592446265470187294028514706458197261293085935884922945770210157640132689001078131315283497276388423320366571049906417687266954971245225158204398597988871617659253327205878393411475802086630794899037068992063331438555987875563453943910244303589175705536768055881259083250066469570020839888763781828618437725440820498616031942836685449106699537603969296074084263843769871746403214053795548470140274890959651029651492604014212524735410073363681683733142806024786426744146437904278348796143827980974319810986421648754575110361901696335090907945898826677189109642532211511482276820650807032261908333643766558503452523471260645895373001982206495816172078429266819208986455126496691436153521207638395851527709816463502773676983373532971143393632461950575408316687816083854707440033552885325821688739889118599430017961621997741106931802263084633528749287136410955108145823308400055002936108638440232313309726664010156963324465090777802680514823255749045087380055949886665715095222039637909080774780722284509774017321721962118211267906560089285097290700217867672462673741214605654641116916015255400628059024999632708869770272486772471086853042475238587413291569095560727273744371726029532630148541397011405072386854516760008054996616981454063272952354447520548965733994484569699817317113752877949527957782031179048533075708985727398565050276965813972228711751177771307172906201902085415977111313231695084756764944419708335467045307772863153542286172770982698851440726335442709252141608071865865261127692794469245127067464232468173150400182647104901600353811069055917148259603325146863126909890373250312132093266869956295149831390030340946882804568135685715956960107748520764471356113522614254359283282127358100274332273586096626952628316898383599479949602513101493486842309249941208093720095388200694356639111440403471341307186084787079032406262783927193656469661717310682461649642266332484745131102755846521916317763305823852703933590643553961682108361365350285202470582644226336226071921737261951747162076546145480781038149186950752704954329004125739889576885038707582317170748169462638199847233659407014220512592218652556642136714590861445062446685457485255032559304992201408126959100844482340301246957156118487525118685758339291114516013934875752524263383777480074276163693451478901003814998597794212921838107546604202628398266452237313996502189072523250496559618347088628192163472237025160985580997223314374280200345140678378998736637273326701650620154926852064543659560943426261907333572377599119938323240421531835648983336277921856299724165743099667689951930684020021737043613297784888955763204790144650320723864011985181076315388706153073588248606007952274157201169341175650949277273746654305775186963903540798855671488275348109333772604891938857955679756345777082476735492674964085633202750026413700869893308142908458360632877506809975262980894468671761955547648046899846122232377585576785048380409931654278652684013132058269866232947794763080104895175407963637383145361714957423810457019145128352391528820114129880082198166502944029598467938952057402923378717447939644410146471392745874426612797466238775860762816931370535206702624245538002558652571246908158591007272216532869961266010583407888793040701776530289810319003866871185138703809328717733296362792164768953848953490465034927763954530991267532311152019871093980782293698127007029172611821633424332468463048171078126125416270440148289787552154458087729699206419383882187055653589549139658857610343831512863088392114144573358917901832635371678823809413249052369897305839323189105520850700210125375532901899236271635733566444078200482615420407932797717751533018648179874935946186412718782901134296438862772726694072109535135968777600972496666023726803936850615504565591971607467905018780612873609254249229840317881660314957074427198235259786527948074367605309276178401996802129237285159301983714126526264848790136614511558985678506016582198819053646831434986106047497085067846311212282770760736651868191501756542565003384779942919703112496252596771812205024605842143912241164933079963730321796987122658325445418998750740214912602578685002745222599862857430884175370322481831385158537365600885834828270680003735578295649583307940935171123968976362847773316203934992149923151905851925044670804927328126906174651863032729965674530954399358821377982804357338193355232349367617037208920773488306996203289912042123597013378146513999248723030436545584794423681274661381784735776303679315587118217682557464834991146577709550616400978813697834198051183087514201973958939682615971877014284818773256340423701463204174874888270765118712646549890863400711718451841594099604760092074049589711214933347434184471514387279604917317276085728357637806367151547595165065325275874372196219914854216011164739806589283723629324681836263250712243456598394822827602352764879273637657224551820575072110333614630158966122247753039404797682195781154015227597416481628071393134174444751930755458174757412984615703321426186110430415499561424954442629511977174158085076160036059174931582394995595689489109394564838740437800530436253137778159706360614862520697482715718879084990168723557993074451706218555086246498081149999700213713191119179488849525222055181374565590628085230175662016342753772790492136477257177977897756198073259281936036913091379189133915983871685131705234954781844074926958638449754754282832752380599276463501276844267212337953070683012961770327030948278882361791122486619226807353577033624842302654936580425494358164299286923613224374249827608124189107410286512608324311369480861543600599933617960574916884753208148403720676998677009640878433438958035685152893336516052549650424283122196768273257073681",
+    "energy_display": -19.82148919215476,
+    "margin_below_U_exact": "373951749771354102756376397972089279654612647189245783350347795513831030876641958300925771355627583230505282921269116204310840597790953346944338817346454319492998340612925811698238102069258579937897056865361851203738429729485365648128623761630022752806894227350585524767907049219396965500273207569629116545527293831553985744196687681080848521218105376256781981622093416424789081444525054932072574278308429088773460304379029790210584049062924340467288192962675475912654785907424060003504377983480460595949934514990074666788152894376477132370944113126460593301183817936463840223225410935232313914069219488282470608226942419619867879640992869460518063143660093985615571574637477627884032283778887209940487424530721131239838044610256319139657771157886567615215889733581127642936779335730033975848569628163030339918707048182418132752357453547112839288177229299384390609553190919632075478804484773594065253405287439324098729842186027821253661937931650422870500956662686950048949034154167113521344485092882425993372700247013679283039558051787174581771857259920834494700107078018345916019441886351901612241920199364183283867525865106685720366278508223922514713512310125693548448045753221238903872180601814765143888961658279454628078735528739916513486733741370666554902371766379777688772726266741244950584614306627718491649951725090131776973212882399906541330111519620289105347621907233787246041269238760020704679169906094266004011459441890081014437774678225415798696051180355366281746463604615762444556476607362398219419090323035188742541835401221505956694327181849912161570133646134929318024079556619523201430435919126648881151575077997636537741188620192502925639351865693543915719855145662059400723905470246386583230845392515736092231188913018235819132664153390469004143074195383397416750753737078236303999821671957202757405000549888737013889512462807678345036764990468127865563692103640489466264921732277544611037618710139635703158660878289391996083863780277890846083360263437900963615265659982411201043477836588523482054456690158732105018744047890582325890932243803823850438537900161250376417763171267806607567489714675327537721103453566009232633372500357485435077628931823575861501079697783745234619519335453012945899025103375201235849230977037593992914467770679727975600589984452007330893104365856064946270440992121152656909277435548841261967658563379205840019559720641354190500921080988137455201520350551448104268099050243764577074574774337210000343763986855128946429487911087818775445321194387756652361890200607133011963128797544484952767792073975999146223135289249956796065084667271048562205834903051315252508631396141701685520933602005008021149452372228667586035666821134277271142083278754568542110245302470203807533279616403435681241154294684814769323741984907436991677898235681432009330222848312621563857882635507358649965366714203764523413060284964090700147182193186743775123058453654440223591759592388398880866803536985565719864398289075704927093805033540920878254726457928040796802371507131376345881307381192647359167201667839044625054157641160351029991175052678787099284561017464341166283711643586192448390099617887290377170239953609723734293695411980528104552093014732810061041718404311757923599911566168866588541432070626570920058381683539232131348014335347154379208169456059728069442392952322340242529488990804414027347695079481992068068768857011467058525908263259754094753119284212352674613857879721358022393384018662879497620410413708134528796840697801314581913948822974662944585075924862621810481628716471541190912055099524611381865999424021325152879785961249294365038227294575508613993876905177227250947864851175275487331440242559941667794769904396316519015732119572212239293659300033299206111245764251631492947693654012925612503730535309680114294971989644323792804729951237124691216966523583588952680455947841968981364251103091118844851042250864846308961078514548970810344149436921035598880086183430845082487028106374468489686128324814982771412829267658970333605267386681124748297661852434683540896776865564971752827379036078307349929910731024667528345812455843497146090077828435301000663331307091916020363857817595423754244451959403702281926639958494997365884081051601864027468101057263604755903514971896133365967534186877235518492042363034813696175040082065914755095153485682915466298551929091285891564870318074696804327049309177445865043911949533024537325127067619273595103151641503368837241047426581167877445726635216781422075379249048092958788140768693452649428960769725372121670685263572935482262319820517952845621903192796872314259051660107665479329028485040399638426666618748037776833283490624447501085215251368954564027079039827123831591768810283769812919562116750903965502927023635662426080934256008219712957113517282281372602528898346832134239462725595115774880617171326531972352072433564256160218944232239039015962936189891277825135008524557310365605652229723102859016413327512390645242982899972896518546044067883251317960883772546829561944671328483105328678898465391924484100062139791146909872743717130862377347299567823666338372770568693093259010940582879740339647552905924577386625188220891214050334234840084987210320825977565197999753962611272440994578936937708617584397005659901454902263565581162269625817606198726283021318035189490760833193243368599746078540194367432804862403140188726311213952973667932115461730263942911839809630618395253266091412715251508305202980081257276410324760925670718820542788602284597347965250459925876799032294689694183837801212753863402333784810841919149996570222908187552489930335996100086587717239938660544826080814578820938259796692197131234540763321116434113958408073514883995061212242781792583967635353978671720591624956592080164592335744376968924908748199748407375068738299741748262742022343493369873815481936679590969851818878051683879765095804912708135318951480012833836772094717220326418751285686017150907335048062517037830043014849456752641426856528434921815987494447547706981616057084745118581957507929845534665743714640129226498457994013911435196310355637054146981219572240649008481327624770498248597898047003304611045541965315280275452944748642440468823366606700514233524168293033156241026678195433738693961031303110603580862215665690346979448108993361610602290648671441703398769543531393084474349650775868713585613732016900725335460372509363153388780597346598028556466941413833086672294433627148662884517091551373842863964582940841448805509605177062406836047486915436535976445979185713606083828763498396412971471483226564551890222307414117305921424470911409571888769334915097480083541727772400081693127810759109220831810009224871734834493341431046151379829714444447438579762545263654113027297217639245490809832319949399889193047762459225095952028097513436582028569484724978390666689328657233112382999756166325381175304340836837697540829011810017747724294554853909520133057272672944170143675663092394534627926458428056782119330054780313859301879410947323883847279069453315927819960353711257235040827027473994084467935790902372623098274066370123534712063013097070932179532941659706020701479163088137027835138145408312211575431917146153735939373944307874464342695216111853217374956036914334571467498952751471228409477076275809264965078236935477362774730199141966583893382728058351079281299740502001164889639466633312303422426363783947393742456112087471573175474706520134247176918657127849837912989939631584504360582483373486231054022137451386551117470971667189307262893138054896355724576244013540365013021755168448978584744785177796863326386607193769424103323035196014961217539134197368633746717645397455197862354974640941485806307870624166324232654218356370819399800658234292778473657123281851484003863660927326889221528549686362756818217099344861522272841903342158564340490139795957900375066296367062972402823984998744571262171464308157670523921536782251074068586769086041017958861457700223131945053053635481232714653115847948522468703444510959989946938236459594475395206965119224284265855292802275897970743768701512249279725993617808259288311149921495872070903722806440664873399860955084256190729709368952669457977935201999082048801648025411666628579368139194417362008394973876587961923533352782960437199595842585740313832782293252447431046634800452750808773636621978158178745809282977121383031860326371195779766850222458332798777214395337605610676610775952879623203541106405047686626510811405312973008779881906031314001449685008291983699121354874751145002848390711740343203369594751327526746520464851071092935575153402778186958090198906229042453276228629301998119537923070445663917/78550792745376505335973090671729511377013810492890558731287062894567896631401918568093768216559362722765368628288553677793393158698207318036316282531379789527294727784353050811280028278272407386331410526501718433755841670494053088684595942368147653628784336170546986520503346102329271779760767506527348476191973859428455391640593052184618356989673852485602918747531137139354975769153700928442096616213910283621745690496834027579577334247876982471431970381342917655014005520637545002592169352585426921276246657384321670595437523743575999448729848427850522813889591944913136444794714585697716497383921271500910744913064019377501942455188480431475688933554764587906833768772414604756331410887928028005409122162599737265162548557982108992825606564694867149852343439600272379006424313833137724763484918703741670173487862462468713748208376169535981032586141074091819239460566081274413156365773814870069535251154811247144569325439692170534086123885130424767261827338546983246660386838695226362853097160890797828962756318470036822151646265882995902136986251220467242166680311180617123591895541666131529557147835910594045308742787447082823643250182983313003484780580237792476751520919873894627558529584764370245456152747152719167636119881861725097246282856427992063011895972980789381129265675914644089202565359350564377175367208464531400887693755501061925725312302977334027217769536567060564536458256700962689904129505214257843046303266126692571088375753947505709030432447762301420145881958501726888652158362376714340055446143859362979640690953213660258102080494018072924037738312966548715998878933259392064967769654709309522854689570764214517387152884991666788249180017483863703972409929501963309502782069413807869993282040337769193078853301866000143988682620608134932049707079084652808916354262364235804952566188688242946078792690179443241404207274752315344734272403751922515075494590319610464159609989166829294330514021394627549259910957673587132248753034958395046749124113822638272263759537450204682978121696645595175304258909202430898291336627994228296211459497725344021255010266909921050391498603321229680961931892382951743661154648614759141726201524479212672207696519014285047683613103546680561258472445654881579897116385092199306036192524892069019753499971540585828280332399390647881871890582312938072761664120265226863676098608680635002899302296161874083826935851844877168584145692098115084931258299213160878844572911743050330258811194753364157757508799979407923947881022516265669904532617847907576701277320338869642268203351267264748085374523998839346099628095819761278805820254637680751044598792789331634052857817580009875819086233579199732007976977423746098100297272619900061849917640880450551420349510569824833788971161088739915905375533699468707592229085914217273481826346147367049380791639117353626610631586430493653054364653761079695579451053395446405682745124065266905906050294168274740285481985400505211848925309403745880570294129163945225861718717698458915404203152802653780021562626305669945527768466407331420998128353745339099424904503164087971959777432353185066544117567868229516041732615897980741379841266628771119757511269078878204886071783514110735361117625181665001329391400416797775275636572368754508816409972320638856733708982133990752079385921481685276875397434928064281075910969402805497819193020593029852080284250494708201467273633674662856120495728534882928758085566975922876559619486396219728432975091502207238033926701818158917976533543782192850644230229645536413016140645238166672875331170069050469425212917907460039644129916323441568585336384179729102529933828723070424152767917030554196329270055473539667470659422867872649239011508166333756321677094148800671057706516433774797782371988600359232439954822138636045261692670574985742728219102162916466168001100058722172768804646266194533280203139266489301815556053610296465114980901747601118997733314301904440792758181615495614445690195480346434439242364225358131201785701945814004357353449253474824292113092822338320305108012561180499992654177395405449735449421737060849504771748265831381911214545474887434520590652602970827940228101447737090335200161099932339629081265459047088950410979314679889691393996346342275057558990559155640623580970661514179714547971301005539316279444574235023555426143458124038041708319542226264633901695135298888394166709340906155457263070845723455419653977028814526708854185042832161437317305222553855889384902541349284649363463008003652942098032007076221381118342965192066502937262538197807465006242641865337399125902996627800606818937656091362713714319139202154970415289427122270452285087185665642547162005486645471721932539052566337967671989598992050262029869736846184998824161874401907764013887132782228808069426826143721695741580648125255678543873129393234346213649232992845326649694902622055116930438326355266116477054078671812871079233642167227307005704049411652884526724521438434745239034943241530922909615620762983739015054099086580082514797791537700774151646343414963389252763996944673188140284410251844373051132842734291817228901248933709149705100651186099844028162539182016889646806024939143122369750502373715166785822290320278697515050485267675549601485523273869029578020076299971955884258436762150932084052567965329044746279930043781450465009931192366941772563843269444740503219711619944466287485604006902813567579974732745466534033012403098537041290873191218868525238146671447551982398766464808430636712979666725558437125994483314861993353799038613680400434740872265955697779115264095802893006414477280239703621526307774123061471764972120159045483144023386823513018985545474933086115503739278070815977113429765506962186675452097838777159113595126915541649534709853499281712664055000528274017397866162858169167212657550136199505259617889373435239110952960937996922444647551711535700967608198633085573053680262641165397324658955895261602097903508159272747662907234299148476209140382902567047830576402282597601643963330058880591969358779041148058467574348958792888202929427854917488532255949324775517215256338627410704134052484910760051173051424938163171820145444330657399225320211668157775860814035530605796206380077337423702774076186574354665927255843295379076979069809300698555279090619825350646223040397421879615645873962540140583452236432668486649369260963421562522508325408802965795751043089161754593984128387677643741113071790982793177152206876630257261767842282891467178358036652707433576476188264981047397946116786463782110417014004202507510658037984725432714671328881564009652308408158655954355030660372963597498718923728254375658022685928777255454533881442190702719375552019449933320474536078737012310091311839432149358100375612257472185084984596806357633206299141488543964705195730558961487352106185523568039936042584745703186039674282530525296975802732290231179713570120331643976381072936628699722120949941701356926224245655415214733037363830035130851300067695598858394062249925051935436244100492116842878244823298661599274606435939742453166508908379975014804298252051573700054904451997257148617683507406449636627703170747312017716696565413600074711565912991666158818703422479379527256955466324078699842998463038117038500893416098546562538123493037260654599313490619087987176427559656087146763867104646987352340744178415469766139924065798240842471940267562930279984974460608730911695888473625493227635694715526073586311742364353651149296699822931554191012328019576273956683961023661750284039479178793652319437540285696375465126808474029264083497497765415302374252930997817268014234369036831881992095201841480991794224298666948683689430287745592098346345521714567152756127343030951903301306505517487443924398297084320223294796131785674472586493636725265014244869131967896456552047055297585472753144491036411501442206672292603179322444955060788095953643915623080304551948329632561427862683488895038615109163495148259692314066428523722208608309991228499088852590239543483161701523200721183498631647899911913789782187891296774808756010608725062755563194127212297250413949654314377581699803374471159861489034124371101724929961622999994004274263822383589776990504441103627491311812561704603513240326855075455809842729545143559557955123961465185638720738261827583782678319677433702634104699095636881498539172768995095085656655047611985529270025536885344246759061413660259235406540618965577647235822449732384536147071540672496846053098731608509887163285985738472264487484996552162483782148205730252166486227389617230872011998672359211498337695064162968074413539973540192817568668779160713703057866730321050993008485662443935365465141473620000000000",
+    "margin_below_U_display": 4.760636229140602e-12
+  },
+  "separation_identities": {
+    "rational_shift_identities": 7,
+    "case_domains": 36,
+    "exact_triangles": 2304,
+    "exact_tail_triangles": 871,
+    "physical_configurations": 2304,
+    "force_profile_checks": 13824,
+    "minimum_profile_slack": 0.0689626379085303,
+    "minimum_background_slack": 9.626340390377253,
+    "max_force_identity_error": 7.105427357601002e-14,
+    "violations": 0,
+    "seconds": 1.7783106272108853
+  },
+  "separation": {
+    "strict_rmin_bound": "9013/10000",
+    "inside_strong_branch": true,
+    "potential_plus_one_at_rmin": "215237088835058852623260491450468610785395118481/287364061239022191920878491450468610785395118481",
+    "upper_band_cases": 36,
+    "upper_band_profile_boxes": 273236,
+    "upper_band_minimum_margin": "742508207651/5140000000000",
+    "lower_band": {
+      "energy_only_bound": "83647/100000",
+      "virial_only_bound": "42727/50000",
+      "virial_gap": "181989928626820884413998628525332955075435075173698590794778542791511095043/333253892048624502190068695642437164779457235141982669151339677744040000000000",
+      "strict_rmin_bound": "112/125",
+      "above_short_weak_boundary": false,
+      "shift": "31/20",
+      "force": "303/100",
+      "mix_of_L7": "0",
+      "energy_margin": "295064775459073937467224186317742294332848019804947498767430310289846785900427068316465623183714858057405491927349452754474373334451765918879/460399962978882883117165942652362477971337186956974089917186851275118290612691390667438397181782853426226763148521945378896961092515266560000000000",
+      "energy_lower": -19.821488551262078,
+      "boxes": 27509,
+      "depth": 27,
+      "tail_bound": 1.9585354659876697,
+      "seconds": 8.268433209042996
+    },
+    "strict_diameter_bound": "24827/10000",
+    "diameter_margin": "42024665327309343455541717858989032358456453828440815328003864370500961704372178391524566177566921640472152996243608846769336813979747149960858280068450757242715625937529640241240444943904947315000531/320549993176686376257298700992644506240455469288491459284771772829796134957206663382846385859897250840928573536582404057712088977584752693258416219482874714491255454525103919641892283541611328340000000000",
+    "seconds": 30.953695192933083
+  },
+  "subcluster_tables": {
+    "input_global_lj_lower_bounds": {
+      "5": "-71123847/7812500",
+      "6": "-3267/257",
+      "7": "-165053841681/10000000000"
+    },
+    "passes": {
+      "Stage 2 L5": {
+        "entries": 34,
+        "dual_certificates": 34,
+        "farkas_certificates": 0,
+        "seconds": 0.25727900583297014
+      },
+      "Stage 2 L6": {
+        "entries": 113,
+        "dual_certificates": 113,
+        "farkas_certificates": 0,
+        "seconds": 1.1398080317303538
+      },
+      "Stage 2 L7": {
+        "entries": 378,
+        "dual_certificates": 378,
+        "farkas_certificates": 0,
+        "seconds": 9.298662301152945
+      },
+      "Stage 3 L6": {
+        "checkpoints": 9,
+        "dual_certificates": 181,
+        "farkas_certificates": 0,
+        "binary_splits": 138,
+        "seconds": 2.9357730392366648
+      },
+      "Stage 3 L7": {
+        "checkpoints": 48,
+        "dual_certificates": 757,
+        "farkas_certificates": 0,
+        "binary_splits": 454,
+        "seconds": 18.50580282881856
+      },
+      "Stage 4 L6": {
+        "checkpoints": 89,
+        "dual_certificates": 4761,
+        "farkas_certificates": 6,
+        "binary_splits": 2757,
+        "seconds": 37.093137360643595
+      },
+      "Stage 4 L7": {
+        "checkpoints": 181,
+        "dual_certificates": 3486,
+        "farkas_certificates": 32,
+        "binary_splits": 4594,
+        "seconds": 14.456911024171859
+      },
+      "Stage 5 SDP tables": {
+        "checkpoints": 328,
+        "entries_by_size": {
+          "5": 34,
+          "6": 113,
+          "7": 378
+        },
+        "certificates_by_size": {
+          "5": {},
+          "6": {
+            "dual_certificates": 89
+          },
+          "7": {
+            "dual_certificates": 239
+          }
+        },
+        "seconds": 5.393884337041527
+      }
+    },
+    "stage5_entries": 525,
+    "exact_agreement": true,
+    "failures": 0,
+    "seconds": 90.5125536234118
+  },
+  "row_family_soundness": {
+    "models": {
+      "Cs n=7 symmetry=False order_rlt=False": {
+        "mask": 1483776,
+        "rows": 2288,
+        "rows_by_family": {
+          "secant_W": 21,
+          "tangent_W": 273,
+          "RLT": 840,
+          "Heron": 35,
+          "distance_moment": 64,
+          "centered_distance_moment": 64,
+          "triangle": 525,
+          "potential": 411,
+          "subcluster": 28,
+          "graph_subcluster": 25,
+          "rank_three": 2
+        },
+        "native_variables": 273,
+        "orbit_variables": 147,
+        "random_configurations": 16,
+        "max_random_violation": 1.6839936642005136e-14
+      },
+      "Cs n=8 symmetry=False order_rlt=False": {
+        "mask": 223711232,
+        "rows": 8718,
+        "rows_by_family": {
+          "secant_W": 28,
+          "tangent_W": 364,
+          "RLT": 1512,
+          "Heron": 56,
+          "distance_moment": 163,
+          "centered_distance_moment": 163,
+          "triangle": 840,
+          "potential": 522,
+          "shifted_potential": 731,
+          "virial_lower": 902,
+          "virial_upper": 231,
+          "inverse_power_lower": 2118,
+          "inverse_power_upper": 56,
+          "subcluster": 92,
+          "virial_equality": 2,
+          "graph_subcluster": 85,
+          "uw_envelope": 851,
+          "rank_three": 2
+        },
+        "native_variables": 490,
+        "orbit_variables": 280,
+        "random_configurations": 16,
+        "max_random_violation": 3.038442947438184e-14
+      },
+      "Cs n=8 symmetry=True order_rlt=False": {
+        "mask": 223711232,
+        "rows": 8719,
+        "rows_by_family": {
+          "secant_W": 28,
+          "tangent_W": 364,
+          "RLT": 1512,
+          "Heron": 56,
+          "distance_moment": 163,
+          "centered_distance_moment": 163,
+          "triangle": 840,
+          "potential": 522,
+          "shifted_potential": 731,
+          "virial_lower": 902,
+          "virial_upper": 231,
+          "inverse_power_lower": 2118,
+          "inverse_power_upper": 56,
+          "subcluster": 92,
+          "virial_equality": 2,
+          "graph_subcluster": 85,
+          "uw_envelope": 851,
+          "weak_order": 1,
+          "rank_three": 2
+        },
+        "native_variables": 490,
+        "orbit_variables": 490,
+        "random_configurations": 16,
+        "max_random_violation": 3.038442947438184e-14
+      },
+      "Cs n=8 symmetry=True order_rlt=True": {
+        "mask": 223711232,
+        "rows": 8775,
+        "rows_by_family": {
+          "secant_W": 28,
+          "tangent_W": 364,
+          "RLT": 1512,
+          "Heron": 56,
+          "distance_moment": 163,
+          "centered_distance_moment": 163,
+          "triangle": 840,
+          "potential": 522,
+          "shifted_potential": 731,
+          "virial_lower": 902,
+          "virial_upper": 231,
+          "inverse_power_lower": 2118,
+          "inverse_power_upper": 56,
+          "subcluster": 92,
+          "virial_equality": 2,
+          "graph_subcluster": 85,
+          "uw_envelope": 851,
+          "weak_order": 1,
+          "order_RLT": 56,
+          "rank_three": 2
+        },
+        "native_variables": 490,
+        "orbit_variables": 490,
+        "random_configurations": 16,
+        "max_random_violation": 3.038442947438184e-14
+      },
+      "D2d n=7 symmetry=False order_rlt=False": {
+        "mask": 1614848,
+        "rows": 2311,
+        "rows_by_family": {
+          "secant_W": 21,
+          "tangent_W": 273,
+          "RLT": 840,
+          "Heron": 35,
+          "distance_moment": 64,
+          "centered_distance_moment": 64,
+          "triangle": 525,
+          "potential": 437,
+          "subcluster": 28,
+          "graph_subcluster": 22,
+          "rank_three": 2
+        },
+        "native_variables": 273,
+        "orbit_variables": 153,
+        "random_configurations": 16,
+        "max_random_violation": 1.2737789252666915e-14
+      },
+      "D2d n=8 symmetry=False order_rlt=False": {
+        "mask": 126126144,
+        "rows": 8876,
+        "rows_by_family": {
+          "secant_W": 28,
+          "tangent_W": 364,
+          "RLT": 1512,
+          "Heron": 56,
+          "distance_moment": 163,
+          "centered_distance_moment": 163,
+          "triangle": 840,
+          "potential": 548,
+          "shifted_potential": 768,
+          "virial_lower": 948,
+          "virial_upper": 224,
+          "inverse_power_lower": 2172,
+          "inverse_power_upper": 56,
+          "subcluster": 92,
+          "virial_equality": 2,
+          "graph_subcluster": 82,
+          "uw_envelope": 856,
+          "rank_three": 2
+        },
+        "native_variables": 490,
+        "orbit_variables": 92,
+        "random_configurations": 16,
+        "max_random_violation": 2.2755036341638836e-14
+      },
+      "D2d n=8 symmetry=True order_rlt=False": {
+        "mask": 126126144,
+        "rows": 8880,
+        "rows_by_family": {
+          "secant_W": 28,
+          "tangent_W": 364,
+          "RLT": 1512,
+          "Heron": 56,
+          "distance_moment": 163,
+          "centered_distance_moment": 163,
+          "triangle": 840,
+          "potential": 548,
+          "shifted_potential": 768,
+          "virial_lower": 948,
+          "virial_upper": 224,
+          "inverse_power_lower": 2172,
+          "inverse_power_upper": 56,
+          "subcluster": 92,
+          "virial_equality": 2,
+          "graph_subcluster": 82,
+          "uw_envelope": 856,
+          "weak_order": 4,
+          "rank_three": 2
+        },
+        "native_variables": 490,
+        "orbit_variables": 490,
+        "random_configurations": 16,
+        "max_random_violation": 1.6637623350149302e-14
+      },
+      "D2d n=8 symmetry=True order_rlt=True": {
+        "mask": 126126144,
+        "rows": 9104,
+        "rows_by_family": {
+          "secant_W": 28,
+          "tangent_W": 364,
+          "RLT": 1512,
+          "Heron": 56,
+          "distance_moment": 163,
+          "centered_distance_moment": 163,
+          "triangle": 840,
+          "potential": 548,
+          "shifted_potential": 768,
+          "virial_lower": 948,
+          "virial_upper": 224,
+          "inverse_power_lower": 2172,
+          "inverse_power_upper": 56,
+          "subcluster": 92,
+          "virial_equality": 2,
+          "graph_subcluster": 82,
+          "uw_envelope": 856,
+          "weak_order": 4,
+          "order_RLT": 224,
+          "rank_three": 2
+        },
+        "native_variables": 490,
+        "orbit_variables": 490,
+        "random_configurations": 16,
+        "max_random_violation": 1.6637623350149302e-14
+      },
+      "octahedron with seventh point n=7 symmetry=False order_rlt=False": {
+        "mask": 1721376,
+        "rows": 2285,
+        "rows_by_family": {
+          "secant_W": 21,
+          "tangent_W": 273,
+          "RLT": 840,
+          "Heron": 35,
+          "distance_moment": 64,
+          "centered_distance_moment": 64,
+          "triangle": 525,
+          "potential": 411,
+          "subcluster": 28,
+          "all_short_subcluster": 7,
+          "graph_subcluster": 15,
+          "rank_three": 2
+        },
+        "native_variables": 273,
+        "orbit_variables": 11,
+        "random_configurations": 16,
+        "max_random_violation": 2.942260879449191e-14
+      }
+    },
+    "exact_psd_checks": 54,
+    "exact_rows": 119888,
+    "random_psd_checks": 864,
+    "random_row_checks": 1918208,
+    "normalized_psd_checks_by_scaling": 36,
+    "virial_normalized_exact_rows": 106144,
+    "raw_rows_requiring_virial": 24,
+    "random_unique_configurations": 80,
+    "virial_rows_on_raw_witnesses": "Require stationarity. Replayed after exact dilation normalization.",
+    "max_random_violation": 3.038442947438184e-14,
+    "violations": 0,
+    "seconds": 34.58155160397291
+  },
+  "stage2_graph_scan": {
+    "replayed_rows": 712,
+    "row_replay_seconds": 28.29772451892495,
+    "seconds": 29.504798332229257
+  },
+  "regional_lp_checks": {
+    "3": {
+      "checked_regions": 12,
+      "seconds": 2.889956491999328,
+      "dual_certificates": 46,
+      "farkas_certificates": 1,
+      "binary_splits": 23,
+      "certified_lower_bound": "-4111457117/200000000"
+    },
+    "4": {
+      "checked_regions": 11,
+      "seconds": 0.6179663259536028,
+      "dual_certificates": 2,
+      "farkas_certificates": 25,
+      "binary_splits": 307,
+      "certified_lower_bound": "-4111457117/200000000"
+    }
+  },
+  "subcluster_table_conventions": {
+    "replay_order": {
+      "2": [
+        5,
+        6,
+        7
+      ],
+      "3": [
+        6,
+        7
+      ],
+      "4": [
+        6,
+        7
+      ]
+    },
+    "same_stage_L7_uses_verified_L6": [
+      2,
+      3,
+      4
+    ],
+    "stage5_frozen_input_stage": 4,
+    "vacuous_certified_empty_box_bound": "0",
+    "missing_certificate": "retain the prior bound"
+  },
+  "manifest_sha256_files_verified": 459,
+  "stages": {
+    "2": {
+      "graphs": 483,
+      "methods": {
+        "max_weak_edge_cover": 2,
+        "root_lp": 76,
+        "subcluster_deletion": 405
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 405,
+      "dual_certificates": 100,
+      "farkas_certificates": 1,
+      "binary_splits": 0,
+      "interval_pieces": 20,
+      "order_rlt_certificates": 0,
+      "min_certified_lower_bound": "-9910728003/500000000",
+      "min_margin_above_U": "663723/20000000000",
+      "replay_wall_seconds": 29.504798332229257,
+      "sum_graph_replay_seconds": 25.014960047788918,
+      "failures": 0
+    },
+    "3": {
+      "graphs": 165,
+      "methods": {
+        "lp_deep": 5,
+        "lp_deep_retry": 1,
+        "lp_quick": 7,
+        "lp_quick_retry": 17,
+        "lp_roots": 18,
+        "subcluster_deletion": 117
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 117,
+      "dual_certificates": 219,
+      "farkas_certificates": 0,
+      "binary_splits": 95,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 0,
+      "min_certified_lower_bound": "-4955112651/250000000",
+      "min_margin_above_U": "20771763/20000000000",
+      "replay_wall_seconds": 37.02170486887917,
+      "sum_graph_replay_seconds": 103.27561106858775,
+      "failures": 0
+    },
+    "4": {
+      "graphs": 11,
+      "methods": {
+        "lp_root_polish": 2,
+        "lp_roots": 9
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 11,
+      "farkas_certificates": 0,
+      "binary_splits": 0,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 0,
+      "min_certified_lower_bound": "-19821370289/1000000000",
+      "min_margin_above_U": "2378063/20000000000",
+      "replay_wall_seconds": 2.0271401195786893,
+      "sum_graph_replay_seconds": 1.4460895345546305,
+      "failures": 0
+    },
+    "5": {
+      "graphs": 182,
+      "methods": {
+        "sdp_binary_partition": 102,
+        "sdp_rank": 9,
+        "sdp_roots": 68,
+        "subcluster_deletion": 3
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 3,
+      "dual_certificates": 625,
+      "farkas_certificates": 12,
+      "binary_splits": 229,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 515,
+      "min_certified_lower_bound": "-19821326439/1000000000",
+      "min_margin_above_U": "3255063/20000000000",
+      "replay_wall_seconds": 256.5663627050817,
+      "sum_graph_replay_seconds": 861.888548232615,
+      "failures": 0
+    },
+    "6": {
+      "graphs": 133,
+      "methods": {
+        "sdp_binary_partition": 133
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 5286,
+      "farkas_certificates": 16,
+      "binary_splits": 2174,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 4440,
+      "min_certified_lower_bound": "-9910719137/500000000",
+      "min_margin_above_U": "1018363/20000000000",
+      "replay_wall_seconds": 873.2632936309092,
+      "sum_graph_replay_seconds": 4355.002735932358,
+      "failures": 0
+    },
+    "7": {
+      "graphs": 47,
+      "methods": {
+        "sdp_binary_partition": 47
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 5893,
+      "farkas_certificates": 14,
+      "binary_splits": 2572,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 5179,
+      "min_certified_lower_bound": "-9910696871/500000000",
+      "min_margin_above_U": "1909003/20000000000",
+      "replay_wall_seconds": 1343.3842257307842,
+      "sum_graph_replay_seconds": 3457.9754105289467,
+      "failures": 0
+    },
+    "8": {
+      "graphs": 13,
+      "methods": {
+        "sdp_binary_partition": 13
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 2912,
+      "farkas_certificates": 37,
+      "binary_splits": 2936,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 2949,
+      "min_certified_lower_bound": "-9910702021/500000000",
+      "min_margin_above_U": "1703003/20000000000",
+      "replay_wall_seconds": 807.9968977258541,
+      "sum_graph_replay_seconds": 1781.0141846965998,
+      "failures": 0
+    },
+    "9": {
+      "graphs": 6,
+      "methods": {
+        "sdp_binary_partition": 6
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 1948,
+      "farkas_certificates": 36,
+      "binary_splits": 1978,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 1307,
+      "min_certified_lower_bound": "-1982141183/100000000",
+      "min_margin_above_U": "1547243/20000000000",
+      "replay_wall_seconds": 970.0171492537484,
+      "sum_graph_replay_seconds": 1125.9429811974987,
+      "failures": 0
+    },
+    "10": {
+      "graphs": 12,
+      "methods": {
+        "sdp_binary_partition": 12
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 5784,
+      "farkas_certificates": 69,
+      "binary_splits": 5841,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 3009,
+      "min_certified_lower_bound": "-19821475441/1000000000",
+      "min_margin_above_U": "275023/20000000000",
+      "replay_wall_seconds": 967.808599669952,
+      "sum_graph_replay_seconds": 3751.808111600578,
+      "failures": 0
+    },
+    "11": {
+      "graphs": 3,
+      "methods": {
+        "sdp_binary_partition": 3
+      },
+      "infeasible_graphs": 0,
+      "deletion_certificates": 0,
+      "dual_certificates": 2192,
+      "farkas_certificates": 7,
+      "binary_splits": 2196,
+      "interval_pieces": 0,
+      "order_rlt_certificates": 2125,
+      "min_certified_lower_bound": "-9910673787/500000000",
+      "min_margin_above_U": "2832363/20000000000",
+      "replay_wall_seconds": 664.5622317502275,
+      "sum_graph_replay_seconds": 1677.604095144663,
+      "failures": 0
+    }
+  },
+  "verified_non_cs_graphs": 1055,
+  "missing_graphs": 0,
+  "unverified_graphs": 0,
+  "all_non_cs_excluded": true,
+  "min_certified_lower_bound": "-19821475441/1000000000",
+  "min_margin_above_U": "275023/20000000000",
+  "min_bound_masks": [
+    189927424
+  ],
+  "total_failures": 0,
+  "clarabel_imported": false,
+  "resources": {
+    "worker_limit": 8,
+    "priority_nice": 10,
+    "logical_cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "parent_peak_rss_kib": 229720,
+    "combined_peak_rss_upper_bound_kib": 2615784,
+    "combined_sampled_peak_rss_kib": 2615728,
+    "address_space_limit_mib": 8064,
+    "batch_peaks": {
+      "separation force profiles": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3263655": 62536,
+          "3263656": 62840,
+          "3263657": 62840,
+          "3263658": 62840,
+          "3263659": 62840,
+          "3263663": 62472,
+          "3263664": 62840,
+          "3263665": 62972
+        },
+        "sum_worker_peaks_kib": 502180,
+        "sampled_peak_rss_kib": 591436,
+        "seconds": 22.660148887895048
+      },
+      "Stage 2 L5": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3266856": 84508,
+          "3266857": 84452,
+          "3266897": 84456,
+          "3266957": 84436,
+          "3267001": 84448,
+          "3267040": 84436,
+          "3267063": 84428,
+          "3267064": 84452
+        },
+        "sum_worker_peaks_kib": 675616,
+        "sampled_peak_rss_kib": 722340,
+        "seconds": 0.25727900583297014
+      },
+      "Stage 2 L6": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3267167": 97744,
+          "3267168": 97732,
+          "3267169": 97728,
+          "3267170": 97708,
+          "3267172": 97728,
+          "3267173": 97724,
+          "3267174": 97732,
+          "3267176": 97728
+        },
+        "sum_worker_peaks_kib": 781824,
+        "sampled_peak_rss_kib": 900208,
+        "seconds": 1.1398080317303538
+      },
+      "Stage 2 L7": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3267477": 130620,
+          "3267478": 130536,
+          "3267479": 130400,
+          "3267481": 130616,
+          "3267482": 130620,
+          "3267483": 130560,
+          "3267484": 130616,
+          "3267486": 130560
+        },
+        "sum_worker_peaks_kib": 1044528,
+        "sampled_peak_rss_kib": 1192908,
+        "seconds": 9.298662301152945
+      },
+      "Stage 3 L6": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3267911": 130228,
+          "3267912": 131180,
+          "3267913": 130736,
+          "3267914": 130276,
+          "3267915": 131168,
+          "3267916": 131056,
+          "3267917": 130268,
+          "3267918": 130368
+        },
+        "sum_worker_peaks_kib": 1045280,
+        "sampled_peak_rss_kib": 1196100,
+        "seconds": 2.9357730392366648
+      },
+      "Stage 3 L7": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3268048": 137080,
+          "3268052": 136644,
+          "3268053": 137732,
+          "3268054": 137788,
+          "3268058": 137792,
+          "3268059": 137732,
+          "3268060": 137732,
+          "3268064": 134604
+        },
+        "sum_worker_peaks_kib": 1097104,
+        "sampled_peak_rss_kib": 1245572,
+        "seconds": 18.50580282881856
+      },
+      "Stage 4 L6": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3269875": 141156,
+          "3269877": 140116,
+          "3269878": 139908,
+          "3269879": 139176,
+          "3269880": 140420,
+          "3269886": 140104,
+          "3269887": 140028,
+          "3269891": 139868
+        },
+        "sum_worker_peaks_kib": 1120776,
+        "sampled_peak_rss_kib": 1269324,
+        "seconds": 37.093137360643595
+      },
+      "Stage 4 L7": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3273991": 137864,
+          "3273992": 138336,
+          "3273993": 140480,
+          "3273994": 137132,
+          "3273995": 137128,
+          "3273997": 137524,
+          "3274000": 137576,
+          "3274002": 137616
+        },
+        "sum_worker_peaks_kib": 1103656,
+        "sampled_peak_rss_kib": 1252444,
+        "seconds": 14.456911024171859
+      },
+      "Stage 5 SDP tables": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3275703": 135804,
+          "3275706": 135468,
+          "3275707": 135432,
+          "3275708": 135532,
+          "3275709": 135496,
+          "3275710": 135472,
+          "3275713": 135468,
+          "3275714": 135420
+        },
+        "sum_worker_peaks_kib": 1084092,
+        "sampled_peak_rss_kib": 1233512,
+        "seconds": 5.393884337041527
+      },
+      "Stage 2 graph rows": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3279791": 211796,
+          "3279792": 211864,
+          "3279793": 211492,
+          "3279794": 211844,
+          "3279796": 211856,
+          "3279797": 211856,
+          "3279798": 211792,
+          "3279800": 211856
+        },
+        "sum_worker_peaks_kib": 1694356,
+        "sampled_peak_rss_kib": 1924728,
+        "seconds": 28.29772451892495
+      },
+      "Stage 3 matching regions": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3282592": 208168,
+          "3282595": 208036,
+          "3282598": 208036,
+          "3282600": 207760,
+          "3282604": 207600,
+          "3282606": 208104,
+          "3282607": 208036,
+          "3282608": 208104
+        },
+        "sum_worker_peaks_kib": 1663844,
+        "sampled_peak_rss_kib": 1894780,
+        "seconds": 2.889956491999328
+      },
+      "Stage 4 matching regions": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3282817": 205888,
+          "3282819": 208184,
+          "3282820": 208244,
+          "3282821": 207460,
+          "3282823": 205888,
+          "3282824": 207460,
+          "3282825": 208244,
+          "3282827": 208604
+        },
+        "sum_worker_peaks_kib": 1659972,
+        "sampled_peak_rss_kib": 1888848,
+        "seconds": 0.6179663259536028
+      },
+      "Stage 3 certificate inventory": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3283014": 201808,
+          "3283017": 201824,
+          "3283019": 201936,
+          "3283021": 201936,
+          "3283026": 201936,
+          "3283027": 201936,
+          "3283031": 201936,
+          "3283033": 201936
+        },
+        "sum_worker_peaks_kib": 1615248,
+        "sampled_peak_rss_kib": 1845752,
+        "seconds": 0.31493090791627765
+      },
+      "Stage 4 certificate inventory": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3283118": 201816,
+          "3283119": 201816,
+          "3283120": 201816,
+          "3283122": 201816,
+          "3283126": 201816,
+          "3283132": 201816,
+          "3283147": 201816,
+          "3283148": 201816
+        },
+        "sum_worker_peaks_kib": 1614528,
+        "sampled_peak_rss_kib": 1845104,
+        "seconds": 0.22171869408339262
+      },
+      "Stage 5 certificate inventory": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3283230": 203452,
+          "3283232": 203452,
+          "3283233": 203452,
+          "3283234": 203452,
+          "3283235": 203452,
+          "3283237": 203452,
+          "3283238": 203452,
+          "3283239": 203452
+        },
+        "sum_worker_peaks_kib": 1627616,
+        "sampled_peak_rss_kib": 1858192,
+        "seconds": 1.4161581750959158
+      },
+      "Stage 6 certificate inventory": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3283400": 201752,
+          "3283401": 201752,
+          "3283403": 201752,
+          "3283405": 201752,
+          "3283406": 201752,
+          "3283411": 201664,
+          "3283413": 201684,
+          "3283418": 201752
+        },
+        "sum_worker_peaks_kib": 1613860,
+        "sampled_peak_rss_kib": 1844436,
+        "seconds": 1.516254001762718
+      },
+      "Stage 7 certificate inventory": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3283737": 201752,
+          "3283738": 201752,
+          "3283739": 201692,
+          "3283740": 201672,
+          "3283741": 201752,
+          "3283742": 201752,
+          "3283743": 201752,
+          "3283744": 201752
+        },
+        "sum_worker_peaks_kib": 1613876,
+        "sampled_peak_rss_kib": 1844452,
+        "seconds": 1.992182157933712
+      },
+      "graph exclusions": {
+        "workers": 8,
+        "worker_peak_rss_kib": {
+          "3283872": 341888,
+          "3283873": 306044,
+          "3283874": 309608,
+          "3283877": 309104,
+          "3283878": 287824,
+          "3283879": 278512,
+          "3283880": 276992,
+          "3283883": 276092,
+          "3434350": 223620,
+          "3434791": 221744,
+          "3435154": 223864,
+          "3435624": 223472,
+          "3435735": 223896,
+          "3436513": 223276,
+          "3436719": 223860,
+          "3436948": 223784,
+          "3450676": 224696,
+          "3450725": 224696,
+          "3450767": 223944,
+          "3450807": 224700,
+          "3451144": 225056,
+          "3451325": 220224,
+          "3451526": 224232
+        },
+        "sum_worker_peaks_kib": 2386064,
+        "sampled_peak_rss_kib": 2615728,
+        "seconds": 2140.067389450036
+      }
+    }
+  },
+  "wall_seconds": 3927.8459796402603,
+  "cs_localization": {
+    "status": "verified",
+    "graph_localization_proved": true,
+    "verification_failures": 0,
+    "clarabel_imported": false,
+    "mask": 223711232,
+    "threshold": "-396429783843/20000000000",
+    "open_leaves": 0,
+    "nodes": 5927,
+    "leaves": 2964,
+    "splits": 2963,
+    "phase1": {
+      "frontier": 611,
+      "assessed": 611,
+      "in_place_closed": 610
+    },
+    "excluded_leaves": 2685,
+    "excluded_leaves_by_type": {
+      "excluded_distance_farkas": 27,
+      "excluded_energy": 1529,
+      "excluded_distance_nonnegativity": 25,
+      "excluded_stationarity": 1,
+      "excluded_distance_box": 4,
+      "excluded_distance": 1043,
+      "excluded_gram": 56
+    },
+    "uniqueness_glued_leaves": 279,
+    "krawczyk_leaves": 1,
+    "rigidity_ball_leaves": 278,
+    "box_glued_leaves": 0,
+    "gram_glued_leaves": 2,
+    "original_subtrees": {
+      "total": 186,
+      "closed": 186,
+      "open": 0
+    },
+    "v5_terminal_counts": {
+      "excluded_distance": 591,
+      "gram_rigidity_ball": 2,
+      "excluded_gram": 1,
+      "rigidity_ball": 18
+    },
+    "v5_replay_counts": {
+      "distance_certificates": 620,
+      "excluded_distance_farkas": 428,
+      "excluded_distance_nonnegativity": 163,
+      "energy_certificates": 4,
+      "splits": 1,
+      "gram_certificates": 3
+    },
+    "energy_certificates": 2374,
+    "distance_certificates": 2156,
+    "gram_certificates": 58,
+    "root_edge_certificates": 21,
+    "root_domain_replay": {
+      "minimum_distance_lower": "9013/10000",
+      "diameter_energy_margin": 0.00013110175080910218,
+      "separation_cases": 36,
+      "separation_interval_boxes": 273236,
+      "separation_exact_energy_margin": "742508207651/5140000000000",
+      "lower_band_interval_boxes": 27509,
+      "lower_band_exact_energy_margin": "295064775459073937467224186317742294332848019804947498767430310289846785900427068316465623183714858057405491927349452754474373334451765918879/460399962978882883117165942652362477971337186956974089917186851275118290612691390667438397181782853426226763148521945378896961092515266560000000000"
+    },
+    "stage5_subcluster_improvements_replayed": 1,
+    "rigidity": {
+      "mask": 223711232,
+      "bits": 160,
+      "slices": 32,
+      "pair_bound": "direction",
+      "lambda_0": "4262231/5000000",
+      "R_max": "403/10000",
+      "epsilon_max": "74567703466829592062431309512894095783802733625/1461501637330902918203684832716283019655932542976",
+      "D_max": "118891895548773518859280558688087399473031155/22835963083295358096932575511191922182123945984",
+      "theta_scale": "5",
+      "gershgorin_margin": "1461501637330902917734660868278272423776357998353/1461501637330902918203684832716283019655932542976",
+      "minimum_squared_distance": "636516592885974804390832363815090244697568284917/730750818665451459101842416358141509827966271488",
+      "reference_error_squared": "7/365375409332725729550921208179070754913983135744"
+    },
+    "verified_from_root": true,
+    "search_seconds": 655.0895592076704,
+    "search_attempts": [
+      {
+        "seconds": 655.0892900247127,
+        "reason": "closed"
+      }
+    ],
+    "search_calls": {
+      "distance_solves": 620,
+      "distance_status_PrimalInfeasible": 381,
+      "phase1_assessments": 611,
+      "phase1_in_place_closed": 610,
+      "distance_status_NumericalError": 155,
+      "distance_status_AlmostPrimalInfeasible": 47,
+      "distance_status_Solved": 29,
+      "distance_status_AlmostSolved": 8,
+      "distance_polishes": 7,
+      "energy_solves": 4,
+      "gram_solves": 3,
+      "phase2_splits": 1
+    },
+    "combined_search_rss_peak_kib": 2005124,
+    "combined_search_rss_hwm_kib": 2005124,
+    "frontier": [],
+    "verification_seconds": 1578.4148885612376,
+    "replay_stage_seconds": {
+      "v1_v2_seconds": 477.96686955401674,
+      "v3_seconds": 385.2953336359933,
+      "v4_seconds": 546.8141041649505,
+      "v5_seconds": 168.3375957151875
+    },
+    "verification_workers": 7,
+    "combined_verify_rss_peak_kib": 1965112,
+    "combined_verify_rss_hwm_kib": 2477032
+  },
+  "cs_localization_proved": true,
+  "rigidity_ball_v4_verified": true,
+  "global_optimality_proved": true,
+  "global_uniqueness_proved": true,
+  "lj8_global_optimality_and_uniqueness_verified": true,
+  "non_cs_wall_seconds": 2344.7215578961186,
+  "cs_v5_wall_seconds": 1579.4810869023204,
+  "rigidity_wall_seconds": 2.8806656738743186,
+  "unified_peak_rss_upper_bound_kib": 4183584,
+  "unified_sampled_peak_rss_kib": 2615728,
+  "cs_phase_sampled_peak_rss_kib": 2157956,
+  "rigidity_phase_sampled_peak_rss_kib": 272508
+}

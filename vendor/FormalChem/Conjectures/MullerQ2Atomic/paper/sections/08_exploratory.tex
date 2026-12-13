@@ -1,0 +1,194 @@
+\section{Exploratory finite-basis landscape (quarantined)}
+\label{sec:exploratory}
+
+This section reports calculations that are \emph{not} part of any proof. They are included
+for three reasons: they exhibit the mechanism of Section~\ref{sec:mechanism} in realistic
+settings, they delimit where the counterexample does and does not appear, and they show that
+the certified threshold, large as it is, is a proof artefact rather than a physical one.
+Every number below is float64 or exact-rational-but-finite-basis, and every claim is
+labelled Tier~D.
+
+\subsection{\texorpdfstring{The $Z^{0}$-order gap grows with shell multiplicity}{The
+Z\^{}0-order gap grows with shell multiplicity}}
+
+The $Z^{0}$-order separation between the M\"uller and exact energies was evaluated in a
+partial-wave expansion with $l_{\max}=10$ (and at $l_{\max}=14,18,22$ for cross-checks),
+using a finite-element radial basis of $45$--$50$ cells with a grading of $6$ and degree-$5$
+splines. The results are collected in Table~\ref{tab:partial-wave}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tier D: $Z^{0}$-order gap $\EM^{(2)}-\Eex^{(2)}$ in Hartree, closed-shell atoms,
+as a function of the highest occupied shell and of the partial-wave cutoff. The second entry
+for Ne and $N=28$ is the higher-cutoff recomputation.}
+\label{tab:partial-wave}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+System & $N$ & $l_{\max}$ & $\EM^{(2)}-\Eex^{(2)}$ (Ha) & comment \\
+\midrule
+He & 2 & 14 & $0.0$ & exact cancellation ($K=1$) \\
+Ne & 10 & 10 & $+0.0186057754$ & \\
+Ne & 10 & 14 & $+0.0187230964$ & drift $+1.2\times10^{-4}$ \\
+$n_{\max}=3$ & 28 & 10 & $+0.0687501952$ & \\
+$n_{\max}=3$ & 28 & 22 & $+0.0710717624$ & drift $+2.3\times10^{-3}$ \\
+$n_{\max}=4$ & 60 & 10 & $+0.1469380321$ & \\
+screened Be & 4 & 4 & $-0.0771213943$ & not pure Coulomb: excluded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three features deserve comment. (i) Helium is exactly zero, as
+Proposition~\ref{prop:deficit} requires at $K=1$. (ii) The gap increases monotonically with
+the highest occupied shell, from $+0.0186$ Ha ($N=10$) to $+0.0688$ Ha ($N=28$) to
+$+0.1469$ Ha ($N=60$): the deficit tracks shell multiplicity, as predicted. (iii) The
+$l_{\max}$ sensitivity is two to three orders of magnitude below the gap itself, so the sign
+is not a truncation artefact. The screened-Be row is included only to show that the effect
+disappears when the potential is not pure Coulomb: with screening strength $8$ the gap turns
+negative ($-0.0771$ Ha). It is excluded from every statement in this paper.
+
+\subsection{\texorpdfstring{Finite-$Z$ diagnostics outside the proven range}{Finite-Z
+diagnostics outside the proven range}}
+
+The $(1/Z)$-scaled separation was computed in a Galerkin basis at $Z=300,1000,3000$. The
+receipt marks each row \texttt{within\_proven\_range = false}, and we reproduce that flag
+here.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tier D: finite-$Z$ Galerkin diagnostics for the Neon-like shell. These $Z$ values
+lie far below $Z_{0}=9.33\times10^{11}$ and are \emph{not} covered by
+Theorem~\ref{thm:main}; the third column flags this explicitly in the machine-readable
+receipt.}
+\label{tab:finite-z}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$Z$ & numerical $\EM-\Eex$ (scaled Ha) & within proven range & interpretation \\
+\midrule
+$300$ & $+0.0102513622$ & no & positive, increasing \\
+$1000$ & $+0.0120914538$ & no & positive, increasing \\
+$3000$ & $+0.0126108567$ & no & approaches $0.0129685$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sequence is positive at every $Z$ and increases toward the certified $Z^{0}$-order limit
+$0.0129685078$ from below, exactly as the $1/Z$ expansion predicts. This is a consistency
+check, not a proof: the theorem's threshold remains $9.33\times10^{11}$, and we do not
+claim that the sign is certified at $Z=3000$.
+
+\subsection{\texorpdfstring{Open-shell $n=2$ exact rational receipts are sign-neutral}{Open-shell
+n=2 exact rational receipts are sign-neutral}}
+
+A set of $14$ records for $n=2$ open-shell systems ($N=3$--$9$) was
+computed in \emph{exact rational arithmetic}: rational square-root intervals, global convex
+tangents, rational shifted LDL decompositions and rational Rayleigh quotients, with no
+floating-point step. Of the $14$, seven include a closed $1s^{2}$ core (\texttt{core:
+true}) and seven are valence-only (\texttt{core: false}). Each record carries an
+\texttt{exact\_fci\_interval}, a \texttt{muller\_interval}, and a positive minimum LDL pivot.
+
+It is important to state the epistemic status correctly. In every one of the $14$ records the
+minimised M\"uller energy lies strictly \emph{below} the truncated FCI value---the interval
+\texttt{muller\_minus\_exact\_interval} is strictly negative (e.g.\
+$[-0.036573\ldots,-0.036573\ldots]$ at $N=3$) and the flag
+\texttt{strict\_muller\_lower\_than\_exact\_certified} is \texttt{true} for all records. But
+$E_{\mathrm{FCI}}^{\mathrm{trunc}}\ge\Eex$, so $\EM<E_{\mathrm{FCI}}^{\mathrm{trunc}}$ is
+compatible with \emph{both} $\EM<\Eex$ and $\EM>\Eex$: it provides evidence for neither sign.
+Its actual value is negative---it excludes the failure mode ``the variational optimization
+inside the finite space was wrong''. The receipt's status field was deliberately set to the
+neutral \texttt{"exact\_rational\_bounds"} so that no reader mistakes it for a directional
+result. We record this because a review raised it as a potential overclaim, and the correct
+response is disclosure rather than removal.
+
+\subsection{\texorpdfstring{The $N\le6$ molecular scan: 1{,}182 geometries, zero positive
+gaps}{The N<=6 molecular scan: 1,182 geometries, zero positive gaps}}
+
+A broad negative scan was performed on small molecules with all-electron Gaussian bases,
+computing $\EM$ by deterministic multistart over complex Hermitian 1-RDMs and comparing with
+FCI in the same basis.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tier D: molecular negative scan. ``Positive gap'' counts configurations with
+$\EM>E_{\mathrm{FCI}}$ in the same basis. Enrichment thresholds $-10^{-4}$ Ha.}
+\label{tab:molecular}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source & Geometries & positive gaps & largest gap \\
+\midrule
+primary scan & 98 & 0 & $-2.514\times10^{-12}$ \\
+adversarial search & 1{,}084 & 0 & $-2.727\times10^{-13}$ \\
+\midrule
+\textbf{total} & \textbf{1{,}182} & \textbf{0} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The adversarial search covers five geometry families---linear (198), triangle (198),
+tetrahedron (292), square (198), hexagon (198)---with $N=3$--$6$ electrons, and used
+Nelder--Mead and Powell searches over nuclear positions and basis exponents. Basis
+enrichment was attempted $250$ times ($24$ in the primary scan, $226$ in the adversarial
+search) at the $-10^{-4}$ Ha threshold, and not once did a gap turn positive.
+
+The meaning of this negative result must be stated precisely: it is a statement about
+small molecules in finite bases at $Z\le6$, and it is fully consistent with
+Theorem~\ref{thm:main}, which lives at $N=10$ and $Z\ge9.33\times10^{11}$. Together they
+describe the boundary of validity: the M\"uller functional is safe where shell multiplicity
+is low and $Z$ is small, and fails where a high-multiplicity shell dominates the
+$Z^{0}$-order correlation. The two regimes are complementary, not contradictory.
+
+\paragraph{Integral-engine validation.} Because the entire scan depends on a Gaussian
+integral engine written for this project, eight independent reference cases were checked
+against PySCF: the Boys function agrees to a maximum relative error of
+$8.85\times10^{-14}$; $\mathrm{H}_2$/STO-3G HF and FCI energies agree to
+$2.57\times10^{-12}$ and $2.93\times10^{-12}$ Ha; the optimized M\"uller energy is
+geometry-invariant to $7.1\times10^{-15}$ Ha for Li and $2.1\times10^{-14}$ Ha for LiH in an
+$s+p+d$ basis (the $E_{\mathrm{FCI}}$ and $E_{\mathrm{HF}}$ invariances for Li and Be are
+$5.3\times10^{-15}$ Ha); the complex Fr\'echet derivative of the square root
+agrees to $7.05\times10^{-12}$; and the complex spin average lowers the energy by
+$7.27\times10^{-3}$ Ha as it must. These are Tier D checks of the exploratory pipeline
+only.
+
+\subsection{\texorpdfstring{CHF scan at realistic $Z$ and the curve $\alpha_{c}(Z)$}{CHF
+scan at realistic Z and the curve alpha\_c(Z)}}
+
+The 53-case CHF scan was summarised in Table~\ref{tab:chf-mol}: $27$ of $53$ geometries lie
+below FCI. For the power functionals, a projected-gradient search over
+$\gamma^{1/2}$ (spectrum in $[0,1]$, squared norm $2$, dense two-electron FCI, up to $700$
+iterations per restart) located the crossing $\alpha_{c}(Z)$ for
+$Z=2,3,4,6,10,20,50,100$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tier D: finite-basis crossing exponent $\alpha_{c}(Z)$ for He-like atoms, bracketed
+by the sign change of $\EP-\Eex$. The interval width reflects the search grid, not an
+interval enclosure. These values illustrate the rate of
+$\alpha_{c}(Z)\downarrow1/2^{+}$; they are not used in Theorem~\ref{thm:power}.}
+\label{tab:alphac}
+\begin{tabular}{@{}rcr@{}}
+\toprule
+$Z$ & $\alpha_{c}(Z)$ interval & width \\
+\midrule
+$2$ & $[0.5134602,\ 0.5134829]$ & $2.3\times10^{-5}$ \\
+$3$ & $[0.5079323,\ 0.5079444]$ & $1.2\times10^{-5}$ \\
+$4$ & $[0.5054957,\ 0.5055050]$ & $9.3\times10^{-6}$ \\
+$6$ & $[0.5033140,\ 0.5033202]$ & $6.2\times10^{-6}$ \\
+$10$ & $[0.5017626,\ 0.5017824]$ & $2.0\times10^{-5}$ \\
+$20$ & $[0.5007808,\ 0.5007988]$ & $1.8\times10^{-5}$ \\
+$50$ & $[0.5002588,\ 0.5002719]$ & $1.3\times10^{-5}$ \\
+$100$ & $[0.5001030,\ 0.5001218]$ & $1.9\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The curve decreases monotonically and is within $1.0$--$1.2\times10^{-4}$ of $1/2$ at
+$Z=100$. The decay is slower than $Z^{-2}$: a tenfold increase in $Z$ (from $10$ to $100$)
+reduces $\alpha_{c}(Z)-1/2$ only by a factor $\approx16$ (from $1.8\times10^{-3}$ to
+$1.1\times10^{-4}$), rather than the factor $100$ a pure $Z^{-2}$ law would give, consistent
+with a $\sim1/(Z\ln Z)$ rate. We emphasize that this table
+illustrates the rate; the sharpness of $\alpha_{c}=1/2$ rests on
+Theorem~\ref{thm:power} and on the external FLSS result at the endpoint, not on these
+numbers.

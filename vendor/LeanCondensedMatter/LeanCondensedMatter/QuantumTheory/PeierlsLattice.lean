@@ -1,0 +1,238 @@
+import LeanCondensedMatter.Math.LinearAlgebra.Finsupp.Operator
+import LeanCondensedMatter.Math.Analysis.Calculus.AlgebraicDerivative
+import LeanCondensedMatter.Math.Analysis.ConservationLaw.FluxBalanceLaw
+import LeanCondensedMatter.Math.Geometry.Lattice.Discrete
+import LeanCondensedMatter.QuantumTheory.PeierlsPhase
+import Mathlib.Tactic.Module
+
+set_option linter.style.header false
+
+/-!
+# Peierls link Hamiltonians, bond currents, and contact operators
+
+An ordinary one-particle endomorphism admits oriented Peierls link Hamiltonians, currents,
+and the first source variation (contact operator). These algebraic operators and their weak
+complex derivatives depend neither on fermionic statistics nor on a Fock-space representation.
+Bounded and second-quantized realizations are defined downstream.
+-/
+
+namespace LinearMap
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+open QuantumTheory.PeierlsPhase
+
+variable {Site : Type*}
+
+/-- The two oriented hopping terms on a link with opposite Peierls phases.
+
+This is the link contribution, not the full hopping Hamiltonian. Link variables remain separate
+from a uniform vector potential. Geometric link coordinates and their finite-lattice aggregation
+are owned by `Lattice.GeometricCurrent`; response and conductivity
+specializations remain downstream in `Fermionic.Transport`. -/
+noncomputable def peierlsBondHamiltonian (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (ℏ q : ℂ) (x y : Site) (A : ℂ) :
+    (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ) :=
+  peierlsPhase (peierlsCoupling ℏ q) A •
+      (K.amplitude x y • Finsupp.matrixUnit (R := ℂ) x y) +
+    peierlsPhase (-peierlsCoupling ℏ q) A •
+      (K.amplitude y x • Finsupp.matrixUnit (R := ℂ) y x)
+
+@[simp]
+theorem peierlsBondHamiltonian_zero (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (ℏ q : ℂ) (x y : Site) :
+    K.peierlsBondHamiltonian ℏ q x y 0 =
+      K.amplitude x y • Finsupp.matrixUnit (R := ℂ) x y +
+        K.amplitude y x • Finsupp.matrixUnit (R := ℂ) y x := by
+  simp [peierlsBondHamiltonian]
+
+/-- An exact-difference Peierls source is diagonal conjugation of the
+one-particle hopping operator. The diagonal phases are mutually inverse.
+The arbitrary test f need not be a geometric coordinate or real-valued. -/
+noncomputable def peierlsDiagonalHamiltonian
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) (f : Site → ℂ) (ℏ q A : ℂ) :
+    (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ) :=
+  Finsupp.diagonalOperator (fun x => peierlsPhase (-peierlsCoupling ℏ q) (f x * A)) *
+    (K * Finsupp.diagonalOperator (fun x => peierlsPhase (peierlsCoupling ℏ q) (f x * A)))
+
+/-- On finite sites the exact-difference conjugation reproduces the oriented
+Peierls link sum, including diagonal entries. Independent link sources are
+not assumed to admit such a scalar potential. -/
+theorem peierlsDiagonalHamiltonian_eq_bondSum [Fintype Site]
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) (f : Site → ℂ) (ℏ q A : ℂ) :
+    K.peierlsDiagonalHamiltonian f ℏ q A =
+      (2 : ℂ)⁻¹ • ∑ x : Site, ∑ y : Site,
+        K.peierlsBondHamiltonian ℏ q x y ((f y - f x) * A) := by
+  let H := K.peierlsDiagonalHamiltonian f ℏ q A
+  have hentry (x y : Site) : H (Finsupp.single y 1) x =
+      peierlsPhase (peierlsCoupling ℏ q) ((f y - f x) * A) * K.amplitude x y := by
+    dsimp only [H, peierlsDiagonalHamiltonian]
+    rw [Finsupp.diagonalOperator_mul_mul_diagonalOperator_single_apply]
+    unfold peierlsPhase
+    rw [← Complex.exp_add]
+    congr 2
+    ring
+  have hs (x y : Site) : peierlsPhase (peierlsCoupling ℏ q) ((f x - f y) * A) =
+      peierlsPhase (-peierlsCoupling ℏ q) ((f y - f x) * A) := by
+    unfold peierlsPhase
+    congr 1
+    ring
+  change H = _
+  calc
+    H = (2 : ℂ)⁻¹ • ∑ x : Site, ∑ y : Site,
+        (H (Finsupp.single y 1) x • Finsupp.matrixUnit x y +
+          H (Finsupp.single x 1) y • Finsupp.matrixUnit y x) :=
+      Finsupp.eq_half_sum_matrixUnit_add_swap H
+    _ = _ := by
+      refine congrArg (fun T : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ) => (2 : ℂ)⁻¹ • T) ?_
+      apply Finset.sum_congr rfl
+      intro x _
+      apply Finset.sum_congr rfl
+      intro y _
+      simp only [hentry x y, hentry y x, hs x y, peierlsBondHamiltonian, smul_smul]
+
+
+/-- The one-particle continuity-derived current on an oriented bond. -/
+noncomputable def oneParticleBondCurrent (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (ℏ q : ℂ) (x y : Site) :
+    (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ) :=
+  peierlsCoupling ℏ q • K.bondOperator x y
+
+/-- Local charge continuity transported through any complex-linear Lie realization.
+The incident set is finite even if the index type is infinite. No coordinate geometry,
+bounded realization or particle statistics is required of the target. -/
+theorem map_chargeContinuity {B : Type*} [LieRing B] [LieAlgebra ℂ B]
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (D : ((Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) →ₗ⁅ℂ⁆ B)
+    (ℏ q : ℂ) (x : Site) (incident : Finset Site)
+    (hincident : ∀ y ∉ incident, K.amplitude x y = 0 ∧ K.amplitude y x = 0) :
+    (Complex.I / ℏ) • ⁅D K, q • D (Finsupp.matrixUnit x x)⁆ +
+      ∑ y ∈ incident, peierlsCoupling ℏ q • D (K.bondOperator x y) = 0 := by
+  rw [lie_smul, ← LieHom.map_lie D, K.lie_matrixUnit_self x incident hincident, map_neg, map_sum]
+  simp only [smul_neg, smul_smul, Finset.smul_sum]
+  rw [show (Complex.I / ℏ) * q = peierlsCoupling ℏ q by
+    unfold peierlsCoupling
+    ring, neg_add_cancel]
+
+/-- The charge flux on exact finite-site differences is the full Heisenberg
+evolution of the charge localizer. The tests are arbitrary complex-valued functions;
+no spatial embedding, position coordinate, or statistics is needed. -/
+noncomputable def oneParticleChargeFluxBalance [Fintype Site]
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) (ℏ q : ℂ) :
+    ConservationLaw.FluxBalanceLaw
+      ((Complex.I / ℏ) • (LieAlgebra.ad ℂ _ K))
+      (q • (Finsupp.diagonalOperator (R := ℂ) (Config := Site)).toLinearMap)
+      (ConservationLaw.pairDifference (R := ℂ) (I := Site)) where
+  transport := (ConservationLaw.pairFlux (K.oneParticleBondCurrent ℏ q)).comp
+    ConservationLaw.pairDifference
+  transport_depends := fun _ _ h => congrArg
+    (ConservationLaw.pairFlux (K.oneParticleBondCurrent ℏ q)) h
+  source := 0
+  balance := by
+    rw [add_zero]
+    apply LinearMap.ext
+    intro f
+    change (Complex.I / ℏ) • ⁅K, q • Finsupp.diagonalOperator f⁆ =
+      (2 : ℂ)⁻¹ • ∑ x : Site, ∑ y : Site,
+        (f y - f x) • K.oneParticleBondCurrent ℏ q x y
+    rw [lie_smul, smul_smul, show (Complex.I / ℏ) * q = peierlsCoupling ℏ q by
+      unfold peierlsCoupling
+      ring, Finsupp.lie_diagonalOperator_eq_bondSum]
+    rw [smul_comm (peierlsCoupling ℏ q) ((2 : ℂ)⁻¹)]
+    congr 1
+    simp only [oneParticleBondCurrent, bondOperator, Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro x _
+    apply Finset.sum_congr rfl
+    intro y _
+    exact smul_comm _ _ _
+
+/-- The Peierls link Hamiltonian has derivative equal to minus the one-particle bond current. -/
+theorem hasAlgebraicDerivAt_peierlsBondHamiltonian_zero
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) (ℏ q : ℂ) (x y : Site) :
+    HasAlgebraicDerivAt (K.peierlsBondHamiltonian ℏ q x y)
+      (-K.oneParticleBondCurrent ℏ q x y) 0 := by
+  have hforward := hasAlgebraicDerivAt_smul_const
+    (hasDerivAt_peierlsPhase_zero (peierlsCoupling ℏ q))
+    (K.amplitude x y • Finsupp.matrixUnit (R := ℂ) x y)
+  have hr : HasDerivAt (peierlsPhase (-peierlsCoupling ℏ q)) (peierlsCoupling ℏ q) 0 := by
+    simpa only [neg_neg] using hasDerivAt_peierlsPhase_zero (-peierlsCoupling ℏ q)
+  have hreverse := hasAlgebraicDerivAt_smul_const hr
+    (K.amplitude y x • Finsupp.matrixUnit (R := ℂ) y x)
+  have hsum := hforward.add hreverse
+  unfold peierlsBondHamiltonian oneParticleBondCurrent bondOperator
+  convert hsum using 1
+  rw [smul_sub, neg_sub]
+  simp only [neg_smul]
+  abel
+
+/-- Peierls-dependent one-particle current on an oriented bond, defined as the explicit negative
+link-Hamiltonian derivative. -/
+noncomputable def peierlsBondCurrentOperator (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (ℏ q : ℂ) (x y : Site) (A : ℂ) :
+    (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ) :=
+  (peierlsCoupling ℏ q * peierlsPhase (peierlsCoupling ℏ q) A) •
+      (K.amplitude x y • Finsupp.matrixUnit (R := ℂ) x y) +
+    ((-peierlsCoupling ℏ q) * peierlsPhase (-peierlsCoupling ℏ q) A) •
+      (K.amplitude y x • Finsupp.matrixUnit (R := ℂ) y x)
+
+/-- The zero-source contact equals minus the square of the coupling times
+the zero-source link Hamiltonian: J'(0) = -H''(0). -/
+noncomputable def oneParticleBondContact (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (ℏ q : ℂ) (x y : Site) :
+    (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ) :=
+  (-(peierlsCoupling ℏ q) ^ 2) • K.peierlsBondHamiltonian ℏ q x y 0
+
+/-- At zero gauge field, the Peierls current family is the continuity-derived current. -/
+@[simp]
+theorem peierlsBondCurrentOperator_zero (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ))
+    (ℏ q : ℂ) (x y : Site) :
+    K.peierlsBondCurrentOperator ℏ q x y 0 =
+      K.oneParticleBondCurrent ℏ q x y := by
+  unfold peierlsBondCurrentOperator oneParticleBondCurrent bondOperator
+  simp [sub_eq_add_neg]
+
+/-- The source derivative of the Peierls current is the one-particle contact operator. -/
+theorem hasAlgebraicDerivAt_peierlsBondCurrentOperator_zero
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) (ℏ q : ℂ) (x y : Site) :
+    HasAlgebraicDerivAt (K.peierlsBondCurrentOperator ℏ q x y)
+      (K.oneParticleBondContact ℏ q x y) 0 := by
+  have hforward := hasAlgebraicDerivAt_smul_const
+    ((hasDerivAt_peierlsPhase_zero (peierlsCoupling ℏ q)).const_mul
+      (peierlsCoupling ℏ q))
+    (K.amplitude x y • Finsupp.matrixUnit (R := ℂ) x y)
+  have hr : HasDerivAt (peierlsPhase (-peierlsCoupling ℏ q)) (peierlsCoupling ℏ q) 0 := by
+    simpa only [neg_neg] using hasDerivAt_peierlsPhase_zero (-peierlsCoupling ℏ q)
+  have hreverse := hasAlgebraicDerivAt_smul_const
+    (hr.const_mul (-peierlsCoupling ℏ q))
+    (K.amplitude y x • Finsupp.matrixUnit (R := ℂ) y x)
+  unfold peierlsBondCurrentOperator oneParticleBondContact
+  rw [peierlsBondHamiltonian_zero]
+  convert hforward.add hreverse using 1
+  module
+
+
+/-- The mixed Peierls contact is the bond contact evaluated on products of
+arbitrary test differences. Spatial position tests are only a special case. -/
+theorem oneParticleMixedTestContact_eq_bondSum [Fintype Site]
+    (K : (Site →₀ ℂ) →ₗ[ℂ] (Site →₀ ℂ)) (measured source : Site → ℂ) (ℏ q : ℂ) :
+    (-(peierlsCoupling ℏ q) ^ 2) •
+        ⁅⁅K, Finsupp.diagonalOperator source⁆,
+          Finsupp.diagonalOperator measured⁆ =
+      (2 : ℂ)⁻¹ • ∑ x : Site, ∑ y : Site,
+        ((measured y - measured x) * (source y - source x)) •
+          K.oneParticleBondContact ℏ q x y := by
+  rw [Finsupp.eq_half_sum_matrixUnit_add_swap
+    ⁅⁅K, Finsupp.diagonalOperator source⁆, Finsupp.diagonalOperator measured⁆]
+  simp only [Finsupp.lie_diagonalOperator_single_apply,
+    oneParticleBondContact, peierlsBondHamiltonian_zero]
+  rw [smul_comm (-(peierlsCoupling ℏ q) ^ 2) ((2 : ℂ)⁻¹)]
+  congr 1
+  simp only [Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro y _
+  module
+
+end LinearMap

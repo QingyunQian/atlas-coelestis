@@ -1,0 +1,2018 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------------
+% Fill-in macros.  Everything that must be edited before an arXiv upload
+% lives here and nowhere else.
+% ---------------------------------------------------------------------------
+\newcommand{\PaperAuthor}{[Author Name(s) --- To Be Finalized]}
+\newcommand{\PaperAffiliation}{[Affiliation --- To Be Finalized]}
+\newcommand{\PaperEmail}{[corresponding@email.placeholder]}
+\newcommand{\ZenodoDOI}{[10.5281/zenodo.PENDING]}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Exact Global Optimality and Uniqueness of the Eight-Particle
+            Three-Dimensional Lennard-Jones Cluster},
+  pdfsubject={Lennard-Jones clusters, computer-assisted proof, distance geometry}
+}
+
+\emergencystretch=2em
+\setlength{\parskip}{2pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Ethree}{\mathrm{E}(3)}
+\newcommand{\LJ}{\mathrm{LJ}}
+\newcommand{\Cs}{C_s}
+\newcommand{\YCS}{Y_{\Cs}}
+\newcommand{\vLJ}{v_{\mathrm{LJ}}}
+\newcommand{\Ueight}{U_8}
+\newcommand{\En}{E_8}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+
+\title{\textbf{Exact Global Optimality and Uniqueness of the\\ Eight-Particle
+Three-Dimensional Lennard--Jones Cluster}}
+
+\author{\PaperAuthor\\[4pt]
+\small \PaperAffiliation\\[2pt]
+\small \texttt{\PaperEmail}}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove that the eight-particle Lennard--Jones energy
+$E_8(X)=\sum_{i<j}\bigl(|x_i-x_j|^{-12}-2|x_i-x_j|^{-6}\bigr)$ on
+$(\R^3)^8$ has a collision-free global minimizer, that every such minimizer is
+congruent to the $\Cs$-symmetric capped pentagonal bipyramid under the full
+Euclidean group $\Ethree$ (reflections included) composed with particle
+relabelling $S_8$, and that the minimal energy lies in an interval of width
+$9.31\times10^{-46}$ around $-19.8214891921547606\ldots$.
+
+The proof is computer-assisted and is arranged as a chain of five layers, each
+of which is replayed from published receipts. A rational witness establishes
+$E_8<\Ueight$ with $\Ueight=-396429783843/20000000000$ and exact margin
+$4.7606\times10^{-12}$; a Krawczyk operator certifies the nearby exact
+stationary point together with its energy interval. An exact interval argument
+in the invariant space of squared distances shows that every stationary
+configuration at or below $\Ueight$ has minimum pair distance $>9013/10000$ and
+diameter $<24827/10000$, which turns the problem into a finite graph problem.
+A Burnside census of the $24\,821\,333$ labelled weak graphs with at most ten
+edges leaves $1\,501$ unlabelled graphs, $445$ of which are removed by
+incident-edge and vertex-deletion bounds, and the surviving $1\,056$ graphs are
+then processed: $1\,055$ non-$\Cs$ graphs are excluded by exact rational
+linear/semidefinite dual and Farkas certificates (the tightest certified lower
+bound is $-19.821475441$, i.e.\ $1.375\times10^{-5}$ above $\Ueight$), while
+the single $\Cs$ graph is closed by a $160$-bit, $32$-slice Taylor-integrated
+Procrustes--Hessian rigidity ball whose localisation tree of $5\,927$ nodes has
+no open leaf. The combinatorial and analytic ingredients are assembled by a
+machine-certified theorem stated and proved in Lean~4.36.0 (four
+modules, $78$ audited theorem declarations, no \code{sorry}, no
+\code{native\_decide}, axioms restricted to
+\texttt{[propext, Classical.choice, Quot.sound]}). Lean certifies that the
+abstract hypotheses imply the conclusion; the exact-rational replay certifies
+that the concrete numerical hypotheses, stated over the same mathematical
+definitions, hold. Every number in this paper is read from the replay receipts,
+and two documented commands---one for the exact-rational replay, one for the
+Lean compilation and axiom audit---reproduce the complete verification.
+
+\medskip
+\noindent\textbf{Keywords:} Lennard--Jones clusters $\cdot$ exact global
+optimisation $\cdot$ computer-assisted proof $\cdot$ Euclidean distance
+geometry $\cdot$ semidefinite relaxation $\cdot$ interval analysis $\cdot$
+interactive theorem proving
+
+\medskip
+\noindent\textbf{MSC 2020:} 90C26, 90C22, 52C25, 68V20, 81V55.
+\end{abstract}
+
+\tableofcontents
+
+% ===========================================================================
+\section{Introduction}
+% ===========================================================================
+
+\subsection{The problem}
+
+The Lennard--Jones potential \citep{lennardjones1924}
+\begin{equation}
+  \vLJ(r) = r^{-12} - 2\,r^{-6}, \qquad r>0,
+  \label{eq:potential}
+\end{equation}
+is the standard model of a neutral, non-polar atomic pair interaction: a
+repulsive core scaling as $r^{-12}$ and an attractive tail scaling as $r^{-6}$
+which is minimised, with value $-1$, at the unit distance $r=1$. For $N$
+identical particles with positions $X=(x_1,\dots,x_N)\in(\R^3)^N$ the total
+energy is
+\begin{equation}
+  E_N(X) = \sum_{1\le i<j\le N} \vLJ\bigl(|x_i-x_j|\bigr),
+  \label{eq:energy}
+\end{equation}
+and the ground-state problem---minimise $E_N$ over the collision-free
+configuration space---is the smallest instance of the protein-folding and
+cluster-packing problems that motivated the development of global optimisation
+heuristics \citep{hoare1971,hoare1976,walesdoye1997,wales2003} and of
+deterministic global optimisation \citep{maranas1994}.
+
+For $N\le 4$ the optimal pairwise distance can be realised at every pair
+simultaneously---the dimer, equilateral triangle and regular tetrahedron attain
+$-1$, $-3$ and $-6$ respectively---so geometric frustration first appears at
+$N\ge 5$, where no configuration can place all pairs at the optimal distance $1$
+and the ground state is a frustrated compromise. Basin-hopping and genetic
+searches have produced putative global minima for all $N$ up to $N=110$
+\citep{walesdoye1997}, and the putative minimum for $N=8$,
+$E_8\approx-19.821489$, has been stable for decades. A putative minimum is not
+a proof: the search space is a $3N$-dimensional continuum modulo the six
+degrees of freedom of the Euclidean group, and a rigorous statement must
+exclude every distorted, asymmetric or nearly-dissociated competitor.
+
+Until recently, deterministic certificates were available only for $N\le 6$
+to floating-point tolerance. The situation changed with the exact proofs of
+the $N=6$ and $N=7$ cases by \citet{xinzeli2026}, who combine distance-graph
+combinatorial reduction, exact rational Bernstein lower supports, centred
+Gram-matrix spectral relaxations and interval Newton contraction, and with the
+independent graph-geometric proof for $N=7$ by \citet{lishen2026}. The present
+paper settles $N=8$.
+
+\subsection{Results}
+
+Our main theorem is the following.
+
+\begin{theorem}[Global optimality and uniqueness for $\LJ_8$]
+\label{thm:main}
+Let $X\in(\R^3)^8$ be collision-free and globally minimal for $\En$, i.e.\
+$\En(X)\le \En(Z)$ for every collision-free $Z\in(\R^3)^8$. Then there exist
+$g\in \Ethree$ (with $g$ allowed to reverse orientation) and
+$\sigma\in S_8$ such that $X = g\cdot \YCS\cdot\sigma$, where $\YCS$ is the
+$\Cs$-symmetric capped pentagonal bipyramid of
+\cref{sec:layer-a}. Moreover
+\begin{equation}
+  \En(X) \;=\; \En(\YCS) \;=\; -19.821489192154760636\ldots,
+  \qquad \text{width} < 9.31\times10^{-46},
+  \label{eq:energy-interval}
+\end{equation}
+the interval being
+\code{[-19.821489192154760636229140601244399040831505629415,
+-19.821489192154760636229140601244399040831505628484]},
+an interval of width $9.31\times10^{-46}$.
+\end{theorem}
+
+Existence of a collision-free minimiser---which is not automatic, since the
+potential diverges to $+\infty$ at collisions while the configuration space is
+not compact---is established separately in \cref{sec:existence}. Together with
+\cref{thm:main} this yields the exact description of the ground-state set.
+
+\begin{corollary}
+\label{cor:ground-set}
+The set of collision-free global minimisers of $\En$ is exactly the orbit
+$\Ethree\cdot\YCS\cdot S_8$, and the global minimum of $\En$ is the number
+characterised by \cref{eq:energy-interval}.
+\end{corollary}
+
+The constant $\Ueight$ used throughout is the exact rational
+\begin{equation}
+  \Ueight \;=\; -\frac{396429783843}{20000000000}
+  \;=\; -\frac{1982148919215}{100000000000}
+  \;=\; -19.82148919215 .
+  \label{eq:threshold}
+\end{equation}
+It is a strict upper bound for $\En(\YCS)$ with the exact margin
+$4.760636229140602\times10^{-12}$.
+
+\subsection{Why global minimality, and not a sublevel condition}
+\label{sec:why-minimality}
+
+The hypothesis of \cref{thm:main} is global minimality, not the numerically
+convenient condition $\En(X)\le\Ueight$. The difference is essential, and it
+is the reason a naive ``certified value below $\Ueight$'' argument would be
+insufficient.
+
+\begin{remark}[Dilations of the witness]
+\label{rem:dilation}
+Let $X$ be the rational witness of \cref{sec:layer-a}, with
+$\En(X)=-19.821489192154760636\ldots$ and diameter
+$\diam(X)=1.9707712469\ldots$. For $t=1+10^{-8}$ the dilated configuration
+$X'=tX$ satisfies, exactly,
+$\En(X')=-19.821489192154689278873\ldots<\Ueight$, with margin
+$4.689\times10^{-12}$ below the threshold. Yet $X'$ is not congruent to $\YCS$.
+The exact stationary point $\YCS$, and therefore every
+$\Ethree\times S_8$-congruent copy of it, satisfies the virial identity of
+\cref{prop:virial}: its virial residual $\sum_{i<j}(q_{ij}^{-6}-q_{ij}^{-3})$
+vanishes identically, since the residual is invariant under the Euclidean group
+and under relabelling. The dilated witness $X'$ has virial residual
+$-1.18928923854680\ldots\times10^{-6}\neq0$, so it cannot be congruent to
+$\YCS$. (One also sees directly that congruence preserves all $28$ pair
+distances, whereas every pair distance of $X'$ exceeds that of $X$ by the factor
+$t$, so $X'$ is not congruent to $X$ either.) Thus the sublevel set
+$\{\En\le\Ueight\}$ contains configurations that are not minimisers, and any
+uniqueness statement must quantify over \emph{minimisers} rather than over
+sublevel configurations.
+\end{remark}
+
+The same remark explains why the uniqueness layer (\cref{sec:layer-e}) cannot
+be replaced by local optimality. A global minimiser is a stationary point, but
+so is the $D_{2d}$ bisdisphenoid, which is itself a \emph{strict local minimum}
+of energy $-19.765297850906462628\ldots$ (certified by \citet{xinzeli2026} as a
+strict local minimum, compatible with its $D_{2d}$ symmetry), together with a
+continuum of constrained critical points, all of which lie above $\Ueight$. Local criteria alone cannot tell the
+global minimum apart from these competing local minima and critical points.
+What \cref{sec:layer-e} establishes is the sharper statement that, on the
+rigidity ball of radius $R_{\max}=0.0403$---large enough to contain the entire
+part of the sublevel set lying over the $\Cs$ graph---$\YCS$ is the unique
+global minimiser: strict local minimality gives $\En(\YCS+D)>\En(\YCS)$ for
+every nonzero admissible displacement $D$ in that ball, which excludes a
+competing global minimiser there. (Uniqueness of the \emph{stationary point} is
+a separate, more local fact, certified by the Krawczyk operator on a much
+smaller box; see \cref{sec:layer-a,sec:layer-e}.) It is the exclusion layers
+L2--L4 that rule out minimisers over every other graph.
+
+\subsection{Proof architecture and trust boundary}
+
+The proof has five computational layers and one logical assembly layer.
+
+\begin{enumerate}[label=\textbf{L\arabic*.},leftmargin=3.1em]
+  \item \emph{Witness and certified stationary point.} An explicit rational
+        configuration gives $\En<\Ueight$; a Krawczyk operator certifies the
+        nearby exact stationary point $\YCS$ and its energy interval
+        (\cref{sec:layer-a}).
+  \item \emph{Separation at stationary points.} Every stationary
+        configuration with $\En\le\Ueight$ has $r_{\min}>9013/10000$ and
+        diameter $<24827/10000$, established by exact interval arithmetic over
+        $36$ force-profile cases (\cref{sec:layer-b}).
+  \item \emph{Combinatorial reduction.} Pair energies are bounded below by
+        $-1$ and weak pairs by $-1/4$, so at most ten weak edges survive; a
+        Burnside census reduces $24\,821\,333$ labelled graphs to $1\,501$
+        unlabelled ones and incident/vertex-deletion bounds remove $445$ of
+        them (\cref{sec:layer-c}).
+  \item \emph{Exact exclusion of the $1\,055$ non-$\Cs$ survivors}
+        (\cref{sec:layer-d}).
+  \item \emph{Uniqueness on the $\Cs$ graph} by a Taylor-integrated
+        Procrustes--Hessian rigidity ball and a localisation tree with no open
+        leaf (\cref{sec:layer-e}).
+  \item \emph{Assembly} in Lean~4.36.0: a single theorem consumes the
+        computational facts as hypotheses and returns
+        ``$\En(X)=\En(\YCS)$ and $X\cong\YCS$'' (\cref{sec:lean}).
+\end{enumerate}
+
+Layers L1--L5 are computations whose outputs are certificates, not merely
+numerical bounds: rational dual solutions, Farkas multipliers, interval
+coverings, and a rational rigidity ball. Each certificate is replayed by an
+independent verifier that imports no external semidefinite solver. The Lean
+assembly theorem is a logically separate, conditional statement: the kernel
+certifies that the abstract hypotheses imply the conclusion, while the replay
+certifies that the concrete numerical hypotheses hold; the two halves are
+combined by the reader, not chained inside Lean. We
+take care in \cref{sec:trust} to separate three trust levels: (A) the Lean
+kernel together with its dependencies, (B) the exact-rational replay code, and
+(C) four published constants imported from \citet{xinzeli2026}.
+
+\subsection{What is new}
+
+Relative to the $N\le7$ treatments \citep{xinzeli2026,lishen2026}, the
+$N=8$ problem presents two genuinely new difficulties.
+
+First, the number of distance graphs to be excluded grows from a few dozen to
+$1\,055$, and no single relaxation closes them. Our stage table
+(\cref{tab:stages}) shows a progression from linear programming over
+pair-product variables, through subcluster deletion, to binary-partition
+semidefinite relaxations with spectral lifting of the quadratic relations
+$W_{ef}=s_es_f$ and order-RLT cuts. The tightest graph misses the threshold by
+only $1.375\times10^{-5}$, so the margin must be manufactured, not inherited.
+
+Second, the $\Cs$ graph cannot be closed by exclusion at all: it carries the
+global minimum. Its closure requires a genuinely local statement---a ball in
+configuration space on which $\YCS$ is the unique global minimiser---and
+the ball must be large enough to contain the entire part of the sublevel set
+lying over that graph. \Cref{sec:layer-e} gives a rigidity radius
+$R_{\max}=403/10000$ with a strict coercivity constant
+$\lambda_0=4262231/5000000$, and the tree of \cref{tab:tree} shows that the
+$2\,964$ terminal leaves are exhausted by $2\,685$ exclusions and $279$
+uniqueness glues, with no residue.
+
+\subsection{Organisation}
+
+\Cref{sec:setting} fixes notation and states the main theorem in the form used
+by the formalisation. \Cref{sec:existence} proves existence of a collision-free
+minimiser and the virial identity. \Cref{sec:overview} gives the proof
+architecture with \cref{fig:architecture}. \Cref{sec:layer-a,sec:layer-b,%
+sec:layer-c,sec:layer-d,sec:layer-e} treat layers L1--L5.
+\Cref{sec:lean} describes the formalisation and states the trust-boundary
+table. \Cref{sec:repro} documents reproduction and the archival package, and
+\cref{sec:discussion} discusses limitations.
+
+% ===========================================================================
+\section{Setting, notation and statement}
+\label{sec:setting}
+% ===========================================================================
+
+\subsection{Configurations and energy}
+
+Write $X=(x_1,\dots,x_8)$ with $x_i\in\R^3$, and let
+$q_{ij}=|x_i-x_j|^2$ be squared pair distances. Since
+$\vLJ(r)=q^{-6}-2q^{-3}$ for $q=r^2$, \cref{eq:energy} becomes
+\begin{equation}
+  \En(X) = \sum_{1\le i<j\le 8} \bigl(q_{ij}^{-6} - 2q_{ij}^{-3}\bigr).
+  \label{eq:energy-q}
+\end{equation}
+A configuration is \emph{collision-free} if $q_{ij}>0$ for all $i<j$.
+$E_8$ is invariant under the Euclidean group $\Ethree$ acting diagonally and
+under relabelling by $S_8$. We write $X\cong Y$ when
+$X=g\cdot Y\cdot\sigma$ for some $g\in\Ethree$, $\sigma\in S_8$, and call
+$X$ \emph{centred} if $\sum_i x_i=0$.
+
+\begin{definition}[Global minimiser]
+\label{def:minimiser}
+$X$ is a \emph{global minimiser} if $X$ is collision-free and
+$\En(X)\le \En(Z)$ for every collision-free $Z\in(\R^3)^8$.
+\end{definition}
+
+Every global minimiser is centred up to translation, and the elementary
+identity
+\begin{equation}
+  \vLJ(r) = \bigl(r^{-6}-1\bigr)^2 - 1 \ \ge\ -1
+  \label{eq:pair-lower}
+\end{equation}
+is the only potential-theoretic input needed for the combinatorial layer.
+
+\subsection{The strong/weak dichotomy}
+
+\begin{definition}[Strong and weak pairs]
+\label{def:weak}
+A pair $i<j$ is \emph{weak} for $X$ if $\vLJ(|x_i-x_j|)\ge-\tfrac14$, and
+\emph{strong} otherwise. The \emph{weak graph} $G(X)$ has vertex set
+$\{1,\dots,8\}$ and edge set the weak pairs.
+\end{definition}
+
+Because $q\mapsto \vLJ(\sqrt q)=q^{-6}-2q^{-3}$ is quadratic in $q^{-3}$, the
+dichotomy has an exact algebraic description: for $q>0$,
+\begin{equation}
+  \vLJ(\sqrt q)\ge-\tfrac14
+  \iff (q^3-4)^2\ge 12
+  \iff q^3\le 4-2\sqrt3 \ \text{ or }\ q^3\ge 4+2\sqrt3 .
+  \label{eq:weak-iff}
+\end{equation}
+The first alternative is excluded once the minimum pair distance exceeds the
+short branch endpoint $a_+=(4-2\sqrt3)^{1/6}=0.9012537\ldots$; the second
+forces $q=r^2\ge(4+2\sqrt3)^{1/3}=1.9543057706\ldots$, i.e.\
+$r\ge(4+2\sqrt3)^{1/6}=1.3979648\ldots$.
+Both facts are used in \cref{sec:layer-b,sec:layer-c}. In Lean the dichotomy is
+the theorem \code{ljPair\_ge\_neg\_quarter\_iff\_branches}.
+
+\subsection{Statement used by the formalisation}
+
+The formal theorem is stated for a reference configuration $Y$ rather than for
+$\YCS$ itself, so that the certified stationary point enters only through
+verifiable inequalities. We reproduce it here because the trust-boundary table
+of \cref{sec:trust} refers to its hypotheses by name.
+
+\begin{theorem}[Assembly theorem]
+\label{thm:assembly}
+Let $X,Y\in(\R^3)^8$ and let $\mathrm{ref}$ assign a reference squared distance
+to every pair. Assume:
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+  \item $X$ is a global minimiser in the sense of \cref{def:minimiser};
+  \item $Y$ is collision-free, centred, and $\En(Y)\le\Ueight$;
+  \item the centred Gram matrix of $Y$ satisfies
+        $\langle v,Y^{\!\top}Yv\rangle\ge\lambda_0\langle v,v\rangle$ for all
+        $v$, with $\lambda_0=4262231/5000000$;
+  \item the reference error of $Y$, the sum of squared differences between
+        the pair distances of $Y$ and the reference values, satisfies
+        $\sum_{e}(\mathrm{dist}_e(Y)-\mathrm{ref}_e)^2\le
+        \code{referenceErrorSq}$, i.e.\ it is at most the rational
+        $7/365375409332725729550921208179070754913983135744$;
+  \item every global minimiser is separated, i.e.\
+        $q_{ij}>(9013/10000)^2$ for all $i\ne j$;
+  \item every global minimiser with $\En\le\Ueight$ passes the incident-edge
+        filters of \cref{sec:layer-c};
+  \item every global minimiser that is separated, has at most ten weak edges,
+        passes the incident filters and is not relabelling-equivalent to the
+        $\Cs$ weak graph satisfies $\En>\Ueight$;
+  \item every global minimiser whose weak graph equals the $\Cs$ weak graph
+        either satisfies $\En>\Ueight$, or admits a relabelling $\tau$ with
+        $\mathrm{weakEdges}(\mathrm{relabel}\,\tau\,X)=\code{csWeakEdges}$ and
+        either $\mathrm{referenceError}(\tau X)\le\code{distanceMax}$ or
+        $\mathrm{gramReferenceError}(\tau X)\le\code{gramMax}$;
+  \item a sliced Hessian certificate for $\En$ at $Y$ holds with radius
+        $R_{\max}=403/10000$ and $K=32$ slices.
+\end{enumerate}
+Then $\En(X)=\En(Y)$ and $X\cong Y$.
+\end{theorem}
+
+The Lean name is \code{lj8\_global\_uniqueness\_assembly}. The two constants of
+hypothesis (viii) are the exact rationals
+\begin{equation}
+  \code{distanceMax} = 0.005206344707911\ldots,
+  \qquad
+  \code{gramMax} = 2.6031723540\ldots\times10^{-3},
+  \label{eq:distmax}
+\end{equation}
+namely
+\code{118891895548773518859280558688087399473031155/22835963083295358096932575511191922182123945984}
+and
+\code{1390085600079257490743566029862016023445287649482808289812033087326391679230625317931896611561/533996758980227520598755426542388028650676130589163192486760401955554931445160137505740521734144},
+and the decimal value of the second is recorded in \cref{tab:rigidity}.
+
+% ===========================================================================
+\section{Existence of a collision-free global minimiser}
+\label{sec:existence}
+% ===========================================================================
+
+The infimum of $\En$ is finite because $\En(\YCS)<\Ueight$. That the infimum
+is attained, and attained away from collisions, is a standard compactness
+argument; we give it in full because the uniqueness statement quantifies over
+minimisers and would be vacuous without it.
+
+\begin{proposition}[Existence]
+\label{prop:existence}
+There exists $X^\ast\in(\R^3)^8$ that is collision-free and globally minimal.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ be the set of collision-free configurations and let
+$m=\inf_{\mathcal A}\En\le\En(\YCS)<\Ueight$. Choose a minimising sequence
+$(X^{(n)})\subset\mathcal A$ with $\En(X^{(n)})\to m$ and, by translation
+invariance, centred at the origin: $\sum_i x_i^{(n)}=0$ for every $n$.
+
+\emph{Coercivity at collisions.} Suppose that for some $n$ and some pair
+$i<j$ we have $q_{ij}^{(n)}=\rho\le\tfrac12$. By \cref{eq:pair-lower} every
+other pair contributes at least $-1$, hence
+$\En(X^{(n)})\ge \rho^{-6}-2\rho^{-3}-27\ge 64-16-27=21$, using
+$\rho^{-3}\ge 8$. Since $\En(X^{(n)})\to m<\Ueight<-19$, the inequality
+$\rho\le\tfrac12$ is impossible for all large $n$; hence
+$q_{ij}^{(n)}\ge\delta=\tfrac12$ eventually, uniformly in $i<j$. In
+particular no subsequence can approach a collision, and the energy is
+continuous on the
+region $\{q_{ij}\ge\delta\}$.
+
+\emph{Non-dissociation.} Suppose that the diameters
+$D^{(n)}=\max_{i,j}|x_i^{(n)}-x_j^{(n)}|$ are unbounded. There are finitely many
+pairs, so after passing to a common subsequence we may assume that every pair
+distance converges, $r_{ij}^{(n)}\to r_{ij}^\infty\in(0,\infty]$, where the
+limit may be $+\infty$. Call two indices $i,j$ \emph{bonded} if
+$r_{ij}^\infty<\infty$. By the triangle inequality bondedness is an equivalence
+relation---if $r_{ij}^\infty$ and $r_{jk}^\infty$ are finite then
+$r_{ik}^{(n)}\le r_{ij}^{(n)}+r_{jk}^{(n)}$ forces $r_{ik}^\infty<\infty$---so
+it partitions $\{1,\dots,8\}$ into equivalence classes. Because the diameter is
+unbounded, at least one pair has $r_{ij}^\infty=\infty$, so there is more than
+one class. Let $S$ be any one class and $S^c=\{1,\dots,8\}\setminus S$; both are
+non-empty, and every cross distance $r_{ij}^{(n)}$ with $i\in S$, $j\in S^c$
+tends to infinity. Since $\vLJ(r)\to0$ as $r\to\infty$, the cross pairs
+contribute $o(1)$ and
+\begin{equation}
+  \En(X^{(n)}) = E_{|S|}(X^{(n)}_S) + E_{8-|S|}(X^{(n)}_{S^{c}}) + o(1).
+  \label{eq:split}
+\end{equation}
+We now bound the two summands from below, independently of $n$, using only the
+global infima of the cluster energies, so that no control of the intra-class
+geometry is needed. Each cluster energy is bounded below either crudely, using
+$\vLJ\ge-1$ and the number of pairs, or, when the cluster size is $5,6,7$, by
+the published constants of \citet{xinzeli2026}:
+\begin{equation}
+  \inf E_5 \ge L_5 = -\frac{71123847}{7812500},\quad
+  \inf E_6 \ge L_6 = -\frac{3267}{257},\quad
+  \inf E_7 \ge L_7 = -\frac{165053841681}{10^{10}} .
+  \label{eq:L57}
+\end{equation}
+Writing $k=|S|\in\{1,\dots,7\}$ and using the small-cluster minima
+$\inf E_1=0$, $\inf E_2=-1$ (the dimer), $\inf E_3=-3$ (the equilateral
+triangle) and $\inf E_4=-6$ (the regular tetrahedron), all of which are attained
+at pairwise distance $1$, the four distinct splits (by the symmetry
+$k\leftrightarrow 8-k$) yield
+\begin{equation}
+  \inf E_k+\inf E_{8-k} \;\ge\;
+  \min\bigl\{L_7,\; L_6-1,\; L_5-3,\; -12\bigr\}
+  \;=\; L_7 ,
+  \label{eq:split-bound}
+\end{equation}
+where $L_7=-16.5053841681$, $L_6-1=-13.7120622568\ldots$,
+$L_5-3=-12.103852416$, and $-12=\inf E_4+\inf E_4$ is the balanced split
+$4+4$; the smallest of the four is $L_7$, and
+$L_7>\Ueight=-19.82148919215$. Combining \cref{eq:split} and
+\cref{eq:split-bound} gives $\En(X^{(n)})\ge L_7+o(1)$, contradicting
+$\En(X^{(n)})\to m<\Ueight$ for large $n$. Hence the diameters are bounded.
+
+\emph{Compactness.} With the centroid at the origin, bounded diameter implies
+bounded coordinates: $|x_i^{(n)}|\le D^{(n)}\le \bar D$ for all $i,n$. Together
+with the uniform separation bound $\rho\ge\delta>0$, the sequence lies in a
+compact subset of $\mathcal A$. Passing to a convergent subsequence
+$X^{(n)}\to X^\ast$ and using continuity of $\En$ on that set gives
+$\En(X^\ast)=m$, so $X^\ast$ is a collision-free global minimiser.
+\end{proof}
+
+\begin{proposition}[Stationarity and virial identity]
+\label{prop:virial}
+Every global minimiser $X^\ast$ satisfies $\nabla \En(X^\ast)=0$ and
+\begin{equation}
+  \sum_{i<j}\Bigl(q_{ij}^{-6}-q_{ij}^{-3}\Bigr) = 0 .
+  \label{eq:virial}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+$X^\ast$ is an interior point of $\mathcal A$ (collision-free, finite
+diameter), and $\En$ is smooth there, so $\nabla\En(X^\ast)=0$. For the virial
+identity, consider the dilation $t\mapsto \En(tX^\ast)$. Differentiating
+\cref{eq:energy-q} gives
+\begin{equation}
+  \frac{d}{dt}\Big|_{t=1}\En(tX^\ast)
+  = -12\sum_{i<j}\Bigl(q_{ij}^{-6}-q_{ij}^{-3}\Bigr).
+\end{equation}
+Since $t=1$ is an interior local minimum of $t\mapsto\En(tX^\ast)$, the
+derivative vanishes. In Lean this is
+\code{stationary\_virial\_identity}, derived from
+\code{ljEnergy\_hasDerivAt\_dilate\_one}; the shifted form
+$\En = \sum\bigl((1+s)q^{-6}-(2+s)q^{-3}\bigr)$, valid at any $s$ for a
+stationary configuration, is \code{ljEnergy\_virial\_shift}.
+\end{proof}
+
+\begin{remark}
+The virial identity is what makes the energy certificates of
+\cref{sec:layer-d} sharp: the relaxation may replace $\vLJ$ by the shifted
+form with $s=2$, i.e.\ $3q^{-6}-4q^{-3}$ in the squared distance $q=r^2$,
+without changing the value at any stationary point. At the well bottom $q=1$
+the shifted form has $13/3$ times the curvature of $\vLJ$ in $q$ (equivalently
+$25/6$ times, measured in the distance $r$), which is what tightens the
+quadratic terms of the relaxation.
+\end{remark}
+
+% ===========================================================================
+\section{Overview of the proof}
+\label{sec:overview}
+% ===========================================================================
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=1.5pt, align=center, text width=2.75cm,
+              minimum height=1.02cm, inner sep=3pt, fill=white},
+  layer/.style={box, fill=blue!5},
+  ext/.style={box, fill=orange!8, draw=orange!55!black},
+  lean/.style={box, fill=green!6, draw=green!45!black},
+  arr/.style={-{Latex[length=1.6mm]}, thick, draw=black!65},
+  darr/.style={-{Latex[length=1.6mm]}, thick, draw=black!40, dashed}
+]
+\node[ext] (L567) at (0,3.55) {$L_5,L_6,L_7$ and $D_8<2.4827$\\ (published, \citealp{xinzeli2026})};
+\node[layer] (L1) at (-5.55,2.05) {\textbf{L1} rational witness\\ + Krawczyk ball};
+\node[layer] (L2) at (-1.85,2.05) {\textbf{L2} separation\\ $r_{\min}>\tfrac{9013}{10^4}$, $D_8<\tfrac{24827}{10^4}$};
+\node[layer] (L3) at (1.85,2.05) {\textbf{L3} Burnside census\\ $1\,501\to1\,056$};
+\node[layer] (L4) at (5.55,2.05) {\textbf{L4} exact exclusion\\ of $1\,055$ graphs};
+\node[layer] (L5) at (5.55,0.45) {\textbf{L5} rigidity ball\\ on $G_{\Cs}$, no open leaf};
+\node[lean] (ASM) at (0.75,-1.35) {\textbf{Lean assembly}\\ \code{lj8\_global\_uniqueness\_assembly}};
+\node[lean] (THM) at (5.55,-2.95) {Main Theorem\\ (Theorem~\ref{thm:main})};
+
+\draw[arr] (L1) -- (L2);
+\draw[arr] (L2) -- (L3);
+\draw[arr] (L3) -- (L4);
+\draw[arr] (L4) -- (L5);
+\draw[darr] (L567.south) -- (L2.north east);
+\draw[darr] (L567.south) -- (L1.north);
+\draw[arr] (L2.south) to[out=-90,in=150] (ASM.north west);
+\draw[arr] (L3.south) to[out=-90,in=100] (ASM.north);
+\draw[arr] (L4.south) .. controls (3.0,1.2) and (2.5,-0.2) .. (ASM.north east);
+\draw[arr] (L5.south) to[out=-100,in=20] (ASM.east);
+\draw[arr] (L1.south) to[out=-90,in=170] (ASM.west);
+\draw[arr] (ASM) -- (THM);
+\end{tikzpicture}
+\caption{Proof architecture. The dashed edges are the only non-reproducible
+inputs (Layer~C of the trust boundary, \cref{sec:trust}); every other arrow
+carries a replayable exact certificate. L1 supplies the upper bound and the
+reference point, L2 removes the continuum of pair distances, L3 and L4 reduce
+the problem to a finite list of graphs and exclude all but one, and L5 supplies
+the local uniqueness certificate that the assembly theorem consumes.}
+\label{fig:architecture}
+\end{figure}
+
+\Cref{fig:architecture} shows the dependencies. The logical flow is:
+
+\begin{enumerate}[leftmargin=1.6em]
+\item L1 produces a rational configuration $X_{\mathrm{rat}}$ with
+      $\En(X_{\mathrm{rat}})<\Ueight$, and a Krawczyk operator certifying that
+      the nearby exact stationary point $\YCS$ is well defined with an energy
+      interval. This fixes the reference data consumed by L2--L5.
+\item L2 shows that any stationary configuration with $\En\le\Ueight$ is
+      separated and bounded in diameter. Since global minimisers are
+      stationary (\cref{prop:virial}), the minimisers of interest live in a
+      compact box in distance space.
+\item L3 turns that box into a finite combinatorial list, using the pair bound
+      \cref{eq:pair-lower} and the weak/strong dichotomy.
+\item L4 excludes every graph in the list except the $\Cs$ graph, by exact
+      rational certificates.
+\item L5 proves that, over the $\Cs$ graph, the only global minimiser in the
+      rigidity ball that can carry $\En\le\Ueight$ is $\YCS$.
+\item The Lean assembly theorem turns these five computational facts into the
+      statement of \cref{thm:main}.
+\end{enumerate}
+
+The remainder of the paper treats the layers in order, then the assembly.
+
+% ===========================================================================
+\section{Layer A: the witness and the certified stationary point}
+\label{sec:layer-a}
+% ===========================================================================
+
+\subsection{The \texorpdfstring{$\Cs$}{C\_s} configuration}
+
+The candidate ground state is a capped pentagonal bipyramid with a mirror
+plane. In the coordinates recorded in
+\code{lj8\_proto/benchmarks.json}, four particles lie in the plane $z=0$ and
+the remaining four form two mirror pairs $(4,5)$ and $(6,7)$ exchanged by
+$z\mapsto-z$. \Cref{tab:cs-coords} lists a decimal rendering; the exact reduced
+rational coordinates have denominators of $1$, $39$, $40$ and $41$ digits and
+are stored verbatim in the archival package.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The $\Cs$ configuration: decimal coordinates (ten digits) of the
+rational centre used as witness. The mirror plane $z=0$ contains particles
+$0$--$3$ and exchanges $4\leftrightarrow5$, $6\leftrightarrow7$; the cluster
+has exactly the reflection symmetry $\Cs$ and no rotation symmetry. The
+minimum pair distance is $0.9902905364$, the diameter $1.9707712469$.}%
+
+\label{tab:cs-coords}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+particle & $x$ & $y$ & $z$\\
+\midrule
+0 & $ 0.0000000000$ & $ 0.0000000000$ & $ 0.0000000000$\\
+1 & $ 1.9707712469$ & $ 0.0000000000$ & $ 0.0000000000$\\
+2 & $ 1.4082302625$ & $ 0.8177798949$ & $ 0.0000000000$\\
+3 & $ 0.9852986411$ & $-0.1103686741$ & $ 0.0000000000$\\
+4 & $ 0.5705918730$ & $ 0.6448850177$ & $-0.5011824963$\\
+5 & $ 0.5705918730$ & $ 0.6448850177$ & $ 0.5011824963$\\
+6 & $ 1.4319977205$ & $ 0.2425944697$ & $-0.8102791482$\\
+7 & $ 1.4319977205$ & $ 0.2425944697$ & $ 0.8102791482$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the $28$ pairs, exactly nine are weak in the sense of
+\cref{def:weak}: the distances $1.6198115$ (twice), $1.6205583$,
+$1.6209759$ (twice), $1.6284583$, $1.6631361$ (twice) and $1.9707712$. The
+weak graph has the nine edges
+$\{0,1\},\{0,2\},\{0,6\},\{0,7\},\{1,4\},\{1,5\},\{4,7\},\{5,6\},\{6,7\}$ in
+the labelling of \cref{tab:cs-coords}. The verifier stores the canonical
+representative of this isomorphism class as the bit mask $223711232$ in
+lexicographic edge order; we denote the abstract graph $G_{\Cs}$. Its
+automorphism group has order $2$, generated by the mirror.
+
+\subsection{Upper bound and exact margin}
+
+Evaluating \cref{eq:energy-q} at the rational centre gives the exact rational
+number
+\begin{equation}
+  \En(X_{\mathrm{rat}}) = -19.821489192154760636229140601244399040831505628953\ldots
+  \label{eq:witness-energy}
+\end{equation}
+whose numerator and denominator have $8561$ and $8560$ decimal digits. This
+value lies strictly inside the certified stationary-energy interval
+\cref{eq:cert-energy}: its $49$th decimal $\ldots628953$ falls between the lower
+endpoint $\ldots629415$ and the upper endpoint $\ldots628484$. The
+exact margin to the threshold is
+\begin{equation}
+  \Ueight - \En(X_{\mathrm{rat}})
+  = 4.7606362291406012443990408315\ldots\times10^{-12} > 0 ,
+  \label{eq:margin}
+\end{equation}
+recorded as an exact fraction in
+\code{cs\_upper\_bound\_witness.margin\_below\_U\_exact}. Two independent
+facts make \cref{eq:witness-energy} usable. First, a rounded rational
+configuration is certified in Lean by \code{lj8\_Cs\_witness\_upper\_bound} to
+be collision-free with energy strictly below $-1982148919215/10^{11}$. Three
+energies, rounded differently from the same rational centre, should be kept
+apart; all three are exact rationals and all three are strictly below
+$\Ueight$:
+\begin{align}
+  \En(X_{\mathrm{rat}})
+    &= -19.821489192154760636229140601244399040831505628953\ldots,
+    \label{eq:three-xrat}\\
+  \En(X_{\mathrm{cs}})
+    &= -19.821489192150273054959747369904\ldots,
+    \label{eq:three-cs}\\
+  \En(X_{\mathrm{tab}})
+    &= -19.821489192154760635146\ldots,
+    \label{eq:three-tab}
+\end{align}
+where $X_{\mathrm{rat}}$ is the high-precision rational witness of
+\code{benchmarks.json} (its energy is \cref{eq:witness-energy});
+$X_{\mathrm{cs}}$ is the Lean witness \code{csConfig}, whose coordinates are the
+common-denominator-$1322949$ rounding stored in
+\code{LJ8UpperAndSeparation.lean}; and $X_{\mathrm{tab}}$ is the ten-decimal
+display configuration of \cref{tab:cs-coords}, read as exact decimals. The Lean
+theorem \code{lj8\_Cs\_witness\_upper\_bound} certifies the second of these.
+Second, the rational
+centre is \emph{not} claimed to be stationary: its exact virial residual is
+\begin{equation}
+  \sum_{i<j}\Bigl(q_{ij}^{-6}-q_{ij}^{-3}\Bigr)
+  = 3.97605849042706786695\ldots\times10^{-39}\neq 0 ,
+  \label{eq:virial-residual}
+\end{equation}
+which is $27$ orders of magnitude smaller than the margin
+\cref{eq:margin} but strictly positive. This is why the certified stationary
+point must be constructed separately.
+
+\subsection{The exact stationary point}
+
+The Krawczyk operator \citep{krawczyk1969,neumaier1990} is applied, in
+$18$-dimensional gauge-fixed Cartesian coordinates, to the system expressing
+stationarity at fixed weak graph. The ball recorded in \code{benchmarks.json}
+is the upstream certificate imported from \citet{xinzeli2026}: a rational ball
+\begin{equation}
+  \code{criticalPointRadius}
+  = 4.9604478\times10^{-41},
+  \label{eq:krawczyk-radius}
+\end{equation}
+that is, the rational
+\code{71464804/1440692591519955116215883414243200479240620250223},
+around the rational centre which contains exactly one solution of the
+stationarity equations and no other. Evaluating the energy on that ball with
+exact rational interval arithmetic yields
+\begin{equation}
+  \En(\YCS) \in
+  \bigl[-19.821489192154760636229\ldots,\
+        -19.821489192154760636229\ldots\bigr],
+  \label{eq:cert-energy}
+\end{equation}
+an interval whose raw rational width is
+$9.305497614656988\ldots\times10^{-46}$ (outward-rounded to the displayed
+$9.31\times10^{-46}$) and whose endpoints agree to $44$
+decimal places. They are rationals with denominators of $135$ and $49$ digits,
+stored in \code{certified\_energy\_interval}; to full precision they are
+\code{-19.8214891921547606362291406012443990408315056294149519...} and
+\code{-19.8214891921547606362291406012443990408315056284844021...}. In Lean,
+the reference point enters only through the two inequalities of
+\cref{thm:assembly}(iii)--(iv): a Gram lower bound with
+$\lambda_0=4262231/5000000$ and a reference error squared below
+$\code{referenceErrorSq}=1.9158\times10^{-47}$.
+
+\begin{remark}[Three distinct objects]
+\label{rem:three-objects}
+The reader should keep apart (a) the rational witness $X_{\mathrm{rat}}$, whose
+energy \cref{eq:witness-energy} is exact but whose virial residual
+\cref{eq:virial-residual} is nonzero; (b) the exact stationary point $\YCS$,
+defined as the unique solution of the stationarity equations in the ball
+\cref{eq:krawczyk-radius} and characterised energetically only by the
+interval \cref{eq:cert-energy}; and (c) the decimal coordinates of
+\cref{tab:cs-coords}, which are a rendering of (a). Statements about
+$\En(\YCS)$ are asserted through (b); the witness (a) is used only to
+establish the strict inequality $\En<\Ueight$ and to supply the numerical
+reference for the distance boxes.
+\end{remark}
+
+\subsection{The centred reference point and its canonical labelling}
+\label{sec:ref-point}
+
+The reference point $Y$ consumed by the assembly theorem (\cref{thm:assembly})
+is the stationary point presented in the \emph{canonical} vertex order and
+centred at the origin. Write $y=(y_0,\dots,y_7)$ for the Krawczyk root in the
+labelling of \cref{tab:cs-coords}---equivalently, the $18$ gauge-fixed
+coordinates recorded in \code{benchmarks.json}---and let
+\begin{equation}
+  p = (3,2,4,5,6,7,1,0)
+  \label{eq:vertexmap}
+\end{equation}
+be the vertex permutation stored as \code{vertex\_map} in
+\code{lj8\_cs\_localize/local\_certificate.json}, which carries the root's weak
+mask $184551011$ (the \code{source\_mask}, in the labelling of
+\cref{tab:cs-coords}) to the canonical mask $223711232=\code{csWeakEdges}$. The
+reference point is
+\begin{equation}
+  Y_i \;:=\; y_{p(i)} - \bar y, \qquad
+  \bar y = \tfrac18\textstyle\sum_{k} y_k = (1.0461849\ldots,\,0.3102963\ldots,\,0),
+  \label{eq:refpoint}
+\end{equation}
+the Krawczyk root relabelled by $p$ and recentred. An exact \code{Fraction}
+computation confirms both halves of hypothesis~(viii): the relabelled root has
+$\mathrm{weakEdges}(Y)=223711232$, and its reference error against the stored
+reference distances \code{reference\_squared\_distances} is $0$ at the exact
+centre and at most
+$\code{referenceErrorSq}=1.9158\times10^{-47}$ over the Krawczyk ball
+\cref{eq:krawczyk-radius}. The opposite direction $y_{p^{-1}(i)}$ gives the
+wrong weak mask $471333$ and a reference error of order $10^{1}$, so the
+direction is fixed.
+
+Relabelling the rows of a configuration is left-multiplication by a permutation
+matrix $\Pi$ ($Y=\Pi\,y$ after centring). This permutes the $28$ pair
+distances, so it preserves the energy, which is a symmetric function of them,
+and it preserves the weak graph as an abstract graph; it leaves the $3\times3$
+centred Gram matrix $Y^{\!\top}Y=\sum_i Y_iY_i^{\!\top}$ unchanged, because
+$(\Pi y)^{\!\top}(\Pi y)=y^{\!\top}\Pi^{\!\top}\Pi y=y^{\!\top}y$; it maps the
+space of rigid motions to itself; and it conjugates the Hessian quadratic form
+by $\Pi$. Consequently every hypothesis of \cref{thm:assembly} stated for $Y$
+holds for the relabelled centred root exactly when it holds for the root.
+
+The permutation $p$ of \cref{eq:vertexmap} is used \emph{only} to define the
+reference point $Y$ from the raw benchmark labelling $y$; it is not a recipe for
+transporting a minimiser into a leaf's frame. Applying $p$ a second time is in
+fact wrong: it sends the canonical mask to $38314762\neq223711232$. For a
+minimiser $W$ that already satisfies
+$\mathrm{weakEdges}(W)=\code{csWeakEdges}$ the correct statement is in terms of
+automorphisms. Write $G_{\Cs}$ for the canonical weak graph. Any permutation
+$\tau$ that takes $W$ into the canonical ordered labelling of a leaf belongs to
+its automorphism group $\mathrm{Aut}(G_{\Cs})$, and an automorphism preserves
+the weak graph, so $\mathrm{weakEdges}(\mathrm{relabel}\,\tau\,W)=\code{csWeakEdges}$
+holds automatically for every such $\tau$. At the Krawczyk leaf of
+\cref{sec:layer-e}, once $W$ is aligned with the canonical ordering of $Y$---by
+the appropriate $\tau\in\mathrm{Aut}(G_{\Cs})$, or by $\tau=\mathrm{id}$ when
+$W$ is already in that ordering---both
+$\mathrm{weakEdges}(\mathrm{relabel}\,\tau\,W)=\code{csWeakEdges}$ and
+$\mathrm{referenceError}(\mathrm{relabel}\,\tau\,W,\code{ref})
+=\mathrm{referenceError}(Y,\code{ref})\le\code{referenceErrorSq}
+<\code{distanceMax}$ hold, the middle equality because alignment makes the
+relabelled configuration agree with $Y$.
+
+We also computed a second, fully independent Krawczyk certificate, recorded in
+\code{lj8\_cs\_localize/local\_certificate.json}. Like the imported certificate
+\cref{eq:krawczyk-radius}, it works in $18$-dimensional gauge-fixed Cartesian
+coordinates (the upstream driver \code{n8\_candidate.py} and our own
+\code{local\_krawczyk.py} both certify an $18$-variable box), but it is
+produced by our own driver with a different preconditioner. It reports
+contraction factor
+$0.00699088029\ldots$, Gershgorin margin $0.98881669922\ldots$, and critical
+point radius
+\begin{equation}
+  \code{criticalPointRadius}_{\mathrm{loc}} = 4.9242396820\ldots\times10^{-41},
+\end{equation}
+the rational
+\code{71464725/1451284454340387093797589306806421792865319903239}. Its radius
+is close to---but numerically distinct from---the imported value
+$4.960\times10^{-41}$, as one expects of two certificates built from
+different preconditioners and boxes: the two radii agree in order of magnitude,
+$4.960\times10^{-41}$ against $4.924\times10^{-41}$, and differ by about
+$0.73\%$. The cross-check is useful but is not part of the logical
+chain, which uses only the imported stationary point (b).
+
+% ===========================================================================
+\section{Layer B: separation at stationary points}
+\label{sec:layer-b}
+% ===========================================================================
+
+\subsection{Statement}
+
+\begin{theorem}[Separation and bounded diameter]
+\label{thm:separation}
+Let $X\in(\R^3)^8$ be stationary with $\En(X)\le\Ueight$. Then
+\begin{equation}
+  r_{\min}(X) > \frac{9013}{10000} = 0.9013,
+  \qquad
+  \diam(X) < \frac{24827}{10000} = 2.4827 .
+  \label{eq:separation}
+\end{equation}
+\end{theorem}
+
+The constants are rational, and the inequality is strict, so the theorem is
+compatible with exact interval arithmetic in the subsequent layers: the
+distance box for a weak pair is $[\,(9013/10000)^2,\, (24827/10000)^2\,]$. In
+the relaxation the strong pairs carry the box
+$[\,(9013/10000)^2,\,\code{strongHi}\,]$ with
+\code{strongHi}$=4400705370155879/2^{51}=1.9543057706154516\ldots$, and the
+weak pairs the box $[\,\code{weakLo},\,(24827/10000)^2\,]$ with
+\code{weakLo}$=2200352685077939/2^{50}=1.9543057706154511\ldots$. The two
+dyadic endpoints straddle the exact strong/weak threshold
+$q^\ast=(4+2\sqrt3)^{1/3}=\bigl(2/(2-\sqrt3)\bigr)^{1/3}
+=1.9543057706154512\ldots$, i.e.\ $\code{weakLo}\le q^\ast<\code{strongHi}$,
+with $\code{strongHi}-\code{weakLo}=2^{-51}$. This width-$2^{-51}$ overlap is
+deliberate: it guarantees that the outward rounding of both endpoints covers
+$q^\ast$ rigorously, so that every strong pair ($q^3<4+2\sqrt3$, hence
+$q\le q^\ast<\code{strongHi}$) is captured by the strong box and every weak
+pair ($q^3\ge 4+2\sqrt3$, hence $q\ge q^\ast>\code{weakLo}$) by the weak box,
+and the dichotomy is exhaustive. In particular the crude rational threshold
+$1954305/1000000=1.954305$ is too small to serve as the strong-edge upper bound:
+it would miss the strong pairs with $q\in[1.954305,q^\ast)$.
+
+Two coarse bounds are the starting point of the proof, and both are stated
+separately because they are proved by different mechanisms:
+\begin{equation}
+  r_{\min} > \frac{83647}{100000}=0.83647 \quad\text{(energy only)},
+  \qquad
+  r_{\min} > \frac{42727}{50000}=0.85454 \quad\text{(energy and virial)}.
+  \label{eq:coarse}
+\end{equation}
+The first uses only $\En\le\Ueight$ and the pair bound, applied through the
+$L_7$ deletion bound: deleting the partner of the close pair leaves a
+seven-cluster bounded below by $L_7$ and a remainder bounded below by $-6$, so
+the single pair energy is capped and $r_{\min}>0.83647$ follows
+(\code{lj8\_sublevel\_rmin\_83647}). The second adds the virial identity
+\cref{eq:virial} in the form of a Titu/Cauchy lower bound for $\sum q^{-6}$ in
+terms of $\sum q^{-3}$.
+
+\subsection{Reduction to a finite force-profile problem}
+
+Assume, for contradiction, that some pair satisfies $q_{ij}\le(9013/10000)^2$.
+The argument works with the base potential $\vLJ(\sqrt q)=\xi^2-2\xi$ in the
+variable $\xi=q^{-3}$, which is quadratic in $q^{-3}$; at stationary points it
+may be replaced by the shifted potential $P_\sigma$ with the shift parameter
+$\sigma=31/20$, paired with the force multiplier $303/100$, without changing
+the energy. After projecting the stationarity equations onto the axis through
+the close pair, the configuration is described by finitely many data: the close
+pair distance, the distances from the pair to each of the six remaining
+particles, and the axial force balance. The six background particles are
+classified by their axial depth into a front type $A$ ($\mathrm{depth}>0.45$), a
+back type $B$, and a residual type $R_0$, and these mutually exclusive types
+generate the cases:
+\begin{itemize}[leftmargin=1.4em]
+  \item $36$ force-profile cases: $15$ ordinary $(n_0,n_1)$ count partitions of
+        the six background particles into types $A$ and $B$ (with
+        $n_1\le n_0$ by the $0\leftrightarrow1$ relabelling symmetry), plus $21$
+        depth-subdivided $(1,1)$ cases (unordered pairs drawn from the six
+        adjacent depth intervals of \code{DEPTHS}, $\binom{7}{2}=21$);
+  \item $273\,236$ upper-band profile boxes, all of which are refuted; the
+        smallest slack in this group is
+        $742508207651/5140000000000=0.1444568\ldots$;
+  \item $27\,509$ lower-band boxes at depth $27$, refuted by the combined
+        energy/virial bound, with tail bound $1.9585355$ and shift--force pair
+        $(31/20,\,303/100)$.
+\end{itemize}
+The interval covering is exact: each box is either empty or its lower bound is
+evaluated in rational arithmetic.
+
+\subsection{In-run stress test}
+
+Independently of the covering, the master driver replays the analytic
+identities that the covering rests on, on $2\,304$ physical configurations
+drawn from the $36$ cases:
+\begin{itemize}[leftmargin=1.4em]
+  \item $7$ rational translation identities;
+  \item $2\,304$ exact triangles and $871$ exact tail triangles;
+  \item $13\,824$ force-profile evaluations, with minimum profile slack
+        $0.0689626379$, minimum background slack $9.6263404$, and maximum
+        force identity error $7.1054\times10^{-14}$;
+  \item $0$ violations.
+\end{itemize}
+The stress test costs $1.78\,$s and is part of the single-command replay of
+\cref{sec:repro}; it does not replace the interval covering but guards against
+a modelling error in the row family.
+
+\subsection{Consequences}
+
+Theorem~\ref{thm:separation} has three consequences used later.
+
+First, the short branch of \cref{eq:weak-iff} is empty: no weak pair can be
+short, so every weak pair lies on the long branch, $q\ge q^\ast$, i.e.\
+$\vLJ\ge-1/4$ is attained only there. In Lean this is
+\code{rmin\_9013\_eliminates\_short\_weak} together with
+\code{rmin\_9013\_weak\_sqDist\_gt}; the latter gives the strict rational
+inequality $q>1954305/1000000$. That rational bound is deliberately weaker than
+the dyadic endpoint \code{weakLo}$=2200352685077939/1125899906842624$ used by
+the relaxation ($1954305/1000000=1.954305<\code{weakLo}=1.9543057706\ldots$):
+Lean asserts only the loose rational lower bound, while the exact-rational
+relaxation uses the tighter outward-rounded dyadic endpoint.
+
+Second, all squared distances lie in the compact interval
+$[\,(9013/10000)^2,(24827/10000)^2\,]$, so the relaxation of
+\cref{sec:layer-d} needs only bounded boxes; no unbounded direction remains.
+
+Third, the diameter bound makes the dissociation argument of
+\cref{prop:existence} quantitative: dissociation of a sublevel configuration is
+impossible not merely asymptotically but beyond the explicit diameter
+$2.4827$.
+
+\begin{remark}[Relation to the published diameter bound]
+\Cref{eq:separation} is consistent with the arrangement-free diameter bound
+$D_8<24827/10000$ for the eight-particle sublevel set proved by
+\citet[eq.~(8)]{xinzeli2026}, which we import as an external constant. Our
+Theorem~\ref{thm:separation} is the corresponding statement at stationary
+points and is proved locally, from the force balance, without importing the
+diameter bound; conversely the imported bound is what makes the
+non-dissociation argument of \cref{prop:existence} quantitative. The local
+diameter verification evaluates an endpoint field on a $1024$-point grid,
+combined with the subcluster bounds $L_6$ and $L_7$, so that the diameter
+conclusion used in the replay is reproduced rather than only imported.
+\end{remark}
+
+% ===========================================================================
+\section{Layer C: combinatorial reduction}
+\label{sec:layer-c}
+% ===========================================================================
+
+\subsection{At most ten weak edges}
+
+Combining \cref{eq:pair-lower} with the weak bound
+$\vLJ\ge-1/4$ on weak pairs gives, for any $X$,
+\begin{equation}
+  \En(X) \;\ge\; -\bigl(28-w\bigr) - \tfrac14 w \;=\; -28+\tfrac34 w,
+  \qquad w = \#\{\text{weak pairs}\}.
+  \label{eq:count-bound}
+\end{equation}
+If $\En(X)\le\Ueight$ then $w\le\tfrac43(28+\Ueight)=10.904\ldots$, so
+$w\le10$. Conversely $w\ge11$ gives $\En\ge-79/4=-19.75$, which exceeds
+$\Ueight$ by the exact margin $1429783843/20000000000=0.07148919215$. Both
+inequalities are formalised, as \code{lj8\_energy\_ge\_weak\_edge\_count} and
+\code{lj8\_at\_most\_ten\_weak\_edges}.
+
+\subsection{Burnside census}
+
+The labelled weak graphs with at most ten edges number
+\begin{equation}
+  \sum_{m=0}^{10}\binom{28}{m} = 24\,821\,333 .
+  \label{eq:labeled}
+\end{equation}
+Acting by $S_8$ and applying Burnside's lemma
+\citep{burnside1897}---equivalently, enumerating isomorphism classes with their
+automorphism orders---gives $1\,501$ unlabelled graphs. The census is recorded
+in \code{combinatorial\_completeness} and cross-checked against the Stage~2
+scan, which found $651$ roots before the incident filters and $405$ after
+(\code{stage2\_census\_match}).
+
+\subsection{Incident filters}
+
+A vertex incident to many weak edges forces a large negative energy
+contribution from its star, because those edges cannot all be long. The exact
+statement used is: for any set $S$ of vertices,
+\begin{equation}
+  |S|=1 \Rightarrow m_S\le 4,\qquad
+  |S|=2 \Rightarrow m_S\le 7,\qquad
+  |S|=3 \Rightarrow m_S\le 9,
+  \label{eq:incident}
+\end{equation}
+where $m_S$ is the number of weak edges incident to $S$. These caps are the
+Lean predicate \code{passesIncidentFilters}. Applying them removes $445$ of
+the $1\,501$ graphs, distributed by the number of deleted vertices as
+$367+60+18$; the survivor count is $1\,056$.
+
+\subsection{Vertex deletion bound}
+
+The removal of a set of vertices is justified by a bound that we state exactly,
+since it is easy to mis-state.
+
+\begin{proposition}[Vertex deletion]
+\label{prop:deletion}
+Let $X$ be a configuration with weak graph $G$, let $S$ be a set of vertices
+with induced subgraph $G[S]$, and let $\mathrm{rem}$ be the set of edges with
+at least one endpoint outside $S$. Then
+\begin{equation}
+  \En(X) \;\ge\; L_{|S|}\bigl(G[S]\bigr) \;-\; |\mathrm{rem}|
+  \;+\; \tfrac34\, m_{\mathrm{rem}},
+  \label{eq:deletion}
+\end{equation}
+where $L_{|S|}(G[S])$ is the certified lower bound for the subcluster
+supported on $S$ with that induced distance pattern and $m_{\mathrm{rem}}$ is
+the number of \emph{weak} edges in $\mathrm{rem}$.
+\end{proposition}
+
+\begin{proof}
+Split $\En(X)=E_{|S|}(X_S)+\sum_{e\in\mathrm{rem}}v_e$, where $v_e$ is the
+pair energy of the edge $e$. The first term is
+bounded below by $L_{|S|}(G[S])$. For the second, each removed edge contributes
+at least $-1$, and each removed \emph{weak} edge at least $-1/4$; writing
+$|\mathrm{rem}|$ for the total and $m_{\mathrm{rem}}$ for the weak part gives
+$-|\mathrm{rem}|+\tfrac34m_{\mathrm{rem}}$.
+\end{proof}
+
+The bound is the Lean theorem \code{vertex\_deletion\_lower\_bound}, with the
+supporting \code{vertex\_deletion\_sound} and the elementary
+\code{ljPair\_ge\_neg\_quarter}. Note that deleted particles do not contribute
+zero energy: the correction $-|\mathrm{rem}|+\tfrac34m_{\mathrm{rem}}$ is what
+keeps the bound valid, and dropping it would be unsound. The
+\code{certified\_lower\_bound} fields of the $445$ records in
+\code{incident\_filter\_exclusions} take exactly the following values, all
+strictly above $\Ueight$: among the $367$ single-vertex deletions, $303$ at
+$-19.7553841681$, $55$ at $-19.0053841681$ and $9$ at $-18.2553841681$; the
+$60$ two-vertex deletions all at $-5066/257=-19.712062256\ldots$; and the $18$
+three-vertex deletions all at $-153155097/7812500=-19.603852416$.
+
+\subsection{The subcluster tables}
+
+The deletion bound needs lower bounds for the subclusters that appear on
+$5$, $6$ and $7$ vertices. Two ingredients are combined.
+
+\emph{Global constants.} The published bounds \cref{eq:L57} apply to the free
+cluster of that size. They rest on the exact theorem for $N=6$ and on the
+spectral-Gram proof for $N=7$ \citep{xinzeli2026}, and are imported as Layer~C
+of the trust boundary. The import is compatible at the level of units: the
+potential used there is, in their equation~(2),
+$\vLJ(r)=r^{-12}-2r^{-6}$ with the same normalisation as \cref{eq:potential},
+so that the equilibrium distance is $r=1$ and the well depth is $1$; no
+rescaling of distances or energies is involved. The constants we use are
+$L_5=-71123847/7812500$, $L_6=-3267/257$ and the rational bound
+$L_7=-165053841681/10^{10}$ for the (algebraic) seven-particle minimum, and
+the arrangement-free diameter bound $D_8<24827/10000$ of their
+equation~(8). Their equation~(8) is stated on the sublevel set
+$\{\En\le-19.821489187\}$ defined by the looser CCD witness cutoff; our
+threshold $\Ueight=-19.82148919215<-19.821489187$ is tighter, so
+$\{\En\le\Ueight\}\subset\{\En\le-19.821489187\}$ and the imported diameter
+bound applies verbatim to our sublevel set.
+
+\emph{Pattern-specific tables.} For a fixed induced distance pattern (a graph,
+a set of edge labels, and a box), a sharper bound is obtained by an exact
+rational linear or semidefinite relaxation. The replay recomputes $525$ table
+entries in the order Stage~2, 3, 4 with the convention that a same-stage $L_7$
+query uses the already verified $L_6$ value; the passes are recorded as
+$34$ entries for $L_5$, $113$ for $L_6$ and $378$ for $L_7$ in Stage~2,
+$9$/$48$ checkpoints in Stage~3, and $89$/$181$ in Stage~4, with
+$4\,761+3\,486$ dual certificates and $6+32$ Farkas certificates. The frozen
+Stage~4 tables are then used by the Stage~5 SDP entries ($328$ checkpoints,
+$3$ sizes, $89+239$ dual certificates). The boolean
+\code{exact\_agreement} is computed in \code{verify\_all\_non\_cs.py} by a
+genuine snapshot comparison: every recomputed table entry is compared, entry by
+entry, against the stored snapshot, and the flag is the conjunction of those
+boolean equalities. It is true, and the end-to-end non-$\Cs$ re-verification
+runs in $3\,105.85\,$s with exit code $0$. This checks the \emph{consistency}
+of the pattern-specific tables \emph{given} the external input constants
+$L_5,L_6,L_7$; it does not independently re-prove those input theorems, which
+remain the Layer~C dependence on \citet{xinzeli2026}.
+
+% ===========================================================================
+\section{Layer D: exact exclusion of the \texorpdfstring{$1\,055$ non-$\Cs$}{1055 non-Cs} graphs}
+\label{sec:layer-d}
+% ===========================================================================
+
+\subsection{Relaxation}
+
+For a fixed weak graph $G$ the unknown is the vector $s=(q_e)_{e\in E}$ of the
+$28$ squared distances, constrained to the box
+\begin{equation}
+  s_e\in
+  \begin{cases}
+    [\,\code{weakLo},\ (24827/10000)^2\,], & e\ \text{weak},\\[2pt]
+    [\,(9013/10000)^2,\ \code{strongHi}\,], & e\ \text{strong},
+  \end{cases}
+  \label{eq:box}
+\end{equation}
+with the outward-rounded dyadic endpoints
+$\code{weakLo}=2200352685077939/2^{50}$ and
+$\code{strongHi}=4400705370155879/2^{51}$ of \cref{sec:layer-b} straddling the
+strong/weak threshold $q^\ast$; the crude rational $1.954305$ is \emph{not}
+used here, as it would exclude the strong pairs with $q\in[1.954305,q^\ast)$.
+The energy is linear in the lifted variables $q^{-6},q^{-3}$, and three
+families of constraints are imposed:
+\begin{itemize}[leftmargin=1.4em]
+  \item \emph{distance moment and rank constraints}
+        ($\code{rank3\_distance\_moment\_ineq}$, \code{centered\_gram\_psd});
+  \item \emph{traceless-tensor cuts}: for each edge $e$ a traceless symmetric
+        $3\times3$ tensor, whose Gram matrix over edges is PSD
+        (\code{traceless\_tensor\_gram\_psd} and
+        \code{traceless\_tensor\_lifted\_cut\_nonneg});
+  \item \emph{order-RLT cuts} \citep{sheraliadams1990}: for pairs of edges with
+        $e$ ordered before $f$, the products $s_es_f$ are bounded using the
+        ordering $s_e\le s_f$; these cuts are sound only on the canonical
+        ordering region in which that ordering of the squared distances holds.
+\end{itemize}
+The virial-shift rows, which replace $\vLJ$ by $3q^{-6}-4q^{-3}$, are sound only
+at stationary configurations (they use \cref{eq:virial}); the order-RLT rows are
+sound only on their canonical ordering region. Every cut is otherwise proved
+sound for all configurations with the given weak graph:
+the glue is \code{lp\_dual\_certificate\_sound} for the linear family and the
+\code{DualLowerCertificate.sound}, \code{FarkasCertificate.sound},
+\code{RLTCut.sound}, \code{GramCut.sound}, \code{TracelessCut.sound} lemmas
+for the individual cut types.
+
+\subsection{Exclusion certificates}
+
+A graph is excluded by one of two certificates:
+\begin{itemize}[leftmargin=1.4em]
+  \item a \emph{dual certificate}: a rational vector of multipliers whose
+        weighted sum of constraints equals a constant plus a nonnegative
+        combination, giving a rational lower bound;
+  \item a \emph{Farkas certificate}: rational multipliers exhibiting
+        infeasibility of the relaxed system, which excludes the graph outright.
+\end{itemize}
+Both are replayed by \code{lj8\_master\_verify} without importing an SDP
+solver: the receipt field \code{clarabel\_imported} is false for the whole run.
+The quadratic relations $W_{ef}=s_es_f$ are handled by spectral lifting of
+$K(ss^{\top})$, which linearises them on the cone of PSD matrices of rank at
+most three \citep{eckartyoung1936,lasserre2001}.
+
+\subsection{The stage table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Stages of the exact exclusion. Each stage consumes the survivors of
+the previous one; the last column is the number of order-RLT certificates.
+``Min.\ bound'' is the tightest certified lower bound over the graphs of that
+stage, as an exact rational. Every stage has zero failures and zero infeasible
+graphs, and every bound is strictly above $\Ueight=-19.82148919215$.}
+\label{tab:stages}
+\begin{tabular}{@{}l r l r r r@{}}
+\toprule
+stage & graphs & dominant methods & min.\ certified bound & duals\,/\,Farkas & order-RLT\\
+\midrule
+2  & 483 & root LP 76, deletion 405, cover 2
+   & $-9910728003/500000000$ & 100\,/\,1  & 0\\
+3  & 165 & LP roots 18, deep 6, quick 24, deletion 117
+   & $-4955112651/250000000$ & 219\,/\,0  & 0\\
+4  & 11  & LP roots 9, polish 2
+   & $-19821370289/10^{9}$ & 11\,/\,0   & 0\\
+5  & 182 & SDP roots 68, binary 102, rank 9, deletion 3
+   & $-19821326439/10^{9}$ & 625\,/\,12 & 515\\
+6  & 133 & SDP binary partition
+   & $-9910719137/500000000$ & 5\,286\,/\,16 & 4\,440\\
+7  & 47  & SDP binary partition
+   & $-9910696871/500000000$ & 5\,893\,/\,14 & 5\,179\\
+8  & 13  & SDP binary partition
+   & $-9910702021/500000000$ & 2\,912\,/\,37 & 2\,949\\
+9  & 6   & SDP binary partition
+   & $-1982141183/10^{8}$ & 1\,948\,/\,36 & 1\,307\\
+10 & 12  & SDP binary partition
+   & $-19821475441/10^{9}$ & 5\,784\,/\,69 & 3\,009\\
+11 & 3   & SDP binary partition
+   & $-9910673787/500000000$ & 2\,192\,/\,7  & 2\,125\\
+\midrule
+$\Sigma$ & 1\,055 & & $-19.821475441$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:stages} is the quantitative heart of the paper. Three features
+deserve comment.
+
+\emph{The margin is small.} The tightest bound is
+$-19821475441/10^{9}=-19.821475441$, attained at Stage~10, which exceeds
+$\Ueight=-19.82148919215$ by $275023/20000000000=1.375115\times10^{-5}$. Since
+the energy scale is set by $-19.821$, this is a relative margin of
+$7\times10^{-7}$: the exclusion is not comfortable, and its soundness depends
+on exact arithmetic rather than on floating-point tolerances.
+
+\emph{The method changes at Stage~5.} Before Stage~5 the cuts are
+linear-programming cuts over the lifted variables. Stage~5 is the transition
+stage: its $182$ graphs are closed by a mixture of $68$ SDP root certificates,
+$102$ binary-partition certificates, $9$ rank certificates and $3$ subcluster
+deletions, and this is where the spectral lifting $K(ss^{\top})$ and the
+order-RLT cuts first appear, the order-RLT count jumping from $0$ to $515$.
+From Stage~6 onward every graph is closed by pure binary-partition semidefinite
+relaxation, with per-graph order-RLT counts that grow with the difficulty of
+the graph and reach several hundred for the hardest ones (the three Stage~11
+graphs use $610$, $658$ and $857$ order-RLT leaves).
+
+\emph{The accounting is exhaustive.} The graph counts sum to
+$483+165+11+182+133+47+13+6+12+3=1\,055$, matching
+\code{verified\_non\_cs\_graphs} exactly; \code{missing\_graphs},
+\code{unverified\_graphs} and \code{total\_failures} are all zero. The single
+remaining graph out of the $1\,056$ survivors is $G_{\Cs}$ itself.
+
+\subsection{The last graphs}
+
+Stage~10 began with the $15$ remaining non-$\Cs$ graphs. Its first wave
+excluded $12$ of them---among these the $D_{2d}$ competitor $126126144$ with
+energy $-19.765297850906462628\ldots$ and a four-dimensional ghost
+representative $57671680$, both excluded at Tier~1---leaving $3$ graphs for
+Stage~11. Those three were closed with the bounds
+\begin{equation}
+  \begin{aligned}
+    206934016 &: \ -19821227719/10^{9} \approx -19.821228,\\
+    57868288  &: \ -9910673787/500000000 \approx -19.821348,\\
+    189923328 &: \ -1982116627/10^{8} \approx -19.821166,
+  \end{aligned}
+  \label{eq:final-three}
+\end{equation}
+each computed from $673$, $669$ and $857$ leaf certificates respectively, with
+$2\,196$ splits in total.
+
+\subsection{Soundness gates}
+
+Two run-time gates separate ``the replay is correct'' from ``the rows are
+correct''.
+
+The \emph{row-family soundness} check evaluates every cut family on nine
+models (the $\Cs$ and $D_{2d}$ clusters and an octahedron with a seventh
+point, each with and without symmetry reduction, at $n=7$ and $n=8$, with and
+without order-RLT cuts). It verifies $119\,888$ exact rows, $106\,144$
+virial-normalised rows, $1\,918\,208$ random rows on $80$ random
+configurations, $54$ exact PSD checks and $864$ random PSD checks, with
+maximum random violation $3.038\times10^{-14}$ and zero violations. The
+virial-normalised rows are replayed only after exact dilation normalisation,
+which is why the check reports that raw witness rows require stationarity.
+
+The \emph{separation stress} of \cref{sec:layer-b} plays the same role for the
+distance boxes. Both gates are part of the single command of
+\cref{sec:repro}.
+
+% ===========================================================================
+\section{Layer E: uniqueness on the \texorpdfstring{$\Cs$}{C\_s} graph}
+\label{sec:layer-e}
+% ===========================================================================
+
+\subsection{The rigidity certificate}
+
+The local statement proved here is strict local minimality: for every nonzero
+displacement $D$ of the centred configuration that is orthogonal to the rigid
+motions and satisfies $\|D\|_F\le R_{\max}=0.0403$, the $32$-slice
+Taylor-integrated certificate (\code{sliced\_hessian\_strict\_minimum}) gives
+$\En(\YCS+D)>\En(\YCS)$. This strictly excludes any competing \emph{global
+minimiser} inside the entire $R_{\max}$ ball, which is exactly the statement the
+assembly consumes. It says nothing about higher-energy stationary points
+outside the Krawczyk box: the certificate compares $\YCS$ only with points of
+the rigid slice at Frobenius distance at most $R_{\max}$, and it neither rules
+out nor needs to rule out stationary points elsewhere.
+\emph{Stationary-point uniqueness}
+is a separate, more local statement: the Krawczyk operator of
+\cref{sec:layer-a} certifies that $\YCS$ is the only stationary point in a box
+of half-width $10^{-6}$ in the $18$-dimensional gauge-fixed Cartesian
+coordinates, with the tighter localisation radius \code{criticalPointRadius};
+the two scales should not be conflated. The
+certificate is a \emph{sliced Hessian
+certificate}: a decomposition of the integrated Hessian along a path into $32$
+slices, with a Gram-type lower bound for each slice.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Parameters of the rigidity ball (\texttt{rigidity\_certificate\_v4.json}).
+The ball has radius $R_{\max}$ in the Frobenius norm of the displacement of the
+centred configuration; $\lambda_0$ is a strict lower bound for the centred Gram
+matrix $Y^{\!\top}Y$; and $\varepsilon_{\max}$ is the Gram Frobenius error budget
+that bounds $\|ZZ^{\top}-YY^{\top}\|_F$. The quantity $\texttt{gramMax}$ is the
+centred Gram error budget used by the Gram branch of the assembly theorem's
+hypothesis (viii).}
+\label{tab:rigidity}
+\begin{tabular}{@{}l l r@{}}
+\toprule
+quantity & exact value & decimal\\
+\midrule
+bits / slices & $160$ / $32$ & --\\
+$\lambda_0$ & $4262231/5000000$ & $0.8524462$\\
+$R_{\max}$ & $403/10000$ & $0.0403$\\
+$\varepsilon_{\max}$ & $74567703\ldots/2^{160}$ & $0.0510212931$\\
+$D_{\max}$ & $118891895\ldots/2^{154}$ & $0.0052063447$\\
+$\code{gramMax}$ & $1.3901\ldots\times10^{93}/5.3400\ldots\times10^{95}$ & $2.603172\times10^{-3}$\\
+$\code{referenceErrorSq}$ & $7/365375409332725729550921208179070754913983135744$ & $1.9158\times10^{-47}$\\
+Gershgorin margin & $1-3.2\times10^{-19}$ & $\approx1$\\
+min.\ squared distance & $636516592885974804\ldots/730750818665451459\ldots$ & $0.87104465$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numbers in \cref{tab:rigidity} satisfy three exact inequalities that Lean
+checks symbolically:
+\begin{align}
+  &0<\varepsilon_{\max}<\lambda_0,\qquad 0<R_{\max},\qquad
+   \varepsilon_{\max}^2\le 2R_{\max}^2(\lambda_0-\varepsilon_{\max}),
+   \label{eq:cert-constants}\\
+  &\sqrt{D_{\max}}+\sqrt{\code{referenceErrorSq}}
+   \le \varepsilon_{\max}\sqrt2 , \label{eq:cert-distance}\\
+  &\sqrt{\code{gramMax}}+\sqrt{\code{referenceErrorSq}/2}
+   \le \varepsilon_{\max}. \label{eq:cert-gram}
+\end{align}
+They are \code{certificate\_procrustes\_constants},
+\code{certificate\_reference\_error\_margin} and
+\code{certificate\_gram\_error\_margin} respectively. The weights of the $32$
+slices sum to $1/2$ exactly
+(\code{certificate\_thirty\_two\_slice\_weights}), which is the correct
+normalisation for the second-order Taylor remainder.
+
+\subsection{From a certificate to a strict minimum}
+
+The certificate is consumed by the Lean theorem
+\code{sliced\_hessian\_strict\_minimum}. In words: let $D$ be a displacement of
+the centred configuration $Y$ which is orthogonal to the rigid motions
+(\code{rigidSlice}), lies within the Frobenius ball of radius $R_{\max}$, and
+is nonzero. Then $\En(Y)<\En(Y+D)$.
+
+The proof combines three ingredients. First, the second-order Taylor expansion
+of $t\mapsto \En(Y+tD)$ along the segment is written as an integral of a
+quadratic form in $D$ with the integrated Hessian. Second, the integrated
+Hessian is sandwiched between the slice matrices $H_k$ on each of the $32$
+intervals $[\frac{k}{32},\frac{k+1}{32}]$, so its quadratic form dominates the
+weighted sum of the slice quadratic forms. Third, the projected slice matrix
+$P^{\top}(\sum_k w_kH_k)P$ is strictly diagonally dominant, hence positive
+definite by Gershgorin's theorem \citep{gershgorin1931}, and the projection $P$
+spans the rigid slice, so the quadratic form is positive on every nonzero
+admissible $D$. The formal chain is
+\code{taylor\_second\_order\_integral\_remainder} $\to$
+\code{taylor\_second\_order\_integral\_coercivity} $\to$
+\code{gershgorin\_posDef} $\to$ \code{sliced\_hessian\_strict\_minimum}.
+
+\subsection{Procrustes alignment}
+
+A point $X$ that is close to $Y$ in distance space need not be close to $Y$ in
+coordinates: it may be rotated. The certificate is therefore applied after an
+orthogonal Procrustes alignment \citep{schonemann1966}.
+
+Given a centred $X$ whose centred Gram matrix differs from that of $Y$ by at
+most $\varepsilon_{\max}$ in Frobenius norm, and a reference point $Y$ whose
+Gram matrix is bounded below by $\lambda_0$, the Lean theorem
+\code{exists\_orthogonal\_procrustes} produces $Q$ with $QQ^{\top}=1$ such that
+$Z=XQ$ satisfies: $Z$ is centred, $\|ZZ^{\top}-YY^{\top}\|_F\le
+\varepsilon_{\max}$, $Z^{\top}Y$ is symmetric, and
+$\|Z-Y\|_F\le R_{\max}$. The symmetry of $Z^{\top}Y$ is what removes the
+rotational degeneracy; it is the content of
+\code{procrustes\_orthogonal\_to\_rigid\_motions}, and the displacement bound
+is \code{procrustes\_displacement\_bound}.
+
+The two branches of hypothesis (viii) of \cref{thm:assembly} reflect the two
+ways a leaf can certify proximity: either the \emph{distance} error is small
+($\le\code{distanceMax}$), converted to a Gram error through
+\code{gram\_frob\_le\_half\_dist\_sq} and then to a displacement through
+\code{frobNorm\_of\_reference\_bounds}; or the \emph{centred Gram} error is
+small ($\le\code{gramMax}$), converted directly through
+\code{frobNorm\_of\_gram\_bounds}. The second branch is the one added by the
+centered Gram leaves of the last version of the tree; the inequalities
+\cref{eq:cert-gram} are exactly what makes it valid.
+
+\subsection{The localisation tree}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Convergence of the $\Cs$ localisation from v1 to v5. Each version
+continues the search from the open frontier of its predecessor; the number of
+open leaves is not monotone (v3 re-splits coarse v2 leaves to make them
+provable), but the terminal version closes every leaf. Counts are read from
+\texttt{verification\_v1,\dots,v5.json}.}
+\label{tab:tree}
+\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+version & status & nodes & leaves & excluded & glued & open\\
+\midrule
+v1 & partial  & 839   & 420   & 233  & 1    & 186\\
+v2 & partial  & 1\,667 & 834 & 751  & 25   & 58\\
+v3 & partial  & 4\,135 & 2\,068 & 1\,235 & 79 & 754\\
+v4 & partial  & 5\,925 & 2\,963 & 2\,093 & 259 & 611\\
+v5 & verified & 5\,927 & 2\,964 & 2\,685 & 279 & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=0.36\textwidth,
+  xlabel={version}, ylabel={count},
+  xtick={1,2,3,4,5}, xticklabels={v1,v2,v3,v4,v5},
+  ymin=0, ymax=6400,
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west,
+                draw=gray!40, fill=white, cells={anchor=west}},
+  grid=major, grid style={gray!18},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  axis line style={gray!55},
+]
+\addplot[thick, blue!55!black, mark=*, mark size=2pt] coordinates
+  {(1,839) (2,1667) (3,4135) (4,5925) (5,5927)};
+\addplot[thick, teal!70!black, mark=square*, mark size=2pt] coordinates
+  {(1,420) (2,834) (3,2068) (4,2963) (5,2964)};
+\addplot[thick, orange!85!black, mark=triangle*, mark size=2.4pt] coordinates
+  {(1,186) (2,58) (3,754) (4,611) (5,0)};
+\legend{nodes, leaves, open leaves}
+\end{axis}
+\end{tikzpicture}
+\caption{Convergence of the $\Cs$ localisation tree. The terminal version
+closes all $2\,964$ leaves: $2\,685$ by exclusion certificates and $279$ by
+uniqueness glueing, leaving no open leaf and no residual frontier.}
+\label{fig:convergence}
+\end{figure}
+
+The terminal receipt \code{verification\_v5.json} reports
+\begin{itemize}[leftmargin=1.4em]
+  \item $5\,927$ nodes, $2\,964$ leaves, $2\,963$ splits;
+  \item $2\,685$ excluded leaves, distributed as
+        $1\,529$ energy, $1\,043$ distance, $27$ distance-Farkas, $25$
+        distance-nonnegativity, $4$ distance-box, $1$ stationarity and $56$
+        Gram;
+  \item $279$ uniqueness-glued leaves: $1$ by the Krawczyk operator and $278$
+        by a rigidity ball, of which $276$ use the distance branch and $2$ the
+        centred-Gram branch;
+  \item $186$ original subtrees, all closed, none open;
+  \item $2\,374$ energy, $2\,156$ distance and $58$ Gram certificates;
+  \item search time $655.09\,$s, verification time $1\,067.90\,$s,
+        \code{clarabel\_imported} false, \code{verification\_failures} $0$.
+\end{itemize}
+The arithmetic is exhaustive in the strong sense that the leaf classification
+sums to the leaf count,
+$2\,685+279=2\,964$, and the excluded subtypes sum to the excluded total,
+$27+1\,529+25+1+4+1\,043+56=2\,685$.
+
+The last version's frontier closure is worth recording, because it explains why
+v5 succeeded where v4 stopped with $611$ open leaves. Phase~1 of v5 replays the
+distance-first scan on exactly those $611$ leaves; $610$ close in place, and a
+single split (Node $3419$) is needed. That split creates the two new nodes
+$5925$ and $5926$: node $5925$ closes as a centred-Gram rigidity-ball leaf
+(\code{gram\_rigidity\_ball}) and node $5926$ as \code{excluded\_gram}. Node
+$5925$ is thus one of the two centred-Gram glued leaves, the other being node
+$3557$; both have Gram error below \code{gramMax} (approximately
+$2.388\times10^{-3}$ and $1.339\times10^{-3}$, against
+$\code{gramMax}\approx2.603\times10^{-3}$). This is consistent with
+\cref{tab:tree}, where v5 adds only two nodes and one leaf to v4: the work was
+not more search but a stronger per-leaf certificate.
+
+% ===========================================================================
+\section{Formal verification and the trust boundary}
+\label{sec:lean}
+% ===========================================================================
+
+\subsection{The four modules}
+
+The formalisation is written for Lean~4.36.0 with Mathlib
+\citep{demoura2021,mathlib2020} and consists of four modules for the $\LJ_8$
+problem, listed in \cref{tab:lean}. It deliberately contains no axiom
+declarations, no \code{sorry} and no use of \code{native\_decide}; every
+declaration is checked by the kernel, and the axiom audit of each module
+reports the same three axioms---\code{propext}, \code{Classical.choice} and
+\code{Quot.sound}---which are the standard axioms of classical mathematics and
+carry no computational content. The counts $28+14+8+28=78$ in \cref{tab:lean}
+are the \emph{audited theorem declarations} of each module; the total number of
+public source declarations is larger.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The four Lean modules for the $\LJ_8$ problem. ``Decls'' is the number
+of audited theorem declarations, each verified by the axiom audit to depend only
+on \texttt{[propext, Classical.choice, Quot.sound]}; the total number of public
+source declarations per module is larger.}
+\label{tab:lean}
+\begin{tabular}{@{}p{3.95cm} p{7.95cm} r l@{}}
+\toprule
+module & content & decls & audit\\
+\midrule
+\code{LJ8SoundnessKernel} & pair bounds, virial and dilation, Gram and rank-3
+moment inequalities, LP/Farkas soundness, vertex deletion & 28 & PASS\\
+\code{LJ8UpperAndSeparation} & rational witnesses, strong/weak dichotomy, the
+energy-only sublevel bound $r_{\min}>0.83647$, axial force balance, and
+short-weak elimination given $r_{\min}>0.9013$ & 14 & PASS\\
+\code{LJ8SparseGraphExclusion} & zero/one-weak-edge exclusions with exact
+trapezoid certificates & 8 & PASS\\
+\code{LJ8RigidityUniqueness} & Frobenius and Procrustes estimates, Taylor
+integrated coercivity, sliced Hessian certificate, global assembly & 28 & PASS\\
+\midrule
+total & & 78 & PASS\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The division of labour is deliberate. \code{LJ8SoundnessKernel} contains the
+inequalities that every later argument uses, including the pair bound
+\cref{eq:pair-lower}, the virial identity, the centered Gram PSD property, the
+rank-three distance moment inequality, and the abstract soundness of dual and
+Farkas certificates. \code{LJ8UpperAndSeparation} contains the rational
+witnesses and the exact dichotomy of \cref{eq:weak-iff}. Its separation content
+is deliberately partial: Lean proves the energy-only sublevel bound
+$r_{\min}>0.83647$ (\code{lj8\_sublevel\_rmin\_83647}), the axial force balance
+(\code{stationary\_axial\_force\_balance}), and that no weak pair is short once
+$r_{\min}>0.9013$ (\code{rmin\_9013\_eliminates\_short\_weak}). The full
+strengthening from $0.83647$ to the separation bound $r_{\min}>0.9013$ is the
+$36$-case interval cover of \cref{sec:layer-b}, which is certified in the
+exact-rational Python replay, not in Lean. \code{LJ8SparseGraphExclusion}
+formalises two degenerate
+cases (\code{lj8\_zero\_weak\_a\_minus\_excluded},
+\code{lj8\_one\_weak\_a\_minus\_excluded}) where the weak graph is a star with
+zero or one edge and the closure is analytic rather than numerical. In the
+exact-rational stage table these two graphs---masks $0$ and $134217728$, with
+$m=0$ and $m=1$ weak edges---are excluded by the \code{root\_lp} method of
+Stage~2; the \code{max\_weak\_edge\_cover} method of Stage~2 closes two
+\emph{different} graphs (masks $50331648$ and $201326592$), each with $m=2$
+weak edges. \code{LJ8RigidityUniqueness} contains everything that
+depends on the Procrustes--Hessian geometry of \cref{sec:layer-e} and the
+assembly.
+
+\subsection{The assembly}
+
+\Cref{thm:assembly} is the Lean theorem
+\code{lj8\_global\_uniqueness\_assembly}. Its proof has a simple shape that is
+worth spelling out, because it shows that the theorem is not a restatement.
+Writing $h_{\min}$ for global minimality of $X$, the proof:
+\begin{enumerate}[leftmargin=1.6em]
+  \item applies minimality at $Y$ to get $\En(X)\le\En(Y)\le\Ueight$;
+  \item applies hypothesis (v) to get separation of $X$, then
+        \cref{eq:count-bound} to get at most ten weak edges, then hypotheses
+        (vi) and (vii) to conclude that some relabelling $\sigma X$ has the
+        $\Cs$ weak graph (if not, hypothesis (vii) would give
+        $\En(X)>\Ueight$, a contradiction);
+  \item applies hypothesis (viii) to that relabelling, obtaining a further
+        relabelling $\tau$ whose distance or Gram error is below the respective
+        budget, or else $\En>\Ueight$, which is again impossible;
+  \item feeds the leaf conclusion into the Procrustes alignment
+        (\code{csAlignment}), producing $Z$ congruent to $X$ with the same
+        energy, lying in the rigid slice at Frobenius distance at most
+        $R_{\max}$ from $Y$;
+  \item concludes $Z=Y$ by the strict-minimum theorem: if $Z\neq Y$ then
+        \code{sliced\_hessian\_strict\_minimum} gives $\En(Y)<\En(Z)$, but $Z$
+        is congruent to $X$ so $\En(Z)=\En(X)\le\En(Y)$, a contradiction;
+  \item reads off $\En(X)=\En(Y)$ and $X\cong Y$ from $Z=Y$ and the
+        congruence $Z\cong X$.
+\end{enumerate}
+The point of the arrangement is that steps 2--4 never inspect a certificate:
+they consume four hypotheses, each of which is universally quantified over
+\emph{all} global minimisers and enters the proof as a named Lean argument:
+\code{hsep} ($\forall W$, if $W$ is a global minimiser then $W$ is separated);
+\code{hincident} ($\forall W$, if $W$ is a global minimiser with
+$\En(W)\le\Ueight$ then $W$ passes the incident-edge filters);
+\code{hexclude} ($\forall W$, if $W$ is a separated global minimiser with at
+most ten weak edges that passes the incident filters and admits no $\Cs$
+relabelling, then $\En(W)>\Ueight$); and \code{hleaves} ($\forall W$, if $W$ is
+a separated global minimiser whose weak graph already equals the $\Cs$ weak
+graph, then $\En(W)>\Ueight$ or $W$ meets the distance/Gram disjunction by some
+relabelling). The certificates of Layers B--E are therefore
+plug-compatible: a change in the numerical pipeline changes only the proof of
+the hypotheses, not the assembly.
+
+\subsection{Trust boundary}
+\label{sec:trust}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Trust boundary: Lean hypotheses of
+\texttt{lj8\_global\_uniqueness\_assembly} (with the two constants of the local
+certificate) against the exact replay fields that discharge them. Layer~C
+denotes the four published constants, which are the only inputs not
+recomputed locally.}
+\label{tab:trust}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}p{7.05cm}@{}}
+\toprule
+hypothesis & Lean statement & certificate field(s) and check\\
+\midrule
+\code{hmin} & $X$ collision-free and globally minimal
+  & theorem assumption; existence by \cref{prop:existence}\\
+\code{hYfree} & \code{CollisionFree Y}, with $Y$ the centred, canonically
+  relabelled Krawczyk root (\cref{eq:refpoint})
+  & positive pair distances follow from the Krawczyk ball
+    \cref{eq:krawczyk-radius} around the centred reference; the Lean witness
+    \code{lj8\_Cs\_witness\_upper\_bound} (on the distinct denominator-$1322949$
+    \code{csConfig}, not $Y$) separately certifies $\En<\Ueight$\\
+\code{hYupper} & $\En(Y)\le\Ueight$
+  & $\En(Y)\le\En(X_{\mathrm{rat}})<\Ueight$, and the certified energy interval
+    \cref{eq:cert-energy} lies strictly below $\Ueight$ (margin
+    $4.7606362\times10^{-12}$)\\
+\code{hY} & $Y$ centred
+  & $Y_i=y_{p(i)}-\bar y$: the Krawczyk root relabelled by
+    $p=(3,2,4,5,6,7,1,0)$ (\code{vertex\_map}) and barycenter-subtracted
+    (\cref{eq:refpoint}, \code{rigidity\_ball.py:60}); the raw
+    \code{benchmarks.json} coordinates have barycenter
+    $(1.0461849\ldots,\,0.3102963\ldots,\,0)\neq0$\\
+\code{hgram} & $\langle v,Y^{\!\top}Yv\rangle\ge\lambda_0|v|^2$, $\lambda_0=4262231/5000000$
+  & certified on the centred Krawczyk root $Y$ by
+    \code{rigidity\_ball\_v4.py}; \code{rigidity\_certificate\_v4.json:lambda\_0}\\
+\code{hRef} & reference error of $Y$ $\le\code{referenceErrorSq}$
+  & certified on the centred Krawczyk root $Y$ by \code{rigidity\_ball\_v4.py};
+    \code{rigidity\_certificate\_v4.json:reference\_error\_squared}
+    $=1.9158\times10^{-47}$\\
+\code{hsep} & every minimiser is separated
+  & \code{separation.strict\_rmin\_bound} $=9013/10000$;
+    \code{separation\_identities.violations} $=0$; $36$ cases,
+    $273\,236+27\,509$ boxes\\
+\code{hincident} & incident filters (\cref{eq:incident})
+  & \code{combinatorial\_completeness.incident\_edge\_caps}
+    $=\{1{:}4,\,2{:}7,\,3{:}9\}$; $445$ exclusions in
+    \code{incident\_filter\_exclusions}\\
+\code{hexclude} & non-$\Cs$ graphs have $\En>\Ueight$
+  & \code{stages[2..11].min\_certified\_lower\_bound};
+    \code{min\_margin\_above\_U} $=275023/20000000000$;
+    $1\,055$ verified, $0$ missing\\
+\code{hleaves} & a relabelling $\tau$ with \code{weakEdges(relabel $\tau$ W)}
+  $=$ \code{csWeakEdges} and small distance or Gram error
+  & the $279$ glued leaves split as $276$ distance/box leaves
+    ($\le\code{distanceMax}$, \cref{eq:distmax}), $2$ centred-Gram leaves
+    (nodes $3557$, $5925$; $\le\code{gramMax}$, \cref{tab:rigidity}) and $1$
+    Krawczyk leaf; at the Krawczyk leaf the alignment $\tau\in\mathrm{Aut}(G_{\Cs})$
+    (or $\tau=\mathrm{id}$) gives
+    $\mathrm{weakEdges}(\mathrm{relabel}\,\tau\,W)=\code{csWeakEdges}$ and
+    $\mathrm{referenceError}(\mathrm{relabel}\,\tau\,W)=\mathrm{referenceError}(Y)
+    \le\code{referenceErrorSq}<\code{distanceMax}$ by local uniqueness of $Y$
+    in its ball\\
+\code{cert} & \code{SlicedHessianCertificate} at $Y$ with $R_{\max}$, $K=32$
+  & the structure bundles \code{H}, \code{P}, \code{span\_slice},
+    \code{symmetric}, \code{diagonal\_dominance} and \code{path\_bounds} (the
+    $C^2$ segment derivatives, $f'(0)=0$, and slicewise Hessian lower bounds);
+    the scalars \code{bits}$=160$, \code{slices}$=32$,
+    \code{R\_max}$=403/10000$, \code{epsilon\_max}$=0.0510212931$,
+    \code{D\_max}$=0.0052063447$ alone do \emph{not} construct it, they only
+    pin the constants that \code{certificate\_*} check
+    (\cref{eq:cert-constants}--\eqref{eq:cert-gram})\\
+\midrule
+Layer~C & $L_5,L_6,L_7$, $D_8<24827/10000$
+  & \citet{xinzeli2026}, \cref{eq:L57} and eq.~(8); the $525$-entry table is
+    recomputed and found to agree with the stored stage snapshots
+    (\code{tables.json} Stages~3--4, \code{tables\_sdp.json} Stage~5)
+    \emph{given} $L_5,L_6,L_7$ (\code{exact\_agreement} $=$ true); the external
+    theorems are not re-run\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:trust} is the precise statement of what this paper claims. Three
+remarks.
+
+\emph{The Lean assembly is axiom-clean but conditional.} The Lean theorem has
+no axioms beyond the three classical ones, but it is a conditional statement:
+its hypotheses are the eleven rows of \cref{tab:trust}. What the kernel
+certifies is the implication ``(i)--(ix) imply congruence and equality of
+energies''. What the replay certifies are the concrete numerical statements
+behind hypotheses (ii)--(ix): the local Krawczyk and rigidity checks at $Y$ and
+at the certificate \code{cert}, and exact \code{Fraction} interval, LP, SDP and
+Gram replays that discharge \code{hsep}, \code{hincident}, \code{hexclude} and
+\code{hleaves}. The replay never inspects a competing minimiser: hypothesis (i),
+that $X$ is a global minimiser, is not a numerical claim at all but the
+universal quantification over competing minimisers that the theorem is
+\emph{about}. The division is therefore the natural one---Lean reasons about an
+arbitrary $X$ satisfying (i) and about arbitrary $W$ in the four quantified
+hypotheses, while the replay supplies the evidence for the quantified claims
+from finite certificate data. The replay does not run inside Lean, and Lean does
+not consume its receipts. Neither half alone is a proof of \cref{thm:main}, and
+the paper's claim is the conjunction.
+
+\emph{Layer B is exact-rational.} The replay reads certificate files and
+performs rational arithmetic; it does not re-solve any optimisation problem.
+The receipt field \code{clarabel\_imported} is false, and the verifier asserts
+that the \code{clarabel} module is not imported. Consequently no
+floating-point tolerance enters the exclusion: the bounds of
+\cref{tab:stages} are rational numbers, and their comparison with $\Ueight$ is
+exact.
+
+\emph{Layer C is honest about what is imported.} The four constants of
+\cref{eq:L57} and the diameter bound are published theorems of
+\citet{xinzeli2026}. We do not verify their values. What the replay verifies is
+\code{exact\_agreement}: that the subcluster tables it recomputes agree exactly
+with the archived Stage~3--5 snapshots (\code{tables.json},
+\code{tables\_sdp.json})---a consistency check between our replay and the
+stored tables, \emph{conditional} on the three external input constants
+$L_5,L_6,L_7$ that seed Stages~2--4. Given those constants, we also verify that
+the arguments of Layers B--E are valid. We do not re-run the published proofs.
+If one of those constants were wrong, the tables would be consistently wrong
+with them and \cref{thm:main} would fail; this is the irreducible external
+dependence of the result.
+
+% ===========================================================================
+\section{Reproduction and archival package}
+\label{sec:repro}
+% ===========================================================================
+
+\subsection{Reproduction commands}
+
+The reproduction has two independent parts, run by two separate commands. The
+exact-rational Python replay is driven by \code{verify\_all\_non\_cs.py}. Set \verb|LJ8_ARCHIVE_ROOT| to the directory containing the unpacked
+certificate trees and stage modules. From the repository root, use any Python $\ge3.11$ that has
+NumPy and SciPy and no Clarabel. The requirement is $3.11$ and not $3.10$
+because the driver hashes the input files with \code{hashlib.file\_digest},
+which entered the standard library in Python~$3.11$; the recorded run used
+Python~$3.12.14$. The driver also refuses to start unless it is run with
+\code{-B}, with assertions enabled, at nice level $\ge10$ and with all four
+thread limits set to $1$:
+\begin{verbatim}
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  nice -n 10 python3 -B \
+    Conjectures/LJ8GlobalMin/scripts/verify_all_non_cs.py \
+    --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"
+\end{verbatim}
+The driver replays the combinatorial census, the separation and row-family
+stress tests, the subcluster tables, the ten exclusion stages, and the $\Cs$
+localisation tree, and then writes the report
+\code{Conjectures/LJ8GlobalMin/scripts/results/master\_full\_lj8\_report.json}. The Lean side is compiled and
+audited separately, with \code{lake build} followed by the axiom audit
+\code{scripts/verify\_axioms.sh}, which takes a profile, a module name and
+one or more \emph{fully qualified} declaration names. Run from the repository
+root, the two-declaration check quoted in the text is
+\begin{verbatim}
+  LEAN_NUM_THREADS=4 lake build Conjectures.LJ8GlobalMin.Main
+  bash scripts/verify_axioms.sh --profile standard_only \
+       Conjectures.LJ8GlobalMin.LJ8RigidityUniqueness \
+       LJ8RigidityUniqueness.lj8_global_uniqueness_assembly \
+       LJ8RigidityUniqueness.certificate_gram_error_margin
+\end{verbatim}
+which exits $0$ and reports \code{[propext, Classical.choice, Quot.sound]} for
+both declarations. This command is illustrative only, a two-declaration spot
+check: the full audit applies \code{./scripts/verify\_axioms.sh} across all of
+the $78$ audited theorem declarations of the four LJ8 modules
+($28+14+8+28=78$, the counts of \cref{tab:lean}), and only that complete run
+supports the claim of \cref{tab:lean} that every audited declaration is
+axiom-clean.
+The audit is run separately because the default
+\code{lake build} does not include the \code{Conjectures/LJ8GlobalMin/} tree; no single command
+runs both the Python replay and the Lean audit. The recorded Python run has exit
+code $0$ and the following headline figures:
+\begin{itemize}[leftmargin=1.4em]
+  \item wall clock $3\,927.85\,$s, split as $2\,344.72\,$s for the non-$\Cs$
+        stages, $1\,579.48\,$s for the $\Cs$ tree and the rigidity replay, and
+        $2.88\,$s for the rigidity certificate;
+  \item sampled peak resident set $2\,615\,728\,$KiB $\approx2.495\,$GiB,
+        against an upper bound of $4\,183\,584\,$KiB;
+  \item \code{status} $=$ \code{verified}, \code{total\_failures} $=0$,
+        \code{clarabel\_imported} $=$ false;
+  \item \code{all\_non\_cs\_excluded},
+        \code{cs\_localization\_proved},
+        \code{global\_optimality\_proved},
+        \code{global\_uniqueness\_proved} and
+        \code{lj8\_global\_optimality\_and\_uniqueness\_verified} all true;
+  \item $459$ manifest files verified against recorded SHA-256 digests
+        (\code{manifest\_sha256\_files\_verified}); these are the $458$
+        exclusion-stage files together with \code{benchmarks.json}.
+\end{itemize}
+
+\subsection{Archival package}
+
+The reproducibility package will be deposited at Zenodo under
+\ZenodoDOI. Exactly $459$ files are covered by the SHA-256 manifest; the
+remaining items listed below are bundled alongside them but are \emph{not} part
+of the $459$-file manifest. The package contains:
+\begin{enumerate}[leftmargin=1.6em]
+  \item the $459$ files covered by the SHA-256 manifest, over which the digests
+        are taken---the $458$ exclusion-stage certificate files (the
+        combinatorial census with its per-graph records, and the ten exclusion
+        stages with their dual and Farkas certificates) together with
+        \code{lj8\_proto/benchmarks.json};
+  \item the SHA-256 manifest over those $459$ files, together with the script
+        that re-verifies the digests;
+  \item (additional, outside the $459$) the Stage~3--5 subcluster table
+        snapshots \code{tables.json} and \code{tables\_sdp.json}, and the
+        inputs and receipts of the separation and row-family soundness checks;
+  \item (additional, outside the $459$) the complete $\Cs$ localisation
+        certificate trees \code{localization\_tree*.json.gz} for all five
+        versions v1--v5, and the upstream local and rigidity certificates;
+  \item (additional) the Lean~4.34.1 sources of the four modules, the
+        \code{lakefile} pinning the toolchain and Mathlib revision, and the
+        axiom-audit logs;
+  \item (additional) all the external no-Clarabel verification scripts,
+        including the separation and row-family check scripts, the
+        exact-rational replay of dual and Farkas certificates, and the interval
+        routines;
+  \item (additional) this paper's sources and the generated report
+        \code{master\_full\_lj8\_report.json}.
+\end{enumerate}
+The package is self-contained: the Python replay \code{run\_master\_verify.sh}
+needs only Python with NumPy and SciPy, and the Lean compilation and axiom audit
+need only the pinned Lean toolchain. No semidefinite solver, no commercial
+software and no network access is required. The two parts are run and checked
+independently; neither invokes the other.
+
+% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ===========================================================================
+
+\subsection{What the result says}
+
+The eight-particle Lennard--Jones cluster is the first cluster size at which
+the $\Cs$ capped pentagonal bipyramid, rather than a symmetric polyhedron,
+is the ground state: the competing $D_{2d}$ bisdisphenoid lies $0.056$ above it
+in energy, at $-19.765297850906462628\ldots$, and the pentagonal bipyramid of
+$N=7$,
+capped on one face, is the structure that survives. \Cref{thm:main} converts
+the long-standing numerical consensus into an exact statement, and
+\cref{cor:ground-set} identifies the ground-state set as a single orbit.
+
+\subsection{What the result does not say}
+
+Three limitations should be stated plainly.
+
+The localisation of the exact stationary point is certified inside a rational
+ball of radius $4.96\times10^{-41}$; the statement \cref{thm:main} refers to
+that point, whose coordinates are not exhibited in closed form. This is the
+same situation as for the $N=7$ proof of \citet{xinzeli2026}, where the
+minimiser is the root of an explicit degree-$10$ polynomial; here the
+characterisation is the Krawczyk ball together with the energy interval, and
+no algebraic characterisation of the coordinates is claimed.
+
+The verification is computer-assisted, and its validity depends on the
+correctness of the replay code. That code is short, exact-rational, and
+cross-checked by run-time soundness gates, but it is not itself formalised.
+Relative to a fully formal proof within Lean, the present result has the status
+of a machine-verified assembly over an unverified but exactly replayed
+computation---which is precisely the trust level made explicit in
+\cref{tab:trust}.
+
+The dependence on \citet{xinzeli2026} for $L_5$, $L_6$, $L_7$ and the
+diameter bound is not eliminable within this work. In principle Layers B--E
+could be re-run with independently derived constants for the smaller clusters;
+the $N=6$ case is an exact rational theorem and could be formalised, but the
+$N=7$ bound rests on a substantial spectral-Gram computation.
+
+\subsection{Outlook}
+
+The same architecture should apply to $N=9$ and beyond, where the number of
+weak graphs grows quickly but the exclusion machinery is unchanged. The
+bottleneck is the local uniqueness layer: as $N$ grows, the number of
+competing local minima on the surviving graph increases, and the rigidity ball
+must be complemented by further branching. Whether the present combination of
+exact rational relaxation and sliced Hessian certification scales to
+$N=10$--$12$ is an open computational question.
+
+% ===========================================================================
+\appendix
+\section{Exact rational data}
+\label{app:data}
+% ===========================================================================
+
+For reference we collect the exact rational constants used in the statements.
+All are copied from the replay receipts without rounding.
+
+\begin{align}
+  \Ueight &= -\frac{396429783843}{20000000000}
+           = -\frac{1982148919215}{100000000000},\\
+  r_{\min}\ \text{bound} &= \frac{9013}{10000},\qquad
+  D_8\ \text{bound} = \frac{24827}{10000},\\
+  \text{energy-only } r_{\min}\ \text{bound} &= \frac{83647}{100000},\qquad
+  \text{virial } r_{\min}\ \text{bound} = \frac{42727}{50000},\\
+  L_5 &= -\frac{71123847}{7812500},\qquad
+  L_6 = -\frac{3267}{257},\qquad
+  L_7 = -\frac{165053841681}{10^{10}},\\
+  \text{Lean weak lower bound} &= \frac{1954305}{1000000},\qquad
+  \code{strongHi} = \frac{4400705370155879}{2^{51}},\\
+  \code{weakLo} &= \frac{2200352685077939}{2^{50}},\\
+  \text{tightest excluded bound} &= -\frac{19821475441}{10^{9}},\qquad
+  \text{margin above } \Ueight = \frac{275023}{20000000000},\\
+  \lambda_0 &= \frac{4262231}{5000000},\qquad
+  R_{\max} = \frac{403}{10000}.
+\end{align}
+The rational $1954305/1000000$ is only the weaker lower bound asserted in Lean;
+the relaxation uses the outward-rounded dyadic endpoints \code{strongHi} and
+\code{weakLo}, which straddle the strong/weak threshold $q^\ast$ with a
+width-$2^{-51}$ overlap (\cref{sec:layer-b}). The witness energy
+\cref{eq:witness-energy} is a rational with a numerator of $8561$ digits and a
+denominator of $8560$ digits; the exact margin \cref{eq:margin} is a rational
+with a numerator of $8559$ digits and a denominator of $8570$ digits; both are
+stored as integers in \code{cs\_upper\_bound\_witness.exact\_energy} and
+\code{margin\_below\_U\_exact}. The stationary-point energy interval has
+endpoint denominators of $135$ and $49$ digits, raw rational width
+$9.305497614656988\ldots\times10^{-46}$, and outward-rounded displayed width
+$9.31\times10^{-46}$. The exact reduced rational coordinates of the witness have
+denominators of $1$, $39$, $40$ and $41$ digits and are stored in
+\code{benchmarks.json} under \code{Cs.coordinates\_rational\_center}.
+
+\section{Lean declaration inventory}
+\label{app:lean}
+
+The four modules carry $78$ audited theorem declarations, as in
+\cref{tab:lean}. The declarations that carry the mathematical content of this
+paper are:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \emph{Kernel}: \code{ljPair\_eq\_square},
+        \code{ljPair\_ge\_neg\_one}, \code{ljPair\_ge\_neg\_quarter},
+        \code{stationary\_virial\_identity}, \code{ljEnergy\_virial\_shift},
+        \code{centered\_gram\_psd}, \code{rank3\_distance\_moment\_ineq},
+        \code{traceless\_tensor\_gram\_psd},
+        \code{lp\_dual\_certificate\_sound},
+        \code{vertex\_deletion\_lower\_bound},
+        \code{lj8\_zero\_long\_stationary\_excluded};
+  \item \emph{Upper bounds and separation}:
+        \code{lj8\_Cs\_witness\_upper\_bound},
+        \code{lj8\_D2d\_witness\_upper\_bound},
+        \code{ljPair\_ge\_neg\_quarter\_iff\_branches},
+        \code{rmin\_9013\_eliminates\_short\_weak},
+        \code{rmin\_9013\_weak\_sqDist\_gt},
+        \code{lj8\_sublevel\_rmin\_83647},
+        \code{stationary\_axial\_force\_balance};
+  \item \emph{Sparse exclusion}:
+        \code{lj8\_zero\_weak\_a\_minus\_excluded},
+        \code{lj8\_one\_weak\_a\_minus\_excluded};
+  \item \emph{Rigidity and assembly}:
+        \code{lj8\_energy\_ge\_weak\_edge\_count},
+        \code{lj8\_at\_most\_ten\_weak\_edges},
+        \code{procrustes\_displacement\_bound},
+        \code{procrustes\_orthogonal\_to\_rigid\_motions},
+        \code{exists\_orthogonal\_procrustes},
+        \code{taylor\_second\_order\_integral\_coercivity},
+        \code{sliced\_hessian\_strict\_minimum},
+        \code{certificate\_procrustes\_constants},
+        \code{certificate\_thirty\_two\_slice\_weights},
+        \code{certificate\_reference\_error\_margin},
+        \code{certificate\_gram\_error\_margin},
+        \code{lj8\_global\_uniqueness\_assembly}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

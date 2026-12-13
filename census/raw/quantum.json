@@ -1,0 +1,828 @@
+{
+ "area": "Quantum physics: directions 36 (advanced QM), 37 (QFT), 38 (particle), 39 (nuclear), 40 (AMO), 46 (quantum information and computation)",
+ "searched": "2026-12-12. Local Physlib v4.36.0 copy (Physlib, PhyslibAlpha, QuantumInfo) mapped file by file with grep for sorry/axiom. GitHub: gh search repos (language:Lean) for ~60 queries (wightman, haag, osterwalder, quantum field, spin-statistics, scattering, quantum circuit, anomaly, standard model, nuclear, hydrogen, quantum optics, Bell, Gleason, Kochen, yang-mills, renormalization, lattice gauge, quantum channel, Lindblad, fermion, Dirac, Clifford, QED, etc.), gh api for licence/pin/push/tree, gh search code for sorry (rate-limited; some unchecked). arXiv API: Lean+formalization+quantum, HepLean, PhysLean, au:Tooby-Smith, Lean+QFT, Lean+Osterwalder, Lean+Yang-Mills, Lean+Stein, plus id_list verification of every cited arXiv id. Some search queries hit GitHub rate limits (quantum optics, isospin, Jaynes returned no Lean repos).",
+ "entries": [
+  {
+   "name": "Physlib (core: QuantumMechanics, QFT, Particles, StringTheory, Optics, LatticeQFT)",
+   "url": "https://github.com/leanprover-community/physlib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-11-20 (local copy HEAD commit date)",
+   "size": "QuantumMechanics 59 files/13.9k lines; QFT 72/20.2k; Particles 73/19.5k; StringTheory 13/5.3k; Optics 4/0.3k; LatticeQFT 1 stub",
+   "sorry": "0 (grep of local copy, these dirs; also 0 `axiom`)",
+   "directions": [
+    {
+     "n": 36,
+     "items": [
+      "unbounded operators, symmetric/self-adjoint operators, spectral measures (`SpectralMeasure`, comp_eq_of_inter) (proved)",
+      "Robertson and Robertson-Schroedinger uncertainty for symmetric partial linear maps (Operators/Uncertainty, proved)",
+      "position/momentum/parity/angular-momentum operators and canonical commutators on Schwartz/Sobolev submodules (proved)",
+      "1D harmonic oscillator: ladder/number operators, eigenfunctions, completeness of Hermite eigenbasis (proved)",
+      "free particle, infinite square well, rectangular barrier set-up (definitions + basic properties)",
+      "Poeschl-Teller potential: exact scattering states, reflectionlessness (PoschlTeller/Scattering, proved) -- the only scattering theory in core",
+      "complete tensor product of Hilbert spaces"
+     ]
+    },
+    {
+     "n": 37,
+     "items": [
+      "Wick's theorem for mixed bosonic/fermionic field lists, time-ordered and normal-ordered/static versions (`wicks_theorem`, proved; Tooby-Smith arXiv:2505.07939)",
+      "field specifications, creation/annihilation operator algebras, super-commutators, Koszul signs, Wick contractions and their combinatorics",
+      "Feynman diagram basic structure (PerturbationTheory/FeynmanDiagrams/Basic)",
+      "general anomaly cancellation condition (ACC) systems as homogeneous Diophantine equations; group actions on charges",
+      "QED (pure U(1)) anomaly cancellation: linear/cubic solutions, even/odd parameterizations, low-dimension cases (proved)",
+      "LatticeQFT: stub only"
+     ]
+    },
+    {
+     "n": 38,
+     "items": [
+      "Standard Model gauge group SU(3)xSU(2)xU(1) and its unbroken subgroup, fermion representations, Higgs boson potential and effective potential",
+      "SM (and +RHN, MSSM+nu) anomaly cancellation: family maps, linear parameterizations, B-L, hypercharge, dimension bounds on solution planes (proved; Tooby-Smith anomaly programme)",
+      "CKM matrix: phase freedom, standard parameterization, invariants, row relations; PMNS matrix definition",
+      "BSM: Georgi-Glashow SU(5), Pati-Salam, Spin(10), two-Higgs-doublet model (Gram matrix, potential stability; arXiv:2603.08139 found an error in the literature)",
+      "SUSY: N=1 superpotential, SU(5) charge spectra, Yukawa/phenomenological constraints; F-theory SU(5) charges, fluxes, no-exotics completeness (StringTheory; arXiv:2603.28406)"
+     ]
+    },
+    {
+     "n": 40,
+     "items": [
+      "hydrogen atom in d dimensions with regularized Coulomb potential, dense domain of Hamiltonian, Laplace-Runge-Lenz operator commutators and A^2 relation (proved)",
+      "Rydberg constant/energy levels file (Hydrogen/Rydberg)",
+      "Planck's law for blackbody radiation (QuantumMechanics/Blackbody/PlancksLaw)",
+      "Optics: frequency, wavelength, polarization stub (classical)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2405.08863 (HepLean); arXiv:2505.07939 (Wick); arXiv:2411.07667 (index notation); arXiv:2603.08139 (2HDM); arXiv:2603.28406 (SU(5)/F-theory)",
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QuantumMechanics",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/QFT",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/Particles",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/StringTheory",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/README.md",
+    "arXiv API queries all:HepLean, au:Tooby-Smith"
+   ],
+   "notes": "Already a transitive dependency of Atlas Coelestis, so directly importable. Particle physics core is the most mature Lean particle-physics library anywhere. No nuclear physics. Scattering limited to 1D exactly solvable Poeschl-Teller; RectangularBarrier has setup but tunnelling coefficient not stated in key results."
+  },
+  {
+   "name": "PhyslibAlpha (QuantumMechanics, Particles, ProbabilisticTheory, Relativity/Fermions, Poincare, LadderSystem)",
+   "url": "https://github.com/leanprover-community/physlib/tree/master/PhyslibAlpha",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-11-20",
+   "size": "QuantumMechanics 42 files/13.4k lines; Particles 139/61.3k; ProbabilisticTheory 240/60.5k; LadderSystem 5/1.4k; Poincare 4/0.8k; Fermions 3",
+   "sorry": "0 (grep of local copy; 0 `axiom`)",
+   "directions": [
+    {
+     "n": 36,
+     "items": [
+      "operational/probabilistic theories: effects, POVMs/instruments, Lueders operations, channels, Stinespring dilation, compatibility of measurements (ProbabilisticTheory, proved)",
+      "C*/W*/JB/JBW algebra foundations, GNS construction, unitary implementability of symmetries",
+      "spectral theorem for unbounded self-adjoint operators, Cayley transform, Stone's theorem (existence + reconstruction), Nelson analytic-vector theorem, Weyl's theorem on essential spectrum",
+      "ontological models (Harrigan-Spekkens), psi-ontic models, Pusey-Barrett-Rudolph construction (Foundations/PBR)",
+      "trace-class and Hilbert-Schmidt operators, density operators, uncertainty in mixed states",
+      "angular momentum: addition, Clebsch-Gordan coefficients/formula, Wigner 3j/6j/9j and symmetries, Wigner-Eckart theorem for sl2 (proved), projection theorem, spin-orbit",
+      "quasi-local algebras over lattice regions and limit states",
+      "rectangular barrier probability current"
+     ]
+    },
+    {
+     "n": 37,
+     "items": [
+      "QED Lagrangian via jet algebra: fields, gamma matrices, gauge invariance, Lorentz invariance, mass dimension, current coupling",
+      "spin-statistics as encoded algebraically: electron jet coordinates anticommute/Pauli exclusion, photon coordinates commute (QED/FermionStatistics) -- not the Wightman spin-statistics theorem",
+      "Dirac gamma matrices need dimension >= 4 (`isLeast_size_isCliffordFamily`, proved); Weyl spinor metric/boost weight",
+      "Poincare group action on smooth and test fields",
+      "ladder systems / Fock-type occupation bases and vacuum"
+     ]
+    },
+    {
+     "n": 38,
+     "items": [
+      "Standard Model as a covariant jet-algebra realization: gauge algebra root decomposition, gauge/Higgs/fermion/Yukawa sectors, invariants up to mass dimension 8, Maurer-Cartan forms (large, 61k lines)",
+      "2HDM: charge balance, gauge slices/torus, orbit representatives, effective potential"
+     ]
+    },
+    {
+     "n": 39,
+     "items": [
+      "multipole transition selection rules in doubled units (triangle rule for initial/final nuclear spins, E-lambda/M-lambda parity) -- applies to nuclear gamma decay; parity facts taken as input"
+     ]
+    },
+    {
+     "n": 40,
+     "items": [
+      "hydrogen: L2 bound states, radial functions and quantization, radial completeness, eigenfunctions, n^2 degeneracy (proved)",
+      "Pauli's algebraic derivation of hydrogen spectrum from L, LRL vector (Hydrogen/PauliSpectrum)",
+      "first-order fine structure: relativistic + spin-orbit + Darwin shift depends on j only (Hydrogen/FineStructure, proved)",
+      "multipole sum rules, Rayleigh-Jeans law"
+     ]
+    },
+    {
+     "n": 46,
+     "items": [
+      "qubit gates: real Ry rotations, multiplexed gates (QubitGates)",
+      "Kraus maps, Stinespring isometry and unitary dilation (StinespringDilation)",
+      "finite-target product states/operators"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/QuantumMechanics",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/Particles",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/ProbabilisticTheory",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean"
+   ],
+   "notes": "Lower review bar (README): may break and is not maintained when broken. Same repo/pin as Physlib so importable. Substantial AI-generated content."
+  },
+  {
+   "name": "Physlib QuantumInfo (formerly Timeroot/Lean-QuantumInfo)",
+   "url": "https://github.com/leanprover-community/physlib/tree/master/QuantumInfo",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-11-20",
+   "size": "81 files / 40.4k lines",
+   "sorry": "2 live (ForMathlib/Misc.lean) + field-default sorries in ClassicalInfo/Capacity (block codes); rest commented out",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "mixed states (MState), fidelity, trace distance, Bloch sphere, kets/bras, Bargmann invariant",
+      "CPTP maps, Choi matrix, degradable order, pinching channels, duals",
+      "von Neumann entropy; strong subadditivity `Sᵥₙ_strong_subadditivity`, subadditivity, weak monotonicity (proved)",
+      "sandwiched Renyi relative entropy and data-processing inequality via Leditzky-Rouze-Datta/Frank-Lieb (proved)",
+      "generalized quantum Stein's lemma `GeneralizedQSteinsLemma` (Hayashi-Yamasaki Thm 1; proved; arXiv:2510.08672)",
+      "entanglement of formation, convex roofs, EoF of maximally entangled state",
+      "trace inequalities: Loewner-Heinz, Lieb-Ando, operator Jensen (HayataGroup), Lieb concavity, Sion minimax",
+      "POVMs, unitaries, classical entropy/channels"
+     ]
+    }
+   ],
+   "paper": "arXiv:2510.08672 (generalized quantum Stein's lemma in Lean)",
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/QuantumInfo",
+    "https://github.com/Timeroot/Lean-QuantumInfo (README: library moved into Physlib)"
+   ],
+   "notes": "Separate conventions from Physlib core (README). Importable now via Physlib dependency."
+  },
+  {
+   "name": "QuantumLib (Timeroot/Lean-QuantumInfo repo, current contents)",
+   "url": "https://github.com/Timeroot/Lean-QuantumInfo",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.33.0",
+   "last_push": "2026-12-10",
+   "size": "410 .lean files / ~12.4 MB",
+   "sorry": "5 files, all in CliffordProject (excluded from default build)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "merged copies of Lean-QEC (stabilizer/CSS, Knill-Laflamme, transversal gates, BB codes), Lean-QIT (HSW coding theorem, EA capacity, AEP, one-shot, Bell nonlocality, QKD security), Lean-Quantum (entropy, trace inequalities) and the CWI/UvA single-qudit Clifford-group project",
+      "QuantumLib/Core: superoperators, isometries, gate DSL and decompositions, QECC bounds, threshold"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/Timeroot/Lean-QuantumInfo (README, tree)"
+   ],
+   "notes": "Aggregator; builds on Physlib QuantumInfo. Older pin 4.33.0 than Atlas (4.37.0-rc2)."
+  },
+  {
+   "name": "QICLean",
+   "url": "https://github.com/LionSR/QICLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.37.0-rc2",
+   "last_push": "2026-12-11",
+   "size": "2479 .lean files / ~37.6 MB",
+   "sorry": "0 (project badge; 0 axioms)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "density matrices, POVMs, Schmidt decomposition, purification, Wigner's theorem (`wigner_rigidity`)",
+      "CP maps, Choi-Jamiolkowski, Kraus freedom, Stinespring; entanglement witnesses, PPT/reduction criteria, Schmidt number",
+      "Kadison-Schwarz, operator Jensen, matrix means, Lieb concavity",
+      "quantum Perron-Frobenius, quantum Wielandt bound `wielandtIndex_le_general`",
+      "von Neumann/conditional/mutual/relative/Renyi entropies, `strongSubadditivity`, Petz recovery, typicality, matrix Bernstein, Schur-Weyl",
+      "circuits: QFT, phase estimation, measurement circuits"
+     ]
+    },
+    {
+     "n": 36,
+     "items": [
+      "GKSL/Lindblad generator characterization of CP semigroups (`kossakowski_iff_lindblad`) -- open quantum systems",
+      "Lieb-Robinson bounds, Heisenberg dynamics of local interactions"
+     ]
+    }
+   ],
+   "paper": "arXiv:2607.07857 (Lu, Tjoa, Cirac: Multi-agent Autoformalization of Tensor Network Theory)",
+   "evidence": [
+    "gh api repos/LionSR/QICLean (README, tree)",
+    "https://sirui-lu.com/QICLean/badges/sorries.json"
+   ],
+   "notes": "Same pin as Atlas Coelestis (4.37.0-rc2), easiest to import. Largely agent-written. Statements over Matrix (Fin d) types, different API from Physlib QuantumInfo."
+  },
+  {
+   "name": "TNLean",
+   "url": "https://github.com/LionSR/TNLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.37.0-rc2",
+   "last_push": "2026-12-11",
+   "size": "4293 .lean files / ~69 MB",
+   "sorry": "0 (project badge; 0 axioms)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "fundamental theorem of MPS (single-block and canonical form), sharp quantum Wielandt span bounds",
+      "parent Hamiltonians, spectral gaps, SPT phases via H^2 cocycles, MPU/1D QCA classification",
+      "1D and 2D entanglement area laws, PEPS fundamental theorem"
+     ]
+    }
+   ],
+   "paper": "arXiv:2607.07857",
+   "evidence": [
+    "gh api repos/LionSR/TNLean (README, tree)"
+   ],
+   "notes": "Primarily many-body/condensed-matter content (other census area); listed for 46 because MPS/area laws are QI results. Depends on QICLean."
+  },
+  {
+   "name": "AxQMLib (AxQM)",
+   "url": "https://github.com/Axiomatic-AI/AxQMLib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-11-24",
+   "size": "1692 .lean files / ~16 MB",
+   "sorry": "2 files contain the word (unchecked whether live); README claims Meta/Integrity checks no axioms",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Nielsen & Chuang: 505 of 687 numbered items, one file per item; 16 printed statements refuted and corrected (README)",
+      "postulates of QM as API (QSystem, State, Evolution, Measurement, Composite, PartialTrace); Grover, Deutsch universality, QFT/factoring, CSS and five-qubit codes, entropy, fidelity, trace distance"
+     ]
+    },
+    {
+     "n": 40,
+     "items": [
+      "N&C ch.7 physical realizations: Jaynes-Cummings unitary, detuned Rabi absorption, hyperfine coupling, dipole selection rules, Kerr phase, beam splitter, dipolar NMR coupling (AxQM/Concrete)"
+     ]
+    },
+    {
+     "n": 36,
+     "items": [
+      "amplitude-damping master equation, Kraus representations, Bloch-sphere channels"
+     ]
+    }
+   ],
+   "paper": "arXiv:2612.02353 (Yin, Taylor, Englund, Koppens: Autonomous formalisation of finite-dimensional QM grounded in axiomatic foundations)",
+   "evidence": [
+    "gh api repos/Axiomatic-AI/AxQMLib (README, tree)"
+   ],
+   "notes": "Downstream Englund-Garage/foundation-ax (MIT) builds on it."
+  },
+  {
+   "name": "Lean-QIT",
+   "url": "https://github.com/QuAIR/Lean-QIT",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.34.0",
+   "last_push": "2026-10-22",
+   "size": "415 .lean files / ~13 MB",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "states, channels, POVMs, purification, trace norm",
+      "entropies, Renyi, smoothing, hypothesis testing, decoupling, AEP",
+      "HSW classical capacity (direct + converse), entanglement-assisted capacity, state merging, FQSW",
+      "de Finetti, separability, Bell nonlocality, self-testing, QKD security",
+      "higher-order maps: superchannels, combs, superinstruments",
+      "quantum capacity: conditional results only (README)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2607.09632",
+   "evidence": [
+    "gh api repos/QuAIR/Lean-QIT (README, tree)"
+   ],
+   "notes": "Also vendored inside Timeroot QuantumLib."
+  },
+  {
+   "name": "lean-quantum (Hayata-Yamasaki group)",
+   "url": "https://github.com/Hayata-Yamasaki-Group/lean-quantum",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.29.0-rc6",
+   "last_push": "2026-10-28",
+   "size": "109 .lean files / ~1.3 MB",
+   "sorry": "1 file contains the word (unchecked)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "trace inequalities (Loewner, Hiai-Petz), quantum entropy, generalized quantum Stein's lemma (paper2 branch)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2607.05492",
+   "evidence": [
+    "gh api repos/Hayata-Yamasaki-Group/lean-quantum (README)"
+   ],
+   "notes": "Trace inequalities already upstreamed into Physlib QuantumInfo/ForMathlib/HayataGroup."
+  },
+  {
+   "name": "QECLean",
+   "url": "https://github.com/QECLean/QECLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0-rc2",
+   "last_push": "2026-12-09",
+   "size": "247 .lean files / ~2.2 MB",
+   "sorry": "2 files contain the word (unchecked)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "`Code[[n,k,d]]` stabilizer codes with proved parameters; toric [[2L^2,2,L]], rotated surface, triangular colour code families (mechanized distance proofs)",
+      "five-qubit, Steane, concatenated Steane [[49,1,9]]; gross [[144,12,12]] and [[360,12,24]] BB codes in downstream repos"
+     ]
+    }
+   ],
+   "paper": "arXiv:2611.21236",
+   "evidence": [
+    "gh api repos/QECLean/QECLean (README)"
+   ],
+   "notes": "Downstream: bb-distance-lean, mitten-distance-lean, hyperbolic-color-distance-lean, zblore/quantum-macwilliams-lean, HeywoodGeblomi/qwe-lean."
+  },
+  {
+   "name": "Lean-QEC",
+   "url": "https://github.com/VerifiedQC/Lean-QEC",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.30.0",
+   "last_push": "2026-12-11",
+   "size": "99 .lean files / ~1.2 MB",
+   "sorry": "~20 files, all in Examples/Benchmarks (rank lemmas for BB codes discharged by external SAT/LRAT); core unchecked",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Pauli group <-> binary symplectic representation (`BinSympMatrix.distance_eq_distance`)",
+      "stabilizer and CSS codes; verified SAT translation of distance (`bitvec_sat_translation_correct`); BB72 distance >= 6"
+     ]
+    }
+   ],
+   "paper": "arXiv:2605.16523",
+   "evidence": [
+    "gh api repos/VerifiedQC/Lean-QEC (README); gh search code sorry"
+   ],
+   "notes": "Old pin 4.30.0."
+  },
+  {
+   "name": "Lean-QECert",
+   "url": "https://github.com/QudeLeap/Lean-QECert",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.33.1",
+   "last_push": "2026-11-05",
+   "size": "1842 .lean files / ~35 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "QEC semantics (states, channels, instruments), stabilizer/CSS constructions, locality bounds (correctable regions), magic-state distillation, quantum memory"
+     ]
+    }
+   ],
+   "paper": "arXiv:2611.05047 (QECert: Formal Foundations for QEC Theory in Lean)",
+   "evidence": [
+    "gh api repos/QudeLeap/Lean-QECert (README)"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "Quantum algorithms/program verification cluster",
+   "url": "https://github.com/google-deepmind/formal-quantum-computation",
+   "kind": "library",
+   "license": "Apache-2.0 (each)",
+   "lean_version": "4.35.0 (DeepMind); 4.33.1 (Lean-QuantumAlg); 4.36.0-rc1 (ForShor)",
+   "last_push": "2026-11-23 / 2026-10-26 / 2026-12-11",
+   "size": "DeepMind 67 files; QudeLeap/Lean-QuantumAlg 6307 files (~58 MB); VerifiedQC/ForShor 1042 files",
+   "sorry": "unchecked (rate-limited)",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "DeepMind QuantumComputation: circuits, registers, quantum Hoare logic with classical variables, algorithm specs/benchmarks",
+      "Lean-QuantumAlg: correctness + resource bounds of algorithms in an explicit execution model (arXiv:2610.30216)",
+      "ForShor: Shor order finding correct with prob Omega(1/log log N) and O(n^(2+eps)) gates (`Shor_correct`; arXiv:2611.20342); ShorECDLP resource estimates (arXiv:2607.14082 related)",
+      "smaller: inQWIRE/LeanQuantum (MIT, gates, Pauli, stabilizers), duckki/quantum-computing-lean (no licence), QuCompLean/QCLib, Stavan-Jain/CircuitEq (Clifford+T equivalence), oist/free-quantum, tannerduve/zxLean (MIT, ZX calculus), marozols/clifford-project (single-qudit Clifford group), quantum-atlas-ai/qatlib (14.9k files, depends on Physlib)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2611.09822 (DeepMind, Discovering formally verified quantum programs with AI); arXiv:2610.30216; arXiv:2611.20342",
+   "evidence": [
+    "gh api READMEs/trees of google-deepmind/formal-quantum-computation, QudeLeap/Lean-QuantumAlg, VerifiedQC/ForShor, inQWIRE/LeanQuantum, duckki/quantum-computing-lean, quantum-atlas-ai/qatlib"
+   ],
+   "notes": "Algorithm/computer-science side of 46; mostly not physics theory. qatlib is huge and AI-generated, Chinese-language README."
+  },
+  {
+   "name": "Quantum foundations theorems (Gleason, Kochen-Specker)",
+   "url": "https://github.com/markkasaurus/gleason-theorem-lean",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "4.26.0 (markkasaurus); 4.35.0-rc3 (zblore)",
+   "last_push": "2026-07-10 / 2026-11-24",
+   "size": "Gleason separable 295 files; zblore/gleason-finite-lean 18; zblore/kochen-specker-lean 10",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 36,
+     "items": [
+      "Gleason's theorem for separable real/complex Hilbert spaces, dim>=3 (`gleason_theorem_verified`, per README)",
+      "Gleason finite-dim; Kochen-Specker in every dimension d>=3 over R and C (zblore, comparator Challenge/Solution layout)",
+      "zblore/csd-lean4: deterministic ontic reconstruction of finite-dim QM (Born rule, Lueders update); ~42 files mention sorry"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api READMEs"
+   ],
+   "notes": "Standalone; old pins."
+  },
+  {
+   "name": "hilbert6",
+   "url": "https://github.com/hilbert6/hilbert6",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-07",
+   "size": "181 .lean files (~150 library) / ~3.6 MB",
+   "sorry": "0 in library (code search hits only docs/comments)",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "Haag-Kastler nets in Minkowski and curved spacetime: isotony, Einstein causality, covariance, quasilocal algebra, KMS states",
+      "GNS construction, superselection, irreducibility, pure states",
+      "Reeh-Schlieder theorem (cyclic and separating vacuum), Borchers wedges, Bisognano-Wichmann (Haag-Kastler form)",
+      "Tomita-Takesaki modular theory, Takesaki/KMS, Van Daele",
+      "positive energy, Stone's theorem, spectral theorem (bounded + unbounded)"
+     ]
+    },
+    {
+     "n": 36,
+     "items": [
+      "spectral theory, Stone's theorem, PVMs, unbounded functional calculus"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/hilbert6/hilbert6 (README, tree)",
+    "gh search code sorry"
+   ],
+   "notes": "Same pin as Physlib (4.36.0). Blueprint at hilbert6.org."
+  },
+  {
+   "name": "axiomatic-qft-lean",
+   "url": "https://github.com/P3r0o0/axiomatic-qft-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-04",
+   "size": "201 .lean files / 356k lines (README) / ~19 MB",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "Wightman axioms with tempered distributions; edge-of-the-wedge; Bargmann-Hall-Wightman; PCT theorem; spin-statistics theorem (README: 'unconditional')",
+      "OS reconstruction (all n-point) and Euclidean gluing",
+      "constructive 4D massive free bosonic/fermionic field",
+      "Haag-Ruelle scattering theory with Poincare covariance and antiunitary CPT",
+      "Kallen-Wightman 3-point holomorphy envelope",
+      "Jost's theorem, complex Lorentz group, SL(2,C) double cover"
+     ]
+    },
+    {
+     "n": 36,
+     "items": [
+      "relativistic scattering (Haag-Ruelle) -- the only Lean scattering theory beyond 1D models"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/P3r0o0/axiomatic-qft-lean (README, tree)"
+   ],
+   "notes": "1 star, single author, very new; README claims are strong and unverified by us. Same pin as Physlib."
+  },
+  {
+   "name": "OS / constructive QFT cluster (Douglas et al.)",
+   "url": "https://github.com/mrdouglasny/OSforGFF",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "OSforGFF 4.33.0-rc1; pphi2 4.30.0; lgt 4.30.0",
+   "last_push": "2026-10-30 / 2026-10-30 / 2026-07-27",
+   "size": "OSforGFF 60 files (~25.5k lines per README); pphi2 198 files; lgt 31 files",
+   "sorry": "OSforGFF 0 sorries 0 axioms (README); pphi2 0 sorries but several named project axioms (README); lgt 0 sorries 0 axioms (README)",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "massive Gaussian free field on S'(R^d) satisfies all OS axioms, any d>=2 (`gaussianFreeField_satisfies_all_OS_axioms_generic`)",
+      "P(phi)_2 construction via lattice: torus OS0-OS2 axiom-free, cylinder OS0-OS3 on one axiom, R^2 on 5 named axioms; non-triviality at weak coupling proved",
+      "U(n) lattice Yang-Mills mass gap at strong coupling via Dobrushin uniqueness (`ym_mass_gap_exponential_decay`)",
+      "xiyin137/OSreconstruction: OS reconstruction theorem, no sorry, comparator-checked (README)",
+      "etjoa002/LinearAQFT: Dimock axioms for free scalar field nets, lattice and Minkowski Klein-Gordon, Huygens"
+     ]
+    }
+   ],
+   "paper": "arXiv:2603.15770 (Douglas, Hoback et al.: Formalization of QFT)",
+   "evidence": [
+    "gh api READMEs: mrdouglasny/OSforGFF, mrdouglasny/pphi2, mrdouglasny/lgt, xiyin137/OSreconstruction, etjoa002/LinearAQFT"
+   ],
+   "notes": "External deps bochner, gaussian-field, kolmogorov_extension4. Old pins."
+  },
+  {
+   "name": "Yang-Mills / RG large projects",
+   "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "4.32.0 (OpenAI-YM); 4.35.0-rc2 (balaban-lean)",
+   "last_push": "2026-11-05 / 2026-10-22",
+   "size": "OpenAI-YM 9477 files (~64 MB); balaban-lean 3715 files (~1.09M lines)",
+   "sorry": "OpenAI-YM: axiom audit in VerifyJoint (README), unchecked by us; balaban-lean: 2 registered placeholders = the main theorems (unproved)",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "OpenAI-YM: claimed Lean proof of continuum construction of 4D pure Yang-Mills from Wilson lattice with Wightman reconstruction, OPE and non-freeness; README states mass gap NOT included",
+      "balaban-lean: Balaban low-temperature RG for O(N) spin models, unfinished",
+      "related: hairer/humanise-yang-mills (CC-BY, human-readable rewrite)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api READMEs"
+   ],
+   "notes": "Extraordinary claims; needs independent review before any reliance."
+  },
+  {
+   "name": "QED-dev (electron g-2)",
+   "url": "https://github.com/scottnarmstrong/QED-dev",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "2026-12-10",
+   "size": "4802 .lean files / ~79 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "one-loop Schwinger a_e = alpha/2pi from on-shell QED rules (done, README)",
+      "two-loop Petermann-Sommerfield coefficient and mu/tau loops (done, README)",
+      "three-loop Laporta-Remiddi in progress (~63%); dimensional regularization, polylogs, Wick model"
+     ]
+    },
+    {
+     "n": 38,
+     "items": [
+      "lepton anomalous magnetic moments (QED part)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/scottnarmstrong/QED-dev (README, tree)"
+   ],
+   "notes": "Perturbative QED; complements Physlib Wick algebra."
+  },
+  {
+   "name": "EpsilonEridani (eic)",
+   "url": "https://github.com/eic/EpsilonEridani",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "464 .lean files / ~5 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "QFT/Scattering (95 files), QCD (19), collinear factorization, DGLAP evolution kernels, one/two-loop running coupling, dimensional regularization, jets, Sudakov shower"
+     ]
+    },
+    {
+     "n": 38,
+     "items": [
+      "parton distributions: PDF positivity, isospin, charge conjugation, GPD polynomiality, TMDs (Collins-Soper), meson/pion form factors, hadron EM form factors, fragmentation sum rules; SM extensions on top of Physlib"
+     ]
+    },
+    {
+     "n": 39,
+     "items": [
+      "nuclei: density/thickness, radius, light nuclei (deuteron wave function, spin density matrix), nuclear PDFs and isospin"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/eic/EpsilonEridani (README, tree)"
+   ],
+   "notes": "AI-written, builds on TauCeti; McLean is its executable DIS event generator."
+  },
+  {
+   "name": "BosonicLean / FermionicLean (Tjoa)",
+   "url": "https://github.com/etjoa002/BosonicLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "4.36.0-rc1 / 4.35.0-rc3",
+   "last_push": "2026-11-09 / 2026-11-02",
+   "size": "BosonicLean 78 files; FermionicLean 57 files",
+   "sorry": "0 (code search, BosonicLean); FermionicLean unchecked",
+   "directions": [
+    {
+     "n": 40,
+     "items": [
+      "Gaussian covariance admissibility gamma - i Omega >= 0, Bloch-Messiah decomposition, displacement/squeezing operators, Gaussian unitaries and pure Gaussian states, quadratic Hamiltonians essentially self-adjoint (quantum optics core)"
+     ]
+    },
+    {
+     "n": 37,
+     "items": [
+      "CCR (Weyl) algebra simplicity, bosonic Fock space, second quantization; fermionic Fock space and Majorana covariances"
+     ]
+    },
+    {
+     "n": 46,
+     "items": [
+      "Gaussian channels; Gaussian (f)MPS contraction preserves admissibility"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api READMEs"
+   ],
+   "notes": "115 core theorems listed in verify/CORE.md (README)."
+  },
+  {
+   "name": "PolaronLibrary",
+   "url": "https://github.com/PolaronFormalization/PolaronLibrary",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0-rc2",
+   "last_push": "2026-12-09",
+   "size": "413 .lean files",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "Froehlich polaron Hamiltonian: self-adjointness, form domains, UV-cutoff norm-resolvent convergence, Lee-Low-Pines fibre decomposition, Gross transformation (Griesemer-Wuensch Thms 2.2, 3.4, 3.7)",
+      "MathPhys/QFT layer (139 files): bosonic Fock space, field operators"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/PolaronFormalization/PolaronLibrary (README)"
+   ],
+   "notes": "Condensed-matter model but mathematically nonrelativistic QFT."
+  },
+  {
+   "name": "quantum-scattering-lean",
+   "url": "https://github.com/hkjtsgmc79-boop/quantum-scattering-lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.35.0",
+   "last_push": "2026-11-13",
+   "size": "77 .lean files",
+   "sorry": "unchecked (README: 55 axiom audits pass)",
+   "directions": [
+    {
+     "n": 36,
+     "items": [
+      "1D stationary scattering for finite piecewise-constant layers: existence/uniqueness, current conservation, unitarity and reciprocity of flux-normalized S-matrix; tunnelling"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api README"
+   ],
+   "notes": "0 stars, anonymous author."
+  },
+  {
+   "name": "Anomaly cancellation and BSM side projects",
+   "url": "https://github.com/jstoobysmith/Anomaly_Cancellation_in_Lean",
+   "kind": "paper-artifact",
+   "license": "none (jstoobysmith); MIT (p1us-chh)",
+   "lean_version": "v4.7.0 (jstoobysmith); unknown",
+   "last_push": "2024-04-19 / 2026-12-02",
+   "size": "47 files (jstoobysmith)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 38,
+     "items": [
+      "jstoobysmith: precursor of Physlib anomaly modules (superseded)",
+      "p1us-chh/u1-chiral-anomaly-lean4: minimal chiral U(1)^m anomaly-free spectra, Clebsch-Segre lines (8 theorems)",
+      "MarcPotempa/a4-3hdm-lean-proof, YouhangPan/A4-3HDM-BFB: 3HDM boundedness-from-below criterion"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh search repos"
+   ],
+   "notes": "Superseded / niche."
+  },
+  {
+   "name": "richardsondx 'Physics in Lean' Tier-1 pilots",
+   "url": "https://github.com/richardsondx/lean-nuclear-physics",
+   "kind": "benchmark",
+   "license": "MIT",
+   "lean_version": "v4.36.0",
+   "last_push": "2026-12-02",
+   "size": "each repo ~1-2 .lean files",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 39,
+     "items": [
+      "semi-empirical mass formula as sum of recorded terms, mass defect (problem-level, not theory)"
+     ]
+    },
+    {
+     "n": 40,
+     "items": [
+      "lean-atomic-molecular: recorded hydrogen level algebra"
+     ]
+    },
+    {
+     "n": 38,
+     "items": [
+      "lean-standard-model: no-Mathlib abstract SM bookkeeping"
+     ]
+    },
+    {
+     "n": 46,
+     "items": [
+      "lean-bell-nonlocality: CHSH bound in finite LHV class, GHZ"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api READMEs"
+   ],
+   "notes": "Shallow 'recorded value' style; low priority."
+  }
+ ],
+ "gaps": [
+  {
+   "n": 36,
+   "note": "Scattering theory: only 1D exactly solvable models (Physlib Poeschl-Teller, quantum-scattering-lean) and the unvetted Haag-Ruelle claim in axiomatic-qft-lean; no Lippmann-Schwinger, Born series, partial waves, Levinson, wave-operator completeness for Schroedinger operators. Spin-statistics only as algebraic statements (PhyslibAlpha QED) or in axiomatic-qft-lean (unvetted). Open systems limited to finite-dim GKSL (QICLean); no Davies weak-coupling limit, no decoherence models. Path integrals absent."
+  },
+  {
+   "n": 37,
+   "note": "Renormalization of interacting 4D theories absent except QED g-2 loop calculations (QED-dev) and claimed YM construction (OpenAI-YM, unvetted). No LSZ reduction, no Feynman-rule derivation from Lagrangian with proofs of amplitude formulas outside QED-dev/EpsilonEridani; Physlib LatticeQFT is a stub."
+  },
+  {
+   "n": 38,
+   "note": "Strong on anomaly cancellation, CKM, Higgs/2HDM, SUSY charges (Physlib). Missing: electroweak symmetry-breaking mass relations proved from the Lagrangian, neutrino oscillation probabilities, flavour observables, cross sections beyond parton-model bookkeeping (EpsilonEridani)."
+  },
+  {
+   "n": 39,
+   "note": "Nearly empty. Only EpsilonEridani light-nuclei/nuclear-PDF files, PhyslibAlpha multipole selection rules, and a shallow semi-empirical-mass-formula pilot. No shell model, no isospin SU(2) formalism for nucleons, no beta/alpha decay theory (Fermi golden rule, Gamow factor), no Wigner SU(4)."
+  },
+  {
+   "n": 40,
+   "note": "Hydrogen (spectrum, LRL, fine structure, degeneracy) and angular-momentum coupling are good (Physlib/PhyslibAlpha). Quantum optics: Gaussian states in BosonicLean, N&C ch.7 toys in AxQMLib. Missing: Lamb shift, hyperfine structure beyond toys, multi-electron atoms/Hartree-Fock (see chemistry census), Einstein A/B coefficients from QED, laser theory, optical Bloch equations, Mollow triplet."
+  },
+  {
+   "n": 46,
+   "note": "Densely covered, with several overlapping and mutually incompatible libraries (Physlib QuantumInfo, QICLean, Lean-QIT, AxQM, QuantumLib, qatlib). Gaps: quantum capacity (LSD theorem) only conditional (Lean-QIT); threshold theorem for fault tolerance not found proved end-to-end; complexity-class results (BQP) sparse."
+  }
+ ]
+}

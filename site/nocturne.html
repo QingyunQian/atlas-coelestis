@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fly Me to the Moon · The Macarons Project</title>
+<link rel="icon" href="assets/moon.webp">
+<style>
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(#06112377,#061123cc),#061123 url(assets/nebula.webp) center/cover;color:#f9eacd;font:17px Georgia,serif;text-align:center}
+  main{width:min(90vw,820px);padding:24px 0}
+  h1{font:italic normal clamp(28px,5vw,48px) Georgia,serif;margin:0}
+  p{color:#e4c28a;letter-spacing:.1em}
+  iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:200px;border:0;outline:1px solid #b59762;outline-offset:5px;margin:32px 0}
+  a{color:#e4c28a}
+</style>
+<main>
+  <h1>Fly Me to the Moon</h1>
+  <p>The Macarons Project</p>
+  <iframe id="song" title="Fly Me to the Moon · The Macarons Project" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src="https://www.youtube-nocookie.com/embed/Ev_-gOW-gMo?enablejsapi=1&amp;autoplay=1&amp;playsinline=1"></iframe>
+  <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ev_-gOW-gMo">YouTube ↗</a>
+</main>
+<script>
+function notify(playing){
+  window.opener?.postMessage({type:'nocturne',playing},location.origin);
+}
+function onYouTubeIframeAPIReady(){
+  new YT.Player('song',{events:{
+    onReady:event=>notify(event.target.getPlayerState()===YT.PlayerState.PLAYING),
+    onStateChange:event=>notify(event.data===YT.PlayerState.PLAYING),
+    onError:()=>notify(false)
+  }});
+}
+window.addEventListener('pagehide',()=>notify(false));
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</html>

@@ -1,0 +1,43 @@
+/* The existing nebula texture is behind the canvas, with overscan for parallax. */
+.celestial-veil {
+  position:fixed; inset:-28px; background:inherit; pointer-events:none;
+}
+.celestial-veil::after {
+  content:""; position:absolute; inset:0; background:var(--sky); opacity:var(--veil-shade,0);
+}
+@media(prefers-reduced-motion:reduce) { .celestial-veil {display:none} }
+#panel:has(> .ripple-page) > :not(.ripple-page) {display:none}
+.ripple-page .ripple-name {
+  margin:8px auto 14px; text-align:center; color:var(--ink-page);
+  font:italic 16px/1.35 var(--serif); text-wrap:balance;
+}
+.ripple-choices {display:flex;justify-content:center;gap:6px}
+.ripple-choices button {
+  flex:1; border:1px solid var(--rule); min-height:36px; font-size:14px;
+}
+.ripple-choices [aria-pressed=true] {background:#17334a;color:#ffe5b6;border-color:#a77844}
+.ripple-choices [aria-pressed=true]:hover {color:white}
+.ripple-page [data-level] h3 {
+  display:flex; align-items:center; gap:8px; margin:12px 0 4px;
+  font:italic 15px var(--serif); color:#625748;
+}
+.ripple-page [data-level] h3::before {content:'✧'}
+.ripple-page [data-level].lit h3::before {content:'✦';color:var(--rubric)}
+.ripple-page [data-level] h3::after {content:''; flex:1; border-bottom:1px solid var(--rule)}
+.ripple-page [data-origin] {
+  display:grid; grid-template-columns:4.4em 1fr; align-items:baseline;
+  width:100%; text-align:left; line-height:1.36; min-height:36px; font-size:14px;
+}
+.ripple-page [data-origin]:hover {background:#9360250f}
+.ripple-page [data-origin] code {color:var(--rubric)}
+.ripple-page .nearby[hidden] {display:none}
+.ripple-page output {font:italic 14px var(--serif);color:#533727}
+.ripple-page input {min-width:28px; width:0; flex:1; accent-color:var(--rubric); cursor:pointer}
+.ripple-page .nearby {white-space:nowrap}
+/* In landscape a bottom leaf would leave too little sky for a whole lineage. */
+@media(min-width:640px) and (max-height:560px) {
+  .reading .panel:has(> .ripple-page) {
+    top:6px;bottom:6px;right:6px;transform:none;height:auto;width:min(46vw,410px)
+  }
+  .reading:has(.ripple-page) :is(.masthead,.controls,.lib-guide) {display:none}
+}

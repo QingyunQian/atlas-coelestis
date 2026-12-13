@@ -1,0 +1,24 @@
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin0
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin1
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin2
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin3
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin4
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin5
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin6
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin7
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin8
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin9
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin10
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin11
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin12
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin13
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin14
+import Conjectures.PerdewSunFx.Sub120.Sub120CoverJoin15
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace PerdewSunFx.Sub120
+
+end PerdewSunFx.Sub120

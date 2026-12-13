@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=3em
+\setlength{\tabcolsep}{4pt}
+% Allow line breaks after underscores inside monospaced identifiers.
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{step}[theorem]{Step}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ha}{\mathrm{Ha}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\EM}{E_{\mathrm{M}}}
+\newcommand{\EHF}{E_{\mathrm{HF}}}
+\newcommand{\EC}{E_{\mathrm{CHF}}}
+\newcommand{\EP}{E_{\mathrm{P}}}
+\newcommand{\Eex}{E_{0}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Ham}{\mathcal{H}}
+\newcommand{\betrag}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+% ----------------------------------------------------------------------
+% Preprint metadata (human author per arXiv/ChemRxiv policy; AI systems
+% acknowledged prominently in the title footnote and AI disclosure).
+% ----------------------------------------------------------------------
+\newcommand{\AuthorList}{Keqin Hu\thanks{Developed in collaboration with AI systems Gemini, Claude, and GPT across proof engineering, numerical verification, Lean~4 formalization, and manuscript drafting. Human academic responsibility rests solely with Keqin Hu.}}
+\newcommand{\AffiliationList}{Oasis Era}
+\newcommand{\CorrespondingEmail}{hkq@lvzhou.tech}
+
+\hypersetup{
+  pdftitle={The Mueller lower-bound conjecture fails for physical spin q=2:
+    a certified single-nucleus atomic counterexample, a two-sided continuum
+    disproof of CHF, and the sharp exponent alpha-c = 1/2},
+  pdfauthor={Keqin Hu}
+}
+
+\title{\bfseries The M\"uller lower-bound conjecture fails for physical spin
+\texorpdfstring{$q=2$}{q=2}:\\
+a certified single-nucleus atomic counterexample, a two-sided\\
+continuum disproof of CHF, and the sharp exponent
+\texorpdfstring{$\alpha_c=1/2$}{alpha\_c=1/2}}
+
+\author{\AuthorList\\
+\small\AffiliationList\\
+\small Correspondence: \texttt{\CorrespondingEmail}}
+
+\date{[Preprint date --- to be inserted at submission]}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+The M\"uller functional $\EM[\gamma]$ is the most widely used reduced density-matrix
+functional of electronic structure theory. Since 1984 it has been conjectured that
+$\EM(N,V)\le \Eex(N,V)$ for every $N$-fermion system in an external potential $V$, i.e.\
+that minimizing $\EM$ over admissible one-body density matrices never overestimates the
+true ground-state energy. We disprove this conjecture for physical spin $q=2$,
+single-nucleus atomic Coulomb potentials ($M_{\mathrm{nuc}}=1$,
+$\hat h=-\tfrac12\Delta-Z/|r|$,
+$W=1/|r-r'|$). Our main theorem is a fully explicit counterexample: for the closed-shell
+Neon-like atom ($N=10$, $1s^2\,2s^2\,2p^6$) and every integer $Z\ge Z_0=933{,}035{,}176{,}847$,
+\begin{equation*}
+\EM(10,Z)-\Eex(10,Z)\;\ge\;0.00648425391896808\ldots\ \Ha\;>\;0,
+\end{equation*}
+so the M\"uller energy lies \emph{strictly above} the exact ground-state energy in the
+continuum. The mechanism is a shell-multiplicity mismatch: within a degenerate shell of
+$K$ spatial orbitals the pair-correlation channel count grows as $K(2K-1)$, while the
+convex-tangent response of $\EM$ grows only as $K$; their ratio is $2K-1$, and the
+resulting deficit $K(K-1)F_0^2/\Delta$ vanishes exactly at shell multiplicity $K=1$
+(helium) and is strictly positive for every $K\ge2$.
+The proof is a four-tier certified chain: (i) a $105$-digit, zero-quadrature Sturmian
+interval certification of the $Z^0$-order separation $0.0129685078379361\ldots$ Ha,
+including an exact analytic tail $10201/224450000\approx4.54\times10^{-5}$ Ha for
+$l>100$; (ii) an explicit 18-step continuum operator lower-bound chain with every constant
+derived ($c_{\mathrm M}=6{,}050{,}000{,}000$, $c_{\mathrm{exact}}=37{,}002$,
+$Z_{\min}=10^{6}$); (iii) 149 kernel-checked Lean~4 theorems (3{,}607 lines, zero
+\texttt{sorry}, axiom set \texttt{[propext, Classical.choice, Quot.sound]}); and
+(iv) a 277-density-matrix $\times$ 79-inequality numerical replay with zero violations.
+We complement the main theorem with two companion continuum results at $q=2$:
+the corrected Hartree--Fock (CHF) functional is \emph{neither} an upper \emph{nor} a
+lower bound to $\Eex$ (an explicit ensemble one-body density matrix for
+$\mathrm{H}_2^+$ gives $\EC<\Eex$ for all $R\ge19$, while for He-like atoms
+$\EC-\Eex\ge392/43046721$ Ha for all $Z\ge57{,}397$), and for the power functionals
+$\EP[\gamma]=\Tr(h\gamma)+\tfrac12D[\rho]-\tfrac12\X(\gamma^{\alpha})$ the sharp critical
+exponent is $\alpha_c=1/2$: every $\alpha\in(\tfrac12,1]$ violates the lower bound for all
+$Z\ge Z_0(\alpha)$ (explicitly $Z_0(3/4)=298{,}243$,
+$Z_0(2/3)=1{,}561{,}785{,}796$, $Z_0(3/5)=48{,}010{,}279{,}012{,}118{,}003$), while
+$\alpha=1/2$ satisfies it by the Frank--Lieb--Seiringer--Siedentop (2007) bound.
+We give an accurate account of concurrent work: Yang (2026) establishes a non-constructive
+existence counterexample for general multi-nucleus potentials ($M_{\mathrm{nuc}}\gg3$) that
+does not apply to a single nucleus ($M_{\mathrm{nuc}}=1$); the present work is, to our
+knowledge, the first \emph{explicit constructive} counterexample for a single-nucleus
+atomic Coulomb potential.
+All exploratory finite-basis calculations---including the $N\le6$ molecular scan
+(1{,}182 geometries, 250 basis enrichments) in which no positive gap was found---are
+strictly separated from the certified theorems and are reported as such.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} reduced density-matrix functional theory; M\"uller functional;
+$N$-representability; lower-bound conjecture; continuum operator inequalities;
+interval arithmetic; formal verification; power functionals; corrected Hartree--Fock.
+
+\tableofcontents
+
+\input{sections/01_introduction}
+\input{sections/02_setting}
+\input{sections/03_mechanism}
+\input{sections/04_main_theorem}
+\input{sections/05_chf}
+\input{sections/06_power}
+\input{sections/07_verification}
+\input{sections/08_exploratory}
+\input{sections/09_discussion}
+\input{sections/10_ai_disclosure}
+\input{sections/11_data_availability}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

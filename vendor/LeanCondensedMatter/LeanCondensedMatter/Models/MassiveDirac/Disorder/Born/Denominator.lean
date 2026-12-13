@@ -1,0 +1,313 @@
+import LeanCondensedMatter.Models.MassiveDirac.Disorder.Born.SelfEnergy.DenominatorIntegral
+import LeanCondensedMatter.Models.MassiveDirac.Propagator.RadialFourier.LogIntegral
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+set_option linter.style.header false
+
+/-!
+# Continuum Born denominator analysis
+
+This module owns the exact finite-cutoff evaluation of the common massive-Dirac Born denominator,
+its fixed-regulator ultraviolet behavior. The positive-broadening boundary is owned by
+`Born.Boundary`. The analytic
+calculation is stated at arbitrary signed regulator where possible; physical spectral-side limits
+are introduced only where the branch orientation matters.
+
+The exact finite-cutoff integral is expressed through the principal complex logarithm. At fixed
+nonzero regulator its real part has the logarithmic ultraviolet divergence, The retarded/advanced `η → 0⁺` boundary value at fixed cutoff is established in
+`Born.Boundary`.
+-/
+
+namespace QuantumTheory.Models.MassiveDirac
+
+noncomputable section
+
+open MeasureTheory
+open QuantumTheory.Transport
+open scoped Interval
+
+/-- Radial specialization of the arbitrary-regulator Green denominator in polynomial form. -/
+private theorem pauliGreenDenominatorOfRegulator_radial_eq
+    (v m probeEnergy regulator p : ℝ) :
+    pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator =
+      spectralParameterOfRegulator probeEnergy regulator ^ 2 - (m : ℂ) ^ 2 -
+        (v : ℂ) ^ 2 * (p : ℂ) ^ 2 := by
+  unfold pauliGreenDenominatorOfRegulator energySq
+  push_cast
+  ring
+
+/-- The arbitrary-regulator radial denominator has real part
+`ε² - γ² - m² - v²p²`. -/
+private theorem pauliGreenDenominatorOfRegulator_radial_re
+    (v m probeEnergy regulator p : ℝ) :
+    (pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator).re =
+      probeEnergy ^ 2 - regulator ^ 2 - m ^ 2 - v ^ 2 * p ^ 2 := by
+  rw [pauliGreenDenominatorOfRegulator_radial_eq]
+  simp [spectralParameterOfRegulator, pow_two]
+
+/-- The arbitrary-regulator radial denominator has momentum-independent imaginary part `2εγ`. -/
+private theorem pauliGreenDenominatorOfRegulator_radial_im
+    (v m probeEnergy regulator p : ℝ) :
+    (pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator).im =
+      2 * probeEnergy * regulator := by
+  rw [pauliGreenDenominatorOfRegulator_radial_eq]
+  simp [spectralParameterOfRegulator, pow_two]
+  ring
+
+/-- The arbitrary-regulator radial denominator norm is the square root of its explicit polynomial. -/
+private theorem pauliGreenDenominatorOfRegulator_radial_norm_eq_sqrt
+    (v m probeEnergy regulator p : ℝ) :
+    ‖pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator‖ =
+      Real.sqrt
+        ((probeEnergy ^ 2 - regulator ^ 2 - m ^ 2 - v ^ 2 * p ^ 2) ^ 2 +
+          (2 * probeEnergy * regulator) ^ 2) := by
+  have hsq :
+      ‖pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator‖ ^ 2 =
+        (probeEnergy ^ 2 - regulator ^ 2 - m ^ 2 - v ^ 2 * p ^ 2) ^ 2 +
+          (2 * probeEnergy * regulator) ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    rw [pauliGreenDenominatorOfRegulator_radial_re,
+      pauliGreenDenominatorOfRegulator_radial_im]
+    ring
+  rw [← hsq, Real.sqrt_sq (norm_nonneg _)]
+
+/-- Physical-side radial real part, retained for broadening-limit consumers. -/
+theorem pauliGreenDenominator_radial_re
+    (side : SpectralSide) (v m probeEnergy broadening p : ℝ) :
+    (pauliGreenDenominator side v m p 0 probeEnergy broadening).re =
+      probeEnergy ^ 2 - broadening ^ 2 - m ^ 2 - v ^ 2 * p ^ 2 := by
+  cases side
+  · rw [pauliGreenDenominator, SpectralSide.regulator_retarded,
+      pauliGreenDenominatorOfRegulator_radial_re]
+  · rw [pauliGreenDenominator, SpectralSide.regulator_advanced,
+      pauliGreenDenominatorOfRegulator_radial_re]
+    ring
+
+/-- Physical-side radial imaginary part, retained for broadening-limit consumers. -/
+theorem pauliGreenDenominator_radial_im
+    (side : SpectralSide) (v m probeEnergy broadening p : ℝ) :
+    (pauliGreenDenominator side v m p 0 probeEnergy broadening).im =
+      2 * side.sign * probeEnergy * broadening := by
+  cases side
+  · rw [pauliGreenDenominator, SpectralSide.regulator_retarded,
+      pauliGreenDenominatorOfRegulator_radial_im]
+    simp only [SpectralSide.sign_retarded]
+    ring
+  · rw [pauliGreenDenominator, SpectralSide.regulator_advanced,
+      pauliGreenDenominatorOfRegulator_radial_im]
+    simp only [SpectralSide.sign_advanced]
+    ring
+
+/-- Explicit arbitrary-regulator finite-cutoff evaluation of the shared denominator integral. -/
+private theorem finiteCutoffContinuumBornDenominatorIntegralOfRegulator_eq_log_sub_log
+    (v m probeEnergy regulator pMax : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hregulator : regulator ≠ 0) :
+    finiteCutoffContinuumBornDenominatorIntegralOfRegulator
+        v m probeEnergy regulator pMax =
+      -(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) *
+        (Complex.log
+            (pauliGreenDenominatorOfRegulator v m pMax 0 probeEnergy regulator) -
+          Complex.log
+            (pauliGreenDenominatorOfRegulator v m 0 0 probeEnergy regulator)) := by
+  have hcenter :
+      (spectralParameterOfRegulator probeEnergy regulator ^ 2 - (m : ℂ) ^ 2).im ≠ 0 := by
+    have him :
+        (spectralParameterOfRegulator probeEnergy regulator ^ 2 - (m : ℂ) ^ 2).im =
+          2 * probeEnergy * regulator := by
+      simp [spectralParameterOfRegulator, pow_two]
+      ring
+    rw [him]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) hprobeEnergy) hregulator
+  have hden (p : ℝ) :
+      massiveDiracRadialDenominator v p
+          (spectralParameterOfRegulator probeEnergy regulator) (m : ℂ) =
+        pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator := by
+    rw [pauliGreenDenominatorOfRegulator_radial_eq]
+    unfold massiveDiracRadialDenominator
+    push_cast
+    ring
+  have h := integral_massiveDiracRadialDenominatorKernel_eq_log
+    v pMax (spectralParameterOfRegulator probeEnergy regulator) (m : ℂ)
+    hvelocity hcenter
+  simpa only [finiteCutoffContinuumBornDenominatorIntegralOfRegulator,
+    continuumBornRadialDenominatorIntegrandOfRegulator, hden] using h
+
+/-- Exact arbitrary-regulator finite-cutoff real part of the shared denominator integral. -/
+private theorem finiteCutoffContinuumBornDenominatorIntegralOfRegulator_re_eq
+    (v m probeEnergy regulator pMax : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hregulator : regulator ≠ 0) :
+    (finiteCutoffContinuumBornDenominatorIntegralOfRegulator
+      v m probeEnergy regulator pMax).re =
+      -(((2 : ℝ) * v ^ 2)⁻¹) *
+        (Real.log
+            ‖pauliGreenDenominatorOfRegulator v m pMax 0 probeEnergy regulator‖ -
+          Real.log
+            ‖pauliGreenDenominatorOfRegulator v m 0 0 probeEnergy regulator‖) := by
+  rw [finiteCutoffContinuumBornDenominatorIntegralOfRegulator_eq_log_sub_log
+    v m probeEnergy regulator pMax hvelocity hprobeEnergy hregulator]
+  rw [show -(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) =
+    ((-(((2 : ℝ) * v ^ 2)⁻¹) : ℝ) : ℂ) from by push_cast; rfl]
+  rw [Complex.re_ofReal_mul]
+  simp [Complex.log_re]
+
+/-- Exact arbitrary-regulator finite-cutoff real part with cutoff dependence exposed through a real
+polynomial. -/
+theorem finiteCutoffContinuumBornDenominatorIntegralOfRegulator_re_eq_log_sqrt_polynomial
+    (v m probeEnergy regulator pMax : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hregulator : regulator ≠ 0) :
+    (finiteCutoffContinuumBornDenominatorIntegralOfRegulator
+      v m probeEnergy regulator pMax).re =
+      -(((2 : ℝ) * v ^ 2)⁻¹) *
+        (Real.log
+            (Real.sqrt
+              ((probeEnergy ^ 2 - regulator ^ 2 - m ^ 2 - v ^ 2 * pMax ^ 2) ^ 2 +
+                (2 * probeEnergy * regulator) ^ 2)) -
+          Real.log
+            (Real.sqrt
+              ((probeEnergy ^ 2 - regulator ^ 2 - m ^ 2) ^ 2 +
+                (2 * probeEnergy * regulator) ^ 2))) := by
+  rw [finiteCutoffContinuumBornDenominatorIntegralOfRegulator_re_eq
+    v m probeEnergy regulator pMax hvelocity hprobeEnergy hregulator]
+  rw [pauliGreenDenominatorOfRegulator_radial_norm_eq_sqrt]
+  rw [pauliGreenDenominatorOfRegulator_radial_norm_eq_sqrt]
+  simp
+
+/-- Exact arbitrary-regulator finite-cutoff imaginary part of the shared denominator integral. -/
+private theorem finiteCutoffContinuumBornDenominatorIntegralOfRegulator_im_eq
+    (v m probeEnergy regulator pMax : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hregulator : regulator ≠ 0) :
+    (finiteCutoffContinuumBornDenominatorIntegralOfRegulator
+      v m probeEnergy regulator pMax).im =
+      -(((2 : ℝ) * v ^ 2)⁻¹) *
+        ((pauliGreenDenominatorOfRegulator v m pMax 0 probeEnergy regulator).arg -
+          (pauliGreenDenominatorOfRegulator v m 0 0 probeEnergy regulator).arg) := by
+  rw [finiteCutoffContinuumBornDenominatorIntegralOfRegulator_eq_log_sub_log
+    v m probeEnergy regulator pMax hvelocity hprobeEnergy hregulator]
+  rw [show -(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) =
+    ((-(((2 : ℝ) * v ^ 2)⁻¹) : ℝ) : ℂ) from by push_cast; rfl]
+  rw [Complex.im_ofReal_mul]
+  simp [Complex.log_im]
+
+/-- Physical-side finite-cutoff real part, retained for broadening-limit consumers. -/
+theorem finiteCutoffContinuumBornDenominatorIntegral_re_eq
+    (side : SpectralSide) (v m probeEnergy broadening pMax : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hbroadening : broadening ≠ 0) :
+    (finiteCutoffContinuumBornDenominatorIntegral
+      side v m probeEnergy broadening pMax).re =
+      -(((2 : ℝ) * v ^ 2)⁻¹) *
+        (Real.log ‖pauliGreenDenominator side v m pMax 0 probeEnergy broadening‖ -
+          Real.log ‖pauliGreenDenominator side v m 0 0 probeEnergy broadening‖) := by
+  simpa [finiteCutoffContinuumBornDenominatorIntegral, pauliGreenDenominator] using
+    finiteCutoffContinuumBornDenominatorIntegralOfRegulator_re_eq
+      v m probeEnergy (side.regulator broadening) pMax hvelocity hprobeEnergy
+        (side.regulator_ne_zero hbroadening)
+
+/-- Physical-side finite-cutoff imaginary part, retained for broadening-limit consumers. -/
+theorem finiteCutoffContinuumBornDenominatorIntegral_im_eq
+    (side : SpectralSide) (v m probeEnergy broadening pMax : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hbroadening : broadening ≠ 0) :
+    (finiteCutoffContinuumBornDenominatorIntegral
+      side v m probeEnergy broadening pMax).im =
+      -(((2 : ℝ) * v ^ 2)⁻¹) *
+        ((pauliGreenDenominator side v m pMax 0 probeEnergy broadening).arg -
+          (pauliGreenDenominator side v m 0 0 probeEnergy broadening).arg) := by
+  simpa [finiteCutoffContinuumBornDenominatorIntegral, pauliGreenDenominator] using
+    finiteCutoffContinuumBornDenominatorIntegralOfRegulator_im_eq
+      v m probeEnergy (side.regulator broadening) pMax hvelocity hprobeEnergy
+        (side.regulator_ne_zero hbroadening)
+
+end
+
+end QuantumTheory.Models.MassiveDirac
+
+set_option linter.style.header false
+
+namespace QuantumTheory.Models.MassiveDirac
+
+noncomputable section
+
+open Filter
+
+private theorem tendsto_continuumBornRadialNormPolynomial_atTop
+    (v m probeEnergy regulator : ℝ) (hvelocity : v ≠ 0) :
+    Tendsto
+      (fun p : ℝ =>
+        (probeEnergy ^ 2 - regulator ^ 2 - m ^ 2 - v ^ 2 * p ^ 2) ^ 2 +
+          (2 * probeEnergy * regulator) ^ 2)
+      atTop atTop := by
+  have hv2 : 0 < v ^ 2 := sq_pos_of_ne_zero hvelocity
+  have hlead : Tendsto (fun p : ℝ => v ^ 2 * p ^ 2) atTop atTop :=
+    (tendsto_pow_atTop (by norm_num)).const_mul_atTop hv2
+  have hshift :
+      Tendsto
+        (fun p : ℝ => v ^ 2 * p ^ 2 -
+          (probeEnergy ^ 2 - regulator ^ 2 - m ^ 2))
+        atTop atTop := by
+    convert tendsto_atTop_add_const_right atTop
+      (-(probeEnergy ^ 2 - regulator ^ 2 - m ^ 2)) hlead using 1
+  convert tendsto_atTop_add_const_right atTop
+    ((2 * probeEnergy * regulator) ^ 2)
+    (show Tendsto
+      (fun p : ℝ => (v ^ 2 * p ^ 2 -
+        (probeEnergy ^ 2 - regulator ^ 2 - m ^ 2)) ^ 2)
+      atTop atTop from by
+        simpa [pow_two] using hshift.atTop_mul_atTop₀ hshift) using 1
+  funext p
+  ring
+
+/-- At fixed finite nonzero signed regulator, the exact continuum Born denominator real part has a
+logarithmic ultraviolet divergence to `-∞`. -/
+theorem tendsto_finiteCutoffContinuumBornDenominatorIntegralOfRegulator_re_atTop
+    (v m probeEnergy regulator : ℝ)
+    (hvelocity : v ≠ 0) (hprobeEnergy : probeEnergy ≠ 0) (hregulator : regulator ≠ 0) :
+    Tendsto
+      (fun pMax : ℝ =>
+        (finiteCutoffContinuumBornDenominatorIntegralOfRegulator
+          v m probeEnergy regulator pMax).re)
+      atTop atBot := by
+  have hnorm :
+      Tendsto
+        (fun p : ℝ =>
+          ‖pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator‖)
+        atTop atTop := by
+    simpa [Function.comp_def, pauliGreenDenominatorOfRegulator_radial_norm_eq_sqrt] using
+      Real.tendsto_sqrt_atTop.comp
+        (tendsto_continuumBornRadialNormPolynomial_atTop
+          v m probeEnergy regulator hvelocity)
+  have hlog :
+      Tendsto
+        (fun p : ℝ => Real.log
+          ‖pauliGreenDenominatorOfRegulator v m p 0 probeEnergy regulator‖)
+        atTop atTop := by
+    simpa [Function.comp_def] using Real.tendsto_log_atTop.comp hnorm
+  have hdiff :
+      Tendsto
+        (fun pMax : ℝ =>
+          Real.log
+              ‖pauliGreenDenominatorOfRegulator v m pMax 0 probeEnergy regulator‖ -
+            Real.log
+              ‖pauliGreenDenominatorOfRegulator v m 0 0 probeEnergy regulator‖)
+        atTop atTop := by
+    simpa [sub_eq_add_neg] using
+      tendsto_atTop_add_const_right atTop
+        (-Real.log
+          ‖pauliGreenDenominatorOfRegulator v m 0 0 probeEnergy regulator‖) hlog
+  have hv2 : 0 < v ^ 2 := sq_pos_of_ne_zero hvelocity
+  have hcoeff : -(((2 : ℝ) * v ^ 2)⁻¹) < 0 := by
+    exact neg_lt_zero.mpr (inv_pos.mpr (mul_pos (by norm_num) hv2))
+  refine ((tendsto_const_mul_atBot_of_neg hcoeff).2 hdiff).congr'
+    (Eventually.of_forall fun pMax => ?_)
+  exact (finiteCutoffContinuumBornDenominatorIntegralOfRegulator_re_eq
+    v m probeEnergy regulator pMax hvelocity hprobeEnergy hregulator).symm
+
+end
+
+end QuantumTheory.Models.MassiveDirac

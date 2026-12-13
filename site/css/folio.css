@@ -1,0 +1,146 @@
+/* Calf binding and ruled laid paper. */
+.reading .panel {
+  --gold:#254260; --faint:#574b3e; --muted:#383c43; --rule:#715b3c70;
+  width:min(456px,46vw); height:calc(100% - 156px);max-height:none;box-sizing:border-box;
+  padding:10px 12px 12px 21px; overflow:hidden; color-scheme:light;
+  color:#202936; font:15px/1.55 Georgia,"Songti SC",serif;
+  background:#0d1926 url(../assets/notebook-calf.webp) center/100% 100%;
+  border:1px solid #715d41;border-radius:8px 5px 5px 8px;
+  box-shadow:0 14px 48px #01050bd9,0 2px 3px #000a,inset 0 0 4px #240b02;
+}
+.folio {
+  position:relative;height:100%; display:flex;flex-direction:column;min-height:0;
+  background:linear-gradient(90deg,#35271830,transparent 6%,#fff9ed38 45%,#fff9ed22 92%,#55483116),url(../assets/notebook-leaf.webp) center/100% 100% #e8decd;
+  box-shadow:1px 1px #916535,2px 2px #ded3b9,3px 3px #856139,4px 4px #c2b298,5px 5px 3px #1c0803;
+}
+.folio button,.binding {font:inherit;cursor:pointer;color:var(--gold);border:0;background:none;padding:4px}
+.folio button:hover,.folio summary:hover {color:#8e220a;text-decoration:underline;text-underline-offset:3px}
+.folio :focus-visible {outline:2px solid #8f451d;outline-offset:1px}
+.folio header,.nearby {display:flex;align-items:center;gap:6px;justify-content:space-between;margin:0 6% 0 15%;padding:7px 0;font-size:13px}
+.folio header {border-bottom:1px solid var(--rule)}
+.folio header button {white-space:nowrap;min-height:32px}
+.folio #parentDir {overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left}
+.folio #favorite {padding:0 5px;color:#f7d98e;background:linear-gradient(90deg,#132236,#34506d,#142a40);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);height:40px;margin-top:-13px;font-size:20px;line-height:32px}
+.folio .leaf {overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:0 6% 14px 15%;scrollbar-width:thin;scrollbar-color:#9e723e77 transparent}
+.folio .eyebrow {justify-content:space-between;padding:0;margin:12px 0 7px;font:italic 14px Georgia,serif;letter-spacing:.04em;color:#62422c}
+.reading .folio h2 {color:var(--ink-page);text-align:center;font:normal 38px/1.15 var(--script);letter-spacing:0;margin:8px auto 3px;text-wrap:balance;transform:rotate(-1.5deg)}
+.folio h2::first-letter {font-size:1.15em;color:#24354a}
+.folio .fields {text-align:center;font-style:normal;font-size:15px;color:#38516b;margin:6px 0}
+.folio dl {margin:10px 0;font-size:14px}
+.folio code,.folio pre {font:12px/1.55 var(--mono);color:#224359}
+.folio pre {overflow-wrap:anywhere;white-space:pre-wrap;padding:12px;background:#875d2312;border-left:2px solid #804921}
+.folio summary {cursor:pointer;color:#713717;padding:6px 0;font-size:14px}
+.folio .draft,.folio .caveat {font-size:12px;line-height:1.5;margin:6px 0}
+.folio math {font-size:1.35em;margin:14px auto;color:#222d36}
+.folio .gloss {font:16px/1.65 MaShan,Georgia,serif;margin:10px 0;text-align:left}
+.nearby {border-top:1px solid var(--rule);font-variant-numeric:oldstyle-nums;color:#72512f}
+.nearby button {min-height:32px}
+.reading .panel.covered {container-type:size}
+@media(min-width:901px) and (min-height:561px){
+ .reading .panel.covered {width:min(456px,46vw,calc((100vh - 156px) * 2 / 3));height:auto;aspect-ratio:2/3}
+}
+.binding {position:absolute;inset:0;width:100%;height:100%;background:#0d1926 url(../assets/notebook-calf.webp) center/100% 100%;color:#202834;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){
+  .leaf {animation:unfold var(--reveal-time) var(--ease-out);transform-origin:left}
+  @keyframes unfold {from {opacity:.3;transform:perspective(900px) rotateY(-15deg)}}
+  .binding:not([hidden]) {transform-origin:left;animation:shut var(--turn-time) var(--ease-out)}
+  @keyframes shut {from {transform:perspective(900px) rotateY(-82deg)}}
+}
+@media(max-width:900px),(max-height:560px){
+ .reading .panel {z-index:6;width:min(100%,530px);height:46%;left:auto;right:50%;transform:translateX(50%);padding:6px 9px 8px 14px;animation:none}
+ .folio header,.nearby {padding:2px 0;font-size:12px}
+ .folio #favorite {margin-top:-5px;height:34px}
+ .folio .eyebrow {margin-top:8px}
+
+ .reading .panel.covered {height:min(74%,145vw);width:min(96.67vw,49.33vh);z-index:6}
+ .reading .panel.expanded:not(.covered) {height:calc(100% - 126px)}
+}
+@media(min-width:901px) and (min-height:561px){#expandPage{display:none}}
+.folio #parentDir,.folio .fields,.binding small,#quote {font-family:MaShan,Georgia,"Kaiti SC",serif}
+.folio #parentDir {font-size:16px}
+.reading .folio h2.long {font-size:30px}
+@media(max-width:900px),(max-height:560px){
+ .reading .folio h2 {font-size:32px}
+ .reading .folio h2.long {font-size:26px}
+
+}
+
+.binding strong,.binding small {position:absolute;left:20%;width:65%;transform:rotate(-2deg);text-align:center}
+.binding strong {top:25%;font:normal 6.35cqh/1.4 Pinyon,"Snell Roundhand",cursive;letter-spacing:0;white-space:nowrap}
+.binding small {top:36.5%;font-size:clamp(10px,2.35cqh,15px)}
+/* The same die as the masthead. Offset the dark cut and its burnished lower edge. */
+.binding::before,.binding::after {
+  content:"";position:absolute;pointer-events:none;
+  left:27%;top:47%;width:51%;aspect-ratio:1;
+  mask-image:radial-gradient(closest-side,#000 89%,transparent),url(../assets/moon.webp);
+  mask-mode:alpha,luminance;mask-size:100% 100%;mask-composite:intersect;
+}
+.binding::before {background:#020101;transform:translate(-.6px,-1.2px);mix-blend-mode:multiply}
+.binding::after {background:#e9ae62;mix-blend-mode:screen;opacity:.86}
+.binding:hover small {text-decoration:underline;text-underline-offset:4px}
+.folio .marginal {position:absolute;top:21%;left:0;width:12%;font:italic clamp(9px,1vw,12px)/1.15 Georgia,serif;padding:0;transform:rotate(-9deg);color:#684121}
+.marginal i {font:22px/1 Pinyon,cursive}
+.folio .marginal:hover {text-decoration:underline}
+.folio dt,.folio summary,.nearby button {font-family:MaShan,Georgia,serif}
+.folio dt {font-size:15px}
+.folio .gloss:lang(en) {font-style:italic}
+@media(max-width:900px),(max-height:560px){
+ .folio header {gap:2px}
+ .folio .marginal {font-size:10px;top:19%}
+ .folio .marginal i {font-size:18px}
+ .folio .gloss {font-size:15px}
+}
+
+/* Keep the ivy sprays from the ivory leaf in the unprinted corners. */
+.folio::before,.folio::after {
+  content:"";position:absolute;pointer-events:none;width:17%;aspect-ratio:1;
+  background:no-repeat center/contain;
+  mix-blend-mode:multiply;filter:brightness(1.19) contrast(1.08);
+}
+.folio::before {top:0;right:2%;background-image:var(--ivy-top);mask-image:radial-gradient(ellipse 95% 92% at 70% 25%,#000 46%,transparent 78%)}
+.folio::after {bottom:0;left:1%;background-image:var(--ivy-bottom);mask-image:radial-gradient(ellipse 98% 96% at 32% 70%,#000 42%,transparent 74%)}
+.folio header {padding-right:12%}
+.nearby {padding-left:5%}
+.folio .ornament {display:flex;align-items:center;gap:9px;justify-content:center;color:#824625;line-height:1;margin:8px auto 12px}
+.ornament::before,.ornament::after {content:"";width:25%;height:1px;background:linear-gradient(90deg,transparent,#855327)}
+.ornament::after {transform:scaleX(-1)}
+@media(max-width:900px),(max-height:560px){.folio::before,.folio::after {width:13%}}
+.source-list {border-block:1px solid var(--rule);margin:8px 0 14px}
+.lean-source {display:block;padding:7px 0;color:#1b405f;font:15px MaShan,Georgia,serif;}
+.lean-source small {display:block;font:11px/1.45 var(--mono);margin-top:4px;overflow-wrap:anywhere;color:#46392e}
+.source-list .coverage {margin-top:8px;font:14px MaShan,Georgia,serif;color:#69402a}
+.lean-source + .lean-source {border-top:1px dotted var(--rule)}
+.lean-source b {font-weight:normal}
+.lean-source a {display:inline-block;color:#1b405f;padding:5px 8px 2px 0;text-underline-offset:3px}
+.lean-source a:hover,.lean-source a:focus-visible {color:#873717;background:#9e723e13}
+
+/* Stable proposition identifiers beside the folio tools. */
+.proposition-list { margin: 1rem 0; font: 0.92rem/1.5 var(--serif); }
+.proposition-list h3 { font: inherit; font-weight: bold; margin: 0 0 .3rem; }
+.proposition-list ul { margin: 0; padding-inline-start: 1.25rem; }
+.proposition-list a { color: var(--rubric); }
+.proposition-list button[data-proof-root] {font:italic .86rem/1.4 var(--serif);text-decoration:underline;text-underline-offset:3px;margin-inline-start:.25rem}
+
+/* Practice stays on the leaf. The complete declaration remains one link away. */
+.folio[data-manuscript-mode]:not([data-manuscript-mode="read"]) .leaf > :is(math,.gloss,.rs-expression,details),
+.folio[data-manuscript-mode]:not([data-manuscript-mode="read"]) .codex-sources > details {display:none}
+.manuscript {margin-block:14px;border-block:1px solid var(--rule);padding-block:7px;color:var(--ink-page)}
+.manuscript h3 {margin:0 0 4px;color:var(--rubric);font:16px/1.4 MaShan,var(--serif)}
+.manuscript-modes,.manuscript-actions {display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.manuscript .manuscript-modes button {min-height:34px;padding-inline:8px;border-bottom:2px solid transparent}
+.manuscript .manuscript-modes button[aria-pressed="true"] {color:var(--rubric);border-color:currentColor;background:#875d2314}
+.manuscript-question {margin:10px 0}
+.manuscript-draft {display:grid;gap:4px;margin-block:10px}
+.manuscript-draft label {color:#62422c;font-weight:bold}
+.manuscript-draft textarea {box-sizing:border-box;width:100%;min-height:5em;padding:6px 8px;resize:vertical;border:1px solid var(--rule);border-radius:2px;background:#fff9e980;color:var(--ink-page);font:inherit}
+.manuscript-draft small {color:#62422c}
+.manuscript ol {margin:0;padding-inline-start:1.6em}
+.manuscript li {margin-bottom:5px}
+.manuscript-actions :is(button,a) {min-height:34px;box-sizing:border-box;text-decoration:underline;text-underline-offset:3px}
+.manuscript-actions a {display:inline-flex;align-items:center;color:#1b405f}
+.manuscript-actions button[aria-disabled="true"] {color:#62422c;text-decoration:none;cursor:default}
+.manuscript-solution {margin:5px 0;padding:6px 8px;border-inline-start:2px solid #8f451d;background:#875d2314}
+#manuscript-lean .manuscript-limits {color:#62422c;font-size:.875rem;overflow-wrap:anywhere}
+#manuscript-lean textarea,.manuscript pre.manuscript-solution {font:.875rem/1.55 var(--mono);tab-size:2}
+#manuscript-lean .manuscript-draft {grid-template-columns:minmax(0,1fr)}
+.manuscript pre.manuscript-solution {overflow:auto}

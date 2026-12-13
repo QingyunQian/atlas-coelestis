@@ -1,0 +1,107 @@
+/* The headings double as the key to the engraved tracks in the sky. */
+.panel .branches {
+  --branch-ink: #243e5e;
+  --branch-rule: #8353234d;
+  margin-block: 18px;
+  color: #493424;
+  font: 14px/1.4 Georgia, "Songti SC", serif;
+}
+.branch-title, .branch-tools, .branch-row, .branch-key {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.branch-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--branch-ink);
+  font-size: 16px;
+}
+.branch-count, .branch-from {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.branch-tools {
+  margin: 2px 0 12px;
+  padding-block: 2px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--branch-rule);
+  gap: 0 5px;
+}
+.reading .panel .branches.links button {
+  box-sizing: border-box;
+  display: flex;
+  width: auto;
+  min-height: 34px;
+  padding: 4px 2px;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  color: var(--branch-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.reading .panel .branches.links button::after { content: none; }
+.reading .panel .branches.links button:enabled:hover,
+.reading .panel .branches.links button:focus-visible {
+  color: #152d49;
+  background: #a0702b1c;
+}
+.reading .panel .branches.links button:focus-visible {
+  outline: 2px solid var(--branch-ink);
+  outline-offset: 1px;
+}
+.reading .panel .branches.links button:disabled { opacity: .48; cursor: default; }
+.reading .panel .branches.links .branch-overview {
+  font-size: 12px;
+  color: #705536;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.reading .panel .branches.links .branch-tool { font-size: 13px; }
+.reading .panel .branches h3.branch-key {
+  margin: 13px 0 2px;
+  font: 600 13px/1.45 Georgia, "Songti SC", serif;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.branch-key svg { flex: none; }
+.branch-key .branch-count { margin-left: auto; }
+.panel .branches .branch-list { display: block; }
+.panel .branches .branch-item + .branch-item { border-top: 1px dotted var(--branch-rule); }
+.reading .panel .branches.links .branch-jump {
+  flex: 1;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+  padding-block: 8px;
+  color: #382c21;
+}
+.branch-name { overflow-wrap: anywhere; }
+.branch-id {
+  white-space: nowrap;
+  font: 11px var(--mono);
+  color: var(--branch-ink);
+}
+.reading .panel .branches.links .branch-toggle {
+  flex: 0 0 34px;
+  justify-content: center;
+  font-size: 19px;
+  border-left: 1px solid var(--branch-rule);
+}
+.branch-nested {
+  border-left: 1px solid var(--branch-rule);
+  margin: 2px 0 10px 4px;
+  padding: 3px 0 3px 12px;
+}
+.branch-nested .branch-nested .branch-nested { padding-left: 0; margin-left: 0; border-left: 0; }
+.branch-from { color: #72552d; font-style: italic; }
+.reading .panel .branches .branch-nested > h3:first-of-type { margin-top: 6px; }
+@media (max-width: 480px), (pointer: coarse) {
+  .reading .panel .branches.links button { min-height: 42px; }
+  .reading .panel .branches.links .branch-toggle { flex-basis: 42px; }
+  .branch-nested { padding-left: 7px; }
+  .reading .panel .branches.links .branch-jump { gap: 6px; }
+}

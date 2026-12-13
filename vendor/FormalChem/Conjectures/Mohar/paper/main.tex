@@ -1,0 +1,887 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\In}{\operatorname{In}}
+\newcommand{\srg}{\operatorname{srg}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\pathcode}[1]{\nolinkurl{#1}}
+\urlstyle{tt}
+\renewcommand{\UrlFont}{\ttfamily\footnotesize}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+
+\title{Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps}
+\author{Keqin Hu}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a nonempty finite simple graph on $n$ vertices with adjacency eigenvalues $\lambda_1(G) \ge \lambda_2(G) \ge \cdots \ge \lambda_n(G)$, and let $\lambda_h(G)$ and $\lambda_\ell(G)$ denote its upper and lower median eigenvalues, where $h = \lfloor (n+1)/2 \rfloor$ and $\ell = \lceil (n+1)/2 \rceil$. We establish four main results on the median eigenvalues of bounded-degree and bounded-average-degree graphs, accompanied by a machine-checked Lean~4 formalization.
+
+First, we prove Mohar's 2015 conjecture in full generality: for every integer $d \ge 2$ and every nonempty finite simple graph $G$ of maximum degree $\Delta(G) \le d$, both median eigenvalues satisfy $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$. This resolves all $64$ open degrees left by Acharya, Jiang, and Zhang (2026) via a uniform five-interval analytic proof covering all $d \ge 40$, an odd-degree neighborhood-wedge moment inequality $(4d-1)M_2 - M_4 + M_3 \le 2d^2 + d - 1$ for $d \in \{3,7\}$, multi-polynomial Sylvester-resultant integrality certificates for the $32$ finite non-square degrees below $40$, and an explicit quartic proof for $d = 2$.
+
+Second, we disprove Conjecture~6.4 of Acharya--Jiang--Zhang on the average-degree relaxation $\bar{d}(G) \le d$, both for disconnected graphs via $\mathrm{Petersen} \sqcup (K_4 \square K_4)$ on $d \in [63/13, 5)$ and for connected graphs via an explicit $16$-vertex, $39$-edge $E_8$-root graph ($\bar{d} = 39/8$, $\lambda_\ell = -2$) on $d \in [39/8, 5)$. Complementing these counterexamples, we prove $\min_i |\lambda_i(G)| \le \sqrt{\max(2,\bar{d}(G))-1}$ for all graphs (establishing Conjecture~6.4 for all bipartite graphs and all real $d \ge 2$), prove the conjecture for all integer $d \ge 2$ when $\alpha(G) \ge n/2$, exclude simple star-bridged unions of Petersen and $\srg(16,6,2,2)$ graphs by a rank-$2$ resolvent identity, and exhibit a $250$-point four-moment real-multiset obstruction for the upper side.
+
+Third, we establish strict quantitative gaps below $\sqrt{d-1}$ at the non-projective-plane degrees $d = 7$ (unconditional, using a self-contained rational Bruck--Ryser proof for order~$6$) and $d = 11$ (conditional on the nonexistence of a projective plane of order~$10$), as well as for connected non-bipartite graphs at $d = 4$, and introduce a sixth-moment weighted Laplacian defect $Q(x) = (x^2 - q)^2(d^2 - x^2)$ that raises the low-triangle negative-median gaps by five orders of magnitude, complemented by pure-rational high-triangle duals and mid-triangle primal LP obstructions.
+
+Fourth, toward Conjecture~6.2 of Acharya--Jiang--Zhang ($|\lambda_h|, |\lambda_\ell| \le \sqrt{2}$ for connected non-bipartite graphs with $\Delta(G) \le 4$), we prove bounds of $5/4$ at girth~$\ge 7$, $7/5$ for triangle-free graphs with sparse short cycles, and $7/5$ for line graphs of cubic graphs satisfying $\tr(A_H^4) \le \frac{63}{4}|V(H)|$ (covering all $C_4$-free cubic roots), develop induced-subgraph and balanced-partition criteria, exhibit a $22$-vertex girth-$5$ obstruction to universal $\{K_1, K_2, P_3\}$ majorities, and formalize a degree-$\le 8$ moment no-go theorem at girth~$6$ via a $78$-vertex graph.
+
+The $64$ Lean-exported declarations---$7$ in \code{MoharGeneral}, $53$ in \code{MoharExtensions}, and $4$ standalone exports in \code{MoharD4}, covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and 4.1---are machine-checked in Lean~4 (\code{v4.36.0}) with zero \code{sorry}, zero \code{native\_decide}, and transitive axioms restricted to \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}; the remaining analytic and pure-rational results (Theorems~1.2(c--e), 1.3(b--c), and 4.3) are verified by explicit algebraic proofs and exact rational certificates.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ============================================================================
+
+Let $G = (V, E)$ be a nonempty finite simple undirected graph on $n = |V| \ge 1$ vertices with adjacency matrix $A_G \in \{0,1\}^{n \times n}$, and let
+\[
+  \lambda_1(G) \ge \lambda_2(G) \ge \cdots \ge \lambda_n(G)
+\]
+be the real eigenvalues of $A_G$ counted with multiplicity. Following Fowler and Pisanski~\cite{FowlerPisanski2010a,FowlerPisanski2010b}, Mohar~\cite{Mohar2015}, and Acharya, Jiang, and Zhang~\cite{AcharyaJiangZhang2026}, the \emph{upper} and \emph{lower median eigenvalues} of $G$ are $\lambda_h(G)$ and $\lambda_\ell(G)$, where the $1$-based indices are
+\[
+  h := \left\lfloor \frac{n+1}{2} \right\rfloor, \qquad \ell := \left\lceil \frac{n+1}{2} \right\rceil.
+\]
+Thus $(h, \ell) = (m, m+1)$ when $n = 2m$, and $h = \ell = m+1$ when $n = 2m+1$. In $0$-based indexing (as used by Mathlib's nonincreasing sequence \code{Matrix.IsHermitian.eigenvalues}$_0$), $h$ and $\ell$ correspond uniformly to $\lfloor (n-1)/2 \rfloor$ and $\lfloor n/2 \rfloor$ for all $n \ge 1$. We write $d_v$ for the degree of $v \in V$, $\Delta(G) := \max_{v \in V} d_v$ for the maximum degree, $\bar{d}(G) := \frac{1}{n}\sum_{v \in V} d_v = \frac{2|E|}{n}$ for the average degree, and
+\[
+  M_r(G) := \frac{1}{n}\tr(A_G^r) = \frac{1}{n}\sum_{i=1}^n \lambda_i(G)^r \qquad (r \ge 0)
+\]
+for the normalized $r$-th spectral moment of $G$. We also set
+\[
+  R(d) := \sup\big\{\max(|\lambda_h(G)|, |\lambda_\ell(G)|) : G \text{ nonempty finite simple graph with } \Delta(G) \le d\big\}.
+\]
+
+Motivated by the HOMO--LUMO gap in H\"uckel molecular orbital theory~\cite{FowlerPisanski2010a,FowlerPisanski2010b,LiLiShiGutman2013}, Mohar~\cite{Mohar2015} proved that $R(d) \le \sqrt{d}$ for all $d \ge 3$ and $R(3) = \sqrt{2}$, and conjectured that $R(d) \le \sqrt{d-1}$ for every integer $d \ge 3$. For bipartite graphs, Mohar and Tayfeh-Rezaie~\cite{MoharTayfehRezaie2015} proved the stronger dichotomy that $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-2}$ for every connected bipartite graph of maximum degree $d \ge 3$ unless $G$ is the incidence graph of a finite projective plane of order $q = d-1$, in which case its spectrum is $\{d^{(1)}, (\sqrt{q})^{(q^2+q)}, (-\sqrt{q})^{(q^2+q)}, (-d)^{(1)}\}$ and $|\lambda_h(G)| = |\lambda_\ell(G)| = \sqrt{d-1}$. Analogous spectral-gap characterizations of projective plane incidence graphs were obtained by Guo and Zhang~\cite{GuoZhang2025}, while the sharp subcubic bound $[-1,1]$ outside the Heawood graph was settled by Mohar~\cite{Mohar2016} (bipartite case, optimal by~\cite{GuoMohar2014}) and Acharya, Jeter, and Jiang~\cite{AcharyaJeterJiang2025} (general connected subcubic graphs).
+
+In a major recent advance, Acharya, Jiang, and Zhang~\cite{AcharyaJiangZhang2026} established the general upper bound $\lambda_h(G) \le \sqrt{d-1}$ for all $d \ge 3$, together with the lower bound $\lambda_\ell(G) \ge -\sqrt{d-1}$ in three regimes: triangle-free graphs, perfect-square thresholds $d - 1 = k^2$ (even under the average-degree condition $\bar{d}(G) \le d$), and all sufficiently large degrees $d \ge 75$ (building on energy bounds extending van Dam, Haemers, and Koolen~\cite{vanDamHaemersKoolen2014}). This left $64$ open degrees $d \in \{4, \dots, 74\} \setminus \{5, 10, 17, 26, 37, 50, 65\}$ (highlighting $d = 4$ as Conjecture~6.1), and posed two further conjectures:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Conjecture~6.2 of~\cite{AcharyaJiangZhang2026}}: Every graph of maximum degree at most~$4$ that is not a vertex-disjoint union of incidence graphs of $PG(2,3)$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$ (after the bipartite theorem of Mohar and Tayfeh-Rezaie~\cite{MoharTayfehRezaie2015}, the remaining open case is connected non-bipartite graphs with $\Delta(G) \le 4$).
+  \item \textbf{Conjecture~6.4 of~\cite{AcharyaJiangZhang2026}}: For every real number $d \ge 2$, every graph with average degree $\bar{d}(G) \le d$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$.
+\end{itemize}
+
+In this paper, we completely resolve Mohar's conjecture for all $d \ge 2$, disprove Conjecture~6.4 for both disconnected and connected graphs while establishing its sharp positive regimes, prove quantitative strict gaps below $\sqrt{d-1}$ at non-projective-plane degrees and for connected non-bipartite quartic graphs, and establish structural theorems and formalized moment obstructions for Conjecture~6.2.
+
+\subsection{Statements of Main Results}
+
+\begin{theorem}[Complete Resolution of Mohar's Conjecture for All $d \ge 2$]
+\label{thm:mohar-all-d}
+For every integer $d \ge 2$ and every nonempty finite simple graph $G$ with maximum degree $\Delta(G) \le d$,
+\[
+  -\sqrt{d-1} \le \lambda_\ell(G) \le \lambda_h(G) \le \sqrt{d-1},
+\]
+and equivalently $|\lambda_h(G)| \le \sqrt{d-1}$ and $|\lambda_\ell(G)| \le \sqrt{d-1}$.
+\end{theorem}
+
+Theorem~\ref{thm:mohar-all-d} is machine-verified unconditionally in Lean~4 (\code{MoharGeneral.mohar\_median\_abs\_bounds\_ge\_two}). It combines a uniform analytic lower bound covering every $d \ge 40$ (improving the threshold $d \ge 75$ of~\cite{AcharyaJiangZhang2026} and eliminating $33$ finite degrees), the perfect-square lower bound $d = k^2 + 1$, an odd-degree neighborhood-wedge inequality crucial for $d = 7$ (and $d = 3$), pure-kernel reflective certificates for all $32$ finite non-square degrees below $40$, and a dedicated quartic proof for $d = 2$.
+
+\begin{theorem}[Disproof and Positive Regimes for AJZ Conjecture~6.4]
+\label{thm:conj64}
+Let $d \ge 2$ be a real parameter.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{(Disconnected disproof, Lean~4 verified)} The $26$-vertex, $63$-edge graph $G_0 = \mathrm{Petersen} \sqcup (K_4 \square K_4)$ has $\bar{d}(G_0) = 63/13$ and $\lambda_\ell(G_0) = -2$, disproving Conjecture~6.4 for every $d \in [63/13, 5)$.
+  \item \emph{(Connected disproof, Lean~4 verified)} There exists an explicit $16$-vertex, $39$-edge connected $E_8$-root graph $G_{\mathrm{conn}}$ with $\bar{d}(G_{\mathrm{conn}}) = 39/8$ and $\lambda_\ell(G_{\mathrm{conn}}) = -2$, disproving the connected version of Conjecture~6.4 for every $d \in [39/8, 5)$.
+  \item \emph{(Minimum absolute eigenvalue and bipartite graphs)} Every nonempty finite simple graph $G$ satisfies
+  \[
+    \min_{1 \le i \le n} |\lambda_i(G)| \le \sqrt{\max(2, \bar{d}(G)) - 1}.
+  \]
+  Consequently, Conjecture~6.4 holds for every bipartite graph and every real $d \ge 2$.
+  \item \emph{(Integer parameter with large independence number)} If $d \ge 2$ is an integer and $G$ satisfies $\bar{d}(G) \le d$ and $\alpha(G) \ge n/2$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$.
+  \item \emph{(Obstructions)} No simple star-bridged union of copies of the Petersen graph and $\srg(16,6,2,2)$ graphs violates $\lambda_\ell(G) \ge -\sqrt{\bar{d}(G)-1}$. Moreover, for the upper side at $d = 4$, there exists a $250$-point rational multiset matching $M_1 = 0$, $M_2 \in [2,4]$, $M_3 > 0$, and $M_4 > M_2(2M_2 - 1)$ with $\lambda_h = 9/5 > \sqrt{3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Strict Quantitative Gaps for Non-Projective-Plane Degrees and $d = 4$]
+\label{thm:non-pp-gaps}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{(Formalized spectral-defect gaps, Lean~4 verified)} Let $G$ be a nonempty finite simple graph with $\Delta(G) \le d$.
+  \begin{itemize}[leftmargin=1.5em]
+    \item For $d = 7$ (unconditional, via a formalized Bruck--Ryser proof for order~$6$):
+    \[
+      \lambda_h(G) < \sqrt{6} - \frac{1}{47{,}752{,}317{,}312},
+      \qquad
+      \tr(A_G^3) = 0 \implies \lambda_\ell(G) > -\sqrt{6} + \frac{1}{47{,}752{,}317{,}312}.
+    \]
+    \item For $d = 11$, conditionally on the nonexistence of a projective plane of order~$10$ \emph{(cf.~\cite{LamThielSwiercz1989})}:
+    \begin{align*}
+      \lambda_h(G) &< \sqrt{10} - \frac{1}{4{,}572{,}158{,}008{,}704}, \\
+      \tr(A_G^3) = 0 &\implies \lambda_\ell(G) > -\sqrt{10} + \frac{1}{4{,}572{,}158{,}008{,}704}.
+    \end{align*}
+    \item For $d = 4$ (unconditional): if $G$ is connected and non-bipartite, then
+    \[
+      \lambda_h(G) < \sqrt{3} - \frac{1}{166{,}723{,}584}.
+    \]
+  \end{itemize}
+  \item \emph{(Sixth-moment weighted Laplacian low-triangle negative gaps)} For $q = d - 1 \in \{6, 10\}$ (assuming no projective plane of order~$q$) and $\Delta(G) \le d$, the sixth-moment defect polynomial $Q(x) = (x^2 - q)^2(d^2 - x^2)$ satisfies $\tr Q(A_G) \ge n$ and a combined fourth-moment slack bound yielding:
+  \begin{itemize}[leftmargin=1.5em]
+    \item at $d = 7$: $\lambda_\ell(G) > -\sqrt{6} + \frac{1}{214{,}032}$ whenever $M_3(G) \le \frac{21}{4472} + \frac{37}{8944}\sqrt{6} \approx 0.014829$ (and $\lambda_\ell(G) > -\sqrt{6}$ whenever $M_3(G) < 0.029658$);
+    \item at $d = 11$: $\lambda_\ell(G) > -\sqrt{10} + \frac{5}{5{,}917{,}626}$ whenever $M_3(G) \le \frac{55}{27417} + \frac{101}{54834}\sqrt{10} \approx 0.007831$ (and $\lambda_\ell(G) > -\sqrt{10}$ whenever $M_3(G) < 0.015661$).
+  \end{itemize}
+  \item \emph{(High-triangle duals and mid-triangle LP obstructions, pure-rational verified)} For $\Delta(G) \le 7$ with $M_3(G) \ge 10.1$, we have $\lambda_\ell(G) > -\sqrt{6} + \frac{1}{1000}$; for $\Delta(G) \le 11$ with $M_3(G) \ge 15.75$, we have $\lambda_\ell(G) > -\sqrt{10} + \frac{1}{1000}$. Conversely, six exact rational primal measures certify that the enriched moment-and-integrality LP up to $M_8$ cannot close the intermediate triangle-density regimes ($M_3 \in [0.031, 10.075]$ for $d=7$ and $M_3 \in [0.016, 15.725]$ for $d=11$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Structural Bounds and Moment Obstructions for AJZ Conjecture~6.2]
+\label{thm:conj62}
+Let $G$ be a nonempty finite simple graph with $\Delta(G) \le 4$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{(High girth and sparse short cycles, Lean~4 verified)} If $G$ has girth at least~$7$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 5/4 < \sqrt{2}$. If $G$ is triangle-free and satisfies $\frac{\tr(A_G^5)}{10} + \frac{\max(0, \Delta_6(G))}{12} \le \frac{4}{3}n$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 7/5 < \sqrt{2}$.
+  \item \emph{(Cubic line graphs, Lean~4 verified)} If $G = L(H)$ is the line graph of a $3$-regular graph $H$ satisfying $\tr(A_H^4) \le \frac{63}{4}|V(H)|$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 7/5 < \sqrt{2}$. In particular, this holds unconditionally for every $C_4$-free cubic root graph $H$ (where $\tr(A_H^4) = 15|V(H)|$).
+  \item \emph{(Majority-subgraph and balanced-partition criteria, Lean~4 verified)} If $G$ admits a vertex subset $S$ with $|V| < 2|S|$ whose induced subgraph $G[S]$ is a disjoint union of copies of $K_1, K_2, P_3$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$; if $G[S]$ is a disjoint union of cliques, then $\lambda_\ell(G) \ge -1$. If $V = U \sqcup W$ with $U$ independent, $|W| \le |U| + 1$, and there exist nonadjacent $u,v \in W$ whose neighborhoods in $U$ have symmetric difference at most~$4$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$. However, there exists an explicit $22$-vertex girth-$5$ $4$-regular graph whose maximum $\{K_1, K_2, P_3\}$-induced subgraph has order $\alpha_{P_3} = 11 = n/2$.
+  \item \emph{(Formalized degree-$\le 8$ moment no-go theorem at girth~$6$, Lean~4 verified)} The exact normalized adjacency traces $M_0, \dots, M_8$ of an explicit $78$-vertex girth-$6$ $4$-regular non-bipartite graph admit positive $10$-point rational measures supported in $(-4,4]$ with single mass $1/78$ at~$4$ whose strict upper and lower $\pm\sqrt{2}$ tail masses exceed $50.96\%$ and $51.00\%$, respectively. Consequently, no real polynomial majorant of degree at most~$8$ can prove Conjecture~6.2 at girth~$6$ from spectral moments alone.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Status Overview and Epistemic Boundaries}
+
+Throughout the paper, we maintain a strict distinction between four levels of verification: (i)~\emph{Lean~4 verified} (machine-checked in Lean~4 \code{v4.36.0} with zero \code{sorry}, zero \code{native\_decide}, and only the three standard axioms); (ii)~\emph{mathematically / pure-rationally verified} (complete proofs and/or exact \code{fractions.Fraction} interval-arithmetic verification); (iii)~\emph{empirical censuses}; and (iv)~\emph{open problems}. Table~\ref{tab:status} summarizes the status of each problem treated here.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.2cm} @{}}
+\toprule
+\textbf{Problem} & \textbf{Result Established} & \textbf{Verification Level} & \textbf{Remaining Open} \\
+\midrule
+Mohar's Conjecture ($\forall d \ge 2$) & Complete proof of $|\lambda_h|,|\lambda_\ell| \le \sqrt{d-1}$ (Theorem~\ref{thm:mohar-all-d}) & Lean~4 ($47$ modules, $7$ exports; $+4$ in \code{MoharD4}) & None (fully resolved) \\
+\addlinespace
+AJZ Conj.~6.4 (average degree $\bar{d} \le d$) & Disproved for disconnected ($[63/13,5)$) and connected ($[39/8,5)$); bipartite $\forall d \ge 2$, integer $d$ with $\alpha \ge n/2$, square $d-1=k^2$, obstructions & Disproofs: Lean~4 ($17$ exports); positive proofs \& obstructions: math / exact $\Q$ & Integer $d$ ($\alpha < n/2$, non-square $d-1$); upper side for non-bipartite graphs \\
+\addlinespace
+Non-PP gaps ($R(7), R(11)$) and $d=4$ & Formalized gaps at $d=7$ (uncond.), $d=11$ (cond.\ on $\neg\mathrm{PP}(10)$), $d=4$ conn.\ non-bip.; 6th-moment $Q(x)$ low-$M_3$ \& high-$M_3$ duals; $6$ LP obstructions & $P_d^2$ gaps \& Bruck--Ryser: Lean~4 ($10$ exports); $Q(x)$, duals, LP: math / exact $\Q$; $1.22 \times 10^8$ search & Mid-$M_3$ negative gaps ($d=7,11$); exact values of $R(7), R(11)$ \\
+\addlinespace
+AJZ Conj.~6.2 ($d=4, \pm\sqrt{2}$) & Girth~$\ge 7$ ($\le 5/4$), sparse cycles ($\le 7/5$), cubic line graphs ($\le 7/5$), majority/block criteria, girth-$6$ deg-$\le 8$ no-go; $22$-vtx obstacle; $7.59\times 10^6$ census & Girth, line graphs, criteria, deg-$\le 8$ no-go: Lean~4 ($26$ exports); $22$-vtx: exact $\Q$; $n \le 12$ census & General connected non-bipartite graphs of girth $\le 6$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of resolved theorems, verification tiers, and remaining open problems.}
+\label{tab:status}
+\end{table}
+
+% ============================================================================
+\section{Complete Proof of Mohar's Conjecture for All $d \ge 2$}
+\label{sec:mohar-all-d}
+% ============================================================================
+
+The proof of Theorem~\ref{thm:mohar-all-d} rests on a unified four-pillar architecture for $d \ge 3$, augmented by a direct quartic proof for $d = 2$. Every pillar is formalized inside \pathcode{attempts/Conjectures/MoharGeneral/lean/} (and \pathcode{MoharD4/lean/} for $d = 4$).
+
+\subsection{Spectral Moments, Odd-Degree Wedge Inequality, and Integrality}
+\label{subsec:moments-integrality}
+
+For any $n$-vertex simple graph $G$ with $\Delta(G) \le d$, writing $\delta_{v,w} := (A_G^2)_{v,w} \in \Z_{\ge 0}$ for the number of $2$-walks from $v$ to $w$, the basic spectral constraints are:
+\begin{equation}
+\label{eq:basic-moments}
+  |\lambda_v| \le d, \qquad M_1 = 0, \qquad M_2 = \frac{1}{n}\sum_{v \in V} d_v \le d, \qquad M_3 \ge 0.
+\end{equation}
+Moreover, since $\tr(A_G^4) = \sum_{v,w} \delta_{v,w}^2$, $\delta_{v,v} = d_v$, $\sum_{v,w} \delta_{v,w} = \sum_v d_v^2$, and $\delta_{v,w}^2 \ge \delta_{v,w}$ for $w \neq v$, we have the exact identity
+\begin{equation}
+\label{eq:fourth-exact}
+  \tr(A_G^4) = \sum_{v \in V} (2d_v^2 - d_v) + \sum_{v \in V}\sum_{w \neq v} (\delta_{v,w}^2 - \delta_{v,w}),
+\end{equation}
+which yields $\tr(A_G^4) \ge \sum_v (2d_v^2 - d_v)$. Combining this with the pointwise completion of the square $(4d - 1)d_v - (2d_v^2 - d_v) = 2d^2 - 2(d - d_v)^2 \le 2d^2$ gives the standard fourth-moment inequality
+\begin{equation}
+\label{eq:fourth-moment}
+  (4d - 1)M_2 - M_4 \le 2d^2.
+\end{equation}
+
+For odd degrees---crucially $d = 7$ (and also $d = 3$)---the standard constraints~\eqref{eq:basic-moments} and~\eqref{eq:fourth-moment} can be sharpened by coupling triangles ($M_3$) against $4$-cycles ($M_4$).
+
+\begin{lemma}[Odd-Degree Neighborhood-Wedge Inequality]
+\label{lem:odd-wedge}
+Let $d \ge 1$ be an odd integer and let $G = (V, E)$ be an $n$-vertex simple graph with $\Delta(G) \le d$. Then
+\begin{equation}
+\label{eq:odd-wedge}
+  (4d - 1)M_2 - M_4 + M_3 \le 2d^2 + d - 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $v \in V$ and $u \in N(v)$, $\delta_{v,u}$ equals the degree of $u$ in the induced neighborhood subgraph $H_v := G[N(v)]$, and $\tr(A_G^3) = \sum_{v \in V}\sum_{u \in N(v)} \delta_{v,u}$. Using~\eqref{eq:fourth-exact} and dropping the nonnegative terms $\delta_{v,w}^2 - \delta_{v,w}$ for $w \notin N(v) \cup \{v\}$, we obtain
+\[
+  \tr(A_G^4) - \tr(A_G^3) \ge \sum_{v \in V}(2d_v^2 - d_v) + \sum_{v \in V}\sum_{u \in N(v)} \delta_{v,u}(\delta_{v,u} - 2).
+\]
+For any integer $m \ge 0$, we have $m(m-2) \ge 0$ unless $m = 1$, in which case $m(m-2) = -1$. Let $S_v := \{u \in N(v) : \delta_{v,u} = 1\}$, so that $\sum_{u \in N(v)} \delta_{v,u}(\delta_{v,u}-2) \ge -|S_v|$. We claim $|S_v| \le d - 1$. Otherwise, since $|N(v)| = d_v \le d$, we would have $S_v = N(v)$ and $|N(v)| = d$, meaning that the induced subgraph $H_v$ on $d$ vertices is $1$-regular; by the handshaking lemma $2|E(H_v)| = d$, contradicting that $d$ is odd. Hence
+\[
+  \tr(A_G^4) - \tr(A_G^3) \ge \sum_{v \in V}(2d_v^2 - d_v) - (d - 1)n.
+\]
+Subtracting this from $(4d-1)\sum_v d_v$ and using $(4d-1)d_v - (2d_v^2 - d_v) \le 2d^2$ gives~\eqref{eq:odd-wedge}.
+\end{proof}
+
+To bound the strict negative tail $\#\{i : \lambda_i(G) < -\sqrt{d-1}\}$, we pair the moment inequalities with algebraic integrality of the characteristic polynomial $\chi_{A_G}(X) \in \Z[X]$.
+
+\begin{lemma}[Multi-Polynomial Resultant Integrality and Galois-Packet Decomposition]
+\label{lem:integrality}
+Let $P_1, \dots, P_K \in \Z[X]$ be pairwise distinct monic polynomials of positive degree that are irreducible over $\Q[X]$, with nonnegative weights $w_1, \dots, w_K \ge 0$. Set $\log 0 := 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item For every finite simple graph $G$ and every $i \in \{1, \dots, K\}$, $\sum_{v \in V} \log|P_i(\lambda_v)| \ge 0$.
+  \item Suppose $q(x) = a + bx + c x^2 + e((4d-1)x^2 - x^4) - g x^3 + j((4d-1)x^2 - x^4 + x^3)$ with $c, e, g, j \ge 0$ (and $j = 0$ if $d$ is even), $h > 0$, and define
+  \[
+    \Phi(x) := q(x) - h \cdot \ind{x < -\sqrt{d-1}},
+    \qquad
+    \mathrm{net}(x) := \Phi(x) - \sum_{i=1}^K w_i \log|P_i(x)|.
+  \]
+  If $\mathrm{net}(x) \ge 0$ for all $x \in [-d, d] \setminus \bigcup_{i=1}^K Z(P_i)$ and $\sum_{\alpha \in Z(P_i)} \mathrm{net}(\alpha) \ge 0$ for every $i = 1, \dots, K$ (assuming each $P_i$ splits over $\R$), and if the dual expectation satisfies
+  \[
+    E_{\mathrm{dual}} := a + c d + 2 d^2 e + (2d^2 + d - 1) j - \frac{h}{2} < 0,
+  \]
+  then $2 \cdot \#\{v \in V : \lambda_v < -\sqrt{d-1}\} < n$, and hence $\lambda_\ell(G) \ge -\sqrt{d-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Factor $\chi_{A_G}(X) = \prod_{i=1}^K P_i(X)^{m_i} \cdot g(X)$ in $\Z[X]$ by Gauss's lemma, where $g \in \Z[X]$ is monic and coprime to each $P_i$. For each $i$, the Sylvester resultant $\operatorname{Res}(g, P_i)$ is a nonzero integer, so $|\operatorname{Res}(g, P_i)| \ge 1$. On the other hand, $\sum_{v} \log|P_i(\lambda_v)| = \log|\operatorname{Res}(g, P_i)| + \sum_{r \neq i} m_r \log|\operatorname{Res}(P_r, P_i)| \ge 0$ because $\log 0 = 0$ removes the roots of $P_i$ itself and $|\operatorname{Res}(P_r, P_i)| \ge 1$ for $r \neq i$. This proves~(a). For~(b), summing $\mathrm{net}(\lambda_v)$ over all $v \in V$ groups the roots of each $P_i^{m_i}$ into $m_i$ complete Galois packets (each summing to $\ge 0$) plus the roots of $g$ (each pointwise $\ge 0$), so $\sum_v \mathrm{net}(\lambda_v) \ge 0$. Adding $\sum_i w_i \sum_v \log|P_i(\lambda_v)| \ge 0$ gives $\sum_v \Phi(\lambda_v) \ge 0$. If $2 \cdot \#\{v : \lambda_v < -\sqrt{d-1}\} \ge n$, then applying~\eqref{eq:basic-moments}, \eqref{eq:fourth-moment}, and Lemma~\ref{lem:odd-wedge} yields $0 \le \frac{1}{n}\sum_v \Phi(\lambda_v) \le E_{\mathrm{dual}} < 0$, a contradiction.
+\end{proof}
+
+\subsection{General Upper Bound ($d \ge 3$), Perfect Squares ($d = k^2 + 1$), and $d = 2$}
+\label{subsec:upper-square-d2}
+
+\paragraph{Pillar A: Upper bound for all $d \ge 3$.}
+Let $D = d \ge 3$, $s = \sqrt{D-1} > 0$, $A := D + 2s$, and $B := D^2 + 2Ds + 2s^2$. Following~\cite{AcharyaJiangZhang2026} (scaled by $A > 0$), set
+\begin{align*}
+  f(x) &:= (B - Ax)(x+s)^2(x+D) \\
+       &= A\big((4D-1)x^2 - x^4\big) + AD(D-3)x^2 + (B-A^2)x^3 + \big(B(2Ds+s^2)-ADs^2\big)x + Bs^2 D.
+\end{align*}
+Since $D \ge 3$ and $B - A^2 = -(2Ds + 2s^2) \le 0$, the moments~\eqref{eq:basic-moments} and~\eqref{eq:fourth-moment} together with the identity $\frac{1}{2}f(D) = 2AD^2 + AD^2(D-3) + Bs^2 D$ give $\sum_v f(\lambda_v) \le \frac{f(D)}{2}n$. For $x \in [-D, s]$, $f(x) \ge 0$; for $x \in (s, D]$,
+\[
+  f(x) - f(D) = (x - s)(D - x)\big(Ax^2 + (D+s)(D+4s)x + s(3D^2 + 6Ds + 2s^2)\big) \ge 0,
+\]
+strictly positive on $(s, D)$. If $\lambda_h(G) > s$, then $t := \{v : \lambda_v > s\}$ satisfies $2|t| \ge n$, so the squeeze $\frac{f(D)}{2}n \le f(D)|t| \le \sum_v f(\lambda_v) \le \frac{f(D)}{2}n$ forces $\lambda_v = D$ for all $v \in t$. This implies $\frac{1}{2}D^2 n \le |t|D^2 \le \sum_v \lambda_v^2 \le Dn$, contradicting $D \ge 3$.
+
+\paragraph{Pillar C: Perfect-square lower bound $d = k^2 + 1$ ($\forall k \ge 1$).}
+With $D = k^2 + 1$, $s = \sqrt{D}$, and $H = 2ks + 2\log(s+k) > 0$, Lemma~\ref{lem:integrality}(a) for $P(X) = X + k$ gives $\sum_v \log|k + \lambda_v| \ge 0$. For all $x \in \R$,
+\begin{equation}
+\label{eq:sq-pointwise}
+  \log|k+x| + H\cdot \ind{x < -k} + \frac{(x - s\,\mathrm{sgn}_k(x))^2}{4}
+  \le \frac{x^2 - s^2}{2} - k(x - s) + \log(s + k),
+\end{equation}
+where $\mathrm{sgn}_k(x) = -1$ for $x < -k$ and $+1$ for $x \ge -k$ (proved directly from $\log u \le u - 1$ using $(s-k)(s+k)=1$). Summing~\eqref{eq:sq-pointwise} over all eigenvalues shows that $2\#\{v : \lambda_v < -k\} \ge n$ forces $\lambda_v^2 = D$ for all $v$, which violates~\eqref{eq:fourth-moment} since $(4D-1)D - D^2 = 3D^2 - D > 2D^2$ for $D \ge 2$. This covers $d \in \{2, 5, 10, 17, 26, 37, \dots\}$.
+
+\paragraph{Completion to $d = 2$.}
+When $d = 2$, the lower bound $\lambda_\ell(G) \ge -1$ follows immediately from Pillar~C with $k = 1$. Because Pillar~A uses $D \ge 3$ both for $D(D-3) \ge 0$ and for $D^2 > 2D$, we prove $\lambda_h(G) \le 1$ separately using
+\[
+  f_2(x) := \left(\tfrac{5}{2} - x\right)(x+1)^2(x+2) = 5x^2 - x^4 - \tfrac{3}{2}x^3 + \tfrac{21}{2}x + 5.
+\]
+Observe that $f_2(x) \ge 0$ on $[-2, 1]$ and
+\[
+  f_2(x) - 18 = (x - 1)(2 - x)\left(x^2 + \tfrac{9}{2}x + \tfrac{13}{2}\right) \ge 0 \qquad (x \in [1, 2]),
+\]
+with strict inequality on $(1, 2)$. For $d_v \in \{0, 1, 2\}$, $5d_v - (2d_v^2 - d_v) + 5 = 6d_v - 2d_v^2 + 5 \in \{5, 9, 9\} \le 9$, so~\eqref{eq:basic-moments} and~\eqref{eq:fourth-exact} yield $\sum_v f_2(\lambda_v) \le 9n$. If $\lambda_h(G) > 1$, then $t := \{v : \lambda_v > 1\}$ has $2|t| \ge n$, forcing $\lambda_v = 2$ for every $v \in t$. Taking the shifted second moment gives
+\[
+  \frac{9}{2}n \le 9|t| = \sum_{v \in t} (\lambda_v + 1)^2 \le \sum_{v \in V}(\lambda_v + 1)^2 = \sum_{v \in V}\lambda_v^2 + 2\sum_{v \in V}\lambda_v + n \le 3n,
+\]
+a contradiction for $n \ge 1$.
+
+\subsection{Pillar B: Uniform Five-Interval Analytic Proof for All $d \ge 40$}
+\label{subsec:large-d}
+
+A pure-rational scan of the single-polynomial LP with $P_1(x) = x^2 - (d-1)$ locates the exact feasibility phase transition between $d = 39$ (optimal dual value in $[+0.00028243, +0.00028249]$) and $d = 40$ (optimal dual value in $[-0.00176832, -0.00176827]$). We construct a single explicit analytic quartic family covering all real $s \ge s_0 := \frac{156}{25} = 6.24$ (since $s_0^2 = 38.9376 < 39$, this covers every integer $d = s^2 + 1 \ge 40$).
+
+Fix four rational constants
+\[
+  r := \frac{11}{10}, \qquad k := \frac{50}{121} = \frac{1}{2r^2}, \qquad \rho := \frac{18}{5}, \qquad \delta := \frac{1}{2000}.
+\]
+For any real $s \ge 6$ (with $d = s^2 + 1$), define
+\begin{align*}
+  D(s) &:= s^2 - s + 1, & Y(s) &:= s^2 + 3s + 1, & V(s) &:= D(s)Y(s), \\
+  K(s) &:= ks, & T(s) &:= \frac{\rho}{D(s)^2}, & e(s) &:= \frac{K(s) - T(s)}{V(s)}, \\
+  w(s) &:= \frac{r}{\sqrt{s}}, & B(s) &:= \frac{1}{2s} + 4e(s)r^2, & S(s) &:= 4K(s)s + 16e(s)s^3 - B(s), \\
+  g(s) &:= S(s) - \frac{1}{2s}, & A(s) &:= \log(2r\sqrt{s}) - \frac{1}{2} + \delta, & U(s) &:= \log\!\left(\frac{2s}{g(s)}\right) - 1.
+\end{align*}
+With $z = x - s$, define the quartic polynomial, jump height, and piecewise test function
+\begin{align*}
+  q_s(z) &:= A + Bz + Kz^2 - ez^3(4s + z) = A + Bz + Tz^2 + ez^2(D - z)(Y + z), \\
+  \mathrm{jump}(s) &:= q_s(-2s) - U(s) > 0, \qquad \varphi_s(x) := q_s(x - s) - \mathrm{jump}(s)\cdot \ind{x < -s}.
+\end{align*}
+Because $(x - s)^3(x + 3s) = x^4 - 6s^2 x^2 + 8s^3 x - 3s^4$ has vanishing cubic term, $q_s(x-s)$ expands in the moment basis without $x^3$:
+\begin{equation}
+\label{eq:large-d-moments}
+  q_s(x - s) = a(s) + b_1(s)x + c(s)x^2 + e(s)\big((4d - 1)x^2 - x^4\big),
+\end{equation}
+where $a = A - Bs + Ks^2 + 3es^4$, $b_1 = B - 2Ks - 8es^3$, and $c = K + e(2s^2 - 3) > 0$.
+
+\begin{proposition}[Uniform Five-Interval Pointwise Bound]
+\label{prop:large-d-pointwise}
+For every $s \ge 6$ and every $x \in [-d, d]$ (with $d = s^2 + 1$), we have $\log|x^2 - s^2| \le \varphi_s(x)$ (with $\log 0 := 0$).
+\end{proposition}
+
+\begin{proof}[Proof sketch (fully formalized in \code{LargeD.lean})]
+At $x = \pm s$, $\varphi_s(-s) \ge \varphi_s(s) = A(s) \ge \delta > 0 = \log 0$. On $(-s, d] \setminus \{s\}$, write $z = x - s$ and $y = |z|/w(s) > 0$. Applying $\log u \le u - 1$ to both factors in $|x^2 - s^2| = (2r\sqrt{s})\cdot y \cdot (1 + \frac{z}{2s})$ and using $Kz^2 = \frac{1}{2}y^2$ and $r^2 = sw^2$ yields
+\[
+  q_s(z) - \log|x^2 - s^2| \ge \delta + \frac{(y-1)^2}{2} + 4er^2 z - ez^3(4s + z).
+\]
+We verify positivity across five regimes:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{Near-root ($0 < y \le 2$)}: Using $y(y+1) \le 6$, $y^4 \le 1 + 15|y-1|$, $e \le 1/500$, and $w \le 11/24$, completing the square in $|y-1|$ with center $C = 7/250$ gives a lower bound $\ge 1/125000 > 0$.
+  \item \emph{Central-left ($-2s < z < 0$, $y \ge 2$)}: Here $z^3(4s+z) < 0$ and $4er^2 w \le 1/4$, leaving $\ge \delta + \frac{(y-2)(2y-1)}{4} \ge \delta > 0$.
+  \item \emph{Central-right ($0 \le z \le D/3$, $y \ge 2$)}: From $12s \le 5D$ we obtain $z(4s+z) \le V/4$, so $ez(4s+z) < K/4$ and the remainder is $\ge \delta + \frac{(y-2)(3y-2)}{8} \ge \delta > 0$.
+  \item \emph{Far-right ($D/3 \le z \le D$)}: Factoring $q_s(z) - q_s(D) = (D-z)[ez^2(Y+z) - B - T(D+z)] \ge 0$ gives $q_s(z) \ge q_s(D) > A + \frac{D}{2s} + \rho$, while $\log(s/7) \le s/7 - 1$, $\log 7 \le 3\log 2 - 1/8$, and $\log(2r) \ge \log 2 + 1/11$ imply $\log(d^2 - s^2) < A + \frac{D}{2s} + \rho$.
+  \item \emph{Left tail ($-d \le x < -s$)}: Setting $v = -s - x \in (0, D]$, we have $\varphi_s(-s-v) = U + Sv + v^2[T + e(D-v)(Y+v)] > U + Sv \ge \log(v(2s+v))$ by applying $\log u \le u - 1$ to $gv$ and $1 + \frac{v}{2s}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+To avoid any case split between square and non-square $d - 1$, observe that $\chi_{A_G^2}(Y) = \prod_{i=1}^n (Y - \lambda_i^2) \in \Z[Y]$ is monic and $Y - (d-1) \in \Z[Y]$ is always monic and irreducible over $\Q[Y]$. Applying Lemma~\ref{lem:integrality}(a) to $A_G^2$ and $Y - (d-1)$ gives, uniformly for all integers $d \ge 40$,
+\[
+  \sum_{i=1}^n \log|\lambda_i^2 - (d-1)| \ge 0.
+\]
+Consequently, if $2\#\{i : \lambda_i < -s\} \ge n$, then~\eqref{eq:large-d-moments} and Proposition~\ref{prop:large-d-pointwise} imply $0 \le E(s)$, where the dual expectation simplifies algebraically without cancellation to
+\[
+  E(s) := \frac{1}{4}\log\!\left(\frac{16r^2 s^3}{g(s)^2}\right) - \frac{3}{4} + \frac{\delta}{2} + R(s),
+  \qquad
+  R(s) := \frac{2k F(s)}{V(s)} + \frac{\rho H(s)}{D(s)^3 Y(s)},
+\]
+with $F(s) = s^4 + s^3 + s^2$ and $H(s) = s^4 - 3s^2 + 1$.
+
+\begin{proposition}[Strict Negativity and Monotonicity of $E(s)$]
+\label{prop:large-d-E}
+We have $E\!\left(\frac{156}{25}\right) < -\frac{1}{2000}$ and $E'(s) \le -\frac{1}{20s} < 0$ for all $s \ge 6$. Hence $E(s) < 0$ for every $s \ge \frac{156}{25}$, proving $\lambda_\ell(G) \ge -\sqrt{d-1}$ for all $d \ge 40$.
+\end{proposition}
+
+\begin{proof}[Proof sketch (fully formalized in \code{LargeD.lean})]
+At $s_0 = 156/25$, a single application of $\log t_0 \le t_0 - 1$ reduces $E(s_0)$ to an exact rational number $\approx -0.000557845 < -1/2000$. For $s \ge 6$, differentiating gives $E'(s) = \frac{3}{4s} - \frac{g'(s)}{2g(s)} + R'(s)$. Setting $Q(s) := e(s)s^3$, direct differentiation shows $Q'(s) \ge 0$, hence $g'(s) \ge 8ks$ while $g(s) \le 4k(s^2 + 4)$, giving $\frac{g'(s)}{g(s)} \ge \frac{9}{5s}$ and $-\frac{g'(s)}{2g(s)} \le -\frac{9}{10s}$. For the second term of $R(s)$, $H(s) > 0$, $sH'(s) \le 5H(s)$, and $s(D^3 Y)'(s) \ge 6(D^3 Y)(s)$ make its derivative $\le 0$. For the first term, $\left(\frac{2kF}{V}\right)' \le \frac{1}{10s}$ is equivalent to nonnegativity of the degree-$8$ polynomial $P_8(s) := 121 V(s)^2 - 1000s(F'(s)V(s) - F(s)V'(s))$, which expands in $t = s - 6 \ge 0$ with strictly positive coefficients:
+\begin{align*}
+  P_8(6+t) &= 223{,}590{,}025 + 274{,}608{,}700\,t + 148{,}262{,}010\,t^2 + 46{,}364{,}800\,t^3 \\
+           &\quad + 9{,}270{,}171\,t^4 + 1{,}223{,}232\,t^5 + 104{,}538\,t^6 + 5{,}292\,t^7 + 121\,t^8 > 0.
+\end{align*}
+Combining the three estimates yields $E'(s) \le \frac{3}{4s} - \frac{9}{10s} + \frac{1}{10s} = -\frac{1}{20s} < 0$.
+\end{proof}
+
+\subsection{Pillar D: The $32$ Finite Non-Square Degrees Below $40$}
+\label{subsec:small-d}
+
+Removing the $5$ perfect-square degrees $\{5, 10, 17, 26, 37\}$ (covered by Pillar~C) from $\{3, \dots, 39\}$ leaves $32$ finite non-square degrees. We certify every one of them via Lemma~\ref{lem:integrality} without any reliance on floating-point arithmetic or \code{native\_decide}:
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{$d = 4$ (\code{MoharD4/lean/Main.lean})}: Five irreducible monic polynomials,
+  \[
+    x^2 - 3, \quad x + 2, \quad x^3 + x^2 - 2x - 1, \quad x^2 - x - 5, \quad x^4 - 6x^2 - x + 7,
+  \]
+  achieve dual expectation $E = -1863/2{,}000{,}000 = -0.0009315 < 0$, verified across $85$ rational leaves covering $[-4, 4]$ by direct \code{norm\_num} proofs in Lean~4 ($6$ modules, $2{,}600$ lines).
+  \item \textbf{$d = 6$ (\code{Pilot6.lean})}: The hardest even degree requires $9$ irreducible polynomials including four quintics:
+  \begin{align*}
+    &x^2 - 5, \quad x^2 + x - 3, \quad x^4 + x^3 - 9x^2 - 9x + 11, \quad x^4 - x^3 - 12x^2 + 6x + 37, \\
+    &x^4 - x^3 - 14x^2 + 7x + 50, \quad x^5 - 4x^4 - 10x^3 + 43x^2 + 26x - 113, \\
+    &x^5 - 3x^4 - 11x^3 + 31x^2 + 31x - 78, \quad x^5 - 2x^4 - 12x^3 + 19x^2 + 37x - 41, \\
+    &x^5 - 11x^3 - x^2 + 27x - 2,
+  \end{align*}
+  achieving $E = -14943/100{,}000{,}000$ across $181$ Lean leaves ($81$ left, $100$ right).
+  \item \textbf{$d = 7$ (\code{Pilot7.lean}) and $d = 3$ (\code{SmallDegrees/D3.lean})}: Invoking the odd-degree wedge inequality (Lemma~\ref{lem:odd-wedge}) with multiplier $j = 1463119/100{,}000{,}000$ for $d = 7$ closes $d = 7$ with just $5$ irreducible polynomials ($x^2 - 6$, $x^2 + x - 4$, $x^4 + x^3 - 10x^2 - 8x + 19$, $x^4 - 12x^2 - 2x + 31$, $x^4 - 14x^2 - 3x + 41$; $95$ leaves; $E = -35169/50{,}000{,}000$). Similarly, $d = 3$ closes with $j = 3911817/50{,}000{,}000$ and $8$ polynomials ($128$ leaves; $E = -28187/100{,}000{,}000$).
+  \item \textbf{Remaining $28$ degrees ($d \in [8, 39] \setminus \{10, 17, 26, 37\}$, \code{SmallDegrees/D8.lean}--\code{D39.lean})}: Each requires only $2$ to $6$ irreducible polynomials and $38$ to $119$ rational leaves, with $j = 0$.
+\end{itemize}
+
+Across all $31$ reflective-checker certificates ($d \in \{3, 6, 7, 8, 9, 11, \dots, 39\} \setminus \{10, 17, 26, 37\}$), the certificates total $89$ irreducible polynomial packets and $1{,}919$ rational leaf intervals ($848$ left, $1{,}071$ right), verified inside the Lean~4 kernel by \code{decide +kernel} via \code{ReflectiveChecker.lean}. Independently, our pure-rational Python suite (\code{verify\_general.py}, using exact \code{Fraction} Sturm isolation and rational $\operatorname{atanh}$ series with geometric remainder bounds) cross-verifies all $63/63$ non-square degrees in $[6, 74]$ ($114$ polynomial packets, $3{,}506$ leaves) in $7.30\,\mathrm{s}$, while \code{verify\_analytic.py} verifies the $d \ge 40$ analytic proof and checks all $999{,}961$ integer degrees $d \in [40, 10^6]$. Table~\ref{tab:small-degrees} records representative and extremal reflective certificates (full $31$-degree parameters are stored in the repository).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$d$ & Lean module & Polys & Left & Right & Odd $j$ & Exact dual bound $E$ \\
+\midrule
+$3$  & \pathcode{SmallDegrees/D3.lean}  & $8$ & $83$ & $45$  & $3911817/50000000$  & $-28187/100000000$ \\
+$4$  & \pathcode{MoharD4/lean/Main.lean}  & $5$ & \multicolumn{2}{c}{$85$ total} & $0$ & $-1863/2000000$ \\
+$6$  & \pathcode{Pilot6.lean}             & $9$ & $81$ & $100$ & $0$ & $-14943/100000000$ \\
+$7$  & \pathcode{Pilot7.lean}             & $5$ & $43$ & $52$  & $1463119/100000000$ & $-35169/50000000$ \\
+$8$  & \pathcode{SmallDegrees/D8.lean}  & $2$ & $19$ & $22$  & $0$ & $-1056229/50000000$ \\
+$14$ & \pathcode{SmallDegrees/D14.lean} & $6$ & $45$ & $74$  & $0$ & $-8563/25000000$ \\
+$30$ & \pathcode{SmallDegrees/D30.lean} & $3$ & $31$ & $36$  & $0$ & $-859503/200000000$ \\
+$39$ & \pathcode{SmallDegrees/D39.lean} & $2$ & $21$ & $25$  & $0$ & $-3190869843/100000000000$ \\
+\midrule
+\multicolumn{2}{@{}l}{All $31$ reflective files ($d \neq 4$)} & $89$ & $848$ & $1071$ & $j>0$ ($d \in \{3,7\}$) & all strictly negative \\
+\bottomrule
+\end{tabular}
+\caption{Selected and aggregate statistics for the finite non-square degree certificates ($3 \le d \le 39$). Paths except $d=4$ are relative to \pathcode{attempts/Conjectures/MoharGeneral/lean/}.}
+\label{tab:small-degrees}
+\end{table}
+
+% ============================================================================
+\section{The Average-Degree Conjecture (AJZ Conjecture~6.4)}
+\label{sec:conj64}
+% ============================================================================
+
+Acharya, Jiang, and Zhang~\cite[Conjecture~6.4]{AcharyaJiangZhang2026} asked whether the maximum-degree condition $\Delta(G) \le d$ in Mohar's theorem can be relaxed to the average-degree condition $\bar{d}(G) \le d$ for every real $d \ge 2$. We disprove this conjecture for both disconnected and connected graphs, establish its sharp positive regimes, and explain the structural obstacles behind both the connected construction and the upper-side open problem.
+
+\subsection{Disconnected and Connected Counterexamples}
+\label{subsec:conj64-disproofs}
+
+\paragraph{Disconnected counterexample (\code{Conjecture64Disproof.lean}).}
+Let $G_0 := \mathrm{Petersen} \sqcup (K_4 \square K_4)$ be the disjoint union of the Petersen graph $\srg(10,3,0,1)$ (spectrum $\{3^{(1)}, 1^{(5)}, (-2)^{(4)}\}$) and the $4 \times 4$ rook graph $\srg(16,6,2,2)$ (spectrum $\{6^{(1)}, 2^{(6)}, (-2)^{(9)}\}$). Then $G_0$ has $n = 26$ vertices, $m = 63$ edges, degree sum $126$, exact average degree $\bar{d}(G_0) = 63/13 \approx 4.846154$, and spectrum $\{6^{(1)}, 3^{(1)}, 2^{(6)}, 1^{(5)}, (-2)^{(13)}\}$. Its lower median is $\lambda_{14}(G_0) = -2$. Hence for every $d \in [63/13, 5)$, $\bar{d}(G_0) \le d$ while $|\lambda_\ell(G_0)| = 2 > \sqrt{d-1}$ (at $d = 63/13$, $2 - \sqrt{50/13} \approx 0.038839 > 0$). An exact rational $LDL^\top$ congruence $A_{G_0} + \frac{99}{50} I = P^\top D P$ independently confirms inertia $(13, 0, 13)$.
+
+\paragraph{Connected $E_8$-root counterexample (\code{Conjecture64Connected.lean}).}
+Because simple star-bridging of Petersen and $\srg(16,6,2,2)$ copies cannot violate the bound (Proposition~\ref{prop:star-exclusion} below), we construct a connected root graph inside the $E_8$ root system. Let $R_{\Z} \in \Z^{16 \times 8}$ be the matrix whose $16$ rows are the scaled $E_8$ roots listed in Table~\ref{tab:e8-roots}. Each row $r_i$ satisfies $\|r_i\|_2^2 = 8$, and every distinct pair satisfies $r_i \cdot r_j \in \{0, 4\}$. Define the $16$-vertex simple graph $G_{\mathrm{conn}}$ on $\{0, 1, \dots, 15\}$ by making $i \sim j$ if and only if $r_i \cdot r_j = 4$. Explicitly, the $m = 39$ edges of $G_{\mathrm{conn}}$ are:
+\begin{align*}
+  E(G_{\mathrm{conn}}) = \big\{
+    &(0,2),(0,4),(0,7),(0,8),(0,11),(0,12),(1,3),(1,5),(1,10),(1,12), \\
+    &(1,14),(2,5),(2,7),(2,8),(2,9),(2,11),(3,5),(3,12),(3,13),(3,15), \\
+    &(4,11),(4,14),(4,15),(5,11),(6,7),(6,10),(6,11),(6,13),(7,9),(7,11), \\
+    &(7,12),(8,10),(8,13),(9,14),(9,15),(10,13),(10,14),(13,15),(14,15)
+  \big\}.
+\end{align*}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrl@{\hspace{1.8em}}rrl@{}}
+\toprule
+$v$ & $d_v$ & Scaled $E_8$ root $r_v \in \Z^8$ & $v$ & $d_v$ & Scaled $E_8$ root $r_v \in \Z^8$ \\
+\midrule
+$0$ & $6$ & $(0, 0, 2, 0, 0, 0, -2, 0)$         & $8$  & $4$ & $(1, -1, 1, 1, 1, 1, -1, 1)$ \\
+$1$ & $5$ & $(-1, -1, -1, 1, -1, 1, -1, -1)$   & $9$  & $4$ & $(2, 0, 0, 0, -2, 0, 0, 0)$ \\
+$2$ & $6$ & $(1, -1, 1, -1, -1, 1, -1, 1)$     & $10$ & $5$ & $(0, 0, 0, 2, 0, 2, 0, 0)$ \\
+$3$ & $5$ & $(0, 0, -2, 0, 0, 0, -2, 0)$       & $11$ & $6$ & $(-1, 1, 1, -1, -1, 1, -1, 1)$ \\
+$4$ & $4$ & $(-1, 1, 1, 1, -1, -1, -1, 1)$     & $12$ & $4$ & $(0, 0, 0, 0, 0, 0, -2, -2)$ \\
+$5$ & $4$ & $(-1, -1, -1, -1, -1, 1, -1, 1)$   & $13$ & $5$ & $(1, 1, -1, 1, 1, 1, -1, 1)$ \\
+$6$ & $4$ & $(0, 2, 0, 0, 0, 2, 0, 0)$         & $14$ & $5$ & $(0, 0, 0, 2, -2, 0, 0, 0)$ \\
+$7$ & $6$ & $(1, 1, 1, -1, -1, 1, -1, -1)$     & $15$ & $5$ & $(1, 1, -1, 1, -1, -1, -1, 1)$ \\
+\bottomrule
+\end{tabular}
+\caption{The $16$ scaled $E_8$ roots $r_v$ (rows of $R_{\Z}$) defining the connected counterexample $G_{\mathrm{conn}}$ with $R_{\Z} R_{\Z}^\top = 4A_{G_{\mathrm{conn}}} + 8I_{16}$ and $\bar{d}(G_{\mathrm{conn}}) = 39/8$.}
+\label{tab:e8-roots}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj64}(b)]
+Vertex~$0$ has neighbors $\{2, 4, 7, 8, 11, 12\}$, and every remaining vertex is adjacent to one of them: $1 \sim 12$, $3 \sim 12$, $5 \sim 2$, $6 \sim 7$, $9 \sim 2$, $10 \sim 8$, $13 \sim 8$, $14 \sim 4$, $15 \sim 4$. Thus $G_{\mathrm{conn}}$ is connected (with a depth-$2$ spanning tree rooted at~$0$). Its degree sequence is $(6,5,6,5,4,4,4,6,4,4,5,6,4,5,5,5)$, giving $\sum_v d_v = 78$ and $\bar{d}(G_{\mathrm{conn}}) = 78/16 = 39/8 = 4.875$.
+
+By direct matrix multiplication (verified by \code{decide} in \code{Conjecture64Connected.lean}),
+\[
+  R_{\Z} R_{\Z}^\top = 4 A_{G_{\mathrm{conn}}} + 8 I_{16}
+  \iff
+  \left(\tfrac{1}{2} R_{\Z}\right)\left(\tfrac{1}{2} R_{\Z}\right)^\top = A_{G_{\mathrm{conn}}} + 2 I_{16} \succeq 0.
+\]
+Hence every eigenvalue satisfies $\lambda_i(G_{\mathrm{conn}}) \ge -2$. On the other hand, $\rank(R_{\Z}) \le 8$ implies $\dim\ker(A_{G_{\mathrm{conn}}} + 2I_{16}) \ge 8$ (explicitly witnessed in Lean~4 by $8$ integer eigenvectors with diagonal pivots $(3,3,1,3,3,1,1,1)$ on coordinates $8$--$15$). Therefore $\lambda_9(G_{\mathrm{conn}}) = \cdots = \lambda_{16}(G_{\mathrm{conn}}) = -2$, so the lower median is $\lambda_\ell(G_{\mathrm{conn}}) = \lambda_9(G_{\mathrm{conn}}) = -2$. For every $d \in [39/8, 5)$, $\bar{d}(G_{\mathrm{conn}}) \le d$ whereas $|\lambda_\ell(G_{\mathrm{conn}})| = 2 > \sqrt{d-1}$ (at $d = 39/8$, $2 - \sqrt{31/8} \approx 0.031498 > 0$). Exact rational $LDL^\top$ congruences confirm inertia $(8, 0, 8)$ at $q = 199/100$ (where $q^2 - 31/8 = 851/10000 > 0$) and $(8, 8, 0)$ at $q = 2$ (with diagonal entries $(2, 2, 3/2, 3/2, 4/3, 7/12, 2, 9/14, 0, \dots, 0)$).
+\end{proof}
+
+\subsection{Positive Analytic Theorems under Average Degree}
+\label{subsec:conj64-positive}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj64}(c)]
+Write $\bar{d} = \bar{d}(G)$ and $A = A_G$.
+
+\emph{Case 1: $\bar{d} < 2$.} Suppose for contradiction that $\min_i |\lambda_i(G)| > 1$. Then $A^2 - I \succ 0$, so every diagonal entry satisfies $(A^2 - I)_{vv} = d_v - 1 > 0$. Since $d_v \in \Z$, this forces $d_v \ge 2$ for all $v \in V$, giving $\bar{d} \ge 2$, a contradiction.
+
+\emph{Case 2: $\bar{d} \ge 2$.} Set $k := \lfloor \bar{d} \rfloor \in \Z_{\ge 2}$ and $\delta := k + 1 - \bar{d} \in (0, 1]$. Suppose for contradiction that $\min_i |\lambda_i(G)| > \sqrt{\bar{d} - 1}$, so that $C := A^2 - (\bar{d} - 1)I \succ 0$.
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+  \item For every $v \in V$, $C_{vv} = d_v - k + \delta > 0$. Since $\delta \le 1$ and $d_v, k \in \Z$, we obtain $d_v \ge k$ for all $v \in V$.
+  \item Let $L := \{v \in V : d_v = k\}$ and $R := V \setminus L = \{v \in V : d_v \ge k+1\}$. Summing degrees gives $\bar{d}n \ge k|L| + (k+1)(n - |L|) = (k+1)n - |L|$, whence $|L| \ge (k+1-\bar{d})n = \delta n > 0$, so $L \neq \emptyset$.
+  \item For $u \in L$, $C_{uu} = \delta \in (0,1]$. For distinct $u, v \in L$, $C_{uv} = (A^2)_{uv} \in \Z_{\ge 0}$, and the $2 \times 2$ principal minor of $C \succ 0$ satisfies $\delta^2 - C_{uv}^2 > 0$. Since $\delta \le 1$, this forces $C_{uv} = 0$, so $C_{LL} = \delta I_L$.
+  \item Every $u \in L$ has $k$ neighbors $w \sim u$, each of degree $d_w \ge k$, so $\sum_{v \neq u} (A^2)_{uv} = \sum_{w \sim u}(d_w - 1) \ge k(k-1) \ge 2$. Since $(A^2)_{uv} = 0$ for all $v \in L \setminus \{u\}$, all these $2$-walks end in $R$, so $R \neq \emptyset$. Using $C_{uv}^2 \ge C_{uv}$ on $L \times R$ gives
+  \[
+    \sum_{u \in L,\, v \in R} C_{uv}^2 \ge \sum_{u \in L,\, v \in R} C_{uv} \ge k(k-1)|L|.
+  \]
+  \item Since $C = \begin{pmatrix}\delta I_L & C_{LR} \\ C_{RL} & C_{RR}\end{pmatrix} \succ 0$ and $R \neq \emptyset$, the Schur complement $S := C_{RR} - \delta^{-1} C_{RL} C_{LR}$ is positive definite, so $\tr(S) > 0$, i.e., $\sum_{u \in L, v \in R} C_{uv}^2 = \tr(C_{RL} C_{LR}) < \delta \tr(C_{RR})$. On the other hand, $\tr(C) = \sum_v (d_v - \bar{d} + 1) = n$ and $\tr(C_{LL}) = \delta |L| > 0$, so $\tr(C_{RR}) = n - \delta|L| < n$, giving
+  \[
+    \sum_{u \in L,\, v \in R} C_{uv}^2 < \delta(n - \delta|L|) < \delta n \le |L|.
+  \]
+  \item Combining Steps~4 and~5 yields $k(k-1)|L| < |L|$, contradicting $k \ge 2$ and $|L| > 0$.
+\end{enumerate}
+
+For the bipartite corollary, the spectrum of a bipartite graph $G$ is symmetric about~$0$. If $n = 2r + 1$, then $\lambda_h = \lambda_\ell = \lambda_{r+1} = 0$; if $n = 2r$, then $|\lambda_h| = |\lambda_\ell| = \min_i |\lambda_i(G)| \le \sqrt{\max(2, \bar{d}(G)) - 1} \le \sqrt{d - 1}$ for every real $d \ge 2$ with $\bar{d}(G) \le d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj64}(d)]
+Let $d \ge 2$ be an integer, $\bar{d}(G) \le d$, and $\alpha(G) \ge n/2$.
+If $n = 2r + 1$, then $\alpha(G) \ge r + 1$; applying Cauchy interlacing to the zero principal submatrix on an $(r+1)$-vertex independent set yields $\lambda_{r+1}(G) = 0$.
+
+Now let $n = 2r$ ($r \ge 1$), let $I$ be an $r$-vertex independent set, and set $J := V \setminus I$. Partition $A = \begin{pmatrix} 0 & B^\top \\ B & C \end{pmatrix}$, where $(BB^\top)_{vv} = d_I(v)$ and $C_{vv} = 0$ for all $v \in J$. Put $s := \sqrt{d-1} \ge 1$. For $\varepsilon \in \{+1, -1\}$, consider $M_\varepsilon := \varepsilon A - s I_{2r}$. Note that $\lambda_r(G) > s \iff n_+(M_{+1}) \ge r$ and $\lambda_{r+1}(G) < -s \iff n_+(M_{-1}) \ge r$. Suppose $n_+(M_\varepsilon) \ge r$ for some $\varepsilon \in \{\pm 1\}$. Since $-s I_r \prec 0$, Sylvester's law of inertia applied to the block congruence eliminating the off-diagonal blocks shows $n_+(M_\varepsilon) = n_+(S_\varepsilon)$, where $S_\varepsilon := s^{-1} BB^\top + \varepsilon C - s I_r$ is the $r \times r$ Schur complement. Thus $n_+(S_\varepsilon) = r$, i.e., $s S_\varepsilon = BB^\top + \varepsilon s C - (d-1)I_r \succ 0$. Reading its diagonal entries gives $d_I(v) > d - 1$ for every $v \in J$. Because both $d_I(v)$ and $d$ are \emph{integers}, this forces $d_I(v) \ge d$ for all $v \in J$. Counting edges then yields
+\[
+  dn \ge 2|E| = 2\sum_{v \in J} d_I(v) + \sum_{v \in J} d_J(v) \ge 2rd + \sum_{v \in J} d_J(v) = dn + \sum_{v \in J} d_J(v),
+\]
+forcing $\sum_{v \in J} d_J(v) = 0$ and hence $C = 0$. Thus $G$ is bipartite, and Theorem~\ref{thm:conj64}(c) gives $|\lambda_h|, |\lambda_\ell| \le \sqrt{d-1}$, contradicting $n_+(M_\varepsilon) \ge r$.
+\end{proof}
+
+We remark that Pillar~C (Equation~\eqref{eq:sq-pointwise}) also applies verbatim to $\pm A_G$ using only $M_1 = 0$ and $M_2 = \bar{d}(G) \le k^2 + 1$ (ruling out $A_G^2 = dI$ directly from $(A_G^2)_{uv} \ge 1$ for two neighbors of a vertex of degree $d \ge 2$), recovering Theorem~1.3 of~\cite{AcharyaJiangZhang2026} that Conjecture~6.4 holds for all graphs whenever $d - 1 = k^2$ is a perfect square.
+
+\subsection{Rank-$2$ Resolvent Exclusion and Four-Moment Obstruction}
+\label{subsec:conj64-obstructions}
+
+\begin{proposition}[Rank-$2$ Resolvent Exclusion of Simple Star-Bridged Unions]
+\label{prop:star-exclusion}
+For integers $a, b \ge 0$ with $a + b \ge 1$, take $a$ copies of the Petersen graph $\srg(10,3,0,1)$ and $b$ copies of $\srg(16,6,2,2)$ (each independently $K_4 \square K_4$ or the Shrikhande graph), and form a connected graph $G$ either by (Mode~1) adding a new hub vertex $h$ joined by a single bridge edge to one vertex in each component, or (Mode~2) choosing a hub vertex $h$ inside one component and joining $h$ by a single bridge edge to one vertex in each other component. Then $\bar{d}(G) > 2$ and $\lambda_\ell(G) > -\sqrt{\bar{d}(G) - 1}$.
+\end{proposition}
+
+\begin{proof}
+For any strongly regular graph $H = \srg(N, k, \lambda, \mu)$ with eigenvalues $k > r > s$ of multiplicities $1, m_r, m_s$, the spectral projectors $E_k, E_r, E_s$ have constant diagonal, so for every $v \in V(H)$ and $x \notin \{k, r, s\}$, $((xI - A_H)^{-1})_{vv} = \frac{1/N}{x-k} + \frac{m_r/N}{x-r} + \frac{m_s/N}{x-s}$. For the Petersen graph and $\srg(16,6,2,2)$, this gives
+\[
+  R_P(x) = \frac{x^2 - 2x - 2}{(x-3)(x-1)(x+2)}, \qquad
+  R_D(x) = \frac{x^2 - 6x + 2}{(x-6)(x-2)(x+2)},
+\]
+both strictly decreasing and strictly positive on $(-2, 1 - \sqrt{3})$.
+
+Write $A = A_0 + e_h u^\top + u e_h^\top$, where $A_0$ is the block-diagonal adjacency matrix without bridges and $u$ is the indicator vector of the leaf attachment vertices. Since $e_h u^\top + u e_h^\top$ has at most one negative eigenvalue and $\lambda_{\min}(A_0) = -2$, Courant--Fischer gives $\#\{i : \lambda_i(G) < -2\} \le 1$, so $\lambda_\ell(G) \ge -2$ (as $n \ge 10$). Thus we may assume $\bar{d}(G) < 5$. In both modes, $2|E| - 2n = 12a + 66b - 2 \ge 10 > 0$, so $\bar{d}(G) > 2$; moreover, $\bar{d}(G) < 5 \iff b \le a$ (so $a \ge 1$).
+
+Set $x := -\sqrt{\bar{d}(G) - 1} \in (-2, -1) \subset (-2, 1 - \sqrt{3})$. Then $M(x) := A_0 - xI$ is invertible with $n_-(M(x)) = 4a + 9b$. Applying Sylvester's law of inertia to the $(n+2) \times (n+2)$ augmented matrix $\begin{pmatrix} M(x) & U \\ U^\top & -J \end{pmatrix}$ (with $U = [e_h, u]$ and $J = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$) yields
+\[
+  \#\{i : \lambda_i(G) \le x\} = (4a + 9b) + n_-(S_1(x)) + n_0(S_1(x)) - 1,
+  \qquad
+  S_1(x) := \begin{pmatrix} R_{\mathrm{hub}}(x) & -1 \\ -1 & R_{\mathrm{leaves}}(x) \end{pmatrix}.
+\]
+In Mode~1 ($n = 10a + 16b + 1$, $\lceil n/2 \rceil = 5a + 8b + 1$), $R_{\mathrm{hub}}(x) = 1/x < 0$ and $R_{\mathrm{leaves}}(x) > 0$, so $\det S_1(x) < 0$, $n_- + n_0 = 1$, and $\#\{\lambda_i \le x\} = 4a + 9b < 5a + 8b + 1$.
+In Mode~2 with $b \le a - 1$ ($\lceil n/2 \rceil = 5a + 8b$), $\tr S_1(x) = R_{\mathrm{hub}}(x) + R_{\mathrm{leaves}}(x) > 0$ gives $n_- + n_0 \le 1$, so $\#\{\lambda_i \le x\} \le 4a + 9b \le 5a + 8b - 1$.
+In Mode~2 with $b = a \ge 1$ ($n = 26a$, $\lceil n/2 \rceil = 13a$), $\bar{d}(G) = 5 - \frac{1}{13a} \ge \frac{64}{13}$, whence $\bar{d}(G) - 1 \ge \frac{51}{13} > \left(\frac{9}{5}\right)^2$ and $x \in (-2, -9/5)$. By monotonicity, $R_P(x) > R_P(-9/5) = \frac{605}{336} > 1$ and $R_D(x) > R_D(-9/5) = \frac{2005}{741} > 1$, so $R_{\mathrm{hub}}(x) > 1$ and $R_{\mathrm{leaves}}(x) > 1$. Hence $S_1(x) \succ 0$, $n_- + n_0 = 0$, and $\#\{\lambda_i \le x\} = 13a - 1 < 13a$.
+\end{proof}
+
+\begin{remark}[Four-Moment Real-Multiset Obstruction for Upper-Side Conjecture~6.4]
+\label{rem:conj64-4moment}
+Consider the $250$-element rational multiset $\mathcal{M} := \{10^{(1)}, (9/5)^{(125)}, (-235/124)^{(124)}\}$ (not a graph spectrum, since $-235/124$ is not an algebraic integer). Exact rational arithmetic verifies $M_1(\mathcal{M}) = 0$, $M_2(\mathcal{M}) = \frac{23569}{6200} \approx 3.80145 \in [2,4]$, $M_3(\mathcal{M}) = \frac{13607229}{3844000} > 0$, and
+\[
+  M_4(\mathcal{M}) = \frac{123{,}089{,}563{,}189}{2{,}383{,}280{,}000} \approx 51.6471 > \frac{482{,}433{,}861}{19{,}220{,}000} = M_2(\mathcal{M})\big(2M_2(\mathcal{M}) - 1\big) \approx 25.1006,
+\]
+so $\mathcal{M}$ satisfies every four-moment consequence of average degree $\le 4$ (including the Jensen bound $M_4 \ge \bar{d}(2\bar{d}-1)$), yet its upper median is $\lambda_{125}(\mathcal{M}) = 9/5 = 1.8 > \sqrt{3}$. Thus no quartic moment-only proof without maximum-degree truncation or deeper structural/integrality constraints can prove $\lambda_h(G) \le \sqrt{d-1}$ under $\bar{d}(G) \le d$. Empirically, across $10{,}055{,}147$ graph evaluations (plus exact algebraic screening of $855$ SRG parameter tuples and $375$ analytic spectra over all integer $d \in [2, 100]$), we observed zero upper-side violations and zero integer-$d$ violations.
+\end{remark}
+
+% ============================================================================
+\section{Strict Quantitative Gaps for Non-Projective-Plane Degrees and $d = 4$}
+\label{sec:non-pp}
+% ============================================================================
+
+When $q = d - 1$ admits no finite projective plane---notably $d = 7$ ($q = 6$, excluded by Bruck and Ryser~\cite{BruckRyser1949}) and $d = 11$ ($q = 10$, excluded by Lam, Thiel, and Swiercz~\cite{LamThielSwiercz1989})---no incidence graph attains $\pm\sqrt{q}$. Here we prove quantitative uniform strict gaps below $\sqrt{d-1}$, formalize the $P_d^2$ gaps (including an axiom-free Bruck--Ryser proof for order~$6$), and introduce a sixth-moment weighted Laplacian defect that dramatically sharpens the low-triangle negative bounds.
+
+\subsection{Self-Contained Rational Bruck--Ryser Proof for Order~$6$}
+\label{subsec:bruck-ryser}
+
+A finite projective plane of order $q$ has an incidence matrix $N \in \{0,1\}^{(q^2+q+1)\times(q^2+q+1)}$ satisfying $N N^\top = q I + J$ (formalized as \code{HasProjectivePlane q}).
+
+\begin{theorem}[Formalized Bruck--Ryser Theorem for Order~$6$, \code{NonProjectivePlaneGaps.lean}]
+\label{thm:br6}
+There is no rational matrix $N \in \Q^{43 \times 43}$ satisfying $N N^\top = 6 I_{43} + J_{43}$. In particular, no projective plane of order~$6$ exists.
+\end{theorem}
+
+\begin{proof}[Proof sketch (complete kernel-checked proof in \code{bruck\_ryser\_order\_six})]
+Suppose $N \in \Q^{43 \times 43}$ satisfies $N N^\top = 6 I_{43} + J_{43}$. Define the invertible rational linear map $\Phi_4 : \Q^4 \to \Q^4$ (the Euler four-square matrix for $(2,1,1,0)$) by
+\[
+  \Phi_4(x_0, x_1, x_2, x_3) = (2x_0 + x_1 + x_2,\; -x_0 + 2x_1 + x_3,\; -x_0 + 2x_2 - x_3,\; -x_1 + x_2 + 2x_3),
+\]
+which satisfies $\sum_{i=0}^3 \Phi_4(x)_i^2 = 6 \sum_{i=0}^3 x_i^2$. Extending $x \in \Q^{43}$ by a $44$-th variable $x_{44}$ and applying $\Phi_4$ blockwise across $11$ blocks of size~$4$ produces an invertible map $z = M x_{\mathrm{ext}} \in \Q^{44}$ with $\|z\|_2^2 = 6\|x_{\mathrm{ext}}\|_2^2$, hence $x_{\mathrm{ext}} = \frac{1}{6}M^\top z$. Substituting $y := N^\top x$ into $\sum_{i=1}^{43} y_i^2 + 6 x_{44}^2 = 6\|x_{\mathrm{ext}}\|_2^2 + (\sum_{i=1}^{43} x_i)^2$ yields
+\[
+  \sum_{i=1}^{43} y_i^2 + 6 x_{44}^2 = \sum_{i=1}^{44} z_i^2 + \left(\sum_{i=1}^{43} x_i\right)^2.
+\]
+Expressing $y_1, \dots, y_{43}$ linearly in the invertible $z$-coordinates, we perform $43$-step signed elimination: at step $k = 1, \dots, 43$, writing $y_k = c_k z_k + \ell_k(z_{k+1}, \dots, z_{44})$, choose $\sigma_k \in \{\pm 1\}$ with $c_k \neq \sigma_k$ (always possible since $1 \neq -1$) and solve $y_k = \sigma_k z_k$ uniquely for $z_k$ as a linear function of $z_{k+1}, \dots, z_{44}$. Setting $z_{44} = 1$ cancels all $43$ terms $y_i^2 = z_i^2$ ($1 \le i \le 43$), leaving $6 x_{44}^2 = 1 + (\sum_{i=1}^{43} x_i)^2$. Clearing denominators gives integers $(u, v, w) \neq (0,0,0)$ with $6 u^2 = v^2 + w^2$, which is impossible by infinite descent modulo~$3$ since $v^2 + w^2 \equiv 0 \pmod 3 \implies 3 \mid v, w \implies 9 \mid 6u^2 \implies 3 \mid u$.
+\end{proof}
+
+\subsection{The $P_d(A)^2$ Spectral Defect and Formalized Gaps ($d = 4, 7, 11$)}
+\label{subsec:pd-gaps}
+
+For $d \ge 3$, define $P_d(x) := (x^2 - (d-1))(x^2 - d^2)$, the radius-$3$ ball bound $B(d) := 1 + d + d(d-1) + d(d-1)^2$, $M(d) := 4d^4$, $L(d) := 48d^3$, and $\delta_d := (B(d) M(d) L(d))^{-1}$.
+
+\begin{proposition}[Projective-Plane Spectral Defect]
+\label{prop:pd-defect}
+Let $G$ be a nonempty finite simple graph with $\Delta(G) \le d$ ($d \ge 3$).
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item If $G$ is connected, $d$-regular, and $P_d(A_G) = 0$, then a projective plane of order $d-1$ exists; moreover, either $G$ is bipartite (the incidence graph of $PG(2, d-1)$) or $G$ has order $m = (d-1)^2 + (d-1) + 1$ with $A_G^2 = (d-1)I + J$.
+  \item If $\neg\mathrm{HasProjectivePlane}(d-1)$, then
+  \[
+    \big(d - M_2(G)\big) + \E\big[P_d(X)^2\big] \ge \frac{1}{B(d)}.
+  \]
+  \item If $d = 4$ and $G$ is connected and non-bipartite, then $P_4(A_G) \neq 0$ (even if $4$-regular), and the same defect bound holds with $B(4) = 53$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof idea (formalized in \code{NonProjectivePlaneGaps.lean})]
+For~(a), if $G$ is connected, $d$-regular, and $P_d(A_G) = 0$, then every non-Perron eigenvalue is $\pm\sqrt{d-1}$ or $-d$; if $G$ is bipartite, its biadjacency matrix $N$ satisfies $NN^\top = (d-1)I + J$, while if $G$ is non-bipartite, $A_G^2 - (d-1)I$ has rank~$1$ with eigenvector $\mathbf{1}$, forcing $A_G^2 = (d-1)I + J$ of order $m = d^2 - d + 1$. For~(b), on every connected component that is not $d$-regular or has $P_d(A) \neq 0$, every vertex lies at distance at most~$3$ from either a vertex of degree $< d$ or a nonzero entry of $P_d(A)$ (contributing $\ge 1$ to $\tr(P_d(A)^2)$ by integrality), so each defect pays for at most $B(d)$ vertices. For~(c), if $G$ is connected, non-bipartite, and has a vertex of degree $< 4$, then every vertex lies within distance~$3$ of a degree-deficient vertex (paying $\ge 1/53$ via $4 - M_2(G)$) or at distance~$4$ from some vertex (giving a nonzero entry of $P_4(A_G)$); if $G$ is $4$-regular and $P_4(A_G) = 0$, then~(a) forces $n = 13$ and $A_G^2 = 3I + J$. Reducing modulo~$3$ gives $A_G^2 \equiv J \pmod 3$, hence $A_G^3 \equiv A_G J = 4J \equiv J \pmod 3$, so $\tr(A_G^3) \equiv 13 \equiv 1 \pmod 3$. Yet for every simple graph $\tr(A_G^3) = 6\cdot(\#\,\text{triangles}) \equiv 0 \pmod 3$, a contradiction!
+\end{proof}
+
+Penalizing the unscaled Pillar~A quartic $f(x)$ by $g(x) := f(x) - \frac{1}{4d^4} P_d(x)^2$ preserves $g(x) \ge 0$ on $[-d, d]$ and $g(x) \ge f(d)$ on $[\sqrt{d-1}, d]$, with Lipschitz constant $L(d) = 48d^3$ on $[-d, d]$. Applying Proposition~\ref{prop:pd-defect} to $g(\lambda_v)$ (and to $g(-\lambda_v)$ when $\tr(A_G^3) = 0$) immediately proves all parts of Theorem~\ref{thm:non-pp-gaps}(a) with constants:
+\begin{itemize}[leftmargin=1.8em]
+  \item $d = 4$: $B = 53$, $M = 1{,}024$, $L = 3{,}072$, $\delta_4 = 1/166{,}723{,}584 \approx 5.998 \times 10^{-9}$;
+  \item $d = 7$: $B = 302$, $M = 9{,}604$, $L = 16{,}464$, $\delta_7 = 1/47{,}752{,}317{,}312 \approx 2.094 \times 10^{-11}$;
+  \item $d = 11$: $B = 1{,}222$, $M = 58{,}564$, $L = 63{,}888$, $\delta_{11} = 1/4{,}572{,}158{,}008{,}704 \approx 2.187 \times 10^{-13}$.
+\end{itemize}
+
+\subsection{Sixth-Moment Weighted Laplacian Defect and Low-Triangle Negative Gaps}
+\label{subsec:sixth-moment}
+
+The degree-$8$ penalty $P_d(x)^2$ requires dividing by $M(d) = 4d^4$, which shrinks the resulting gap when triangles ($M_3 > 0$) are present on the negative side. Replacing $P_d(x)^2$ by the degree-$6$ polynomial $Q(x) := (x^2 - q)^2(d^2 - x^2)$ (where $q = d - 1$) yields a dramatic five-order-of-magnitude gain.
+
+\begin{theorem}[Sixth-Moment Weighted Laplacian and Combined Fourth-Slack Defect]
+\label{thm:sixth-defect}
+Let $d \ge 4$ be an integer such that $q := d - 1$ is non-square and admits no finite projective plane (in particular $d = 7$ unconditionally, and $d = 11$ assuming no plane of order~$10$). Let $G = (V, E)$ be an $n$-vertex simple graph with $\Delta(G) \le d$. Set $D := d - M_2(G)$, $S := 2dq - (4d-3)M_2(G) + M_4(G)$, $b := 1 + q + q^2 + q^3$, $m_0 := 1 + dq$, and $\beta := \max\!\big(q, (q/4 - 1)m_0 + 4\big)$. Then:
+\begin{equation}
+\label{eq:sixth-defects}
+  \E[Q(X)] \ge 1, \qquad \E[Q(X)] + 2qb\, D + \beta\, S \ge 2q.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $B := A^2 - qI$ (with integer rows $B_v$) and $r_v := \sum_u (A^2)_{vu} \le d^2$. Since $Q(A) = B(d^2 I - A^2)B$, expanding the $A^2$-weighted Laplacian identity gives
+\begin{equation}
+\label{eq:weighted-laplacian}
+  \tr Q(A) = \sum_{v \in V}\left[(d^2 - r_v)\|B_v\|_2^2 + \frac{1}{2}\sum_{u \in V}(A^2)_{vu}\|B_v - B_u\|_2^2\right].
+\end{equation}
+
+\emph{Proof of $\tr Q(A) \ge n$.} Consider any vertex $v \in V$.
+If $r_v < d^2$, the first term is at least~$1$ unless $B_v = 0$, which forces $d_v = q$ and all neighbors of $v$ to have degree~$1$ (a star $K_{1,q}$); each of its $q$ leaves contributes at least $(d^2 - q)(q - 1)^2 \ge 2$, paying for the center as well.
+If $r_v = d^2$, then $d_v = d$ and $B_{vv} = 1$. Suppose its contribution is $< 1$; then the second term is $0$ or $1/2$.
+If it equals $1/2$, there is a unique $u$ with $(A^2)_{vu} > 0$ and $B_u \neq B_v$, necessarily with $(A^2)_{vu} = 1$ and $B_u = B_v \pm e_a$ for one coordinate $a$. Comparing row sums forces $r_u = d^2 - 1$ and $B_u = B_v - e_a$, so $d_u = d$ (else $r_u \le d(d-1)$), whence $B_{uu} = 1$ and $B_u \ge 0$. Thus $B_{va} \ge B_{ua} + 1 \ge 1$, so $a \in \supp(B_v)$, and every $z \in \supp(B_v) \setminus \{u\}$ has $B_z = B_v$. If $a = u$, then $B_{uv} = B_{vv} = 1$ whereas $B_{vu} = B_{uu} + 1 = 2$, contradicting symmetry of~$B$. If $a \neq u$, then $B_a = B_v$ gives $B_{ua} = B_{au} = B_{vu} = 1$ while $B_{va} = B_{av} = B_{vv} = 1$, contradicting $B_{ua} = B_{va} - 1$.
+If the second term is $0$, then every $z \in S_v := \{z : B_{vz} > 0\}$ has $B_z = B_v$, so $B$ equals $J$ on $S_v$ and $0$ between $S_v$ and $V \setminus S_v$. Every $z \in S_v$ has $r_z = d^2$, so $S_v$ is an entire connected component of the two-step graph $G^{(2)}$ (the graph on $V$ with edges $\{xy : x \neq y,\; (A^2)_{xy} > 0\}$) and the original component of $G$ is $d$-regular. If non-bipartite, $G^{(2)}$ is connected and $A^2 = qI + J$, so $\tr(A) = d + c\sqrt{q}$ for some $c \in \Z$, impossible since $q$ is non-square. If bipartite, $S_v$ is one full bipartition class and the biadjacency matrix satisfies $NN^\top = qI + J$, yielding a projective plane of order $q$, contradicting our hypothesis. Thus $\tr Q(A) \ge n$.
+
+\emph{Proof of the combined defect.} By~\eqref{eq:fourth-exact} and $(d_v - d)(d_v - d + 1) \ge 0$ for integer degrees $d_v$, we have $nS \ge 8C_4 \ge 2|\{v : v \text{ lies on a } C_4\}|$. We verify~\eqref{eq:sixth-defects} on each connected component $H$ of $G$. Let $G^{(2)}(H)$ denote the two-step graph on $V(H)$ with edges $\{xy : x \neq y,\; (A^2)_{xy} > 0\}$. For any vertex $v \in V(H)$ with $r_v = d^2$, let $C_2(v)$ be the connected component of $v$ in $G^{(2)}(H)$ (equal to $V(H)$ if $H$ is non-bipartite, or to the bipartition class of $v$ if $H$ is bipartite), and let $S_v := \{u \in V(H) : B_{vu} > 0\} = \{v\} \cup N_{G^{(2)}(H)}(v) \subseteq C_2(v)$ be the closed neighborhood of $v$ in $G^{(2)}(H)$ (consisting of $v$ together with vertices reachable from $v$ by a $2$-walk in $H$, hence at distance at most~$2$ from $v$ in $H$).
+
+First suppose $H$ is not $d$-regular. Call $v \in V(H)$ \emph{far} if its distance in $H$ to every deficient vertex (degree $\le q$) exceeds~$3$, and \emph{near} otherwise. (If $H$ has no far vertex---including any $d'$-regular component with $d' < d$, where every vertex is deficient---each deficient vertex has degree $\le q$ and covers at most $b = 1 + q + q^2 + q^3$ vertices within distance~$3$, so $|V(H)| \le b\sum_{v \in V(H)} (d - d_v)$, giving $2qb D_H \ge 2q$ immediately.) For any far vertex $v$, if $S_v \subsetneq C_2(v)$, then $G^{(2)}(H)$ has edges crossing from $S_v$ to $C_2(v) \setminus S_v$, and every $u \in S_v$ has $r_u = r_v = d^2$, so $B_u - B_v$ is integral with zero sum, giving $\|B_u - B_v\|_2^2 \ge 2\sum_{w \notin S_v} (A^2)_{uw}$. Hence the Laplacian term at $v$ is at least
+\[
+  \sum_{u \in S_v,\, w \notin S_v} (A^2)_{uw} = \sum_{z} k_z(d_z - k_z), \qquad k_z := |N(z) \cap S_v|.
+\]
+Every $z$ with $k_z > 0$ has $d_z = d$ by the radius-$3$ condition, and $\sum_z k_z = d|S_v|$ is divisible by $d$, so there cannot be a single mixed vertex $0 < k_z < d$. Thus at least two mixed vertices exist, each contributing $\ge q$, giving $\ge 2q$ at $v$. If instead $S_v = C_2(v)$, then every vertex $x \in V(H)$ either belongs to $C_2(v) = S_v$ (distance $\le 2$ from $v$ in $H$) or is adjacent in $H$ to a vertex of $C_2(v) = S_v$ (distance $\le 3$ from $v$ in $H$); thus $V(H)$ lies inside the radius-$3$ ball of $v$. Because $v$ is far, every vertex of $H$ has degree $d$, contradicting that $H$ is not $d$-regular. Since every near vertex lies within distance~$3$ of a deficient vertex, $\#\{\text{near vertices in } H\} \le b \sum_{v \in V(H)} (d - d_v) = b |V(H)| D_H$, yielding $\E_H[Q] + 2qb D_H \ge 2q$.
+
+Now suppose $H$ is $d$-regular, and consider a connected component $U$ of $G^{(2)}(H)$ of size $m = |U|$.
+If $m > m_0 = 1 + dq$, then for every $v \in U$ the closed two-step neighborhood $S_v$ satisfies $|S_v| \le \sum_{u} B_{vu} = m_0 < m = |U|$, so $S_v \subsetneq U$ is proper and the cut argument above shows every vertex $v \in U$ contributes $\ge 2q$ to $\tr Q$.
+If $m < m_0$, every vertex of $U$ has an off-diagonal entry $\ge 2$ in $B$ and hence lies on a $C_4$; allocating $2\beta$ per $C_4$-vertex from $nS \ge 2|\{C_4\text{-vertices}\}|$ (without double counting across disjoint two-step components) contributes $2\beta \ge 2q$ per vertex.
+Finally, suppose $m = m_0$. Call $v \in U$ \emph{good} if $B_v = \mathbf{1}_U$ (equivalently, $v$ lies on no $C_4$), and \emph{bad} otherwise; let $h$ be the number of bad vertices in $U$. If $h = 0$, $B = J$ on $U$, ruled out as above by nonexistence of $PG(2, q)$. If $h > 0$, let $C := (B - J)|_{U \times U}$. Then $C$ is symmetric with zero diagonal and zero row sums, and by symmetry every nonzero row of $C$ is supported inside the $h$ bad vertices. This rules out $h \in \{1, 2, 3\}$:
+\begin{itemize}[leftmargin=1.8em]
+  \item $h = 1$: the unique bad row has empty off-diagonal support, forcing $C = 0$;
+  \item $h = 2$: each bad row has at most one off-diagonal entry, forced to $0$ by zero row sum;
+  \item $h = 3$: on $\{v, u, w\}$, zero row sum at $v$ forces $C_{vu} = -C_{vw} = k \neq 0$, symmetry gives $C_{uv} = k$, zero row sum at $u$ gives $C_{uw} = -k$, and then row $w$ has sum $C_{wv} + C_{wu} = -2k \neq 0$, a contradiction.
+\end{itemize}
+Hence $h \ge 4$. Every ordered good--bad pair has $(A^2)_{vu} = 1$ and $\|B_v - B_u\|_2^2 \ge 2$, so $U$ contributes at least $2h(m_0 - h)$ to $\tr Q$, plus $2\beta h$ from the fourth-slack allocation. The average per vertex is $2h\big(1 + \frac{\beta - h}{m_0}\big)$, a concave quadratic in $h$ that equals $\ge 2q$ at both $h = 4$ (by definition of $\beta$) and $h = m_0$ (since $\beta \ge q$), hence for all $4 \le h \le m_0$.
+\end{proof}
+
+Applying $h(x) := f(x) - Q(x)/K$ to $-X$ (where $f(x) = (\alpha - x)(x+s)^2(x+d)$ with $\alpha = d + \frac{2q}{d+2s}$, $C = d + 2s - \alpha$, $K \ge \max\big((d+\sqrt{q})^2, \frac{2qb}{d(d-3)+2}, \beta\big)$, and $L = 36d^3$), the identity $\E[f(-X)] = \frac{F}{2} - (d(d-3)+2)D - S + C M_3$ yields $\E[h(-X)] \le \frac{F}{2} - \frac{2q}{K} + C M_3$, directly proving Theorem~\ref{thm:non-pp-gaps}(b). Table~\ref{tab:sixth-vs-p2} compares the baseline $P_d^2$ and sixth-moment $Q$ low-triangle bounds.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+$d$ & Baseline $P_d^2$ gap / $M_3$ split & $(2qb, \beta, K, L)$ & New $Q$ gap & $M_3$ range (gap / strict) \\
+\midrule
+$7$  & $\frac{1}{95{,}504{,}634{,}624}$ / $4.43{\times}10^{-8}$ & $(3108, \frac{51}{2}, 104, 12348)$ & $\frac{1}{214{,}032} \approx 4.67{\times}10^{-6}$ & $\le 0.014829$ / $< 0.029658$ \\
+\addlinespace
+$11$ & $\frac{1}{9{,}144{,}316{,}017{,}408}$ / $1.35{\times}10^{-9}$ & $(22220, \frac{341}{2}, 247, 47916)$ & $\frac{5}{5{,}917{,}626} \approx 8.45{\times}10^{-7}$ & $\le 0.007831$ / $< 0.015661$ \\
+\bottomrule
+\end{tabular}
+\caption{Five-order-of-magnitude improvement in low-triangle negative-median gaps via $Q(x) = (x^2-q)^2(d^2-x^2)$. Exact algebraic thresholds are $\frac{21}{4472} + \frac{37}{8944}\sqrt{6}$ ($d=7$) and $\frac{55}{27417} + \frac{101}{54834}\sqrt{10}$ ($d=11$).}
+\label{tab:sixth-vs-p2}
+\end{table}
+
+\subsection{High-Triangle Duals, Mid-Triangle LP Obstructions, and Extremal Censuses}
+\label{subsec:non-pp-high-lp}
+
+Combining Theorem~\ref{thm:sixth-defect} with the fifth-moment identity $\tr(A^5) = 10 C_5 + 10\sum_{T=\{u,v,w\}} (d_u + d_v + d_w - 3)$ and derived moment inequalities up to $M_8$ (verified on $2{,}072$ concrete graphs), pure-rational \code{Fraction} $\operatorname{atanh}$ dual certificates (\code{non\_pp\_neg\_triangle/verify.py}) close the high-triangle regime:
+\begin{itemize}[leftmargin=1.8em]
+  \item $d = 7$, $M_3 \ge 10.1$: $\lambda_\ell(G) > -\sqrt{6} + 1/1000$ ($7$ polynomials, $78$ continuous leaves, $E \approx -0.002235$, min leaf margin $\ge 2.53 \times 10^{-5}$);
+  \item $d = 11$, $M_3 \ge 15.75$: $\lambda_\ell(G) > -\sqrt{10} + 1/1000$ ($2$ polynomials, $38$ continuous leaves, $E \approx -0.001315$, min leaf margin $\ge 9.90 \times 10^{-5}$).
+\end{itemize}
+Conversely, even with all enhanced $M_0$--$M_8$ constraints and wide degree-$\le 5$, height-$\le 20$ polynomial pools ($115$ polynomials for $d=7$, $102$ for $d=11$), six exact rational primal feasible measures (\code{certificates.jsonl}) pinpoint the sharp phase-transition windows: at $d = 7$, primal obstructions exist at $M_3 = 0.031$ ($96.39\%$ mass on $x^2-6$) and $M_3 = 10.075$ ($67.43\%$ mass on $x^2-6$); at $d = 11$, at $M_3 = 0.016$ ($98.48\%$ mass on $x^2-10$) and $M_3 = 15.725$ ($74.77\%$ mass on $x^2-10$).
+
+Moreover, pure-rational dual certificates (\code{non\_pp\_rd/verify\_bounds.py}) prove necessary near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ of its eigenvalues at $\pm\sqrt{10}$. Conditional macro-gaps are also certified pure-rationally (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for both $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
+
+Empirically, across $2{,}520{,}426$ evaluations for $d = 7$ and $119{,}665{,}952$ evaluations for $d = 11$ (exact characteristic-polynomial certification in \code{certified\_extrema.json}), the best known lower bounds remain the bipartite incidence graphs $PG(2,5)$ ($n=62$, $6$-regular, $\pm\sqrt{5}$) and $PG(2,9)$ ($n=182$, $10$-regular, $\pm 3$), giving $R(7) \ge \sqrt{5}$ and $R(11) \ge 3$. The best non-bipartite examples found are the Hoffman--Singleton graph ($\lambda_h = \lambda_\ell = 2$) and $K_3 \square K_4$ ($\lambda_\ell = -2$) at $d = 7$, and a single-edge addition to $PG(2,9)$ ($\lambda_h \approx 2.5414$) and a $32$-vertex $11$-regular vertex-transitive graph ($\lambda_\ell = -\sqrt{7} \approx -2.6458$) at $d = 11$.
+
+% ============================================================================
+\section{Structural Theorems and Obstructions for AJZ Conjecture~6.2}
+\label{sec:conj62}
+% ============================================================================
+
+Conjecture~6.2 of~\cite{AcharyaJiangZhang2026} asserts that every graph $G$ with $\Delta(G) \le 4$ other than a vertex-disjoint union of incidence graphs of $PG(2,3)$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$; given the bipartite theorem of~\cite{MoharTayfehRezaie2015}, the remaining open problem is precisely the case of connected non-bipartite graphs with $\Delta(G) \le 4$. Here we present four classes of Lean-verified positive theorems, two exact obstructions showing the limits of majority-subgraph and degree-$\le 8$ moment methods, and an exhaustive $n \le 12$ census.
+
+\subsection{Degree-$6$ Polynomial Bounds at Girth $\ge 7$ and Sparse Short Cycles}
+\label{subsec:conj62-girth}
+
+In \code{Conjecture62Girth.lean}, we consider globally nonnegative sextic polynomials of the form
+\[
+  p(x) = \sum_{k=0}^6 a_k x^k = (x+3)^2 (x+1)^2 \left(u(x-3)^2 - \frac{5}{3456}(x-3) + \frac{1}{576}\right),
+\]
+whose coefficients satisfy $a_4 + 18a_6 < 0$. Define the $4$-cycle and $6$-cycle trace excesses
+\[
+  \Delta_4(G) := \tr(A_G^4) - \sum_{v \in V}(2d_v^2 - d_v) \ge 0,
+  \qquad
+  \Delta_6(G) := \tr(A_G^6) - \sum_{v \in V}(5d_v^3 - 6d_v^2 + 2d_v) - 18\Delta_4(G).
+\]
+Because $a_4 + 18a_6 < 0$, the positive excess $\Delta_4(G)$ enters with a \emph{negative} sign in $\tr(p(A_G))$, automatically absorbing $4$-cycles!
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj62}(a)]
+For girth~$\ge 7$, set $u = 1631/749088$, giving coefficients
+\[
+  (a_0,\dots,a_6) = \left(\frac{8547}{36992},\; \frac{17961}{36992},\; \frac{39307}{166464},\; -\frac{30763}{499392},\; -\frac{7493}{176256},\; \frac{8713}{2996352},\; \frac{1631}{749088}\right),
+\]
+with $8(a_4 + 18a_6) = -9949/374544 < 0$ and exact factorization
+\[
+  p(x) - 1 = \left(x - \frac{5}{4}\right)(x-3)^2 \left(\frac{5689}{83232} + \frac{14255}{249696}x + \frac{14003}{749088}x^2 + \frac{1631}{749088}x^3\right) \ge 0 \qquad (x \ge 5/4).
+\]
+When $g(G) \ge 7$, $\tr(A_G^3) = \tr(A_G^5) = \Delta_4(G) = \Delta_6(G) = 0$ (proved combinatorially in \code{girth7\_adjacency\_moments}), and checking $d_v \in \{0,1,2,3,4\}$ gives $\frac{1}{n}\tr(p(\pm A_G)) \le \frac{1473553}{2996352} \approx 0.491782 < \frac{1}{2}$, forcing fewer than $n/2$ eigenvalues strictly above $5/4$ or below $-5/4$.
+
+For triangle-free sparse short-cycle graphs, set $u = 6425/3345408$, giving
+\[
+  (a_0,\dots,a_6) = \left(\frac{26051}{123904},\; \frac{27503}{61952},\; \frac{27253}{123904},\; -\frac{43789}{836352},\; -\frac{42539}{1115136},\; \frac{445}{185856},\; \frac{6425}{3345408}\right),
+\]
+with $p(x) \ge 1$ for $x \ge 7/5$ and $8(a_4 + 18a_6) = -3989/139392 < 0$. Under $\tr(A_G^3) = 0$ and $\frac{\tr(A_G^5)}{10} + \frac{\max(0, \Delta_6(G))}{12} \le \frac{4}{3}n$, we obtain $\frac{1}{n}\tr(p(A_G)) \le \frac{1670825}{3345408} \approx 0.499438 < \frac{1}{2}$ and $\frac{1}{n}\tr(p(-A_G)) \le \frac{1666825}{3345408} \approx 0.498243 < \frac{1}{2}$, proving $|\lambda_h|, |\lambda_\ell| \le 7/5$.
+\end{proof}
+
+\subsection{Cubic Line Graphs}
+\label{subsec:conj62-line}
+
+Every line graph $G = L(H)$ of a $3$-regular graph $H$ on $n_H$ vertices is $4$-regular of order $m = \frac{3}{2}n_H$ and generally contains triangles (at every vertex of $H$). Let $B \in \{0,1\}^{n_H \times m}$ be the vertex--edge incidence matrix of $H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj62}(b)]
+Direct verification gives $BB^\top = A_H + 3I_{n_H}$ and $B^\top B = A_{L(H)} + 2I_m$. Hence $\chi_{B^\top B}(x) = x^{m - n_H} \chi_{BB^\top}(x)$, so the spectrum of $L(H)$ consists of $\lambda_i(H) + 1$ ($i = 1, \dots, n_H$) together with $m - n_H = \frac{1}{2}n_H$ copies of $-2$. Consequently, $|\lambda_h(L(H))|, |\lambda_\ell(L(H))| \le 7/5$ follows if:
+\[
+  \#\{i : \lambda_i(H) > 2/5\} < \frac{m}{2} = \frac{3}{4}n_H,
+  \qquad
+  \#\{i : \lambda_i(H) < -12/5\} < \frac{m}{2} - (m - n_H) = \frac{1}{4}n_H.
+\]
+For the upper tail, let $p_+(y) := (5y+12)^2(10543 - 2665y)$. On $[-3, 3]$, $p_+(y) \ge 0$, and on $(2/5, 3]$, $p_+(y) - 1857492 = (5y-2)(3-y)(13325y+56550) \ge 0$. Expanding $p_+(y) = -66625y^3 - 56225y^2 + 881400y + 1518192$ and using $\tr(A_H) = 0$, $\tr(A_H^2) = 3n_H$, $\tr(A_H^3) \ge 0$ gives $\tr(p_+(A_H)) \le 1349517\, n_H < \frac{3}{4}\cdot 1857492\, n_H$, establishing $4\#\{\lambda_i(H) > 2/5\} < 3n_H$.
+
+For the lower tail, let $p_-(y) := (3y+1)^2(y-2)^2 \ge 0$. For $y < -12/5$, $(3y+1)^2 > (31/5)^2 = 961/25$ and $(y-2)^2 > (22/5)^2 = 484/25$, so $p_-(y) > \frac{465124}{625} > 744$. Expanding $p_-(y) = 9y^4 - 30y^3 + 13y^2 + 20y + 4$ and using $\tr(A_H) = 0$, $\tr(A_H^2) = 3n_H$, $\tr(A_H^3) \ge 0$, and $\tr(A_H^4) \le \frac{63}{4}n_H$ gives $\tr(p_-(A_H)) \le \frac{739}{4}n_H < \frac{1}{4}\cdot 744\, n_H = 186\, n_H$, establishing $4\#\{\lambda_i(H) < -12/5\} < n_H$.
+
+Finally, if $H$ is $C_4$-free and $3$-regular, then every diagonal entry of $A_H^4$ counts only tree-supported $4$-walks, giving $(A_H^4)_{vv} = 2d_v^2 - d_v = 15$ and $\tr(A_H^4) = 15n_H \le \frac{63}{4}n_H$.
+\end{proof}
+
+\subsection{Majority-Subgraph Criteria, Balanced Partitions, and the $22$-Vertex Obstruction}
+\label{subsec:conj62-criteria}
+
+In \code{Conjecture62Extensions.lean}, Courant--Fischer codimension bounds yield a family of structural sufficient conditions for Conjecture~6.2:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{Strict-majority $\{K_1, K_2, P_3\}$ induced subgraph}: If $|V| < 2|S|$ and $G[S]$ has maximum degree $\le 2$ with no adjacent degree-$2$ vertices (i.e., components in $\{K_1, K_2, P_3\}$), assigning vertex weight $\sqrt{2}$ to degree-$2$ vertices of $G[S]$ and $1$ to all others certifies $|x^\top A_{SS} x| \le \sqrt{2}\|x\|_2^2$, whence $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$ (\code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}).
+  \item \emph{Strict-majority disjoint cliques}: If $|V| < 2|S|$ and $G[S]$ is a disjoint union of cliques, $A_{SS} + I_S \succeq 0$ gives $\lambda_\ell(G) \ge -1$ (\code{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}).
+  \item \emph{Balanced-partition single-vector criterion}: If $V = U \sqcup W$ with $U$ independent, $|W| \le |U| + 1$, and there exists $0 \neq z \in \R^W$ satisfying $\|Bz\|_2^2 + t|z^\top C z| \le t^2 \|z\|_2^2$ (where $B = A_{UW}, C = A_{WW}$), then restricting $A$ to $\R^U \oplus \R z$ proves $|\lambda_h(G)|, |\lambda_\ell(G)| \le t$. Taking $z = e_u - e_v$ for nonadjacent $u, v \in W$ with $|N_U(u) \triangle N_U(v)| \le 4$ immediately certifies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$ (\code{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}).
+  \item \emph{Local indefiniteness of $P_4(A)$}: For any $C_4$-free $4$-regular graph $G$, the diagonal of $P_4(A_G) = A_G^4 - 19A_G^2 + 48I$ vanishes identically; thus whenever $P_4(A_G) \neq 0$, $P_4(A_G)$ admits both strictly positive and strictly negative quadratic directions (\code{projectivePlanePolynomial\_indefinite}).
+\end{enumerate}
+
+However, the strict-majority $\{K_1, K_2, P_3\}$ criterion does \emph{not} apply universally to girth-$5$ quartic graphs: among all $131$ connected $22$-vertex $4$-regular graphs of girth~$\ge 5$, there is a unique graph (graph6 encoding \verb|U????A?O@?R?T?K_?Y_`oJC?HI?JACKOB`??Qg??|, $n = 22$, $m = 44$, girth~$5$) whose maximum $\{K_1, K_2, P_3\}$-induced subgraph order is exactly $\alpha_{P_3} = 11 = n/2$ (no strict majority $> 11$ exists). Its upper median is $\frac{\sqrt{13}-1}{2} \approx 1.302776 < \sqrt{2}$ (certified inside $[52111/40000, 162847/125000]$).
+
+\subsection{Formalized Degree-$\le 8$ Moment No-Go Theorem at Girth~$6$}
+\label{subsec:conj62-nogo}
+
+Can polynomial moment methods of degree $8$ close Conjecture~6.2 at girth~$6$? We prove in Lean~4 that the answer is \emph{no}. Consider the $78$-vertex girth-$6$ $4$-regular non-bipartite graph \code{square\_free\_quartic\_low} (containing $7$-cycles), whose exact adjacency traces $\tr(A^0), \dots, \tr(A^8)$ are
+\[
+  (78,\; 0,\; 312,\; 0,\; 2184,\; 0,\; 24624,\; 56,\; 343880).
+\]
+In \code{Conjecture62Extensions.lean} (\code{degreeEight\_moment\_matching\_tail\_obstruction}), we exhibit two explicit $10$-point strictly positive rational probability measures $\{(x_i, w_i)\}_{i=0}^9$ supported in $(-4, 4]$ with $x_9 = 4$, $w_9 = 1/78$, and $\sum_{i=0}^9 w_i x_i^k = \tr(A^k)/78$ for every $k \in \{0, \dots, 8\}$, verified by \code{decide +kernel}. Their exact strict tail masses in $(\sqrt{2}, 4]$ and $(-4, -\sqrt{2})$ are respectively
+\begin{align*}
+  W_+ &= \frac{37664452330440481883347310565721719970148765559570055842721}{73904411536016250849436597525529802706034469160345609777152} \approx 0.50963740 > \frac{1}{2}, \\
+  W_- &= \frac{77692203112658375659003855632373328366385728804846956059391}{152312519948464466035408843460744135016930554315622504884355} \approx 0.51008416 > \frac{1}{2}.
+\end{align*}
+By LP duality (\code{no\_degreeEight\_tail\_majorant}), any degree-$\le 8$ real polynomial $p(x) = \sum_{k=0}^8 a_k x^k$ that is nonnegative on $(-4, 4]$ and $\ge 1$ on the chosen strict $\pm\sqrt{2}$ tail satisfies $\sum_{k=0}^8 a_k M_k > \frac{1}{2}$. In wider numerical LP diagnostics ($3{,}200$ grid points, $144$ irreducible integer polynomials, walk moments through $M_9$), primal measures continue to place $50.8\%$--$59.3\%$ of their mass on $\{\pm\sqrt{3}\}$ whenever $4$-cycles or $6$-cycles are permitted (even at odd girth~$9$), dropping below $0.5$ (to $0.4255/0.4233$) only at girth~$\ge 7$.
+
+\subsection{Exhaustive $n \le 12$ Census and High-Order Search}
+\label{subsec:conj62-census}
+
+An exhaustive enumeration of all connected non-bipartite simple graphs of order $3 \le n \le 12$ with $\Delta(G) \le 4$ checked all $7{,}593{,}266$ graphs ($n = 3$:$1$, $4$:$3$, $5$:$16$, $6$:$62$, $7$:$315$, $8$:$1{,}786$, $9$:$11{,}754$, $10$:$87{,}479$, $11$:$731{,}257$, $12$:$6{,}760{,}593$) and found \emph{zero} counterexamples to Conjecture~6.2. Exactly $7$ graphs attain the sharp lower boundary $\lambda_\ell = -\sqrt{2}$ (all with upper median strictly inside $(-\sqrt{2}, \sqrt{2})$, certified by exact rational $A^2 - 2I$ and $A \pm qI$ inertia):
+\begin{itemize}[leftmargin=1.8em]
+  \item $n = 8$ ($1$ graph): \verb|GQyurg| ($m=16$, $4$-regular);
+  \item $n = 10$ ($3$ graphs): \verb|I?qa``ed_| ($m=16$, line graph of an $8$-vertex girth-$4$ subcubic graph), \verb|I?qa`ped_| ($m=17$), \verb|ICQe`rKX_| ($m=18$);
+  \item $n = 12$ ($3$ graphs): \verb|K?`bC`[hPsWW| ($m=23$), \verb|K?qa``edeQFG| ($m=24$, $4$-regular), \verb|K?qa``eddQJG| ($m=24$, $4$-regular, line graph of the $8$-vertex cubic graph \verb|GCrb`o| containing $C_4$---demonstrating the sharpness of the $C_4$-free hypothesis in Theorem~\ref{thm:conj62}(b); its characteristic polynomial is $x(x-4)(x-2)^2(x+2)^4(x^2-2)^2$).
+\end{itemize}
+Additional censuses of cubic-root line graphs up to $n_H = 18$ ($41{,}301$ cubic graphs at $n_H=18$), planar graphs up to $n = 11$ ($421{,}003$ graphs at $n=11$), $3{,}576{,}918$ directed searches on $10 \le n \le 80$, and all $77$ orbits ($5{,}604{,}651$ non-bipartite configurations) of $r \le 4$ edge-switches on $PG(2,3)$ yielded zero counterexamples.
+
+% ============================================================================
+\section{Lean~4 Formalization and Verification Architecture}
+\label{sec:lean}
+% ============================================================================
+
+All machine-verified theorems are verified in Lean~4 (\code{v4.36.0}) with Mathlib (\code{v4.36.0}) under \code{FormalChem} (ported from the original \code{v4.34.1} development with zero statement changes), compiled with strict project options \code{autoImplicit = false} and \code{relaxedAutoImplicit = false}, static escape-token scanning, and kernel \code{collectAxioms} auditing.
+
+\subsection{Kernel Reflective Checker without \code{native\_decide}}
+\label{subsec:reflective}
+
+To keep the trusted computing base minimal while certifying $31$ finite non-square degrees ($89$ polynomials, $1{,}919$ leaves), we implement a three-layer reflective checker inside Lean~4 (\pathcode{ReflectiveArithmetic.lean}, $193$~lines; \pathcode{ReflectivePolynomials.lean}, $315$~lines; \pathcode{ReflectiveChecker.lean}, $483$~lines):
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+  \item \emph{Fixed-point logarithm certification}: An inequality $\log r \le u$ is reduced via $64$-fold scaling (\code{upperScale} $= 2^{24}$, \code{baseScale} $= 2^{40}$, \code{argumentScale} $= 2^{30}$) to three pure integer cross-multiplication inequalities (\code{checkLog}), proved sound in $\R$ via Mathlib's $8$-th-order exponential Taylor bound \code{Real.exp\_bound}.
+  \item \emph{Root isolation and irreducibility}: \code{checkIsolation} verifies sign changes on disjoint rational boxes (sound via the intermediate value theorem); \code{checkIrreducible} certifies $\Q[X]$-irreducibility of monic integer polynomials of degree $\le 5$ with all roots in $[-d, d]$ by ruling out integer roots in $[-d, d]$ and testing exact polynomial division remainders against all candidate monic quadratic factors $X^2 + aX + b$ with $b \mid c_0$, $|b| \le d^2$, $|a| \le 2d$.
+  \item \emph{End-to-end soundness}: \code{checkCertificate\_sound} proves that whenever the executable Boolean checker \code{checkCertificate c = true} reduces inside the Lean kernel via \code{by decide +kernel} (never \code{native\_decide}), the lower-median bound holds unconditionally for degree~$d$. External Python certificate generators lie strictly outside the trusted computing base.
+\end{enumerate}
+
+\subsection{Theorem-to-Lean Traceability and Axiom Audit}
+\label{subsec:traceability}
+
+Across the two unified verification entry points \code{verify\_mohar.sh} and \code{verify\_extensions.sh}, there are \textbf{$60$ exported public theorems} ($7$ in \code{MoharGeneral} and $53$ in \code{MoharExtensions}), plus $4$ standalone degree-$4$ exports in \code{MoharD4/lean/Main.lean} (audited separately via \code{verify\_axioms.sh}). Table~\ref{tab:traceability} maps every Lean-verified component of the main theorems to its Lean~4 module, declaration names, and line counts; the remaining analytic and exact-rational components---Theorems~\ref{thm:conj64}(c--e), \ref{thm:non-pp-gaps}(b--c), and~\ref{thm:sixth-defect}---are not formalized in Lean~4 and are verified via explicit proofs and exact rational certificates as summarized in Table~\ref{tab:status}.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{3.9cm} r r >{\raggedright\arraybackslash}p{6.5cm} @{}}
+\toprule
+\textbf{Paper Ref.} & \textbf{Lean~4 Module} & \textbf{LOC} & \textbf{Exp.} & \textbf{Key Exported Declarations} \\
+\midrule
+Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 3$) & \pathcode{MoharGeneral/lean/MoharTheorem.lean} (+45 deps) & $8{,}807$ & $5$ & \code{mohar\_neg\_tail\_lt}, \code{mohar\_lower\_bound}, \code{mohar\_median\_bounds}, \code{mohar\_median\_abs\_bounds}, \code{mohar\_median\_abs\_bounds\_fin} \\
+Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 2$) & \pathcode{MoharGeneral/lean/MoharAllD.lean} & $155$ & $2$ & \code{mohar\_median\_abs\_bounds\_ge\_two}, \code{mohar\_median\_abs\_bounds\_ge\_two\_fin} \\
+Thm.~\ref{thm:mohar-all-d} ($d = 4$) & \pathcode{MoharD4/lean/Main.lean} (+5 deps) & $2{,}600$ & $4$ & \code{mohar\_d4\_neg\_tail\_lt\_general}, \code{mohar\_d4\_neg\_tail\_lt}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three\_general}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three} \\
+\addlinespace
+Thm.~\ref{thm:conj64}(a) & \pathcode{MoharExtensions/lean/Conjecture64Disproof.lean} & $208$ & $9$ & \code{petersenRook\_lower\_median\_le\_neg\_two}, \code{conjecture64\_disproved}, \code{not\_conjecture64} (+6) \\
+Thm.~\ref{thm:conj64}(b) & \pathcode{MoharExtensions/lean/Conjecture64Connected.lean} & $301$ & $8$ & \code{connectedWitness\_connected}, \code{connectedWitness\_lower\_median\_eq\_neg\_two}, \code{conjecture64\_connected\_disproved}, \code{not\_conjecture64\_connected} (+4) \\
+\addlinespace
+Thm.~\ref{thm:conj62}(a) & \pathcode{MoharExtensions/lean/Conjecture62Girth.lean} & $676$ & $5$ & \code{mohar\_d4\_girth7\_median\_abs\_le\_five\_fourths}, \code{mohar\_d4\_girth7\_median\_abs\_le\_sqrt\_two}, \code{mohar\_d4\_tf\_sparse\_cycles\_le\_seven\_fifths} (+2) \\
+Thm.~\ref{thm:conj62}(b--d) & \pathcode{MoharExtensions/lean/Conjecture62Extensions.lean} & $1{,}032$ & $21$ & \code{lineGraph\_median\_abs\_le\_seven\_fifths}, \code{lineGraph\_squareFree\_cubic\_median\_abs\_le\_seven\_fifths}, \code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \code{degreeEight\_moment\_matching\_tail\_obstruction}, \code{no\_degreeEight\_tail\_majorant} (+16) \\
+\addlinespace
+Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6} & \pathcode{MoharExtensions/lean/NonProjectivePlaneGaps.lean} & $1{,}375$ & $10$ & \code{bruck\_ryser\_order\_six}, \code{not\_hasProjectivePlane\_six}, \code{projectivePlane\_spectral\_defect}, \code{mohar\_d4\_connected\_nonbipartite\_upper\_gap}, \code{mohar\_d7\_upper\_gap}, \code{mohar\_d7\_triangle\_free\_lower\_gap}, \code{mohar\_d11\_upper\_gap}, \code{mohar\_d11\_triangle\_free\_lower\_gap} (+2) \\
+\midrule
+\textbf{Total} & \textbf{52 unique modules} & \textbf{12{,}559} & \textbf{64} & \textbf{All 64 declarations pass static escape scan \& \code{standard\_only} axiom audit} \\
+\bottomrule
+\end{tabular}
+\caption{Traceability from Lean-verified theorem components to Lean~4 modules (stored under \pathcode{Conjectures/Mohar/\{D4,General,Extensions\}/} in \code{FormalChem}, corresponding directly to the \code{MoharD4}/\code{MoharGeneral}/\code{MoharExtensions} namespaces) and exported declarations (analytic/exact-rational components Theorems~\ref{thm:conj64}(c--e), \ref{thm:non-pp-gaps}(b--c), and~\ref{thm:sixth-defect} are classified in Table~\ref{tab:status}). Note that \code{D4} ($6$ modules, $2{,}599$~LOC) is imported by \code{MoharTheorem.lean} and counted once inside the $47$-module ($8{,}965$~LOC) \code{MoharAllD} dependency graph; adding the $5$ \code{Extensions} modules ($3{,}594$~LOC) yields $52$ modules and $12{,}559$~LOC.}
+\label{tab:traceability}
+\end{table}
+
+Static scans over all Lean~4 sources confirm zero occurrences of \code{sorry}, \code{sorryAx}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{unsafe}, \code{implemented\_by}, \code{extern}, or \code{csimp}. Transitive axiom audits via \code{FormalChem}'s \pathcode{scripts/check\_repo.py} and \pathcode{scripts/verify\_axioms.sh --profile standard\_only} confirm that every one of the $64$ registered declarations has axiom set contained in the three standard axioms
+\[
+  \{\text{\code{propext}},\; \text{\code{Classical.choice}},\; \text{\code{Quot.sound}}\}
+\]
+(with all $64$ live audits printing exactly those three axioms). In \code{FormalChem}, all $52$ Lean~4 modules build via \pathcode{bash scripts/build\_all.sh} (\code{lake build Conjectures}) and all $64$ declarations are verified end-to-end by \pathcode{python3 -B scripts/check\_repo.py}; external Python exact-rational certificates referenced for the non-Lean analytic results live in the companion research archive.
+
+\clearpage
+% ============================================================================
+\section{Open Problems}
+\label{sec:open}
+% ============================================================================
+
+Our results resolve Mohar's conjecture completely and delineate sharp structural boundaries for the conjectures of~\cite{AcharyaJiangZhang2026}. Five concrete problems remain open:
+
+\begin{problem}[Integer-Parameter Average-Degree Conjecture]
+Does $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$ hold for every \emph{integer} $d \ge 2$ and every finite simple graph $G$ with $\bar{d}(G) \le d$? By Theorem~\ref{thm:conj64}(c,d) and~\cite{AcharyaJiangZhang2026}, any counterexample must be non-bipartite, satisfy $\alpha(G) < n/2$, and occur at a non-square value of $d - 1$.
+\end{problem}
+
+\begin{problem}[Upper-Side Average-Degree Bound]
+Does $\lambda_h(G) \le \sqrt{d-1}$ hold for every real $d \ge 2$ and every finite simple graph $G$ with $\bar{d}(G) \le d$? By Remark~\ref{rem:conj64-4moment}, any proof must go beyond four-moment polynomial bounds.
+\end{problem}
+
+\begin{problem}[Conjecture~6.2 at Girth $\le 6$]
+Does every connected non-bipartite graph $G$ with $\Delta(G) \le 4$ satisfy $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$? By Theorem~\ref{thm:conj62}(c,d), resolving girth $\le 6$ requires methods beyond degree-$\le 8$ spectral-moment majorants and beyond universal $\{K_1, K_2, P_3\}$-majority induced subgraphs.
+\end{problem}
+
+\begin{problem}[Mid-Triangle Negative Gaps and Exact Values of $R(7), R(11)$]
+For $d = 7$ (with $M_3 \in [0.029658, 10.1)$) and $d = 11$ (with $M_3 \in [0.015661, 15.75)$), establish a uniform strict negative-median gap below $\sqrt{d-1}$, and determine the exact values of $R(7)$ and $R(11)$. In particular, is $R(7) = \sqrt{5}$ and $R(11) = 3$ (attained by $PG(2,5)$ and $PG(2,9)$)?
+\end{problem}
+
+\begin{problem}[Complete Lean~4 Formalization of Analytic and Sixth-Moment Results]
+Formalize in Lean~4 the remaining mathematically and pure-rationally verified results of this paper---namely Theorem~\ref{thm:conj64}(c--e), Theorem~\ref{thm:sixth-defect}, and the high-triangle pure-rational dual certificates of Theorem~\ref{thm:non-pp-gaps}(c)---as well as the $10$-order projective plane nonexistence theorem (currently an explicit hypothesis in \code{NonProjectivePlaneGaps.lean}).
+\end{problem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

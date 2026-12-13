@@ -1,0 +1,5006 @@
+[
+  {
+    "id": "QM-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.8",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-07.9",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.7",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.8",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.9",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.10",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-08.11",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-13.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QM-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-03.2",
+    "title": "broad",
+    "name": "Slater eigenstate of a one-body Hamiltonian",
+    "suggested_name": "Slater eigen-equation for a one-body Hamiltonian",
+    "reason": "slater_eigen 只给 Slater 振幅的逐点本征方程，振幅可能恒为零；称为本征态还需非零条件。"
+  },
+  {
+    "id": "MB-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.9",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-06.10",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MF-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.10",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.11",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-01.12",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.10",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-02.11",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-03.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-04.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.10",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.11",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-06.12",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-02.2",
+    "title": "broad",
+    "name": "Lattice potential uniqueness under a nonvanishing-state hypothesis",
+    "suggested_name": "Lattice potential uniqueness under a support unique-continuation hypothesis",
+    "reason": "关键前提 hsupp 是 ψ 支撑集上的唯一延拓条件，不是“态处处非零”；即使 ψ 处处非零也仍需此条件。"
+  },
+  {
+    "id": "DF-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-03.1",
+    "title": "broad",
+    "name": "Lattice Kohn–Sham potential existence",
+    "suggested_name": "Lattice ensemble Kohn–Sham potential existence for interior densities",
+    "reason": "ks_potential_exists 要求密度是所有构型权重严格为正的混合（hlam），只覆盖内部密度，且给出的是系综。"
+  },
+  {
+    "id": "DF-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-06.1",
+    "title": "broad",
+    "name": "Finite lattice ensemble potential representability",
+    "suggested_name": "Finite lattice ensemble v-representability of interior densities",
+    "reason": "ensemble_v_representable 要求每个构型权重严格为正（hlam），只覆盖内部密度，不是全部系综密度。"
+  },
+  {
+    "id": "DF-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-11.2",
+    "title": "narrow",
+    "name": "Linear interpolation for convex sector energies",
+    "suggested_name": "Linear interpolation of ensemble energies under a supporting-chord condition",
+    "reason": "numberEnsembleEnergy_adjacent 只假设在一个 N 处的支撑弦不等式，比各扇区能量的凸性弱。"
+  },
+  {
+    "id": "DF-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DF-17.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-01.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EM-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.7",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-04.8",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-06.2",
+    "title": "broad",
+    "name": "Gibbs-state characterization by the KMS condition",
+    "suggested_name": "Uniqueness of the Gibbs state under the KMS condition",
+    "reason": "eq_gibbs_of_kms 只证 KMS 条件推出 Gibbs 态这一方向；“刻画”所需的逆方向是另一定理 kms。"
+  },
+  {
+    "id": "RS-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "RS-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-06.2",
+    "title": "broad",
+    "name": "Eigenvector sign change around a two-level crossing",
+    "suggested_name": "Eigenvector sign change on the unit circle around a two-level crossing",
+    "reason": "twoLevel_eigenvector_sign 只处理 a=0、沿单位圆 (cos t, sin t) 的回路，不是绕交叉点的任意回路。"
+  },
+  {
+    "id": "ES-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "ES-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-01.1",
+    "title": "narrow",
+    "name": "Existence of a finite-dimensional propagator",
+    "suggested_name": "Existence of the propagator for a continuous bounded Hamiltonian family",
+    "reason": "exists_propagator 只需完备复内积空间和连续有界的 H，不要求有限维。"
+  },
+  {
+    "id": "QD-01.2",
+    "title": "narrow",
+    "name": "Uniqueness of the finite-dimensional propagator",
+    "suggested_name": "Uniqueness of the propagator for a continuous bounded Hamiltonian family",
+    "reason": "propagator_unique 在任意复内积空间成立，连完备性都省去，不要求有限维。"
+  },
+  {
+    "id": "QD-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IM-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-03.9",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-07.1",
+    "title": "narrow",
+    "name": "Burnside orbit count for substitution patterns",
+    "suggested_name": "Burnside orbit-counting lemma for finite group actions",
+    "reason": "burnside_average 是任意有限群作用于任意有限集的 Burnside 引理，未用到取代模式的任何结构。"
+  },
+  {
+    "id": "SY-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-13.1",
+    "title": "broad",
+    "name": "Woodward–Hoffmann thermal and photochemical selection in a parity model",
+    "suggested_name": "Conrotatory–disrotatory bonding dichotomy in a parity model",
+    "reason": "wh_dichotomy 只证单个轨道的顺旋成键当且仅当对旋不成键；热与光化学选择是同文件的 wh_thermal、wh_photochemical 等声明。"
+  },
+  {
+    "id": "SY-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SY-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-03.1",
+    "title": "broad",
+    "name": "Hückel gap for a 4n+2 annulene",
+    "suggested_name": "Bonding level n and antibonding level n+1 of a 4n+2 annulene",
+    "reason": "annulene_4n2_gap 只证第 n 个能级低于 α、第 n+1 个高于 α（β<0），未证明它们是 HOMO 与 LUMO，也未给出能隙下界。"
+  },
+  {
+    "id": "CG-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-10.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CG-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-11.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-12.2",
+    "title": "broad",
+    "name": "Integral Jarzynski work identity",
+    "suggested_name": "Integral Jarzynski identity from a Crooks reweighting relation",
+    "reason": "jarzynski_integral 把 Crooks 重加权关系作为前提 h；标题读作无条件的 Jarzynski 等式。"
+  },
+  {
+    "id": "SM-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SM-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-06.1",
+    "title": "broad",
+    "name": "Deficiency-zero complex-balanced equilibrium existence and uniqueness",
+    "suggested_name": "Weakly reversible deficiency-zero complex-balanced equilibrium existence and uniqueness",
+    "reason": "标题略去关键前提弱可逆性（hN）；没有它，同一文件证明不存在正平衡点。"
+  },
+  {
+    "id": "KN-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-09.1",
+    "title": "broad",
+    "name": "Haldane relation for reversible Michaelis–Menten kinetics",
+    "suggested_name": "Haldane ratio as a quotient of specificity constants",
+    "reason": "haldane_relation 是 equilibriumRatio 定义下的代数恒等式，未把该比值与平衡时的 P/S 联系；物理的 Haldane 关系是同文件的 haldane_necessary。"
+  },
+  {
+    "id": "KN-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-11.2",
+    "title": "broad",
+    "name": "Daughter population peak time for a sequential chain",
+    "suggested_name": "Daughter population critical time for a sequential chain",
+    "reason": "daughterPeak_time_iff 只证导数恰在 daughterPeakTime 为零，未证该时刻是极大值。"
+  },
+  {
+    "id": "KN-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "KN-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "TH-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "VR-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MD-10.2",
+    "title": "narrow",
+    "name": "Conditional global optimality assembly for planar Lennard–Jones clusters",
+    "suggested_name": "Conditional global optimality and uniqueness assembly for symmetric cluster energies",
+    "reason": "该拼装定理对任意维数 d、粒子数 N 和对称不变能量 E 成立，与平面 Lennard–Jones 无关，并且同时给出唯一性。"
+  },
+  {
+    "id": "FD-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "FD-05.2",
+    "title": "broad",
+    "name": "Existence of a nonzero dimensionless exponent vector",
+    "suggested_name": "Existence of a nonzero dimensionless exponent vector for more than seven quantities",
+    "reason": "exists_pi_group 要求量的个数大于 7（基本量纲数），标题读作无条件存在。"
+  },
+  {
+    "id": "EC-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EC-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-04.1",
+    "title": "narrow",
+    "name": "Monostability threshold for the single-intermediate Frumkin model",
+    "suggested_name": "Monostability criterion for the multi-species Frumkin isotherm",
+    "reason": "frumkin_monostable_iff 对任意 n 和任意对称 n×n 相互作用矩阵 G 成立，是矩阵判据；单中间体阈值只是 n=1 的特例。"
+  },
+  {
+    "id": "SF-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-04.3",
+    "title": "broad",
+    "name": "Monostability in the two-intermediate model at coupling at most four",
+    "suggested_name": "Monostability in the two-intermediate model at coupling between zero and four",
+    "reason": "twoInterm_monostable_of_le_four 同时要求 0≤a 与 a≤4；“至多为四”还包括负的 a。"
+  },
+  {
+    "id": "SF-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SF-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-03.3",
+    "title": "broad",
+    "name": "Gauss–Markov optimality among linear left inverses",
+    "suggested_name": "Gauss–Markov matrix inequality among linear left inverses",
+    "reason": "leftInvOLS_gauss_markov_optimal 只证左逆之间确定性的 Loewner 不等式，没有噪声模型或估计量方差，不构成统计意义上的最优性。"
+  },
+  {
+    "id": "SP-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SP-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-01.4",
+    "title": "broad",
+    "name": "Maximum acid-pair buffer capacity occurs at the dissociation midpoint",
+    "suggested_name": "Acid-pair buffer capacity attains (ln 10/4)·C_a exactly at h = K_a",
+    "reason": "vanSlykeAcidPair_eq_max_iff 只证缓冲容量等于 (ln10/4)C_a 当且仅当 h=K_a；该值是最大值由另一引理 vanSlykeAcidPair_le_max 给出。"
+  },
+  {
+    "id": "AN-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-03.1",
+    "title": "broad",
+    "name": "Unique minimizing velocity in the Van Deemter model",
+    "suggested_name": "Van Deemter plate height equals H_min only at the optimal velocity",
+    "reason": "vanDeemter_eq_hMin_iff 只证板高等于 hMin 当且仅当 u=uOpt；hMin 是最小值由另一引理 hMin_le_vanDeemter 给出。"
+  },
+  {
+    "id": "AN-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-03.3",
+    "title": "broad",
+    "name": "Optimal velocity for Purnell resolution coupled to Van Deemter plate height",
+    "suggested_name": "Purnell resolution equals its value at the optimal velocity only there",
+    "reason": "resolutionOfVelocity_eq_opt_iff 只证分辨率等于 uOpt 处的值当且仅当 u=uOpt，未在本声明中证明该值最优。"
+  },
+  {
+    "id": "AN-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AN-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-03.4",
+    "title": "broad",
+    "name": "Equality of van’t Hoff and calorimetric enthalpies in the two-state model",
+    "suggested_name": "Van’t Hoff enthalpy of the two-state slope equals the calorimetric enthalpy",
+    "reason": "本条是把斜率 −(E_F−E_U)/R 直接代入的代数等式；该斜率来自两态 Boltzmann 比由另一引理 vanTHoff_slope 给出。"
+  },
+  {
+    "id": "BC-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.9",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-05.10",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-01.1",
+    "title": "broad",
+    "name": "Unique continuous beta-stability minimum in the quadratic mass model",
+    "suggested_name": "Unique attainment of the continuous beta-stability mass value",
+    "reason": "bwMass_eq_iff 只证质量等于 Z* 处的值当且仅当 Z=Z*；该值是最小值由另一声明 bwMass_ge 给出。"
+  },
+  {
+    "id": "NR-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.8",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.9",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.10",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.11",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-03.12",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EG-03.3",
+    "title": "broad",
+    "name": "Two-isotope collinearity for a shared mixing fraction",
+    "suggested_name": "Two-isotope collinearity for a shared effective mixing fraction",
+    "reason": "关键前提 hf 是两套示踪的轻同位素加权有效份额相同；质量混合比 q 本就共用，仅此不足以推出共线。"
+  },
+  {
+    "id": "EG-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CE-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-03.10",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.2",
+    "title": "narrow",
+    "name": "Gauss’s magnetic law from stationary electromagnetic action",
+    "suggested_name": "Gauss’s magnetic law for fields from a smooth potential",
+    "reason": "gaussLawMagnetic 不含作用量驻点假设 IsExtrema，只要求势光滑；∇·B=0 来自 B 是旋度。"
+  },
+  {
+    "id": "EL-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-05.4",
+    "title": "narrow",
+    "name": "Faraday’s law from stationary electromagnetic action",
+    "suggested_name": "Faraday’s law for fields from a smooth potential",
+    "reason": "faradayLaw 不含作用量驻点假设 IsExtrema，只要求势光滑；等式来自 E、B 都由势定义。"
+  },
+  {
+    "id": "EL-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EL-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.9",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.10",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.11",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-02.12",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.6",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-10.7",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "SR-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-01.1",
+    "title": "narrow",
+    "name": "Divergence-free Einstein tensor in a local chart",
+    "suggested_name": "Divergence-free Einstein tensor of the Levi-Civita connection",
+    "reason": "einstein_divergence_free_proved 是流形上每一点处 Levi-Civita 联络的陈述，只有证明用到坐标卡。"
+  },
+  {
+    "id": "GR-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "GR-11.2",
+    "title": "wrong",
+    "name": "Finite expansion bound for irrotational timelike focusing",
+    "suggested_name": "Focusing-length bound for irrotational timelike geodesic flow",
+    "reason": "raychaudhuri_focusing 的结论是参数区间长度 L≤(n−1)/|θ₀|，不是对膨胀率的界。"
+  },
+  {
+    "id": "GR-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QA-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QF-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PP-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.7",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.8",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.9",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.10",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.11",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.12",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-01.13",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-10.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AM-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-01.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-12.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-12.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-15.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CP-15.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-10.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-10.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-16.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-16.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PL-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-11.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-15.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QI-16.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "AC-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "SS-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BS-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-10.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-13.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CD-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.8",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.9",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.10",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-01.11",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.8",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.9",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.10",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.11",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.12",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.13",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.14",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.15",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.16",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.17",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.18",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-07.19",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.8",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-08.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.10",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.11",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.12",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.13",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.14",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.15",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.16",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.17",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.18",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-06.19",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-07.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.8",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.9",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.10",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.11",
+    "title": "accurate"
+  },
+  {
+    "id": "EA-09.12",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-06.1",
+    "title": "broad",
+    "name": "Boltzmann sedimentation profile has zero flux",
+    "suggested_name": "Boltzmann sedimentation profile satisfies the zero-flux equation",
+    "reason": "profile_zero_flux 只证 n′+(Δm g/kT)n=0；同文件定义的漂移–扩散通量 flux 未被用到，也未证其为零。"
+  },
+  {
+    "id": "PS-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.8",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.9",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.10",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.11",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.12",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.13",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.14",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.15",
+    "title": "accurate"
+  },
+  {
+    "id": "PS-08.16",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.7",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.8",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.9",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.10",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-03.11",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-13.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-13.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-13.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MR-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.7",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.8",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.9",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-04.10",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-05.9",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-07.8",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "MK-08.5",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RT-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.8",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.9",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.10",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.11",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-09.12",
+    "title": "accurate"
+  },
+  {
+    "id": "PT-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.10",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.11",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.12",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-04.13",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.7",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.8",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-07.9",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-08.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-08.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-08.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-08.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.6",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-09.7",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "OR-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.4",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.5",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.7",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-14.8",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-14.1",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-14.2",
+    "title": "accurate"
+  },
+  {
+    "id": "DD-14.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-01.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-01.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-01.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-06.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-02.5",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-02.6",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-12.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-12.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NP-12.3",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CB-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-07.1",
+    "title": "accurate"
+  },
+  {
+    "id": "BC-07.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-10.1",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-06.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NE-06.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.1",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.2",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.3",
+    "title": "accurate"
+  },
+  {
+    "id": "MB-02.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.3",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.4",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.5",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.6",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.7",
+    "title": "accurate"
+  },
+  {
+    "id": "QD-05.8",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-03.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-03.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-03.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-03.4",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-03.5",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-03.6",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.5",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.6",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.7",
+    "title": "accurate"
+  },
+  {
+    "id": "IC-04.8",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-04.1",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-04.2",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-04.3",
+    "title": "accurate"
+  },
+  {
+    "id": "NR-04.4",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-05.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CM-05.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-11.2",
+    "title": "accurate"
+  },
+  {
+    "id": "CR-11.3",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-11.1",
+    "title": "accurate"
+  },
+  {
+    "id": "RQ-11.2",
+    "title": "accurate"
+  }
+]

@@ -1,0 +1,154 @@
+/* Shared tool frames. A book inherits the dark binding until its inner leaf. */
+dialog:is(.atlas-instrument,.atlas-volume,.lineage,.mm,.almanac,.ed-book,.orbis,
+          .research,.experimentum,.lib-book,.bib-desk,#anatomia,#foundations,#stargazer-study) {
+  --accent:var(--gold);
+  --edge:var(--gold-soft);
+  --wash:#dfbd7e18;
+  --well:#03132480;
+  --writing:var(--ivory);
+  --base:var(--sky);
+  --surface:var(--night-ground);
+  box-sizing:border-box;
+  color-scheme:dark;
+  background:var(--surface);
+  border:var(--hairline) solid var(--brass);
+  border-radius:4px;
+  box-shadow:var(--brass-frame);
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--brass) var(--sky);
+  &:is(.atlas-instrument,.atlas-volume) {font:16px/1.55 var(--serif);color:var(--writing)}
+  &:is(.atlas-volume,.research,.experimentum,.lib-book,.bib-desk,#anatomia) {
+    --surface:var(--calf-ground);
+  }
+  &.almanac {
+    --surface:linear-gradient(90deg,#041120ee,#07172896,#041120ec),url(../assets/galactic-dust.webp) center/cover var(--sky);
+  }
+  &::backdrop {background:#010b19bd}
+  & :where(.atlas-leaf,.exp-paper,.rs-body,.bib-sheet,.lib-sheet,.mm-folio,.std-leaf),
+  &#anatomia>article {
+    --accent:var(--rubric);
+    --edge:#70482180;
+    --wash:#9e612720;
+    --well:#fff7df54;
+    --writing:var(--ink-page);
+    --base:var(--ivory);
+    color-scheme:light;
+    scrollbar-color:#946c46 var(--ivory);
+  }
+  & .atlas-leaf {background:var(--paper-ground);color:var(--writing)}
+  &>header>h2,&>h2 {
+    color:var(--gold);text-align:center;text-wrap:balance;
+    font:normal var(--tool-title)/1.24 var(--script);
+    letter-spacing:normal;text-shadow:0 1px 3px #0009;
+  }
+  &>header>small,&#foundations>small:first-of-type {
+    display:block;text-align:center;color:var(--brass);letter-spacing:.19em;font:11px/1.6 Georgia,serif;
+  }
+  & :is(pre,code) {font-family:var(--mono);font-variant-ligatures:none}
+  & :is(button,select,input,textarea,summary,a) {
+    transition:color var(--focus-time),border-color var(--focus-time),background-color var(--focus-time);
+  }
+  & :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+  & button:disabled {opacity:.48;cursor:default}
+  & :is(select,input[type=search],input[type=text],input:not([type]),textarea) {
+    box-sizing:border-box;min-width:0;max-width:100%;min-height:var(--touch);
+    padding:6px 10px;color:var(--writing);background:var(--well);
+    border:1px solid var(--edge);border-radius:2px;text-overflow:ellipsis;
+    font:15px/1.5 var(--serif);
+  }
+  & :is(input,textarea)::placeholder {color:var(--writing);opacity:.78}
+  & select {cursor:pointer}
+  & select:not([size]):not([multiple]) {
+    appearance:none;
+    padding-right:30px;
+    background-image:linear-gradient(45deg,transparent 49%,var(--accent) 51%),
+                     linear-gradient(135deg,var(--accent) 49%,transparent 51%);
+    background-position:right 15px center,right 10px center;
+    background-size:5px 5px;background-repeat:no-repeat;
+  }
+  & option {color:var(--writing);background-color:var(--base)}
+  & input:is([type=checkbox],[type=range],[type=radio]) {accent-color:var(--accent);cursor:pointer}
+  & input[type=checkbox] {width:17px;height:17px;vertical-align:middle}
+  @media (forced-colors:none){
+    & input[type=range] {
+      --thumb:radial-gradient(circle at 40% 35%,#fff2c7,#c7a260 45%,#61472b 74%);
+      appearance:none;min-height:var(--touch);border:0;
+      background:linear-gradient(var(--edge),var(--edge)) center/100% 2px no-repeat,
+        repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 5%) center/100% 9px no-repeat;
+    }
+    & input[type=range]::-webkit-slider-thumb {
+      appearance:none;width:18px;height:18px;border:1px solid var(--accent);border-radius:50%;
+      background:var(--thumb);
+      box-shadow:0 1px 3px #0006;
+    }
+    & input[type=range]::-moz-range-thumb {
+      width:16px;height:16px;border:1px solid var(--accent);border-radius:50%;
+      background:var(--thumb);
+      box-shadow:0 1px 3px #0006;
+    }
+  }
+  & :is([data-notice],[data-suggestion]):not(:empty) {display:block;margin-block:8px;font:14px/1.55 var(--serif);color:var(--accent)}
+  & :is(.atlas-tabs,.mm-tabs,.exp-nav,.lg-body>nav)>button {
+    min-height:var(--touch);border:0;border-bottom:1px solid var(--edge);
+    border-radius:0;background:transparent;color:var(--writing);
+    font:15px/1.3 var(--serif);
+  }
+  & :is(.atlas-tabs,.mm-tabs,.exp-nav,.lg-body>nav)>button:is(:hover,[aria-pressed=true]) {
+    color:var(--accent);background:var(--wash);border-color:var(--accent);
+  }
+  & :is(.atlas-tabs,.mm-tabs,.exp-nav,.lg-body>nav)>button[aria-pressed=true] {
+    box-shadow:inset 0 -2px var(--accent);
+  }
+  &>header>button:not(.annual-pause),&>[data-close] {
+    box-sizing:border-box;flex:none;justify-self:end;
+    width:var(--touch);height:var(--touch);margin:0;padding:0;
+    font:normal 24px/1 Georgia,serif;cursor:pointer;color:var(--gold);
+    background:radial-gradient(circle,transparent 54%,var(--gold-soft) 55% 57%,transparent 59%);
+    border:0;border-radius:50%;text-decoration:none;
+  }
+  &>header>button:not(.annual-pause):hover,&>[data-close]:hover {
+    background-color:var(--wash);color:var(--ivory);
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes atlas-reveal {from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+  dialog:is(.atlas-instrument,.atlas-volume,.lineage,.mm,.almanac,.ed-book,.orbis,
+            .research,.experimentum,.lib-book,.bib-desk,#anatomia,#foundations,#stargazer-study)[open] {
+    animation:atlas-reveal var(--reveal-time) var(--ease-out);
+  }
+}
+/* Centred instrument titles. The side columns must stay equal. */
+dialog:is(.atlas-instrument,.atlas-volume,.experimentum,.research,.lineage,.mm,.ed-book,.lib-book,.bib-desk)>header {
+  display:grid;grid-template-columns:minmax(40px,1fr) auto minmax(40px,1fr);align-items:center;
+  padding:8px 10px;gap:4px;box-sizing:border-box;height:auto;
+  color:var(--gold);border-bottom:1px solid var(--gold-soft);
+  &>h2 {grid-column:2;grid-row:1;margin:0}
+  &>button {grid-column:3;grid-row:1}
+  &>:is(i,span) {grid-column:1;grid-row:1;text-align:left;white-space:nowrap;color:var(--brass)}
+}
+dialog:is(.bib-desk,.lib-book)[open] {
+  display:flex;flex-direction:column;
+  &>header span {font:italic 16px var(--serif)}
+  &>:is(.bib-sheet,.lib-sheet) {min-height:0;max-height:none}
+}
+@media(max-width:700px){
+  dialog:is(.atlas-instrument,.atlas-volume,.lib-book,.bib-desk,.experimentum,.research,.mm,.lineage,.ed-book)>header {
+    padding:5px 3px;
+    &>:is(span,i) {display:none}
+  }
+}
+@media(forced-colors:active) {
+  dialog select:not([size]):not([multiple]) {appearance:auto!important}
+}
+/* Plain actions use a single raised edge. Diagrams and prose links retain their shapes. */
+:is(#foundations,#anatomia,dialog.atlas-instrument,dialog.atlas-volume) button:where(:not([data-close],.desk-siblings button)),
+.atlas-action,.lg-body :is([data-lg=project],[data-lg=more],[data-lg=proof]),
+.ed-actions button,.exp-paper footer button,.mm-controls button {
+  cursor:pointer;min-height:var(--touch);font:15px/1.4 var(--serif);padding:6px 11px;
+  color:var(--accent);background:var(--well);border:1px solid var(--edge);border-radius:2px;
+}
+:is(#foundations,#anatomia,dialog.atlas-instrument,dialog.atlas-volume) button:where(:not(.desk-siblings button)):enabled:hover,
+:is(.lg-body,.ed-actions,.exp-paper footer,.mm-controls) button:enabled:hover {
+  border-color:var(--accent);background-color:var(--wash)
+}

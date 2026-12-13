@@ -1,0 +1,3233 @@
+[
+  {
+    "id": "CP-01.1",
+    "lean": "Coelestis.CriticalPhenomena.curieWeiss_stationary_iff",
+    "assumptions": "实数 J、h，逆温 β>0；平均场每自旋自由能 f(m)=−(J/2)m²−hm+β⁻¹[(1+m)/2·ln((1+m)/2)+(1−m)/2·ln((1−m)/2)]，m∈(−1,1)；f 定义为 PT-05 的 Bragg–Williams 自由能（k=1、Tc=J、T=β⁻¹）减去 hm。",
+    "conclusion": "f'(m)=0 当且仅当 m=tanh(β(Jm+h))，即驻点满足 Weiss 自洽方程。",
+    "gap": "只刻画驻点，不判断哪个驻点是全局极小；导数公式 f'(m)=−Jm−h+β⁻¹ artanh m 另见 hasDerivAt_curieWeissFreeEnergy。未从格点 Ising 模型推导平均场自由能。",
+    "evidence": "Coelestis/CriticalPhenomena/CurieWeiss.lean#L60",
+    "role": "result"
+  },
+  {
+    "id": "CP-01.2",
+    "lean": "Coelestis.CriticalPhenomena.curieWeiss_zeroField_eq_zero",
+    "assumptions": "零外场 h=0，β>0，βJ≤1（J 可取任意实数）。",
+    "conclusion": "自洽方程 m=tanh(βJm) 的唯一解为 m=0（无自发磁化）。",
+    "gap": "由 PT-05 的 braggWilliams_selfConsistent_eq_zero 经 Tc/T=βJ 换元得到；只是自洽方程的结论，不涉及有限 N 的 Ising 模型。",
+    "evidence": "Coelestis/CriticalPhenomena/CurieWeiss.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "CP-01.3",
+    "lean": "Coelestis.CriticalPhenomena.curieWeiss_exists_ne_zero_iff_criticalBeta_lt",
+    "assumptions": "零外场，J>0，β>0；β_c 定义为 1/J。",
+    "conclusion": "存在非零解 m=tanh(βJm) 当且仅当 β>β_c，即临界点 β_c J=1。",
+    "gap": "临界点只按“非零解存在”的阈值理解；βJ>1 的一般形式见 curieWeiss_exists_ne_zero_zeroField_iff。未证明非零解是全局极小、正解唯一或临界指数 1/2。",
+    "evidence": "Coelestis/CriticalPhenomena/CurieWeiss.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "CP-01.4",
+    "lean": "Coelestis.CriticalPhenomena.curieWeiss_exists_pos_of_field",
+    "assumptions": "外场 h>0，β>0，J 为任意实数。",
+    "conclusion": "自洽方程 m=tanh(β(Jm+h)) 在 (0,1) 中有解（介值定理）。",
+    "gap": "只给存在性；βJ>1 时可能另有负解（亚稳态），此处不作区分；h<0 情形由 curieWeiss_selfConsistent_neg_iff 的奇对称得到。",
+    "evidence": "Coelestis/CriticalPhenomena/CurieWeiss.lean#L152",
+    "role": "result"
+  },
+  {
+    "id": "CP-01.5",
+    "lean": "Coelestis.CriticalPhenomena.curieWeiss_selfConsistent_unique",
+    "assumptions": "βJ≤1，h、β、J 为任意实数（物理情形 β>0）。",
+    "conclusion": "自洽方程 m=tanh(β(Jm+h)) 至多一个解。",
+    "gap": "证明用 artanh x−x 严格递增；存在且唯一的合并形式见 curieWeiss_existsUnique（需 β>0）。βJ>1 时不成立，未讨论。",
+    "evidence": "Coelestis/CriticalPhenomena/CurieWeiss.lean#L230",
+    "role": "result"
+  },
+  {
+    "id": "CP-01.6",
+    "lean": "Coelestis.CriticalPhenomena.curieWeiss_field_mul_pos",
+    "assumptions": "β>0，βJ≤1，h≠0，m 为自洽方程 m=tanh(β(Jm+h)) 的解。",
+    "conclusion": "h·m>0，即平均场磁化与外场同号。",
+    "gap": "由 CP-01.4 的正解存在性、奇对称和 CP-01.5 的唯一性得到；βJ>1 时存在与外场反号的解，不作同号断言。",
+    "evidence": "Coelestis/CriticalPhenomena/CurieWeiss.lean#L265",
+    "role": "conditional"
+  },
+  {
+    "id": "CP-02.1",
+    "lean": "Coelestis.CriticalPhenomena.isingPartition_pos",
+    "assumptions": "有限简单无向图，均匀交换耦合 J 和外场 h，实逆温 β。对全部自旋构型求和。",
+    "conclusion": "有限体积配分函数 Z(β,h) 严格为正。",
+    "gap": "直接使用 Physlib 有限典范系综的配分函数正性。包括空图，空图有一个空构型。",
+    "evidence": "Coelestis/CriticalPhenomena/FiniteIsing.lean#L84",
+    "role": "result"
+  },
+  {
+    "id": "CP-02.2",
+    "lean": "Coelestis.CriticalPhenomena.isingGibbs_probability",
+    "assumptions": "有限简单无向图与实 J、h、β。Gibbs 权重为 exp(−βE_h(σ))/Z(β,h)。",
+    "conclusion": "各个构型的 Gibbs 权重非负，且遍历全部构型之和为 1。",
+    "gap": "给出离散构型权重的概率条件。",
+    "evidence": "Coelestis/CriticalPhenomena/FiniteIsing.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "CP-02.3",
+    "lean": "Coelestis.CriticalPhenomena.isingPartition_field_reversal",
+    "assumptions": "有限简单无向图，实 J、h、β，不固定边界自旋。交换项只含图边上的成对自旋乘积。",
+    "conclusion": "固定图、J 与 β 时，Z(β,−h)=Z(β,h)。",
+    "gap": "全局自旋翻转保持交换项并反转总自旋。覆盖有限体积和均匀外场。",
+    "evidence": "Coelestis/CriticalPhenomena/FiniteIsing.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "CP-02.4",
+    "lean": "Coelestis.CriticalPhenomena.isingMeanMagnetization_zero_field",
+    "assumptions": "有限简单无向图，均匀交换耦合 J，实逆温 β，且 h=0。不固定边界自旋。",
+    "conclusion": "无量纲总自旋 Σᵢσᵢ 的 Gibbs 均值为 0。",
+    "gap": "有限、保持全局翻转对称的系综。热力学极限中的自发磁化不在此命题范围内。",
+    "evidence": "Coelestis/CriticalPhenomena/FiniteIsing.lean#L113",
+    "role": "result"
+  },
+  {
+    "id": "CP-12.1",
+    "lean": "Coelestis.CriticalPhenomena.gks_first",
+    "assumptions": "有限 N 个 ±1 自旋（与 CP-02 相同的 Bool 编码），对 Fin N 的每个子集 A 有实耦合 J_A，σ_A=∏_{i∈A}σ_i，权重 exp(Σ_A J_A σ_A)（β 已吸收入 J_A），期望 ⟨f⟩=Σ f w / Z；所有 J_A≥0。",
+    "conclusion": "对每个位点子集 B，⟨σ_B⟩≥0（Griffiths 第一不等式）。",
+    "gap": "有限体积、±1 自旋；不含热力学极限、混号耦合及 Kelly–Sherman 对一般单自旋测度的推广；who/year 已由 Crossref 核对（Griffiths 1967），Kelly–Sherman 为 1968。",
+    "evidence": "Coelestis/CriticalPhenomena/GriffithsInequalities.lean#L224",
+    "role": "result"
+  },
+  {
+    "id": "CP-12.2",
+    "lean": "Coelestis.CriticalPhenomena.gks_second",
+    "assumptions": "有限 N 个 ±1 自旋（与 CP-02 相同的 Bool 编码），对 Fin N 的每个子集 A 有实耦合 J_A，σ_A=∏_{i∈A}σ_i，权重 exp(Σ_A J_A σ_A)（β 已吸收入 J_A），期望 ⟨f⟩=Σ f w / Z；所有 J_A≥0。",
+    "conclusion": "对任意位点子集 B、C，⟨σ_Bσ_C⟩≥⟨σ_B⟩⟨σ_C⟩（Griffiths 第二不等式）。",
+    "gap": "有限体积、±1 自旋；由此推出的关联随耦合单调等推论未陈述；GHS 与 FKG 不等式不在范围内。",
+    "evidence": "Coelestis/CriticalPhenomena/GriffithsInequalities.lean#L230",
+    "role": "result"
+  },
+  {
+    "id": "CP-12.3",
+    "lean": "Coelestis.CriticalPhenomena.ising_gks_first",
+    "assumptions": "CP-02 的有限简单图 Ising 模型（Physlib IsingModel，边上均匀交换 J、均匀外场 h，权重 exp(−βE)），β≥0、J≥0、h≥0；B 为任意位点集合。",
+    "conclusion": "Σ_σ isingGibbs(σ)·σ_B ≥ 0，即 ⟨σ_B⟩≥0。",
+    "gap": "CP-12.1 在成对耦合加外场情形的特例：能量被改写为非负耦合的自旋乘积之和；只覆盖均匀 J、h，非均匀耦合由 CP-12.1 覆盖。",
+    "evidence": "Coelestis/CriticalPhenomena/GriffithsInequalities.lean#L314",
+    "role": "result"
+  },
+  {
+    "id": "CP-12.4",
+    "lean": "Coelestis.CriticalPhenomena.ising_spin_correlations_nonneg",
+    "assumptions": "CP-02 的有限简单图 Ising 模型（Physlib IsingModel，边上均匀交换 J、均匀外场 h，权重 exp(−βE)），β≥0、J≥0、h≥0；i、j 为任意位点（可相同）。",
+    "conclusion": "⟨σ_i⟩≥0 且 ⟨σ_iσ_j⟩≥0。",
+    "gap": "由 CP-12.3 取 B={i}、{i,j} 得到；i=j 时 ⟨σ_i²⟩=1。",
+    "evidence": "Coelestis/CriticalPhenomena/GriffithsInequalities.lean#L324",
+    "role": "conditional"
+  },
+  {
+    "id": "CP-12.5",
+    "lean": "Coelestis.CriticalPhenomena.ising_gks_second",
+    "assumptions": "CP-02 的有限简单图 Ising 模型（Physlib IsingModel，边上均匀交换 J、均匀外场 h，权重 exp(−βE)），β≥0、J≥0、h≥0；B、C 为任意位点集合。",
+    "conclusion": "⟨σ_Bσ_C⟩≥⟨σ_B⟩⟨σ_C⟩。",
+    "gap": "CP-12.2 在 CP-02 模型上的特例；只覆盖均匀 J、h。",
+    "evidence": "Coelestis/CriticalPhenomena/GriffithsInequalities.lean#L338",
+    "role": "result"
+  },
+  {
+    "id": "CP-14.1",
+    "lean": "fkg",
+    "assumptions": "有限分配格，系数取线序严格有序交换半环，且 a≤b 时存在 c 使 b=a+c。μ、f、g 逐点非负，f、g 单调，且任意 a,b 满足 μ(a)μ(b)≤μ(a⊓b)μ(a⊔b)。",
+    "conclusion": "(Σ μf)(Σ μg)≤(Σ μ)(Σ μfg)，所有和遍历全格。",
+    "gap": "覆盖未归一化 FKG。化为对概率测度的相关不等式还需总权重为正，把它用于 Ising 还需验证权重的格条件。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/FourFunctions.lean#L370",
+    "role": "result"
+  },
+  {
+    "id": "CP-15.1",
+    "lean": "Coelestis.CriticalPhenomena.pottsCompatibleColorings_card",
+    "assumptions": "有限简单无向图，给定开边集 A 和自然数颜色数 q。",
+    "conclusion": "每条开边的端点颜色相同时，允许的自旋构型数为 q 的 k(A) 次幂，k(A) 为开边生成子图的连通分量数。",
+    "gap": "孤立顶点单独计为分量。证明用连通分量上的独立着色计算基数。 人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/CriticalPhenomena/PottsRandomCluster.lean#L87",
+    "role": "result"
+  },
+  {
+    "id": "CP-15.2",
+    "lean": "Coelestis.CriticalPhenomena.shiftedPottsPartition_eq_randomCluster",
+    "assumptions": "有限简单无向图、自然数颜色数 q、自由边界、零外场及均匀实耦合 K=βJ。取 p=1−exp(−K)。",
+    "conclusion": "将 Potts 配分函数乘以 exp(−K|E|) 后，等于以 p、1−p 及连通分量权重 q 展开的随机簇配分函数。",
+    "gap": "恒等式对任意实 K 成立。K≥0 和 q≥1 对应通常的概率解释。 人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/CriticalPhenomena/PottsRandomCluster.lean#L129",
+    "role": "result"
+  },
+  {
+    "id": "CP-15.3",
+    "lean": "Coelestis.CriticalPhenomena.pottsPartition_eq_randomCluster",
+    "assumptions": "同 CP-15.2，Potts 哈密顿量采用 −J Σₑ δₑ，每条无向边只计一次。",
+    "conclusion": "常用 Potts 配分函数等于随机簇配分函数乘以 exp(K|E|)。",
+    "gap": "系数来自将哈密顿量平移 J|E|。覆盖有限体积配分函数。 人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/CriticalPhenomena/PottsRandomCluster.lean#L163",
+    "role": "result"
+  },
+  {
+    "id": "NE-01.1",
+    "lean": "MeasureTheory.Conservative.ae_mem_imp_frequently_image_mem",
+    "assumptions": "测度空间上的离散自映射 f 保守，即拟保测且每个正测度可测集含某个非零时间返回点。集合 s 对 μ 零测可测。",
+    "conclusion": "μ-几乎处处，若 x∈s，则对任意自然数阈值都有更晚的迭代 fⁿ(x)∈s。",
+    "gap": "有限测度上保测映射的通常版本可由同文件的 MeasurePreserving.conservative 接入。结论是返回给定集合，点邻域回归还要另接拓扑条件。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Dynamics/Ergodic/Conservative.lean#L157",
+    "role": "result"
+  },
+  {
+    "id": "NE-04.1",
+    "lean": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub",
+    "assumptions": "两个概率空间。实变量序列 Xₖ 相互独立，同分布于 X₀，且 X₀∈L²。给定目标变量 Y，律为均值零、方差 Var(X₀) 的高斯。",
+    "conclusion": "n→∞ 时 (Σₖ₌₀ⁿ⁻¹Xₖ−n E[X₀])/√n 依分布趋于 Y。",
+    "gap": "覆盖实值 i.i.d. 扩散标度，允许零方差。Y 及其律是输入，结论只涉及归一化和的边缘分布。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Probability/CentralLimitTheorem.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "NE-04.2",
+    "lean": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_sub",
+    "assumptions": "两个概率空间，有限坐标指标 ι。欧氏向量 Xₖ 相互独立且同分布于 X₀，X₀∈L²。每对坐标的协方差等于 Sᵢⱼ，给定 Y 的律为 N(0,S)。",
+    "conclusion": "n→∞ 时向量 (Σₖ₌₀ⁿ⁻¹Xₖ−n E[X₀])/√n 依分布趋于 Y。",
+    "gap": "覆盖有限维联合高斯极限。目标高斯变量由假设提供，结论没有随机游走轨道的函数空间收敛。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Probability/CentralLimitTheorem.lean#L181",
+    "role": "result"
+  },
+  {
+    "id": "NE-05.1",
+    "lean": "ProbabilityTheory.IsPreBrownianReal.hasLaw_sub",
+    "assumptions": "实过程 B 的任意有限组非负时刻的联合律符合 pre-Brownian 投影族。任取 s,t≥0。",
+    "conclusion": "B(s)−B(t) 的律是均值 0、方差 ‖s−t‖ 的实高斯。",
+    "gap": "覆盖高斯增量及其平稳边缘律。有限维律已给定，独立性、样本路径连续性及过程存在需分别验证。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Probability/BrownianMotion/Basic.lean#L104",
+    "role": "result"
+  },
+  {
+    "id": "NE-05.2",
+    "lean": "ProbabilityTheory.IsPreBrownianReal.hasIndepIncrements",
+    "assumptions": "实过程 B 具有指定的 pre-Brownian 有限维律。",
+    "conclusion": "任意 n 和非降时刻列表 t₀,…,tₙ 下，n 个相邻差 B(tᵢ₊₁)−B(tᵢ) 相互独立。",
+    "gap": "覆盖任意有限批相邻增量的联合独立性。没有引入滤过，因而子命题未给出相对于任意滤过的未来增量独立性。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Probability/BrownianMotion/Basic.lean#L168",
+    "role": "result"
+  },
+  {
+    "id": "NE-05.3",
+    "lean": "ProbabilityTheory.IsBrownianReal.smul",
+    "assumptions": "实 Brownian 过程 B 已具有指定有限维律及几乎处处连续样本路径。缩放系数 c 是非零非负实数。",
+    "conclusion": "同一测度下 t↦B(ct)/√c 仍满足 IsBrownianReal，含几乎处处连续性。",
+    "gap": "实现母理论的正尺度不变性，须已有 Brownian 过程作输入。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Probability/BrownianMotion/Basic.lean#L311",
+    "role": "result"
+  },
+  {
+    "id": "NE-05.4",
+    "lean": "ProbabilityTheory.IsPreBrownianReal.inv",
+    "assumptions": "非负时刻上的实过程 B 已满足 pre-Brownian 有限维律。",
+    "conclusion": "t↦t B(1/t) 仍具有 pre-Brownian 有限维律。Lean 的除法和乘法定义使变换值在 t=0 时为 0。",
+    "gap": "反演结论只在有限维律层面成立。Wiener 路径版本还须处理反演后尤其 t=0 的连续性。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Probability/BrownianMotion/Basic.lean#L276",
+    "role": "result"
+  },
+  {
+    "id": "NE-08.1",
+    "lean": "Ripple.CTMC.QMatrix.kolmogorov_forward",
+    "assumptions": "有限状态集，任意实率矩阵 Q，非对角元非负、每行和为 0。P(t) 取矩阵指数 exp(tQ)，任意 s,u 及 t≥0。",
+    "conclusion": "Pₛᵤ 在 t 的实导数为 Σᵥ Pₛᵥ(t)Qᵥᵤ。",
+    "gap": "覆盖母理论的前向方程。此声明对给定指数半群逐项求导，路径测度及边缘分布对应由其他结果建立。",
+    "evidence": "vendor/Ripple/Ripple/CTMC/CTMC.lean#L671",
+    "role": "result"
+  },
+  {
+    "id": "NE-08.2",
+    "lean": "Ripple.CTMC.QMatrix.kolmogorov_backward",
+    "assumptions": "有限状态集，任意实率矩阵 Q，非对角元非负、每行和为 0。P(t) 取 exp(tQ)，任意 s,u 及 t≥0。",
+    "conclusion": "Pₛᵤ 在 t 的实导数为 Σᵥ QₛᵥPᵥᵤ(t)。",
+    "gap": "覆盖母理论的后向方程。所证对象为时间齐次有限状态矩阵指数，方程解的唯一性或跳跃过程构造需另证。",
+    "evidence": "vendor/Ripple/Ripple/CTMC/CTMC.lean#L715",
+    "role": "result"
+  },
+  {
+    "id": "NE-09.1",
+    "lean": "ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection",
+    "assumptions": "实型或复型标量上的完备内积空间 E，连续线性算子 f 满足 ‖f‖≤1，任取 x∈E。",
+    "conclusion": "N→∞ 时 (1/N)Σₙ₌₀ᴺ⁻¹fⁿx 依范数收敛到 x 在 ker(f−I) 上的正交投影。",
+    "gap": "覆盖离散时间 Hilbert 空间平均遍历定理，并允许收缩算子。逐点几乎处处收敛及连续时间平均均是其他命题。",
+    "evidence": ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/MeanErgodic.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "NE-10.1",
+    "lean": "Coelestis.Nonequilibrium.cycleCondition_of_detailedBalance",
+    "assumptions": "有限状态 Fin n，任意实速率 k（无符号或可逆性要求），π 处处为正且对所有 i,j 满足细致平衡 π_i k_ij=π_j k_ji。",
+    "conclusion": "Kolmogorov 环条件成立：任意闭路径 c_0→…→c_m=c_0 上正向速率乘积 ∏k(c_t,c_{t+1}) 等于反向乘积 ∏k(c_{t+1},c_t)。",
+    "gap": "只给必要性方向；π 不要求归一或稳态，路径时间反演意义下的可逆性未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/KolmogorovCriterion.lean#L89",
+    "role": "result"
+  },
+  {
+    "id": "NE-10.2",
+    "lean": "Coelestis.Nonequilibrium.pathForward_mul_pathBackward_eq_of_cycleCondition",
+    "assumptions": "有限状态 Fin n，任意实速率 k 满足 Kolmogorov 环条件；两条路径 c₁（长 m₁）、c₂（长 m₂）起点相同、终点相同，不要求速率为正。",
+    "conclusion": "F₁·B₂=B₁·F₂，其中 F、B 为沿路径的正向与反向速率乘积；即正反乘积比与路径无关（交叉相乘形式）。",
+    "gap": "这是构造 π 时的良定义引理；比值形式需另加路径速率为正，正文由 NE-10.3 使用。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/KolmogorovCriterion.lean#L97",
+    "role": "supporting"
+  },
+  {
+    "id": "NE-10.3",
+    "lean": "Coelestis.Nonequilibrium.exists_detailedBalance_of_cycleCondition",
+    "assumptions": "k_ij≥0，k_ij=0 当且仅当 k_ji=0（微观可逆），满足环条件；存在基态 r，使每个态都能经正速率跃迁从 r 到达（不可约）。",
+    "conclusion": "存在处处为正的 π，π_r=1，对所有 i,j 满足 π_i k_ij=π_j k_ji，且沿任意从 r 出发的正速率路径有 π(c_m)·B=F，即 π 等于路径乘积比。",
+    "gap": "未证明 π 在相差常数意义下唯一（虽由路径公式确定），未归一化，也未单独证明其为稳态。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/KolmogorovCriterion.lean#L239",
+    "role": "result"
+  },
+  {
+    "id": "NE-10.4",
+    "lean": "Coelestis.Nonequilibrium.kolmogorov_criterion",
+    "assumptions": "有限状态 Fin n，k_ij≥0，k_ij=0 当且仅当 k_ji=0；不要求不可约。",
+    "conclusion": "存在处处为正且满足细致平衡 π_i k_ij=π_j k_ji 的 π，当且仅当 Kolmogorov 环条件对所有任意长度的闭路径成立。",
+    "gap": "可逆性以正分布的细致平衡表述，路径测度的时间反演形式、离散时间链、环基约化与可数状态空间未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/KolmogorovCriterion.lean#L253",
+    "role": "result"
+  },
+  {
+    "id": "CD-02.1",
+    "lean": "Stoodfast.Physics.FermiDirac.fermi_sommerfeld_second",
+    "assumptions": "实数阶 j 满足 −1<j≤2，Fⱼ(η)=∫₀^∞ xʲ/(1+exp(x−η)) dx，采用无归一化积分。",
+    "conclusion": "η→+∞ 时 η²[(j+1)Fⱼ(η)/ηʲ⁺¹−1]→j(j+1)π²/6。",
+    "gap": "给出母理论在指定阶数区间的二阶 Sommerfeld 项。任意测试函数的积分展开及更高阶系数均超出该声明。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Physics/StatMech/SommerfeldExpansion.lean#L399",
+    "role": "result"
+  },
+  {
+    "id": "CD-02.2",
+    "lean": "Stoodfast.Materials.FreeElectron.spec_free_electron_heat_capacity_degenerate",
+    "assumptions": "k_B,T_F>0。每粒子热容 Cₑ(η)=k_B[5F_{3/2}/(2F_{1/2})−9F_{1/2}/(2F_{−1/2})] 与温度 T(η)=T_F(2/(3F_{1/2}(η)))^{2/3} 均为源码预设的参数式定义。",
+    "conclusion": "η→+∞ 时 Cₑ(η)/[(π²/2)k_B T(η)/T_F]→1。",
+    "gap": "验证了预设热容公式的简并极限。母理论中从自由电子巨正则系综推出该热容表达式的环节没有形式化在此。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Materials/FreeElectronHeatCapacity.lean#L53",
+    "role": "conditional"
+  },
+  {
+    "id": "CD-08.1",
+    "lean": "Coelestis.CondensedMatter.hubbard_mulVec_singlet",
+    "assumptions": "双格点 Hubbard 模型半满 S_z=0 子空间，4×4 实矩阵（两个共价态、两个离子态），t、U 为任意实数。",
+    "conclusion": "向量 (2t,−2t,−E₀,−E₀) 满足 Hv=E₀v，E₀=(U−√(U²+16t²))/2。",
+    "gap": "t=0 时该向量为零（另有定理给出 t≠0 时非零）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/Superexchange.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "CD-08.2",
+    "lean": "Coelestis.CondensedMatter.singletEnergy_le_quadForm",
+    "assumptions": "U>0；φ 为 S_z=0 子空间任意实向量。",
+    "conclusion": "E₀‖φ‖²≤⟨φ,Hφ⟩，故 E₀ 是该子空间基态能量。",
+    "gap": "费米子符号约定见文件说明。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/Superexchange.lean#L113",
+    "role": "result"
+  },
+  {
+    "id": "CD-08.3",
+    "lean": "Coelestis.CondensedMatter.abs_exactJ_sub_le",
+    "assumptions": "U>0；J_exact=0−E₀（三重态能量为 0）。",
+    "conclusion": "|J_exact−4t²/U|≤16t⁴/U³。",
+    "gap": "另有定理给出 J_exact≤4t²/U 与 J_exact 的闭式。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/Superexchange.lean#L167",
+    "role": "result"
+  },
+  {
+    "id": "CD-08.4",
+    "lean": "Coelestis.CondensedMatter.effExchange_eq_heisenberg",
+    "assumptions": "U>0；有效哈密顿量取 Löwdin 形式 H_PP+H_PQ(E−H_QQ)⁻¹H_QP 在 E=0。",
+    "conclusion": "H_eff=(4t²/U)(S₁·S₂−1/4) 限制在共价 S_z=0 块上。",
+    "gap": "只在 S_z=0 块；高阶项、晶格与掺杂未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/Superexchange.lean#L205",
+    "role": "result"
+  },
+  {
+    "id": "CD-15.1",
+    "lean": "QM.Finite.ssh_berryPhase",
+    "assumptions": "SSH 胞内与胞间跃迁 v,w 均正且 v≠w，网格大小 L 为正偶数，且指定下带标架的每个相邻重叠非零。",
+    "conclusion": "在该下带标架上，离散重叠积 Berry 相位模 2π 等于 0（w<v）或 π（v<w）。",
+    "gap": "给出特定有限 SSH 网格上的 Zak 相位。一般双带半立体角公式和连续网格极限没有出现在结论中，其他标架须通过规范不变性接入。",
+    "evidence": "vendor/lean_dft/QM/Finite/Topology/SSH.lean#L189",
+    "role": "result"
+  },
+  {
+    "id": "CD-16.1",
+    "lean": "Coelestis.CondensedMatter.kitaevMatrix_mulVec_leftEnd",
+    "assumptions": "开链 N+1 个格点，Majorana 耦合矩阵 A(μ,t,Δ) 实反对称；μ=0，Δ=t。",
+    "conclusion": "左端 Majorana 基矢量在 A 的核中。",
+    "gap": "费米子到 Majorana 的约定为文件内推导，未与原文公式编号核对。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/KitaevChain.lean#L97",
+    "role": "result"
+  },
+  {
+    "id": "CD-16.2",
+    "lean": "Coelestis.CondensedMatter.kitaevMatrix_mulVec_rightEnd",
+    "assumptions": "同 CD-16.1。",
+    "conclusion": "右端 Majorana 基矢量在 A 的核中。",
+    "gap": "左端情形的镜像。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/KitaevChain.lean#L105",
+    "role": "result"
+  },
+  {
+    "id": "CD-16.3",
+    "lean": "Coelestis.CondensedMatter.kitaevMatrix_mul_self",
+    "assumptions": "同 CD-16.1。",
+    "conclusion": "A²=−(2t)²(1−P_end)，P_end 为两个端点基矢量的投影。",
+    "gap": "由此读出单粒子能量 0（两重）与 2|t|，此读法未单独成定理；一般拓扑相与多体简并未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/KitaevChain.lean#L116",
+    "role": "result"
+  },
+  {
+    "id": "PL-03.1",
+    "lean": "Coelestis.Plasma.density_second_deriv",
+    "assumptions": "一维冷电子流体，离子静止均匀，线性化；连续性 ∂_tδn+n₀∂_xu=0、动量 m∂_tu=−eE、Gauss ∂_xE=−eδn/ε₀ 以 Mathlib 的 deriv 写成假设；混合偏导可交换 ∂_t∂_xu=∂_x∂_tu 作为假设；m≠0。",
+    "conclusion": "对所有 x、t，∂_t²δn=−ω_p²δn，ω_p²=n₀e²/(ε₀m)。",
+    "gap": "deriv 在不可微点取 0，方程是 deriv 值之间的关系；混合偏导交换未从 C² 推出；热修正（Bohm–Gross）未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Plasma/LangmuirOscillation.lean#L51",
+    "role": "result"
+  },
+  {
+    "id": "PL-03.2",
+    "lean": "Coelestis.Plasma.langmuir_oscillation",
+    "assumptions": "同 PL-03.1，再加 n₀、e、ε₀、m>0，δn 关于 t 二阶可微。",
+    "conclusion": "δn(x,t)=δn(x,0)cos(ω_p t)+(∂_tδn(x,0)/ω_p)sin(ω_p t)。",
+    "gap": "唯一性由能量守恒论证得出；Landau 阻尼与离子运动未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Plasma/LangmuirOscillation.lean#L126",
+    "role": "result"
+  },
+  {
+    "id": "PL-03.3",
+    "lean": "Coelestis.Plasma.oscillator_unique",
+    "assumptions": "两个函数均满足 ÿ=−ω²y（二阶可微），且初始位置与初始速度相同。",
+    "conclusion": "两者处处相等。",
+    "gap": "通过 ẏ²+ω²y² 守恒证明，未调用一般 ODE 唯一性定理。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Plasma/LangmuirOscillation.lean#L102",
+    "role": "result"
+  },
+  {
+    "id": "PL-09.1",
+    "lean": "Coelestis.Plasma.bohm_gross_dispersion",
+    "assumptions": "均匀静止离子背景下的一维线性静电电子流体，取绝热闭合 δp=3mv_th²δn。连续性、动量、Gauss 方程以复数平面波振幅形式给出。平衡密度、电荷绝对值、真空介电常数、电子质量为正，热速度非负，频率和波数为实数，波数非零。",
+    "conclusion": "至少一个振幅非零的模存在，当且仅当 ω²=ω_p²+3k²v_th²。正向消去速度和电场，反向用单位密度振幅构造模。",
+    "gap": "形式化从线性流体方程的平面波振幅系统出发。动理学色散、Landau 阻尼以及 k=0 的均匀模需另行处理，人工科学审核待完成。",
+    "evidence": "Coelestis/Plasma/BohmGross.lean#L42",
+    "role": "result"
+  },
+  {
+    "id": "QI-01.1",
+    "lean": "Sᵥₙ_nonneg",
+    "assumptions": "有限复数密度态 ρ，矩阵正半定且迹为一，S 由谱概率的 Shannon 熵给出。",
+    "conclusion": "0≤S(ρ)。",
+    "gap": "直接覆盖母理论的下界。此不等式未建立凹性或任意酉共轭不变性。",
+    "evidence": "vendor/physlib/QuantumInfo/Entropy/VonNeumann.lean#L95",
+    "role": "result"
+  },
+  {
+    "id": "QI-01.2",
+    "lean": "Sᵥₙ_le_log_d",
+    "assumptions": "有限基底 d 上的密度态 ρ，正半定且迹为一，以自然对数计算其谱熵。",
+    "conclusion": "S(ρ)≤ln(|d|)。",
+    "gap": "直接覆盖有限维上界。这条命题没有刻画饱和态，凹性及一般酉不变性也需另证。",
+    "evidence": "vendor/physlib/QuantumInfo/Entropy/VonNeumann.lean#L99",
+    "role": "result"
+  },
+  {
+    "id": "QI-01.3",
+    "lean": "Sᵥₙ_of_pure_zero",
+    "assumptions": "有限基底上的归一化纯态向量 ψ，MState.pure ψ 为相应密度态。",
+    "conclusion": "S(|ψ⟩⟨ψ|)=0。",
+    "gap": "纯态给出母理论非负下界的饱和例子，结论只有纯态推出零熵的方向。",
+    "evidence": "vendor/physlib/QuantumInfo/Entropy/VonNeumann.lean#L104",
+    "role": "result"
+  },
+  {
+    "id": "QI-04.1",
+    "lean": "QIT.Bell.CHSH.value_le_two_of_isLocal",
+    "assumptions": "双方各有两个输入和两个布尔输出。行为 p 是确定性局域策略的有限凸混合，权重非负且和为一。",
+    "conclusion": "CHSH 有符号值 S=E₀₀+E₀₁+E₁₀−E₁₁≤2。",
+    "gap": "母理论写成 ‖S‖≤2。该声明只有上界，下界需另证或用局域行为在换标下封闭推出。",
+    "evidence": "vendor/Lean-QIT/QIT/Nonlocality/Bell.lean#L352",
+    "role": "result"
+  },
+  {
+    "id": "QI-04.2",
+    "lean": "Coelestis.QuantumInformation.chsh_abs_le_two",
+    "assumptions": "Lean-QIT 的双测量设置、二元输出行为 p；p 是满足归一化的概率表，且具有局域确定性策略的有限凸混合表示。",
+    "conclusion": "CHSH 值的绝对值不超过 2。",
+    "gap": "覆盖有限局域模型；不对一般量子行为或无信号行为断言此界。物理语义仍需独立人工审核。",
+    "evidence": "Coelestis/QuantumInformation/CHSH.lean#L33",
+    "role": "result"
+  },
+  {
+    "id": "QI-05.1",
+    "lean": "MatrixMap.choi_PSD_iff_CP_map",
+    "assumptions": "有限输入输出指标 A,B，可判定相等，实型或复型系数上的线性矩阵映射 M。完全正性量化过全部有限维恒等辅助系统。",
+    "conclusion": "M 完全正当且仅当其在 B×A 上的 Choi 矩阵正半定。",
+    "gap": "双向覆盖母理论的 Choi 等价，Kraus 表示由另两条子命题接上。完全正性没有附带保迹条件。",
+    "evidence": "vendor/physlib/QuantumInfo/Channels/Unbundled.lean#L594",
+    "role": "result"
+  },
+  {
+    "id": "QI-05.2",
+    "lean": "MatrixMap.IsCompletelyPositive.exists_kraus",
+    "assumptions": "Φ 为有限矩阵空间之间的实型或复型线性映射，输入输出指标 A,B，假定 Φ 完全正。",
+    "conclusion": "存在由 B×A 编号的矩阵族 Mⱼ，使 Φ(X)=Σⱼ Mⱼ X Mⱼ†。",
+    "gap": "覆盖完全正性推出 Kraus 表示，最多使用 |B||A| 个编号，允许零项。此声明未要求保迹、最小项数或表示唯一性。",
+    "evidence": "vendor/physlib/QuantumInfo/Channels/Unbundled.lean#L760",
+    "role": "result"
+  },
+  {
+    "id": "QI-05.3",
+    "lean": "MatrixMap.of_kraus_isCompletelyPositive",
+    "assumptions": "有限输入输出矩阵指标 A,B，实型或复型系数，以及任意由有限指标 κ 编号的矩阵族 Mⱼ:B×A。",
+    "conclusion": "X↦Σⱼ Mⱼ X Mⱼ† 是完全正映射。",
+    "gap": "给出 Kraus 表示推出完全正性。量子信道另需保迹条件 Σⱼ Mⱼ†Mⱼ=I。",
+    "evidence": "vendor/physlib/QuantumInfo/Channels/Unbundled.lean#L675",
+    "role": "result"
+  },
+  {
+    "id": "QI-08.1",
+    "lean": "Sᵥₙ_strong_subadditivity",
+    "assumptions": "三个有限复系统及其任意联合密度态 ρ₁₂₃，子系统状态通过偏迹获得。",
+    "conclusion": "S(ρ₁₂₃)+S(ρ₂)≤S(ρ₁₂)+S(ρ₂₃)。",
+    "gap": "直接覆盖母理论的有限维强次可加性。无限维的熵定义域和等号结构未纳入此命题。",
+    "evidence": "vendor/physlib/QuantumInfo/Entropy/SSA.lean#L1193",
+    "role": "result"
+  },
+  {
+    "id": "QI-11.1",
+    "lean": "QIT.Bell.QuantumRealization.chshValue_le_two_mul_sqrt_two",
+    "assumptions": "双方各有两个设置和两个布尔结果。任意有限维双体密度态及局域 POVM，联合效应必须是局域效应的张量积。",
+    "conclusion": "该实现的有符号 CHSH 值不超过 2√2。",
+    "gap": "覆盖母理论的有限张量积 POVM 上界，声明本身不提供下界或达到上界的实现。",
+    "evidence": "vendor/Lean-QIT/QIT/Nonlocality/Tsirelson.lean#L819",
+    "role": "result"
+  },
+  {
+    "id": "QI-11.2",
+    "lean": "Coelestis.QuantumInformation.chsh_abs_le_two_mul_sqrt_two",
+    "assumptions": "双方各有两种测量设置和两个可能结果。概率表 p 由有限维双体量子态与局域二元 POVM 实现，联合效应取张量积。",
+    "conclusion": "CHSH 组合的绝对值不超过 2√2。",
+    "gap": "将 Alice 的两个可观测量同时取反可得另一侧的界。未证明该界可达，也未处理无限维模型。",
+    "evidence": "Coelestis/QuantumInformation/Tsirelson.lean#L41",
+    "role": "result"
+  },
+  {
+    "id": "QI-11.3",
+    "lean": "Coelestis.QuantumInformation.pr_box_no_signaling_not_quantum",
+    "assumptions": "固定 Lean-QIT 定义的 PR 盒。设置为 (1, 1) 时输出相反，其他三组设置下输出相同，每种允许的结果对概率均为 1/2。",
+    "conclusion": "该概率表满足无信号条件，但不存在有限维张量积量子实现。",
+    "gap": "由 PR 盒的 S = 4 与 QI-11.2 排除量子实现。这个反例没有给出量子可实现性的充要判据。",
+    "evidence": "Coelestis/QuantumInformation/Tsirelson.lean#L54",
+    "role": "result"
+  },
+  {
+    "id": "QI-11.4",
+    "lean": "Coelestis.QuantumInformation.tsirelson_attained",
+    "assumptions": "存在性命题，无外加假设。双方各有两种二元测量，量子行为要求联合概率由有限维张量积模型给出。",
+    "conclusion": "存在一个量子行为，其 CHSH 值恰好为 2√2。",
+    "gap": "证明使用两量子比特单态和局域投影测量。仅断言存在性，不刻画全部最优策略。最优性还需结合 QI-11.2。",
+    "evidence": "Coelestis/QuantumInformation/Tsirelson.lean#L197",
+    "role": "result"
+  },
+  {
+    "id": "QI-14.1",
+    "lean": "QIT.isPPT_of_isSeparable",
+    "assumptions": "两个有限复系统，ρ 可分，即由乘积态和有限凸混合归纳生成。",
+    "conclusion": "对第二子系统偏转置所得矩阵正半定。",
+    "gap": "覆盖 PPT 必要性，母理论的 2×2、2×3 充分性仍缺。",
+    "evidence": "vendor/Lean-QIT/QIT/Entanglement/PPT.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "QI-15.1",
+    "lean": "QEC.Semantics.FiniteKrausFamily.matrixElementKnillLaflamme_iff_exists_correctingQuantumChannel",
+    "assumptions": "有限维复 Hilbert 空间 H；有限 Kraus 族 E（指标集有限）满足完备性 Σ E_i†E_i=1；码空间 C 为 H 的子空间；量子信道为完全正（矩阵放大意义）且保迹的线性映射；密度算符为正且迹为 1。",
+    "conclusion": "存在标量矩阵 c 使得对所有 x,y∈C 有 ⟨E_i x,E_j y⟩=c_ij⟨x,y⟩，当且仅当存在量子信道 R，使得对每个支撑在 C 上的密度算符 ρ 有 R(E(ρ))=ρ。",
+    "gap": "导入的 Lean-QECert 定理（移植时仅修复证明）；条件写成码空间上的矩阵元形式，与投影形式 P E_i†E_j P=c_ij P 的等价由同库 KnillLaflamme 模块给出；无限维与近似纠错未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "vendor/Lean-QECert/QEC/Semantics/ErrorCorrection/KLRecovery.lean#L1654",
+    "role": "result"
+  },
+  {
+    "id": "QI-16.1",
+    "lean": "AxQM.State.LOCCConvertible_of_majorize",
+    "assumptions": "同一个有限维复 Hilbert 系统的两个密度态 ρ,σ，ρ 的特征值分布被 σ 的特征值分布主序。",
+    "conclusion": "存在有限结果的单次测量及概率 pⱼ，使每个结果满足 MⱼρMⱼ†=pⱼσ。",
+    "gap": "这是约化态的单向测量充分性。同文件有该谓词的反向定理。双体纯态的 Bob 条件酉操作和一般多轮 LOCC 协议未在这个声明中量化。",
+    "evidence": "vendor/AxQMLib/AxQM/Postulates/API/StateMajorization.lean#L569",
+    "role": "result"
+  },
+  {
+    "id": "AC-03.1",
+    "lean": "Cosmology.FLRW.friedmannSolution_deSitter",
+    "assumptions": "平直、真空 FLRW 模型，Λ>0，a₀>0，σ=±1，给定光速 c 和实参数 G。a(t)=a₀ exp(σc√(Λ/3)t)。",
+    "conclusion": "指定 de Sitter 模型在全部实时间满足真空的一阶和二阶 Friedmann 方程。",
+    "gap": "覆盖母理论的真空 de Sitter 分支。验证的是显式解，两种时间方向皆含，无解的唯一性主张。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/DeSitter.lean#L198",
+    "role": "result"
+  },
+  {
+    "id": "AC-03.2",
+    "lean": "Cosmology.FLRW.FriedmannEquation.einsteinDeSitterScaleFactor_firstOrderFriedmann",
+    "assumptions": "t,t₀,G>0，给定光速 c，k=Λ=0，a(t)=(t/t₀)^(2/3)，尘埃密度 ρ=1/(6πGt²)。",
+    "conclusion": "在任意这样的 t，(a′/a)²=8πGρ/3。",
+    "gap": "覆盖爱因斯坦–德西特解的一阶约束。零压进入另一个二阶方程声明。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/Solutions.lean#L266",
+    "role": "result"
+  },
+  {
+    "id": "AC-03.3",
+    "lean": "Cosmology.FLRW.FriedmannEquation.einsteinDeSitterScaleFactor_secondOrderFriedmann",
+    "assumptions": "t,t₀,G>0，给定光速 c，Λ=0，a(t)=(t/t₀)^(2/3)，ρ=1/(6πGt²)，p=0。",
+    "conclusion": "在任意这样的 t，a″/a=−4πGρ/3。",
+    "gap": "覆盖爱因斯坦–德西特解的二阶加速度方程。此方程未带曲率参数，平直的一阶约束由 AC-03.2 补足。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/Solutions.lean#L280",
+    "role": "result"
+  },
+  {
+    "id": "AC-03.4",
+    "lean": "Cosmology.FLRW.FriedmannEquation.radiationScaleFactor_firstOrderFriedmann",
+    "assumptions": "t,t₀,G>0，给定光速 c，k=Λ=0，a(t)=√(t/t₀)，ρ=3/(32πGt²)。",
+    "conclusion": "在任意这样的 t，(a′/a)²=8πGρ/3。",
+    "gap": "覆盖母理论的平直辐射解一阶约束。辐射状态方程 p=ρc²/3 由二阶声明采用。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/Solutions.lean#L209",
+    "role": "result"
+  },
+  {
+    "id": "AC-03.5",
+    "lean": "Cosmology.FLRW.FriedmannEquation.radiationScaleFactor_secondOrderFriedmann",
+    "assumptions": "t,t₀,G>0，给定光速 c，Λ=0，a(t)=√(t/t₀)，ρ=3/(32πGt²)，p=ρc²/3。",
+    "conclusion": "在任意这样的 t，a″/a=−(4πG/3)(ρ+3p/c²)。",
+    "gap": "覆盖指定辐射显式解的二阶检验。混合物质、辐射及其他成分的情形未纳入。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/Solutions.lean#L223",
+    "role": "result"
+  },
+  {
+    "id": "AC-04.1",
+    "lean": "Coelestis.Astrophysics.saha_equation",
+    "assumptions": "h、kT、m_A、m_e、n_A、n_I、n_e、z_A、z_I>0；理想气体化学势 μ=ε+kT ln(nλ³/z) 作为定义，离子带能量偏移 +χ，电子 z=2；m_I=m_A。",
+    "conclusion": "μ_A=μ_I+μ_e 当且仅当 n_e n_I/n_A=(2z_I/z_A)(2πm_e kT/h²)^{3/2} exp(−χ/kT)。",
+    "gap": "化学势公式未从正则系综推导；压致电离与配分函数截断未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Astrophysics/Saha.lean#L69",
+    "role": "result"
+  },
+  {
+    "id": "AC-04.2",
+    "lean": "Coelestis.Astrophysics.hydrogenIonizationFraction_unique",
+    "assumptions": "s=S/n>0。",
+    "conclusion": "x=(−s+√(s²+4s))/2 位于 (0,1) 且满足 x²/(1−x)=s，并且是 (0,1) 中唯一的解。",
+    "gap": "与 stoodfast saha_unique 的根相同（写法不同）；只处理一级电离。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Astrophysics/Saha.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "AC-04.3",
+    "lean": "Coelestis.Astrophysics.hydrogenIonizationFraction_strictMonoOn",
+    "assumptions": "s∈(0,∞)。",
+    "conclusion": "电离度 x(s) 严格递增。",
+    "gap": "随温度递增的版本（χ≥0、配分函数比与温度无关）见同文件 hydrogenIonizationFraction_lt_of_temperature。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Astrophysics/Saha.lean#L159",
+    "role": "result"
+  },
+  {
+    "id": "AC-05.1",
+    "lean": "Lightlike.Cosmology.flrw_einstein_iff_friedmann",
+    "assumptions": "I 为开时间集，a 在 I 上光滑且严格为正，ρ,p 仅依时间。给定实 k,Λ,G，取 c=1、共动静止完美流体及 1+k‖x‖²/4>0 的 FLRW 坐标域。",
+    "conclusion": "该域内的 Einstein 方程等价于对每个 t∈I 同时成立 (a′/a)²=8πGρ/3−k/a²+Λ/3 和 a″/a=−4πG(ρ+3p)/3+Λ/3。",
+    "gap": "覆盖母理论的局部坐标归约。FLRW 度规形式与完美流体应力能张量是输入，均匀和各向同性推出度规形式属另一个结果。",
+    "evidence": "vendor/Lightlike/Lightlike/Cosmology/FLRW.lean#L399",
+    "role": "result"
+  },
+  {
+    "id": "AC-06.1",
+    "lean": "Coelestis.Astrophysics.eddington_force_balance_iff",
+    "assumptions": "球对称源外的完全电离氢，稳态光度 L≥0，G、源质量 M、质子质量 m_p、光速 c、汤姆孙截面 σ_T 和半径 r 均为正；电子与质子耦合。",
+    "conclusion": "汤姆孙散射的外向力 σ_T L/(4πr²c) 与牛顿引力大小 GMm_p/r² 相等，当且仅当 L=4πGMm_p c/σ_T。",
+    "gap": "力律作为模型输入，忽略电子的引力、质子的散射和其他力。AI 预审，待人工科学审核。",
+    "evidence": "Coelestis/Astrophysics/Eddington.lean#L45",
+    "role": "result"
+  },
+  {
+    "id": "AC-06.2",
+    "lean": "Coelestis.Astrophysics.eddington_outward_force_iff",
+    "assumptions": "球对称源外的完全电离氢，稳态光度 L≥0，G、M、m_p、c、σ_T、r 均为正；电子与质子耦合。",
+    "conclusion": "汤姆孙辐射力大于质子引力的大小，当且仅当 L>4πGMm_p c/σ_T。",
+    "gap": "判定模型中局部净力的方向；流体外流和相对论效应超出该模型的范围。AI 预审，待人工科学审核。",
+    "evidence": "Coelestis/Astrophysics/Eddington.lean#L55",
+    "role": "result"
+  },
+  {
+    "id": "AC-07.1",
+    "lean": "Cosmology.FLRW.deriv_redshift",
+    "assumptions": "FLRW 模型在其开区间有正尺度因子及两次可微性，取 t∈I、任意参考时间 t₀，按定义 z=a(t₀)/a(t)−1。",
+    "conclusion": "z′(t)=−(1+z(t))H(t)，其中 H=a′/a。",
+    "gap": "从定义得到红移随时间的精确恒等式。母理论中从光传播导出红移及小红移–距离近似未在此建立。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/Distances.lean#L108",
+    "role": "conditional"
+  },
+  {
+    "id": "AC-07.2",
+    "lean": "Cosmology.FLRW.deriv_properDistance",
+    "assumptions": "FLRW 模型，t∈I，固定任意实共动坐标差 χ，固有距离定义为 D(t)=a(t)χ。",
+    "conclusion": "D′(t)=H(t)D(t)，H=a′/a。",
+    "gap": "覆盖固定 χ 的距离演化，母理论的一阶观测关系 z≈H₀D/c 还需要光传播和相应的局部展开。",
+    "evidence": "vendor/physlib/Physlib/Cosmology/FLRW/Distances.lean#L148",
+    "role": "result"
+  },
+  {
+    "id": "AC-09.1",
+    "lean": "Lightlike.flrw_of_killing_algebra",
+    "assumptions": "实 Banach 空间中沿可微曲线 c，于 c(t₀) 的某球上给定可微对称双线性场 G 及 12 个满足 Killing 方程和空间型结构常数的向量场，向量场在中心 C¹，旋转分量沿 c 消失。",
+    "conclusion": "存在 T,ε>0 及局部可微映射 Φ,o₂。沿 ξ=0 有 Φ(t,0)=c(t) 及指定切向量。拉回的时向系数等于 G(c′,c′)，混合项为零，空间项为沿 c 的系数乘 o₂ 拉回的曲率 k 空间型度规。",
+    "gap": "母理论的齐性和各向同性以 Killing 代数假设输入。此声明不要求 G 非退化、空间正定或时向符号，也未给出 Φ 或 o₂ 可逆坐标图及全局结论。",
+    "evidence": "vendor/Lightlike/Lightlike/Spacetime/KillingOrbitFLRW.lean#L147",
+    "role": "conditional"
+  },
+  {
+    "id": "AC-11.1",
+    "lean": "GeneralRelativity.IncompressibleSphere.one_third_lt_cosChia_iff_rs",
+    "assumptions": "不可压缩球模型，0<Rₐ<R_c、常密度 ρ₀>0，cosχₐ=√(1−Rₐ²/R_c²)，rₛ=Rₐ³/R_c²。",
+    "conclusion": "cosχₐ>1/3 当且仅当 Rₐ>9rₛ/8，即 rₛ/Rₐ<8/9。",
+    "gap": "这是给定两种紧致度表述的代数等价。需接中心压力条件才能得到常密度界，普通非增密度流体球的 Buchdahl 界未被本声明推出。",
+    "evidence": "vendor/physlib/PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean#L287",
+    "role": "supporting"
+  },
+  {
+    "id": "AC-14.1",
+    "lean": "Lightlike.Cosmology.bigBang_singularity",
+    "assumptions": "G>0，Λ=0，a 在 (t₁,t₂) 上 C² 且为正，逐点满足两条 Friedmann 方程、ρ+3p≥0、p≤ρ，且某 t₀∈(t₁,t₂) 有 a′(t₀)>0。",
+    "conclusion": "要么从右逼近 t₁ 时 a→0，要么存在共同常数 M，在 (t₁,t₀] 上同时界住 ‖a′‖、‖a″‖、‖ρ‖、‖p‖。",
+    "gap": "只在给定左端发生这些量无界时推出尺度因子趋零。并未证明奇点存在或时空测地线不完备，也未用最大延拓判定左端性质。",
+    "evidence": "vendor/Lightlike/Lightlike/Cosmology/BigBangSingularity.lean#L36",
+    "role": "conditional"
+  },
+  {
+    "id": "AC-14.2",
+    "lean": "Lightlike.Cosmology.bigBang_age_lt_of_pos_density",
+    "assumptions": "G>0，Λ=0，a 在 (t₁,t₂) 上 C² 且为正，逐点满足第二 Friedmann 方程并有 ρ>0、p≥0。t₀ 在区间内且 a′(t₀)>0。",
+    "conclusion": "区间经过时间 t₀−t₁ 严格小于 a(t₀)/a′(t₀)=1/H(t₀)。",
+    "gap": "强不等式用了严格正密度和非负压，比仅给 ρ+3p≥0 的一般陈述具体。区间左端尚未证明是大爆炸。",
+    "evidence": "vendor/Lightlike/Lightlike/Cosmology/BigBang.lean#L233",
+    "role": "conditional"
+  },
+  {
+    "id": "SS-01.1",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.Crystallography.reciprocal_biorthogonal",
+    "assumptions": "可逆实 3×3 直接晶格矩阵 A，各行为基矢。定义倒易基 B=2π(A⁻¹)ᵀ，取任意 i,j。",
+    "conclusion": "Σₖ BⱼₖAᵢₖ=2πδᵢⱼ。",
+    "gap": "验证 2π 规范下的倒易基双正交性。衍射动量转移还需要额外散射条件。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/Crystallography.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "SS-01.2",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.Crystallography.bragg_iff_laue",
+    "assumptions": "实 d,λ>0、n 为正整数、0<sinθ≤1。已有标量面间距和波长。",
+    "conclusion": "2d sinθ=nλ 当且仅当 4πsinθ/λ=2πn/d。",
+    "gap": "覆盖 Bragg 与 Laue 的标量改写。三维散射向量为何指向所选晶面法向并属于倒易点阵没有从几何推导。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/Crystallography.lean#L88",
+    "role": "result"
+  },
+  {
+    "id": "SS-01.3",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.Crystallography.laue_phase",
+    "assumptions": "A 是可逆实 3×3 晶格矩阵，n,m 是三分量整数向量。R 为 n 线性组合的直接基矢，G 为 m 线性组合的 2π 倒易基矢。",
+    "conclusion": "存在整数 M 使 G·R=2πM。",
+    "gap": "覆盖已知倒易点阵成员的 Laue 相位条件。此声明只有正向，未将相位条件用于识别任意散射向量。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/Crystallography.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "SS-02.1",
+    "lean": "WallpaperGroups.PlaneGroup.orientationPreserving_point_order_cases",
+    "assumptions": "G 为二维平面群，h 为其点群正行列式子群的元素。",
+    "conclusion": "h 在点群中的阶属于 {1,2,3,4,6}。",
+    "gap": "直接覆盖二维晶体学转动限制，未在这条命题逐一构造相应的平面群，也不直接覆盖三维空间群。",
+    "evidence": "vendor/wallpaper-groups/WallpaperGroups/Restriction/Crystallographic.lean#L484",
+    "role": "result"
+  },
+  {
+    "id": "SS-02.2",
+    "lean": "Crystallographic.exists_orderOf_eq_iff",
+    "assumptions": "正整数 N,m。ψ(m) 由 m 的各精确素数幂的 Euler 函数值相加，素数幂 2 的贡献取 0。",
+    "conclusion": "存在 GL(N,ℤ) 中恰为 m 阶的矩阵当且仅当 ψ(m)≤N。",
+    "gap": "覆盖晶格线性自同构阶数的必要及充分条件。若要得到特定度量及晶格上的几何转轴分类，需把相应空间群结构与此代数条件相接。",
+    "evidence": "vendor/crystallographic-restriction/Solution.lean#L50",
+    "role": "result"
+  },
+  {
+    "id": "SS-05.1",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.BandTheory.disp_periodic",
+    "assumptions": "给定单原子链色散 ε(k)=ε₀−2t cos(ka)，实数 a≠0，任意 ε₀,t,k∈ℝ。",
+    "conclusion": "ε(k+2π/a)=ε(k)。",
+    "gap": "验证预设紧束缚色散式的周期性。该声明没有由晶格 Hamiltonian 推出预设色散，也不涉及双原子 SSH 能隙。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/BandTheory.lean#L49",
+    "role": "conditional"
+  },
+  {
+    "id": "SS-05.2",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.BandTheory.ssh_gap_global",
+    "assumptions": "给定正实跃迁 t₁,t₂ 和晶格尺度 a>0，SSH 直接能隙由 2√(t₁²+t₂²+2t₁t₂ cos(ka)) 定义。",
+    "conclusion": "所有实波数 k 的直接隙都不小于 2‖t₁−t₂‖，在 k=π/a 取到此值。",
+    "gap": "覆盖正跃迁的全局最小直接隙，含 t₁=t₂ 闭隙。预设能带来自模型公式，结论未推出原子自发二聚化。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/BandTheory.lean#L111",
+    "role": "result"
+  },
+  {
+    "id": "SS-06.1",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.CrystalPacking.simpleCubic_packing",
+    "assumptions": "半径 r>0 的等球，简立方常规胞按每胞一个球、接触边长 a=2r 定义。",
+    "conclusion": "以球体积总和除以胞体积 a³ 所得填充率为 π/6。",
+    "gap": "覆盖简立方理想接触结构的填充率，胞内球计数和接触几何已作为公式输入。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/CrystalPacking.lean#L68",
+    "role": "result"
+  },
+  {
+    "id": "SS-06.2",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.CrystalPacking.bodyCentred_packing",
+    "assumptions": "半径 r>0 的等球，体心立方常规胞按每胞两个球、体对角接触边长 a=4r/√3 定义。",
+    "conclusion": "以球体积总和除以胞体积 a³ 所得填充率为 π√3/8。",
+    "gap": "覆盖体心立方理想接触结构的填充率，未独立验证按该距离放置的晶格球无重叠。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/CrystalPacking.lean#L75",
+    "role": "result"
+  },
+  {
+    "id": "SS-06.3",
+    "lean": "ChemPaperLib.MaterialsAndSolidState.CrystalPacking.faceCentred_packing",
+    "assumptions": "半径 r>0 的等球，面心立方常规胞按每胞四个球、面对角接触边长 a=2√2r 定义。",
+    "conclusion": "以球体积总和除以胞体积 a³ 所得填充率为 π/(3√2)。",
+    "gap": "覆盖面心立方理想结构的体积比。未比较与其他堆积的最优性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState/CrystalPacking.lean#L83",
+    "role": "result"
+  },
+  {
+    "id": "BS-01.1",
+    "lean": "QM.Finite.trace_cfc_eq_sum_kGrid",
+    "assumptions": "超胞群 G=(ℤ/Lℤ)ᵈ，L>0、d 为自然数，轨道集有限。复矩阵 H 对共同平移不变且是 Hermitian，f:ℝ→ℝ 任意。",
+    "conclusion": "tr f(H)=Σₖ tr f(h(k))，波数遍历有限网格，块 h(k) 由其 Fourier 特征标得到。",
+    "gap": "谱迹求和是 Born–von Karman 网格的推论。单靠此式不刻画每个能带的 k 标号，也不排除跨 k 的简并。",
+    "evidence": "vendor/lean_dft/QM/Finite/Bands/Bloch.lean#L292",
+    "role": "supporting"
+  },
+  {
+    "id": "BS-01.2",
+    "lean": "QM.Finite.kPoint_bijective",
+    "assumptions": "L>0，d 为自然数，kPoint 以 exp(2πi k·R/L) 将 G=(ℤ/Lℤ)ᵈ 的网格点送到复加性特征标。",
+    "conclusion": "kPoint 是从网格到 G 的全体特征标的双射，故有 Lᵈ 个特征标。",
+    "gap": "覆盖此有限周期超胞的允许 k 数目。它计数的是不同标签，同值能量及各块的轨道自由度由 Hamiltonian 决定。",
+    "evidence": "vendor/lean_dft/QM/Finite/Bands/Bloch.lean#L287",
+    "role": "result"
+  },
+  {
+    "id": "BS-03.1",
+    "lean": "Coelestis.SolidElectronic.det_sub_eq_zero_iff",
+    "assumptions": "两波近似哈密顿量 H=[[ε₁,V],[V̄,ε₂]]，ε₁、ε₂ 实数，V 复数；μ 取遍复数。",
+    "conclusion": "det(H−μ·1)=0 当且仅当 μ=E₋ 或 μ=E₊，其中 E±=(ε₁+ε₂)/2±√(((ε₁−ε₂)/2)²+|V|²)。",
+    "gap": "只处理两波截断；从晶体势导出两波模型未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SolidElectronic/NearlyFreeGap.lean#L88",
+    "role": "result"
+  },
+  {
+    "id": "BS-03.2",
+    "lean": "Coelestis.SolidElectronic.two_norm_le_upperBand_sub_lowerBand",
+    "assumptions": "同 BS-03.1，无额外假设。",
+    "conclusion": "E₊−E₋≥2|V|。",
+    "gap": "“能隙”理解为两能级劈裂，不是完整晶体的带隙。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SolidElectronic/NearlyFreeGap.lean#L103",
+    "role": "result"
+  },
+  {
+    "id": "BS-03.3",
+    "lean": "Coelestis.SolidElectronic.upperBand_sub_lowerBand_eq_iff",
+    "assumptions": "同 BS-03.1。",
+    "conclusion": "E₊−E₋=2|V| 当且仅当 ε₁=ε₂（Bragg 条件）。",
+    "gap": "多波情形与被忽略耦合的大小未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SolidElectronic/NearlyFreeGap.lean#L112",
+    "role": "result"
+  },
+  {
+    "id": "BS-04.1",
+    "lean": "Coelestis.SolidElectronic.countBelow_eq_two_mul",
+    "assumptions": "有限动量集 BZ，b 条能带，能量 ε(n,k,σ) 给定；自旋简并假设 ε(n,k,↑)=ε(n,k,↓)；μ 为任意实数。",
+    "conclusion": "能量低于 μ 的自旋轨道数等于 2·#{(n,k): ε(n,k)<μ}。",
+    "gap": "无相互作用，基态取为费米海；不需要能隙。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SolidElectronic/BandFilling.lean#L97",
+    "role": "result"
+  },
+  {
+    "id": "BS-04.2",
+    "lean": "Coelestis.SolidElectronic.filling_even_of_isBandInsulator",
+    "assumptions": "自旋简并；N=|BZ|>0；存在 μ 使每个（能带，自旋）通道整体位于 μ 之下或之上，且低于 μ 的电子数为 νN。",
+    "conclusion": "ν 为偶数；其逆否命题（ν 为奇数时不是能带绝缘体）见同文件 not_isBandInsulator_of_odd。",
+    "gap": "能带绝缘体定义为 μ 分开整条能带；Mott 绝缘体与 Lieb–Schultz–Mattis 定理未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SolidElectronic/BandFilling.lean#L141",
+    "role": "result"
+  },
+  {
+    "id": "BS-04.3",
+    "lean": "Coelestis.SolidElectronic.filling_eq_of_sorted_gap",
+    "assumptions": "每个 (k,σ) 处能量随能带指标单调；m≤b；第 m−1 条能带对所有 k、σ 低于 μ，第 m 条高于 μ；N>0；低于 μ 的电子数为 νN。",
+    "conclusion": "ν=2m。",
+    "gap": "能隙条件逐点写出；自旋轨道耦合与拓扑未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SolidElectronic/BandFilling.lean#L190",
+    "role": "result"
+  },
+  {
+    "id": "SS-04.1",
+    "lean": "QM.Finite.blochMatrix_conj",
+    "assumptions": "有限交换平移群 G，有限轨道集，矩阵 H 复值并满足任意共同格平移下的矩阵元不变。",
+    "conclusion": "F†HF 是按加性特征标 ψ 分块的对角块矩阵，h(ψ)ᵢⱼ=Σᴿ ψ(R)H₍₀,ᵢ₎,₍ᴿ,ⱼ₎。",
+    "gap": "覆盖有限周期格（每个原胞有限个轨道）上的 Bloch 分块对角化，即母理论的有限格表述。连续 Bloch–Floquet 未涉及。",
+    "evidence": "vendor/lean_dft/QM/Finite/Bands/Bloch.lean#L138",
+    "role": "result"
+  },
+  {
+    "id": "BS-13.1",
+    "lean": "Coelestis.SolidElectronic.monkhorstPack_average_1d",
+    "assumptions": "一维正整数网格尺寸 q 与整数格坐标 m。等权采样点为 j/q+(1−q)/(2q)，其中 0≤j<q。",
+    "conclusion": "若 q 整除 m，离散平均等于平移产生的相位 exp(2π i m(1−q)/(2q))。否则平均为零。",
+    "gap": "一维完整网格上的单个傅里叶模式。乘积网格见 BS-13.2。",
+    "evidence": "Coelestis/SolidElectronic/MonkhorstPack.lean#L60",
+    "role": "result"
+  },
+  {
+    "id": "BS-13.2",
+    "lean": "Coelestis.SolidElectronic.monkhorstPack_average",
+    "assumptions": "有限维完整乘积网格，每轴的采样点数 qᵢ 为正整数，mᵢ 为整数格坐标。",
+    "conclusion": "当每个 qᵢ 整除相应的 mᵢ 时，等权平均是各轴平移相位的乘积。其他模式平均为零。",
+    "gap": "覆盖完整乘积网格的单模精确求和。对称性约化后的点与权重及一般被积函数的收敛未形式化。",
+    "evidence": "Coelestis/SolidElectronic/MonkhorstPack.lean#L103",
+    "role": "result"
+  },
+  {
+    "id": "BS-13.3",
+    "lean": "Coelestis.SolidElectronic.monkhorstPack_average_low",
+    "assumptions": "同 BS-13.2，且逐轴满足 |mᵢ|<qᵢ。",
+    "conclusion": "网格平均等于零模指示函数。常数模式取值 1，所有其他符合条件的模式取值 0。",
+    "gap": "等式直接计算有限求和。归一化连续积分未在此声明中构造。",
+    "evidence": "Coelestis/SolidElectronic/MonkhorstPack.lean#L125",
+    "role": "result"
+  },
+  {
+    "id": "BS-14.1",
+    "lean": "QM.Finite.nearsightedness",
+    "assumptions": "K≥0、δ,r>0。任意有限格点的 Hermitian H，d 对角为零并满足三角不等式。d(x,y)>r 时 Hₓᵧ=0，全部特征值 E 满足 ‖E‖≤K、‖E−μ‖≥δ。",
+    "conclusion": "存在只依赖 K,δ,r 的 C,γ，γ>0，使所有这类 H 的费米阈值下投影满足 ‖Pₓᵧ‖≤C exp(−γd(x,y))。",
+    "gap": "覆盖与格点数无关的有限零温指数衰减界。实际距离假设只需对角零和三角不等式，长程跃迁、无隙或无限系统不是该声明的结论。",
+    "evidence": "vendor/lean_dft/QM/Finite/Bands/Nearsightedness.lean#L431",
+    "role": "result"
+  },
+  {
+    "id": "DD-01.1",
+    "lean": "Coelestis.DefectsDiffusion.zeroFlux_iff_einstein",
+    "assumptions": "k,T,n₀>0，q≠0，E≠0；一维通量 J=−D n′+B n q(−φ′)，φ(x)=−E x，n=n₀exp(−qφ/kT)。",
+    "conclusion": "J(x)=0 对所有 x 成立当且仅当 D=B k T（Einstein 关系，电迁移率 u=qB=qD/kT）。",
+    "gap": "只用均匀电场；非均匀电势、浓度依赖的 D 与活度修正未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/NernstEinstein.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "DD-01.2",
+    "lean": "Coelestis.DefectsDiffusion.driftCurrent_eq_nernstEinstein",
+    "assumptions": "k,T>0；Einstein 关系 D=B k T 作为假设；均匀载流子浓度 n，漂移电流 j=q n (B q E)。",
+    "conclusion": "j=σE，σ=n q² D/(kT)。",
+    "gap": "单一载流子；Haven 比与相关因子（示踪扩散系数与电荷扩散系数之差）未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/NernstEinstein.lean#L123",
+    "role": "result"
+  },
+  {
+    "id": "DD-01.3",
+    "lean": "Coelestis.DefectsDiffusion.driftCurrent_eq_nernstEinstein_of_zeroFlux",
+    "assumptions": "k,T,n₀>0，q≠0，E₀≠0；Boltzmann 分布在均匀电场 E₀ 中处处零通量。",
+    "conclusion": "对任意 E 和均匀浓度 n，漂移电流 j=n q² D/(kT)·E。",
+    "gap": "由 DD-01.1 与 DD-01.2 组合；线性响应（迁移率与电场无关）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/NernstEinstein.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "DD-01.4",
+    "lean": "Coelestis.DefectsDiffusion.diffusivity_of_conductivity",
+    "assumptions": "n>0，q≠0；Einstein 关系 D=B k T；电导率 σ=n q² B。",
+    "conclusion": "D=σ k T/(n q²)。",
+    "gap": "反向关系为代数推论；多种载流子时 σ 为求和，未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/NernstEinstein.lean#L144",
+    "role": "result"
+  },
+  {
+    "id": "DD-03.1",
+    "lean": "Coelestis.DefectsDiffusion.hasDerivAt_configFreeEnergy",
+    "assumptions": "N>0，n>0；G(n)=n·g_f−kT[(N+n)ln(N+n)−n ln n−N ln N]（Stirling 形式，n 取实数）。",
+    "conclusion": "G′(n)=g_f+kT·ln(n/(N+n))。",
+    "gap": "使用 Stirling 近似；精确组合数 ln C(N+n,n) 未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/VacancyConcentration.lean#L35",
+    "role": "result"
+  },
+  {
+    "id": "DD-03.2",
+    "lean": "Coelestis.DefectsDiffusion.equilibriumVacancies_fraction",
+    "assumptions": "N>0，kT>0，g_f>0；n*=N·e^{−g_f/kT}/(1−e^{−g_f/kT})。",
+    "conclusion": "n*/(N+n*)=exp(−g_f/kT)（精确）。",
+    "gap": "n/N≈exp(−g_f/kT) 只是稀释极限，仅在文档中说明。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/VacancyConcentration.lean#L79",
+    "role": "result"
+  },
+  {
+    "id": "DD-03.3",
+    "lean": "Coelestis.DefectsDiffusion.configFreeEnergy_lt",
+    "assumptions": "N>0，kT>0，g_f>0，n>0 且 n≠n*。",
+    "conclusion": "G(n*)<G(n)，即 n* 是 (0,∞) 上的严格全局极小点。",
+    "gap": "g_f 与 n 无关（空位无相互作用）；双空位与团簇未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/VacancyConcentration.lean#L139",
+    "role": "result"
+  },
+  {
+    "id": "DD-04.1",
+    "lean": "Coelestis.DefectsDiffusion.deriv_frenkelFreeEnergy_eq_zero_iff",
+    "assumptions": "kT>0，0<n<N，n<N′；G(n)=nE−kT[ln C(N,n)+ln C(N′,n)] 的 Stirling 形式，E 为任意实数。",
+    "conclusion": "G′(n)=0 当且仅当 n²/((N−n)(N′−n))=exp(−E/kT)。",
+    "gap": "教科书形式 n=√(NN′)exp(−E/2kT) 只是稀释极限，同文件以严格上界给出。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/FrenkelSchottky.lean#L72",
+    "role": "result"
+  },
+  {
+    "id": "DD-04.2",
+    "lean": "Coelestis.DefectsDiffusion.frenkelFreeEnergy_lt",
+    "assumptions": "kT>0，0<n<min(N,N′)，n 不等于精确驻点 n*=2qNN′/(q(N+N′)+√(q²(N−N′)²+4qNN′))，q=exp(−E/kT)。",
+    "conclusion": "G(n*)<G(n)。",
+    "gap": "振动熵省略；E 与 n 无关。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/FrenkelSchottky.lean#L241",
+    "role": "result"
+  },
+  {
+    "id": "DD-04.3",
+    "lean": "Coelestis.DefectsDiffusion.schottkyFreeEnergy_lt",
+    "assumptions": "N>0，kT>0，E>0，n>0 且 n≠n*；G(n)=nE−2kT[(N+n)ln(N+n)−n ln n−N ln N]，n*=Np/(1−p)，p=exp(−E/2kT)。",
+    "conclusion": "G(n*)<G(n)，即 n* 是 (0,∞) 上的严格全局极小点。",
+    "gap": "采用 C(N+n,n)² 计数（原子数固定）；C(N,n)² 约定未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/FrenkelSchottky.lean#L419",
+    "role": "result"
+  },
+  {
+    "id": "DD-05.1",
+    "lean": "Coelestis.DefectsDiffusion.sum_nnJump",
+    "assumptions": "d∈ℕ，a∈ℝ；nnJump d a (i,±)=±a eᵢ ∈ EuclideanSpace ℝ (Fin d)。",
+    "conclusion": "2d 个最近邻跳跃向量之和为 0。",
+    "gap": "只针对简单立方晶格的 ±a eᵢ；d=0 时为空和。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L66",
+    "role": "supporting"
+  },
+  {
+    "id": "DD-05.2",
+    "lean": "Coelestis.DefectsDiffusion.norm_nnJump",
+    "assumptions": "d∈ℕ，a∈ℝ，p:Fin d×Bool。",
+    "conclusion": "‖nnJump d a p‖=|a|，即每次跳跃长度为 |a|。",
+    "gap": "只针对简单立方晶格最近邻跳跃。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L72",
+    "role": "supporting"
+  },
+  {
+    "id": "DD-05.3",
+    "lean": "Coelestis.DefectsDiffusion.latticeWalk_average",
+    "assumptions": "d>0，a∈ℝ，n∈ℕ；对 (2d)^n 个等概率跳跃序列取均匀平均（walkMean、walkMeanSq）。",
+    "conclusion": "⟨Xₙ⟩=0 且 ⟨|Xₙ|²⟩=n a²。",
+    "gap": "各跳等概率且相互独立（均匀平均）；跳跃相关（DD-10）与非立方晶格未涉及。由 PS-07 的 latticeChain_average 得到。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L80",
+    "role": "result"
+  },
+  {
+    "id": "DD-05.4",
+    "lean": "Coelestis.DefectsDiffusion.latticeWalk_axisMeanSq",
+    "assumptions": "d>0，a∈ℝ，n∈ℕ，i:Fin d；对 (2d)^n 个等概率跳跃序列取均匀平均。",
+    "conclusion": "第 i 轴分量 ⟨xᵢ²⟩=n a²/d。",
+    "gap": "依赖各轴等价的对称性；各向异性跳跃率未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L108",
+    "role": "result"
+  },
+  {
+    "id": "DD-05.5",
+    "lean": "Coelestis.DefectsDiffusion.latticeWalk_of_indep",
+    "assumptions": "概率空间 (Ω,μ)；n 个跳跃 r_k 几乎处处强可测、几乎必然取 ±a eᵢ 之一、两两独立、分布在 r↦−r 下对称。",
+    "conclusion": "∫Σr_k=0 且 ∫‖Σr_k‖²=n a²。",
+    "gap": "允许各轴跳跃概率不等，但此时不给出逐轴结果；只需两两独立；由 PS-07 的 freelyJointed_of_indep 得到。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "DD-05.6",
+    "lean": "Coelestis.DefectsDiffusion.poissonMeasure_mean",
+    "assumptions": "r∈ℝ≥0，Mathlib 的 poissonMeasure r（ℕ 上的 Poisson 分布）。",
+    "conclusion": "∫ n d Po(r)=r，即 Poisson 分布的均值为 r。",
+    "gap": "只给均值；方差等高阶矩未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L162",
+    "role": "supporting"
+  },
+  {
+    "id": "DD-05.7",
+    "lean": "Coelestis.DefectsDiffusion.poissonWalk_meanSq",
+    "assumptions": "d>0，a∈ℝ，Γ,t∈ℝ≥0；跳跃次数服从均值 Γt 的 Poisson 分布且与方向独立，⟨r²⟩(t)=∫ walkMeanSq d a n dPo(Γt)。",
+    "conclusion": "⟨r²⟩=Γ a² t，且等于 2 d D t，D=Γa²/(2d)。",
+    "gap": "Poisson 混合以定义形式给出（全期望公式），未构造连续时间随机过程；Gaussian/中心极限形式与 Fick 连续极限未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L168",
+    "role": "result"
+  },
+  {
+    "id": "DD-05.8",
+    "lean": "Coelestis.DefectsDiffusion.poissonWalk_axisMeanSq",
+    "assumptions": "d>0，a∈ℝ，Γ,t∈ℝ≥0，i:Fin d；同上 Poisson 平均。",
+    "conclusion": "⟨xᵢ²⟩(t)=2 D t，D=Γa²/(2d)。",
+    "gap": "同上；依赖各轴等价。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/LatticeRandomWalk.lean#L182",
+    "role": "result"
+  },
+  {
+    "id": "DD-10.1",
+    "lean": "Coelestis.DefectsDiffusion.tracerCorrelationFactor_eq_of_geometric",
+    "assumptions": "以 cₖ 表示依赖正滞后 k 的平均跃迁夹角余弦，假设对所有 k≥1 有 cₖ=ρᵏ，且 |ρ|<1。",
+    "conclusion": "正滞后序列绝对可和，且 f=1+2Σₖ≥₁cₖ=(1+ρ)/(1−ρ)。",
+    "gap": "几何相关律是显式输入。空位迁移机理和晶格对称性是否满足该规律需另行验证。",
+    "evidence": "Coelestis/DefectsDiffusion/TracerCorrelation.lean#L42",
+    "role": "conditional"
+  },
+  {
+    "id": "DD-10.2",
+    "lean": "Coelestis.DefectsDiffusion.tendsto_finiteTracerCorrelationFactor_of_geometric",
+    "assumptions": "以 cₖ 表示依赖正滞后 k 的平均跃迁夹角余弦，假设对所有 k≥1 有 cₖ=ρᵏ，且 |ρ|<1。",
+    "conclusion": "有限步归一化对角项与成对相关项之和随步数增大趋于 (1+ρ)/(1−ρ)。",
+    "gap": "从等长跳跃平方位移展开后的标量计数式出发。实际时间内的跃迁次数与扩散系数未涉及。",
+    "evidence": "Coelestis/DefectsDiffusion/TracerCorrelation.lean#L58",
+    "role": "conditional"
+  },
+  {
+    "id": "DD-13.1",
+    "lean": "Coelestis.DefectsDiffusion.reduced_regime_iff",
+    "assumptions": "K_R>0，p_O₂>0，n>0；还原反应质量作用 [V_O]n²p_O₂^{1/2}=K_R；近似电中性 n=2[V_O]（作为该区间的假设）。",
+    "conclusion": "两式成立当且仅当 n=(2K_R)^{1/3}p_O₂^{−1/6} 且 [V_O]=(K_R/4)^{1/3}p_O₂^{−1/6}。",
+    "gap": "哪个区间适用是关于主导缺陷的假设，未证明被忽略项很小。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/BrouwerPowerLaws.lean#L93",
+    "role": "result"
+  },
+  {
+    "id": "DD-13.2",
+    "lean": "Coelestis.DefectsDiffusion.acceptor_regime_iff",
+    "assumptions": "K_R>0，[A′]>0，p_O₂>0，n>0；质量作用 [V_O]n²p_O₂^{1/2}=K_R；受主主导电中性 [A′]=2[V_O]。",
+    "conclusion": "两式成立当且仅当 n=(2K_R/[A′])^{1/2}p_O₂^{−1/4} 且 [V_O]=[A′]/2。",
+    "gap": "完整电中性方程与区间交叉未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/BrouwerPowerLaws.lean#L141",
+    "role": "result"
+  },
+  {
+    "id": "DD-13.3",
+    "lean": "Coelestis.DefectsDiffusion.acceptor_regime_holes",
+    "assumptions": "同 DD-13.2 的假设，再加本征电子平衡 n·p=K_i。",
+    "conclusion": "p=K_i([A′]/(2K_R))^{1/2}p_O₂^{1/4}。",
+    "gap": "空穴是少数载流子推论；氧化区（间隙氧、金属空位）未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/DefectsDiffusion/BrouwerPowerLaws.lean#L161",
+    "role": "result"
+  },
+  {
+    "id": "NE-11.1",
+    "lean": "OMAI.PhyslibBridge.MDCorrelations.catalogMSD_eq_vacf",
+    "assumptions": "N 个原子、三个 Cartesian 分量的离散采样轨迹 r、v（以自然数时间步为指标），时间原点 t=1,…,n 取平均；位置按 r(t+1)=r(t)+dt·v(t) 推进（hr）；速度记录以 n 为周期，v(t+n)=v(t)（hv，对应循环 FFT 相关器）；任意滞后 τ∈ℕ。",
+    "conclusion": "对每个 τ，样本 MSD（catalogMSD，按原点与原子平均）等于 dt²·[τ·Cv(0)+2·Σ_{k=1}^{τ-1}(τ−k)·Cv(k)]，其中 Cv 为同样原点平均的样本速度自相关（catalogVACF）；即 Einstein 与 Green–Kubo 两种扩散估计量是轨迹的同一函数。",
+    "gap": "只是有限采样、周期记录上的代数恒等式；未定义扩散系数，未取长时极限或连续时间积分，未涉及系综平均、遍历性、非周期（零填充）记录或估计量收敛。",
+    "evidence": "vendor/openmaterials-ai/OMAIMDCorrelations.lean#L206",
+    "role": "result"
+  },
+  {
+    "id": "NE-12.1",
+    "lean": "Coelestis.Nonequilibrium.mori_zwanzig_dyson",
+    "assumptions": "有限指标集上的任意复方阵 L、P，实时间 t，Q = I − P。",
+    "conclusion": "exp(tL) = exp(tQL) + ∫₀ᵗ exp((t−s)L) PL exp(sQL) ds。积分为带方向的矩阵值 Bochner 区间积分。",
+    "gap": "覆盖有限矩阵分解。公式无需 P 幂等或算符对易。连续空间中的无界生成元及其定义域不在此声明范围内。",
+    "evidence": "Coelestis/Nonequilibrium/MoriZwanzig.lean#L30",
+    "role": "result"
+  },
+  {
+    "id": "NE-12.2",
+    "lean": "Coelestis.Nonequilibrium.mori_zwanzig_langevin",
+    "assumptions": "有限指标集上的任意复方阵 L、P，实时间 t，Q = I − P。",
+    "conclusion": "exp(tL) 的时间导数等于瞬时项 exp(tL)PL、涨落力 exp(tQL)QL 以及记忆项 ∫₀ᵗ exp((t−s)L) PL exp(sQL) QL ds 的和。",
+    "gap": "给出有限矩阵层面的精确广义 Langevin 方程。噪声的随机解释与涨落耗散关系不在此声明范围内。",
+    "evidence": "Coelestis/Nonequilibrium/MoriZwanzig.lean#L60",
+    "role": "result"
+  },
+  {
+    "id": "NE-12.3",
+    "lean": "Coelestis.Nonequilibrium.mori_zwanzig_force_in_kernel",
+    "assumptions": "有限指标集上的复方阵 L、P，P² = P，实时间 t，Q = I − P。",
+    "conclusion": "P exp(tQL) QL = 0，因此涨落力作用后的向量属于 P 的核。",
+    "gap": "只需代数投影，不要求 P 自伴，也不假设内积意义下的正交投影。",
+    "evidence": "Coelestis/Nonequilibrium/MoriZwanzig.lean#L90",
+    "role": "supporting"
+  },
+  {
+    "id": "NE-13.1",
+    "lean": "Coelestis.Nonequilibrium.reservoir_entropy_le_heat",
+    "assumptions": "有限维热库，厄米 H_R，β>0，初态为 Gibbs 态 γ，末态 σ' 任意。",
+    "conclusion": "S(σ')−S(γ) ≤ β·Q，Q=Tr(σ'H_R)−Tr(γH_R)。",
+    "gap": "只针对热库本身；由 SM-02 的 Gibbs 变分原理得到，不涉及系统。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L121",
+    "role": "supporting"
+  },
+  {
+    "id": "NE-13.2",
+    "lean": "Coelestis.Nonequilibrium.entropy_balance",
+    "assumptions": "系统与热库初态为乘积态 ρ⊗σ（σ 任意），经联合幺正 U 演化。",
+    "conclusion": "S(ρ)+S(σ) ≤ S(ρ'_S)+S(σ'_R)。",
+    "gap": "依赖初始无关联；未给出互信息的等式形式。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L135",
+    "role": "supporting"
+  },
+  {
+    "id": "NE-13.3",
+    "lean": "Coelestis.Nonequilibrium.landauer_bound",
+    "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。k_B>0，T>0。",
+    "conclusion": "k_B T (S(ρ)−S(ρ'_S)) ≤ Q（Reeb–Wolf 形式的 Landauer 原理）。",
+    "gap": "未含 Reeb–Wolf 有限尺寸修正与取等条件；热库须有限维且初始为热态、无初始关联。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L145",
+    "role": "result"
+  },
+  {
+    "id": "NE-13.4",
+    "lean": "Coelestis.Nonequilibrium.landauer_bound_classical",
+    "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。初态为分布 p 的对角态，且假设末态系统边缘为分布 p' 的对角态。",
+    "conclusion": "k_B T (H(p)−H(p')) ≤ Q，Shannon 熵以 nat 计。",
+    "gap": "末态对角是显式假设；无主方程或随机热力学模型。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L164",
+    "role": "result"
+  },
+  {
+    "id": "NE-13.5",
+    "lean": "Coelestis.Nonequilibrium.landauer_erasure_bit",
+    "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。系统为一个比特，初态最大混合。",
+    "conclusion": "k_B T ln2 − k_B T S(ρ'_S) ≤ Q；完美复位时即 k_B T ln2。",
+    "gap": "保留残余熵项：有限热库下无法精确复位到纯态（第三定律型结论，未形式化），故不以纯末态为假设。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L178",
+    "role": "result"
+  },
+  {
+    "id": "NE-13.6",
+    "lean": "Coelestis.Nonequilibrium.landauer_erasure_bits",
+    "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。系统为 n 比特寄存器 Fin n→Fin 2，初态最大混合。",
+    "conclusion": "n·k_B T ln2 − k_B T S(ρ'_S) ≤ Q。",
+    "gap": "同 NE-13.5，保留残余熵项。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L192",
+    "role": "result"
+  },
+  {
+    "id": "NE-13.7",
+    "lean": "Coelestis.Nonequilibrium.work_ge_neqFreeEnergy_change",
+    "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。系统哈密顿量 H_S 任意矩阵；功 W 定义为系统能量变化加 Q。",
+    "conclusion": "F(ρ'_S)−F(ρ) ≤ W，F(ρ)=Tr(ρH_S)−k_B T S(ρ)。",
+    "gap": "W 按能量守恒定义（驱动幺正注入的总能量），而非由外部驱动协议导出；H_S 未要求厄米。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L208",
+    "role": "result"
+  },
+  {
+    "id": "NE-14.1",
+    "lean": "Coelestis.Nonequilibrium.entropyProduction_nonneg",
+    "assumptions": "有限状态 Fin n，跃迁速率 k_ij≥0，且 k_ij=0 当且仅当 k_ji=0（微观可逆）；分布 p 处处为正，不要求归一或稳态。",
+    "conclusion": "Schnakenberg 熵产生 σ=½Σ_ij(p_i k_ij−p_j k_ji)log(p_i k_ij/(p_j k_ji)) 非负。",
+    "gap": "只给瞬时熵产生的非负性；循环分解、Kolmogorov 判据（NE-10）与连续状态未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/Schnakenberg.lean#L51",
+    "role": "result"
+  },
+  {
+    "id": "NE-14.2",
+    "lean": "Coelestis.Nonequilibrium.entropyProduction_eq_zero_iff",
+    "assumptions": "同 NE-14.1：k_ij≥0，微观可逆，p 处处为正。",
+    "conclusion": "σ=0 当且仅当对所有 i,j 有 p_i k_ij=p_j k_ji。",
+    "gap": "细致平衡针对给定的 p 表述，未单独证明此时 p 为稳态。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/Schnakenberg.lean#L56",
+    "role": "result"
+  },
+  {
+    "id": "CD-01.1",
+    "lean": "Coelestis.CondensedMatter.heisenberg_commute_totalSpin",
+    "assumptions": "N 个自旋 1/2，态空间 (Fin N→Fin 2)→ℂ；H=−J Σ_{(i,j)∈E} S_i·S_j，E 为有序对的有限集且无自环；J 为任意实数；a∈{x,y,z}。",
+    "conclusion": "H 与总自旋分量 S_tot^a 对易。",
+    "gap": "SU(2) 不变性以生成元对易表述，未写成群作用 exp(−iθ n·S)；与 S_tot² 的对易见同文件 heisenberg_commute_totalSpinSq。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/HeisenbergModel.lean#L129",
+    "role": "result"
+  },
+  {
+    "id": "CD-01.2",
+    "lean": "Coelestis.CondensedMatter.heisenberg_polarized",
+    "assumptions": "同 CD-01.1；|↑…↑⟩ 为全极化态。",
+    "conclusion": "H|↑…↑⟩=−(J|E|/4)|↑…↑⟩。",
+    "gap": "未要求 J>0；降算符作用后的多重态见同文件 heisenberg_lowering_pow_polarized，其非零性未证明。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/HeisenbergModel.lean#L158",
+    "role": "result"
+  },
+  {
+    "id": "CD-01.3",
+    "lean": "Coelestis.CondensedMatter.heisenberg_expect_ge",
+    "assumptions": "同 CD-01.1，且 J≥0；ψ 为任意态。",
+    "conclusion": "Re⟨ψ,Hψ⟩ ≥ −(J|E|/4)‖ψ‖²，因而全极化态是基态。",
+    "gap": "只对实部表述（未证明 H 厄米）；连通图上基态多重态的唯一性未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/CondensedMatter/HeisenbergModel.lean#L209",
+    "role": "result"
+  },
+  {
+    "id": "PS-01.1",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.sfDPn_eq_carothers",
+    "assumptions": "转化率 0≤p<1，线性 Schulz–Flory 模型中长度 k+1 的数分率为 (1−p)pᵏ。",
+    "conclusion": "数均聚合度 Σₖ₌₀^∞(k+1)(1−p)pᵏ=1/(1−p)。",
+    "gap": "覆盖等计量线性模型的 Carothers 式。分布作为输入，反应动力学、环化及非等计量聚合不在本声明中。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/StepGrowth.lean#L137",
+    "role": "result"
+  },
+  {
+    "id": "PS-01.2",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.dispersity_eq",
+    "assumptions": "0≤p<1，给定线性 Schulz–Flory 数分率 (1−p)pᵏ 和重分率 (k+1)(1−p)²pᵏ。",
+    "conclusion": "用各自分率计算的重均与数均聚合度之比 D_w/D_n=1+p。",
+    "gap": "覆盖母理论的 Schulz–Flory 分散系数，仅对给定分布的矩成立，分支网络及 p=1 不在定义的物理范围内。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/StepGrowth.lean#L159",
+    "role": "result"
+  },
+  {
+    "id": "PS-01.3",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.tendsto_floryStockmayerDPw_atTop",
+    "assumptions": "整数官能度 f≥3。凝胶点定义为 p_c=1/(f−1)，凝胶前重均聚合度取 (1+p)/(1−(f−1)p)。",
+    "conclusion": "在 p 从下方趋于 p_c 时，该重均聚合度趋于 +∞。",
+    "gap": "严格验证了母理论规定的凝胶前公式的发散。阈值及公式为输入，没有由随机聚合网络证明实际凝胶形成。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/StepGrowth.lean#L203",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-02.1",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.fhDeriv2_nonneg_iff",
+    "assumptions": "Lean 的代数等价量化任意实 N,χ,φ。把表达式识读为二元混合自由能的二阶导，另需同文件导数定理的 N>0、0<φ<1。",
+    "conclusion": "定义的曲率 1/(Nφ)+1/(1−φ)−2χ 非负，当且仅当 χ≤[1/(Nφ)+1/(1−φ)]/2。",
+    "gap": "给出二元自旋分解阈值的局部曲率判据。仅由曲率非负不能推出全局热力学稳定、共存曲线或端点行为。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/FloryHuggins.lean#L83",
+    "role": "result"
+  },
+  {
+    "id": "PS-02.2",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.chiSpinodal_eq_chiCrit_iff",
+    "assumptions": "聚合度 N>0，体积分数 0<φ<1，令 χ_c=(1+1/√N)²/2，φ_c=1/(1+√N)。",
+    "conclusion": "χ_spinodal(N,φ)=χ_c 当且仅当 φ=φ_c。",
+    "gap": "给出二元临界组成的唯一等号条件。阈值的全局最小性由同文件另一不等式补足，共存曲线没有在此建立。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/FloryHuggins.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "PS-02.3",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.strictConvexOn_fhFreeEnergy_of_lt_chiCrit",
+    "assumptions": "实聚合度 N≥1，χ<χ_c(N)。自由能取 φ lnφ/N+(1−φ)ln(1−φ)+χφ(1−φ)。",
+    "conclusion": "自由能在开组成区间 (0,1) 上严格凸。",
+    "gap": "覆盖二元低相互作用区的严格凸性。这条只控制开区间，不处理临界等号或高于阈值的两相平衡。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/FloryHuggins.lean#L156",
+    "role": "result"
+  },
+  {
+    "id": "PS-03.1",
+    "lean": "ComparatorChallenges.FloryHugginsSpinodal.SpinodalCriterion",
+    "assumptions": "任意有限 n 组分。Nᵢ>0，χ 对称且对角为零，φᵢ>0 且 Σφᵢ=1。对 Σvᵢ=0 的所有切向 v，一阶方向导数为零，且非零 v 的 Hessian 二次型严格为正。",
+    "conclusion": "Prop 要求存在单一 ε>0，使开单纯形内所有不同于 φ 且与其欧氏距离小于 ε 的组成 ψ 都有 F(ψ)>F(φ)。",
+    "gap": "只陈述局部稳定的充分条件，未给出普适证明、必要性或 Hessian 退化边界。理想二元等摩尔见证只验证同组假设确可满足。",
+    "evidence": "vendor/FormalChem/ComparatorChallenges/FloryHugginsSpinodal.lean#L83",
+    "role": "statement"
+  },
+  {
+    "id": "PS-04.1",
+    "lean": "Conjectures.SquareLatticeSAW.NienhuisSquareLatticeScaling",
+    "assumptions": "cₙ 数从原点出发、在 ℤ² 上沿四个最近邻方向走 n 步且所有顶点互异的步序列。",
+    "conclusion": "Prop 断言存在 A>0、μ>1，使 cₙ/(μⁿ n^(11/32)) 在 n→∞ 时趋于 A。",
+    "gap": "是平方格计数的渐近猜想。已核算的 c₀=1、c₁=4、c₂=12 检查了编码的短程行为，未提供指数或极限的证明。",
+    "evidence": "vendor/FormalChem/Conjectures/SquareLatticeSAW.lean#L124",
+    "role": "statement"
+  },
+  {
+    "id": "PS-05.1",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.einstein_relation",
+    "assumptions": "k,T,η,a,κ 为实数，明示假设 κ>0。用 γ=6πηa、机械迁移率 μ=1/γ，扩散系数 D 定义为谐阱平衡方差 kT/κ 除以过阻尼松弛时间 γ/κ。",
+    "conclusion": "D=μkT，与 κ 消去后的形式一致。",
+    "gap": "在给定涨落及松弛模型中验证 Einstein 关系。没有从随机动力学方程推出这些输入式，η,a,T 的物理正性不在本声明的前提中。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/StokesEinstein.lean#L82",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-05.2",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.stokesEinstein",
+    "assumptions": "k,T,η,a,κ 为实数，仅假定 κ>0。球形 Stokes 摩擦 γ=6πηa 代入谐阱方差与松弛时间之比。",
+    "conclusion": "D=kT/(6πηa)。",
+    "gap": "覆盖给定球形阻力下的 Stokes–Einstein 表达式。未从流体方程推导阻力，半径与黏度为正是物理解读另需的条件。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/StokesEinstein.lean#L89",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-06.1",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.SedimentationEquilibrium.profile_zero_flux",
+    "assumptions": "任意实初始密度 n₀、热能 kT、浮力修正质量 Δm、重力 g 及高度 z，剖面预设 n(z)=n₀ exp(−Δmgz/kT)。",
+    "conclusion": "n′(z)+(Δmg/kT)n(z)=0。",
+    "gap": "验证 Boltzmann 剖面满足归一化零通量 ODE。完整物理通量需另接漂移–扩散构成关系和非退化参数，定理自身未给边界条件或唯一性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/SedimentationEquilibrium.lean#L132",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-06.2",
+    "lean": "ChemPaperLib.PolymerAndSoftMatter.SedimentationEquilibrium.freeEnergy_ge",
+    "assumptions": "有限高度指标 i。kT、参考密度 n_ref、幅度 C>0，试验密度 nᵢ 全正且总量与 qᵢ=C exp(−Δmgzᵢ/kT) 相同。",
+    "conclusion": "F(q)≤F(n)，其中 F(n)=Σᵢ[kT nᵢ ln(nᵢ/n_ref)+Δmgzᵢnᵢ]。",
+    "gap": "证明有限离散模型中给定总粒子数下的全局最小性。这条结论不含连续高度、零密度试验态或等号唯一性。",
+    "evidence": "vendor/FormalChem/ChemPaperLib/PolymerAndSoftMatter/SedimentationEquilibrium.lean#L305",
+    "role": "result"
+  },
+  {
+    "id": "PS-07.1",
+    "lean": "Coelestis.SoftMatter.endToEnd_mean_eq_zero",
+    "assumptions": "任意测度空间 (Ω,μ)，键矢量 r_i（i<N）取值于完备实内积空间 E，均可积且均值为零。",
+    "conclusion": "端到端矢量 R=Σ r_i 的积分为零：⟨R⟩=0。",
+    "gap": "只是期望的线性性；不要求概率测度，键均值为零作为前提给出，没有从取向分布推出。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L39",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-07.2",
+    "lean": "Coelestis.SoftMatter.endToEnd_meanSq_eq_sum_correlations",
+    "assumptions": "任意测度空间，键矢量取值于实内积空间 E，所有内积 ⟪r_i,r_j⟫ 可积。",
+    "conclusion": "⟨‖R‖²⟩=Σ_i Σ_j ⟨⟪r_i,r_j⟫⟩。",
+    "gap": "一般恒等式，不含任何链模型假设；‖R‖² 本身的可积性由各项可积推出，未单独陈述。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L47",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-07.3",
+    "lean": "Coelestis.SoftMatter.freelyJointed_meanSq",
+    "assumptions": "任意测度空间，内积可积，键关联 ⟨⟪r_i,r_j⟫⟩ 在 i=j 时为 b²、i≠j 时为 0。",
+    "conclusion": "⟨‖R‖²⟩=N b²。",
+    "gap": "把不相关性与均方键长作为前提；没有从独立性或均匀取向推出，这一步由 PS-07.4 完成。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L61",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-07.4",
+    "lean": "Coelestis.SoftMatter.freelyJointed_of_indep",
+    "assumptions": "概率空间，E 为带 Borel σ-代数的完备实内积空间；N 个键几乎处处强可测，几乎必然长度为 b，两两独立，每个键的分布在 r↦−r 下不变（均匀取向的推论，比均匀取向弱）。",
+    "conclusion": "⟨R⟩=0 且 ⟨‖R‖²⟩=N b²。",
+    "gap": "只用两两独立与反演对称，未构造球面均匀测度；不含端到端分布的高斯极限（中心极限定理）与回转半径。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L72",
+    "role": "result"
+  },
+  {
+    "id": "PS-07.5",
+    "lean": "Coelestis.SoftMatter.latticeChain_average",
+    "assumptions": "有限非空方向集 D，键方向 e(d)∈E 长度均为 b 且 Σ_d e(d)=0（如简单立方格子的 ±x̂,±ŷ,±ẑ）；N 键链的 |D|^N 个构象等权。",
+    "conclusion": "构象平均的 R 为 0，构象平均的 ‖R‖² 为 N b²（有限和形式）。",
+    "gap": "格子上的离散自由连接链，允许自交（理想链）；不含自回避或排除体积。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L248",
+    "role": "result"
+  },
+  {
+    "id": "PS-07.6",
+    "lean": "Coelestis.SoftMatter.freelyRotating_meanSq",
+    "assumptions": "任意测度空间，内积可积，键关联 ⟨⟪r_i,r_j⟫⟩=b² c^|i−j|，c≠1。",
+    "conclusion": "⟨‖R‖²⟩=N b²(1+c)/(1−c) − 2b²c(1−c^N)/(1−c)²。",
+    "gap": "关联律 b² cos^|i−j| θ 作为前提给出；没有从固定键角加自由扭转的几何推导出来。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L174",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-07.7",
+    "lean": "Coelestis.SoftMatter.freelyRotating_characteristicRatio",
+    "assumptions": "同一测度空间上的无限键序列 r_i（i∈ℕ），内积可积，⟨⟪r_i,r_j⟫⟩=b² c^|i−j|，b≠0，|c|<1。",
+    "conclusion": "特征比 C_N=⟨‖R_N‖²⟩/(N b²) 在 N→∞ 时趋于 C_∞=(1+c)/(1−c)。",
+    "gap": "同样以关联律为前提；c=0 时给出自由连接链的 C_∞=1。受阻旋转等更一般模型不在范围内。",
+    "evidence": "Coelestis/SoftMatter/FreelyJointedChain.lean#L191",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-08.1",
+    "lean": "Coelestis.SoftMatter.rouseMatrix_apply",
+    "assumptions": "任意 N（含 N=0,1），珠子 i,j∈Fin N；L 定义为 Mathlib pathGraph N 的 lapMatrix（度矩阵减邻接矩阵）。",
+    "conclusion": "L_ij：i=j 时为该珠子的弹簧数（端点 1、内部 2，N=1 时为 0）；|i−j|=1 时为 −1；其余为 0。",
+    "gap": "只是把 Mathlib 图拉普拉斯约定与 Rouse 矩阵逐项对照；弹簧常数取 1，k 在动力学命题中单独出现。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L86",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.2",
+    "lean": "Coelestis.SoftMatter.rouseMatrix_mulVec_rouseMode",
+    "assumptions": "任意 N 与任意自然数 p（不限 p<N）；v_p(n)=cos(pπ(n+1/2)/N)，n=0..N−1。",
+    "conclusion": "L v_p = 4 sin²(pπ/(2N)) v_p。",
+    "gap": "N=0 时为空向量平凡成立；对 p≥N 也成立但那些向量不给出新本征值。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L112",
+    "role": "result"
+  },
+  {
+    "id": "PS-08.3",
+    "lean": "Coelestis.SoftMatter.rouseEigenvalue_strictMonoOn",
+    "assumptions": "任意 N，p,q<N。",
+    "conclusion": "λ_p=4 sin²(pπ/(2N)) 在 {p<N} 上严格递增，因而互不相同（谱无简并）。",
+    "gap": "只是三角函数单调性；用于正交性与谱的证明。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L175",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.4",
+    "lean": "Coelestis.SoftMatter.rouseMode_orthogonal",
+    "assumptions": "p,q<N 且 p≠q。",
+    "conclusion": "Σ_n v_p(n) v_q(n)=0。",
+    "gap": "由 L 对称与本征值互异推出，没有直接计算三角和；未给出范数 ‖v_p‖²（N 或 N/2）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L194",
+    "role": "result"
+  },
+  {
+    "id": "PS-08.5",
+    "lean": "Coelestis.SoftMatter.rouseMode_ne_zero",
+    "assumptions": "p<N。",
+    "conclusion": "v_p≠0（首分量 cos(pπ/(2N))>0）。",
+    "gap": "未陈述归一化常数。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L209",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.6",
+    "lean": "Coelestis.SoftMatter.rouseMode_linearIndependent",
+    "assumptions": "任意 N，模式按 p∈Fin N 索引。",
+    "conclusion": "v_0,…,v_{N−1} 线性无关。",
+    "gap": "由正交与非零推出。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L233",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.7",
+    "lean": "Coelestis.SoftMatter.rouseMode_span_eq_top",
+    "assumptions": "任意 N。",
+    "conclusion": "N 个模式张成 ℝ^N，与线性无关合起来为本征基。",
+    "gap": "未构造 Mathlib Basis 对象或正交归一基，只给出张成与无关两条性质。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L249",
+    "role": "result"
+  },
+  {
+    "id": "PS-08.8",
+    "lean": "Coelestis.SoftMatter.rouseMatrix_spectrum",
+    "assumptions": "任意 N，Mathlib 矩阵谱 spectrum ℝ L。",
+    "conclusion": "spectrum ℝ L = {4 sin²(pπ/(2N)) | p<N}。",
+    "gap": "只给出本征值集合，不含重数陈述（重数由本征值互异与 N 个模式隐含）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L255",
+    "role": "result"
+  },
+  {
+    "id": "PS-08.9",
+    "lean": "Coelestis.SoftMatter.rouse_zeroMode",
+    "assumptions": "任意 N。",
+    "conclusion": "v_0 为常向量 1，λ_0=0：整体平移（质心）模式。",
+    "gap": "不含 p≥1 模式的物理解释。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L292",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.10",
+    "lean": "Coelestis.SoftMatter.rouseEigenvalue_pos",
+    "assumptions": "1≤p<N。",
+    "conclusion": "λ_p>0，故 p=0 是唯一零模。",
+    "gap": "无。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L298",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.11",
+    "lean": "Coelestis.SoftMatter.rouse_modeAmplitude",
+    "assumptions": "ζ≠0，k 任意实数；R:ℝ→ℝ^N（一个笛卡儿分量）处处可导，导数 R'(t) 满足 ζ R'(t) = −k L R(t)；p 任意。",
+    "conclusion": "X_p(t)=v_p·R(t) 满足 X_p(t)=exp(−k λ_p t/ζ) X_p(0)。",
+    "gap": "确定性 Rouse 方程，无热噪声；解的存在性未证明，作为前提给出；模式解耦由本征向量性质推出而非假设。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L317",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-08.12",
+    "lean": "Coelestis.SoftMatter.rouse_modeDecay",
+    "assumptions": "1≤p<N，ζ≠0，k≠0，同上的确定性 Rouse 方程。",
+    "conclusion": "X_p(t)=exp(−t/τ_p) X_p(0)，τ_p=ζ/(4k sin²(pπ/(2N)))。",
+    "gap": "τ_p 为正需 ζ,k>0，命题只要求非零；不含应力松弛模量或黏度。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L356",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-08.13",
+    "lean": "Coelestis.SoftMatter.rouse_centreOfMass_const",
+    "assumptions": "ζ≠0，同上的确定性 Rouse 方程。",
+    "conclusion": "Σ_n R_n(t) 不随时间变化（质心守恒）。",
+    "gap": "无外力、无噪声；有噪声时质心作布朗扩散，不在范围内。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L372",
+    "role": "conditional"
+  },
+  {
+    "id": "PS-08.14",
+    "lean": "Coelestis.SoftMatter.rouseEigenvalue_bounds",
+    "assumptions": "0<N，p≤N。",
+    "conclusion": "4(p/N)² ≤ λ_p ≤ (pπ/N)²。",
+    "gap": "由 Jordan 不等式 2x/π≤sin x≤x 得到。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L380",
+    "role": "supporting"
+  },
+  {
+    "id": "PS-08.15",
+    "lean": "Coelestis.SoftMatter.rouseEigenvalue_scaling",
+    "assumptions": "固定 p。",
+    "conclusion": "N→∞ 时 N² λ_p → p²π²（等价于 N² sin²(pπ/(2N)) → p²π²/4）。",
+    "gap": "不含连续（高斯弦）极限本身。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L401",
+    "role": "result"
+  },
+  {
+    "id": "PS-08.16",
+    "lean": "Coelestis.SoftMatter.rouseRelaxationTime_ratio",
+    "assumptions": "固定 p≥1，ζ≠0，k≠0。",
+    "conclusion": "N→∞ 时 τ_1/τ_p → p²，即长链 τ_p≈τ_1/p²。",
+    "gap": "只给比值极限，不含 τ_1∝ζN²/(kπ²) 的单独陈述（可由上一条推出）。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/SoftMatter/RouseModel.lean#L432",
+    "role": "result"
+  },
+  {
+    "id": "MR-01.1",
+    "lean": "Coelestis.MaterialsResponse.clausius_mossotti",
+    "assumptions": "取静态各向同性线性电介质中场的一个实数分量，采用 SI 单位。真空介电常数 ε₀>0，宏观场 E≠0。假设洛伦兹局域场 E_loc=E+P/(3ε₀)、诱导极化 P=NαE_loc 及宏观极化 P=ε₀(εr−1)E，N 和 α 为实数。",
+    "conclusion": "εr+2≠0，且 (εr−1)/(εr+2)=Nα/(3ε₀)。",
+    "gap": "局域场公式是模型假设。结论适用于所述标量诱导极化模型，仍待人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/ClausiusMossotti.lean#L18",
+    "role": "result"
+  },
+  {
+    "id": "MR-02.1",
+    "lean": "Coelestis.MaterialsResponse.drude_hall_field",
+    "assumptions": "载流子只有一种电子，载流子密度 n>0，电荷 −e 且 e>0，质量和弛豫时间为正。在右手系中 B 沿 z 轴，xy 平面内的洛伦兹力与 Drude 阻力达到稳态平衡，电流 j=−nev，横向开路 jᵧ=0。",
+    "conclusion": "横向电场 Eᵧ=−jₓB/(ne)。",
+    "gap": "只覆盖单载流子稳态经典 Drude 模型。签名与模型假设仍待人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/HallCoefficient.lean#L30",
+    "role": "result"
+  },
+  {
+    "id": "MR-02.2",
+    "lean": "Coelestis.MaterialsResponse.drude_hall_coefficient",
+    "assumptions": "同 MR-02.1 的稳态与横向开路条件，并假设纵向电流 jₓ 和带符号的法向磁场 B 均非零。",
+    "conclusion": "按 R_H=Eᵧ/(jₓB) 的约定，普通霍尔系数 R_H=−1/(ne)。",
+    "gap": "单种电子载流子模型中的精确结果。签名与模型假设仍待人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/HallCoefficient.lean#L45",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.1",
+    "lean": "Coelestis.MaterialsResponse.drude_steady_state_iff",
+    "assumptions": "标量版本：各向同性介质的一个笛卡尔分量；电子电荷 −e（e 为任意实数），质量 m≠0，弛豫时间 τ≠0，运动方程 m dv/dt=−eE(t)−mv/τ。恒定电场 E。",
+    "conclusion": "加速度 (−eE−mv/τ)/m=0 当且仅当 v=−eτE/m。",
+    "gap": "只给稳态的代数刻画；不含磁场与量子修正。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.2",
+    "lean": "Coelestis.MaterialsResponse.drude_dc_current",
+    "assumptions": "标量版本：各向同性介质的一个笛卡尔分量；电子电荷 −e（e 为任意实数），质量 m≠0，弛豫时间 τ≠0，运动方程 m dv/dt=−eE(t)−mv/τ。载流子密度 n，电流 j=−nev，m≠0。",
+    "conclusion": "漂移速度对应的电流 −ne·(−eτE/m)=σ₀E，σ₀=ne²τ/m。",
+    "gap": "单载流子、各向同性、能量无关的 τ。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L56",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.3",
+    "lean": "Coelestis.MaterialsResponse.drude_relaxation",
+    "assumptions": "标量版本：各向同性介质的一个笛卡尔分量；电子电荷 −e（e 为任意实数），质量 m≠0，弛豫时间 τ≠0，运动方程 m dv/dt=−eE(t)−mv/τ。恒定电场 E；v:ℝ→ℝ 在每一时刻满足 HasDerivAt v ((−eE−mv/τ)/m)。",
+    "conclusion": "v(t)=v_ss+(v(0)−v_ss)e^{−t/τ}，v_ss=−eτE/m（解的唯一性与闭式）。",
+    "gap": "只处理恒定电场；唯一性借用 Stoodfast 的 relaxation_unique。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L63",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.4",
+    "lean": "Coelestis.MaterialsResponse.drude_tendsto_drift",
+    "assumptions": "标量版本：各向同性介质的一个笛卡尔分量；电子电荷 −e（e 为任意实数），质量 m≠0，弛豫时间 τ≠0，运动方程 m dv/dt=−eE(t)−mv/τ。恒定电场，τ>0，v 为运动方程在全实轴上的解。",
+    "conclusion": "t→∞ 时 v(t)→−eτE/m。",
+    "gap": "需要 τ>0；未给出收敛速率以外的估计。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L82",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.5",
+    "lean": "Coelestis.MaterialsResponse.drude_ac_ansatz_iff",
+    "assumptions": "标量版本：各向同性介质的一个笛卡尔分量；电子电荷 −e（e 为任意实数），质量 m≠0，弛豫时间 τ≠0，运动方程 m dv/dt=−eE(t)−mv/τ。复电场 E(t)=E₀e^{−iωt}，试探解 v(t)=v₀e^{−iωt}（ω 实数，E₀、v₀ 复数）。",
+    "conclusion": "试探解在每一时刻满足复运动方程当且仅当 v₀=−eτE₀/(m(1−iωτ))。",
+    "gap": "只考虑谐波试探解，不涉及一般交流解或瞬态。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L98",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.6",
+    "lean": "Coelestis.MaterialsResponse.drude_ac_current",
+    "assumptions": "标量版本：各向同性介质的一个笛卡尔分量；电子电荷 −e（e 为任意实数），质量 m≠0，弛豫时间 τ≠0，运动方程 m dv/dt=−eE(t)−mv/τ。复振幅 v₀=−eτE₀/(m(1−iωτ))，载流子密度 n。",
+    "conclusion": "电流振幅 −nev₀=σ(ω)E₀，σ(ω)=σ₀/(1−iωτ)。",
+    "gap": "采用 e^{−iωt} 约定；物理场取实部。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L127",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.7",
+    "lean": "Coelestis.MaterialsResponse.drudeSigma_re",
+    "assumptions": "σ(ω)=σ₀/(1−iωτ)，σ₀=ne²τ/m，参数均为实数。",
+    "conclusion": "Re σ(ω)=σ₀/(1+ω²τ²)。",
+    "gap": "纯复数代数，不需正性假设。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L153",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.8",
+    "lean": "Coelestis.MaterialsResponse.drudeSigma_im",
+    "assumptions": "同 MR-03.7。",
+    "conclusion": "Im σ(ω)=σ₀ωτ/(1+ω²τ²)。",
+    "gap": "纯复数代数；符号依赖 e^{−iωt} 约定。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L160",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.9",
+    "lean": "Coelestis.MaterialsResponse.drudeSigma_re_pos",
+    "assumptions": "n>0，e≠0，τ>0，m>0，ω 任意实数。",
+    "conclusion": "Re σ(ω)>0。",
+    "gap": "只证明正性，未涉及 Kramers–Kronig 或求和规则。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L167",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.10",
+    "lean": "Coelestis.MaterialsResponse.drudeSigma_tendsto_zero",
+    "assumptions": "τ≠0，其余参数任意实数。",
+    "conclusion": "ω→+∞ 时 σ(ω)→0（复数意义下）。",
+    "gap": "只取 ω→+∞ 方向。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L191",
+    "role": "result"
+  },
+  {
+    "id": "MR-03.11",
+    "lean": "Coelestis.MaterialsResponse.drude_omega_mul_im_tendsto",
+    "assumptions": "τ≠0，m≠0。",
+    "conclusion": "ω→+∞ 时 ω·Im σ(ω)→ne²/m=σ₀/τ（自由载流子等离子频率系数 ε₀ω_p²）。",
+    "gap": "未引入 ε₀ 与 ω_p 的显式定义。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/Drude.lean#L221",
+    "role": "result"
+  },
+  {
+    "id": "MR-05.1",
+    "lean": "Coelestis.MaterialsResponse.debyeLoss_eq_half_iff",
+    "assumptions": "ε_∞<ε_s；τ、ω 为任意实数；损耗 ε''=−Im ε（e^{+iωt} 约定）。",
+    "conclusion": "ε''=(ε_s−ε_∞)/2 当且仅当 ωτ=1。",
+    "gap": "另有定理给出 ε''≤(ε_s−ε_∞)/2。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/DebyeRelaxation.lean#L88",
+    "role": "result"
+  },
+  {
+    "id": "MR-05.2",
+    "lean": "Coelestis.MaterialsResponse.debye_cole_cole",
+    "assumptions": "ε_∞、ε_s、τ、ω 为任意实数。",
+    "conclusion": "(ε'−(ε_s+ε_∞)/2)²+ε''²=((ε_s−ε_∞)/2)²。",
+    "gap": "上半圆被覆盖（除端点 ε_∞）由另一定理给出。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/DebyeRelaxation.lean#L108",
+    "role": "result"
+  },
+  {
+    "id": "MR-05.3",
+    "lean": "Coelestis.MaterialsResponse.debye_response_integral",
+    "assumptions": "τ>0；响应脉冲 f(t)=(Δε/τ)e^{−t/τ}（t≥0），t<0 时为 0。",
+    "conclusion": "∫_ℝ f(t)e^{−iωt}dt=ε(ω)−ε_∞。",
+    "gap": "Kramers–Kronig 关系与半平面解析性未证明；因果性只体现在这一显式变换。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/DebyeRelaxation.lean#L182",
+    "role": "result"
+  },
+  {
+    "id": "MR-06.1",
+    "lean": "Coelestis.MaterialsResponse.lorentz_ode_iff",
+    "assumptions": "ω₀>0，γ>0，驱动幅值 E₀≠0。极化 P 和驱动 E 都采用 exp(−iωt) 的时谐形式，极化振幅为 (ε−1)E₀。",
+    "conclusion": "时谐极化满足 P″+γP′+ω₀²P=SE，当且仅当 ε=1+S/(ω₀²−ω²−iγω)。",
+    "gap": "只覆盖一个各向同性标量共振及其时谐响应。 人工科学审核待完成。",
+    "evidence": "Coelestis/MaterialsResponse/LorentzOscillator.lean#L56",
+    "role": "result"
+  },
+  {
+    "id": "MR-06.2",
+    "lean": "Coelestis.MaterialsResponse.lorentz_loss",
+    "assumptions": "ω₀>0，γ>0，S≥0，ω≥0，采用 exp(−iωt) 的约定。",
+    "conclusion": "Im ε(ω)=Sγω/[(ω₀²−ω²)²+(γω)²]≥0。",
+    "gap": "阻尼为严格正的常量。 人工科学审核待完成。",
+    "evidence": "Coelestis/MaterialsResponse/LorentzOscillator.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "MR-06.3",
+    "lean": "Coelestis.MaterialsResponse.lorentz_f_sum",
+    "assumptions": "ω₀>0，γ>0，S≥0，背景相对介电常数取 1。",
+    "conclusion": "ω Im ε(ω) 在 (0, ∞) 上可积，积分为 πS/2，与阻尼 γ 和固有角频率 ω₀ 无关。",
+    "gap": "只覆盖一个有正阻尼的束缚振子。 人工科学审核待完成。",
+    "evidence": "Coelestis/MaterialsResponse/LorentzOscillator.lean#L247",
+    "role": "result"
+  },
+  {
+    "id": "MR-07.1",
+    "lean": "Coelestis.MaterialsResponse.swapOp_eq",
+    "assumptions": "两个自旋 ½，ℂ²⊗ℂ² 以 Fin 2×Fin 2 为指标的 4×4 复矩阵；Pauli 矩阵显式写出，σ₁·σ₂=Σ_a σᵃ⊗σᵃ（Kronecker 积）；P 为交换两自旋标签的矩阵。",
+    "conclusion": "P=(1+σ₁·σ₂)/2。",
+    "gap": "只在两个自旋 ½ 上；多自旋与高自旋未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/HeisenbergExchange.lean#L49",
+    "role": "result"
+  },
+  {
+    "id": "MR-07.2",
+    "lean": "Coelestis.MaterialsResponse.sigmaDot_mulVec_of_symm",
+    "assumptions": "v 为两自旋向量，满足 P v=v（交换对称，三重态）。",
+    "conclusion": "(σ₁·σ₂)v=v。",
+    "gap": "以交换对称性刻画三重态，未给出显式基。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/HeisenbergExchange.lean#L59",
+    "role": "result"
+  },
+  {
+    "id": "MR-07.3",
+    "lean": "Coelestis.MaterialsResponse.sigmaDot_mulVec_of_antisymm",
+    "assumptions": "v 为两自旋向量，满足 P v=−v（交换反对称，单重态）。",
+    "conclusion": "(σ₁·σ₂)v=−3v。",
+    "gap": "以交换反对称性刻画单重态。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/HeisenbergExchange.lean#L64",
+    "role": "result"
+  },
+  {
+    "id": "MR-07.4",
+    "lean": "Coelestis.MaterialsResponse.exchange_eq_heisenberg",
+    "assumptions": "实数 E_s、E_t；H=((E_s+E_t)/2)·1+((E_t−E_s)/2)·P，S₁·S₂=(σ₁·σ₂)/4（ħ=1）。",
+    "conclusion": "H=((E_s+3E_t)/4)·1−(E_s−E_t)·S₁·S₂，即 J=E_s−E_t。",
+    "gap": "只是系数恒等式；单重态与三重态能量本身（库仑与交换积分）未计算。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/HeisenbergExchange.lean#L72",
+    "role": "result"
+  },
+  {
+    "id": "MR-08.1",
+    "lean": "OMAI.PhyslibBridge.Sommerfeld.wiedemannFranz_constantTransport",
+    "assumptions": "输运分布 Σ0 与能量无关（常数，可为任意实数）；化学势 μ 任意；e≠0，k_B>0，T>0；Onsager 动力学积分 K_k=∫Σ0(E−μ)^k(−∂f/∂E)dE，其中 −∂f/∂E 为 Fermi 窗函数 e^x/(1+e^x)²/(k_BT)，x=(E−μ)/(k_BT)。",
+    "conclusion": "以 σ=e²K_0、S=−(K_1/K_0)/(eT)、κ_e=(K_2−K_1²/K_0)/T 定义时，热电势 S=0，且 κ_e=(π²/3)(k_B/e)²·σ·T，即 Lorenz 数为 π²k_B²/(3e²)。",
+    "gap": "仅限能量无关的输运分布，此时结果精确；一般能量依赖的输运分布下的低温 Sommerfeld 展开（含高阶修正）及非弹性散射导致的偏离未涉及；σ、S、κ_e 由 Onsager 积分的表达式给出，未从 Boltzmann 方程推导。",
+    "evidence": "vendor/openmaterials-ai/OMAISommerfeldTransport.lean#L232",
+    "role": "result"
+  },
+  {
+    "id": "MR-11.1",
+    "lean": "OMAI.PhyslibBridge.StaticDielectric.lyddaneSachsTeller",
+    "assumptions": "有限光学坐标集上的 Γ 点动力学矩阵 D 正定（hD）；质量加权 Born 电荷矩阵 Z（n×3）与常数 c 任意；高频介电张量 ε_∞ 为 3×3 实矩阵，方向 u 满足 u·ε_∞·u>0（hu）；静态介电张量定义为 ε_0=ε_∞+c·Zᵀ D⁻¹ Z；长波非解析修正取 Gonze–Lee 形式 c(Zu)(Zu)ᵀ/(u·ε_∞·u)。",
+    "conclusion": "D 加非解析修正后的矩阵为 Hermitian，且其本征值之积（纵向 ω_LO² 之积）与 D 本征值之积（横向 ω_TO² 之积）之比等于 (u·ε_0·u)/(u·ε_∞·u)。",
+    "gap": "只给出沿单一方向 u 的本征值乘积之比；ε_0 与非解析修正按上述公式定义而非由微观推导；未证明 ω_LO² 为正或与 ω_TO² 一一配对，也未单独陈述单一极性模的 ω_L²/ω_T²=ε(0)/ε(∞)。",
+    "evidence": "vendor/openmaterials-ai/OMAIStaticDielectric.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "MR-12.1",
+    "lean": "Coelestis.MaterialsResponse.electronDensity_mul_holeDensity",
+    "assumptions": "非简并（Boltzmann）统计：n=N_c·exp(−(E_c−μ)/kT)，p=N_v·exp(−(μ−E_v)/kT) 作为定义；参数为任意实数。",
+    "conclusion": "n·p=N_c N_v exp(−(E_c−E_v)/kT)，与 μ 无关。",
+    "gap": "只是指数函数的代数恒等式；N_c、N_v 由态密度的推导未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/MassAction.lean#L42",
+    "role": "result"
+  },
+  {
+    "id": "MR-12.2",
+    "lean": "Coelestis.MaterialsResponse.electronDensity_eq_holeDensity_iff",
+    "assumptions": "N_c>0，N_v>0，kT>0；E_c、E_v、μ 为任意实数。",
+    "conclusion": "n=p 当且仅当 μ=μ_i=(E_c+E_v)/2+(kT/2)ln(N_v/N_c)。",
+    "gap": "未假设 E_c>E_v；简并统计未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/MassAction.lean#L52",
+    "role": "result"
+  },
+  {
+    "id": "MR-12.3",
+    "lean": "Coelestis.MaterialsResponse.electronDensity_mul_holeDensity_eq_sq",
+    "assumptions": "N_c>0，N_v>0，kT>0；n_i 定义为 μ=μ_i 处的电子密度。",
+    "conclusion": "对任意 μ，n·p=n_i²。",
+    "gap": "掺杂与电中性条件（MR-13）未在此处涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/MassAction.lean#L82",
+    "role": "result"
+  },
+  {
+    "id": "MR-13.1",
+    "lean": "Englib.Semiconductor.IsDoped.eq",
+    "assumptions": "实 N,i,n,p，假定电子密度 n>0、质量作用 np=i²，以及电中性 n=p+N。",
+    "conclusion": "n=(N+√(N²+4i²))/2。",
+    "gap": "覆盖母理论的电子密度代数式。未定义 n,p 作为费米能级函数，也未证明满足中性的费米能级存在且唯一。",
+    "evidence": "vendor/Englib/Englib/Materials/Semiconductor.lean#L58",
+    "role": "result"
+  },
+  {
+    "id": "MR-13.2",
+    "lean": "Englib.Semiconductor.IsDoped.gt",
+    "assumptions": "实 N,i,n,p，n>0、np=i²、n=p+N，此外本征密度 i>0 且净施主浓度 N>0。",
+    "conclusion": "n>i 且 p<i。",
+    "gap": "给出正净掺杂对两类载流子的定性比较，依赖质量作用与中性关系，未确定费米能级。",
+    "evidence": "vendor/Englib/Englib/Materials/Semiconductor.lean#L69",
+    "role": "supporting"
+  },
+  {
+    "id": "MR-13.3",
+    "lean": "OMAI.PhyslibBridge.ElectronicStatistics.exists_unique_fermiLevel",
+    "assumptions": "有限非空能级集，各能级 E_b 任意，简并度 g_b>0（hg）；k_BT>0（hkT）；目标电子数 N 满足 0<N<Σ_b g_b（hN0、hN）；电子数为态密度 Σ_b g_b δ(E−E_b) 对 Fermi 函数 1/(1+e^((E−μ)/k_BT)) 的积分。",
+    "conclusion": "存在唯一的化学势 μ，使 Σ_b g_b/(1+e^((E_b−μ)/k_BT))=N。",
+    "gap": "只处理固定电子数下有限能级的 Fermi 能级唯一性；未涉及以掺杂 N_D−N_A 表示的电中性条件、导带/价带载流子密度作为 E_F 的函数（连续态密度），也未给出 n=(N+√(N²+4n_i²))/2 的显式形式（由 MR-13.1 另给）。",
+    "evidence": "vendor/openmaterials-ai/OMAIElectronicStatistics.lean#L127",
+    "role": "result"
+  },
+  {
+    "id": "MR-14.1",
+    "lean": "Coelestis.MaterialsResponse.builtInPotential_eq_of_equilibrium",
+    "assumptions": "N_c、N_v、kT、q>0；非简并 Boltzmann 密度；n 区导带下移 qV_bi 后电子密度为 N_D，p 区空穴密度为 N_A，两侧 Fermi 能级相同（同质结）。",
+    "conclusion": "V_bi=(kT/q)ln(N_A N_D/n_i²)，n_i²=N_c N_v exp(−(E_c−E_v)/kT)。",
+    "gap": "完全电离与公共 Fermi 能级是假设；耗尽区静电学未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/PNJunction.lean#L61",
+    "role": "result"
+  },
+  {
+    "id": "MR-14.2",
+    "lean": "Coelestis.MaterialsResponse.shockley_diode_law",
+    "assumptions": "p_n0=n_i²/N_D，n_p0=n_i²/N_A；结定律：边界少子密度等于平衡值乘 exp(qV/kT)；过剩少子按 Δ·exp(−x/L) 衰减；总电流为两侧边界少子扩散电流之和（耗尽区无复合）。",
+    "conclusion": "J=J_s(exp(qV/kT)−1)，J_s=q n_i²(D_p/(L_p N_D)+D_n/(L_n N_A))。",
+    "gap": "结定律与无复合是输入；低注入只在文档中说明；大注入与 n=2 复合电流未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/PNJunction.lean#L158",
+    "role": "result"
+  },
+  {
+    "id": "MR-14.3",
+    "lean": "Coelestis.MaterialsResponse.idealDiodeCurrent_strictMono",
+    "assumptions": "J_s>0，q>0，kT>0。",
+    "conclusion": "V↦J_s(exp(qV/kT)−1) 严格递增。",
+    "gap": "与 Englib Diode.current_strictMono 内容重叠；J(0)=0 与 V→−∞ 时 J→−J_s 见同文件。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/MaterialsResponse/PNJunction.lean#L181",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.1",
+    "lean": "Coelestis.Microstructure.readShockley_pos",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀>0，0<θ<e^A。",
+    "conclusion": "γ(θ)>0。",
+    "gap": "只给出正性区间；低角度理论的物理适用范围（约 θ≲15°）不在声明中。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L52",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.2",
+    "lean": "Coelestis.Microstructure.readShockley_neg",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀>0，θ>e^A。",
+    "conclusion": "γ(θ)<0。",
+    "gap": "负值说明公式超出物理范围，不描述大角度晶界。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L61",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-04.3",
+    "lean": "Coelestis.Microstructure.hasDerivAt_readShockley",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），θ>0，E₀、A 任意实数。",
+    "conclusion": "γ 在 θ 处可导，γ'(θ)=E₀(A−1−ln θ)。",
+    "gap": "纯微积分步骤。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L70",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-04.4",
+    "lean": "Coelestis.Microstructure.readShockley_strictMonoOn",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀>0，A 任意。",
+    "conclusion": "γ 在 (0,e^{A−1}] 上严格递增。",
+    "gap": "无。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L82",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.5",
+    "lean": "Coelestis.Microstructure.readShockley_strictAntiOn",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀>0，A 任意。",
+    "conclusion": "γ 在 [e^{A−1},∞) 上严格递减。",
+    "gap": "区间延伸到公式已为负的区域，仅是函数性质。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L96",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.6",
+    "lean": "Coelestis.Microstructure.readShockley_lt_max",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀>0，θ>0，θ≠θ_m=e^{A−1}。",
+    "conclusion": "γ(θ)<γ(θ_m)，即 θ_m 是 (0,∞) 上唯一全局最大点。",
+    "gap": "θ_m 是否落在低角度范围内取决于材料常数 A，声明不涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L111",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.7",
+    "lean": "Coelestis.Microstructure.readShockley_max_eq",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀、A 任意实数。",
+    "conclusion": "γ(e^{A−1})=E₀e^{A−1}，即 γ_m=E₀θ_m。",
+    "gap": "无。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.8",
+    "lean": "Coelestis.Microstructure.readShockley_div_max",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀≠0，θ>0，θ_m=e^{A−1}，γ_m=γ(θ_m)。",
+    "conclusion": "γ(θ)/γ_m=(θ/θ_m)(1−ln(θ/θ_m))。",
+    "gap": "无。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L126",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.9",
+    "lean": "Coelestis.Microstructure.tendsto_readShockley_zero",
+    "assumptions": "γ(θ)=E₀θ(A−ln θ)（readShockley），E₀、A 任意实数。",
+    "conclusion": "θ→0⁺ 时 γ(θ)→0。",
+    "gap": "无。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L136",
+    "role": "result"
+  },
+  {
+    "id": "MK-04.10",
+    "lean": "Coelestis.Microstructure.readShockley_of_dislocation_wall",
+    "assumptions": "位错墙模型作为显式前提：间距 D=b/θ，每根位错能量 τ ln(αD/r₀)+E_core，τ=μb²/(4π(1−ν))，μ>0，ν<1，b、r₀、α、θ>0。",
+    "conclusion": "(1/D)(τ ln(αD/r₀)+E_core)=readShockley(μb/(4π(1−ν)), ln(αb/r₀)+E_core/τ, θ)。",
+    "gap": "线能量形式（EA-05）与屏蔽半径 R=αD 均为假设，未从弹性理论推导；代数恒等式。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ReadShockley.lean#L154",
+    "role": "conditional"
+  },
+  {
+    "id": "MK-05.1",
+    "lean": "Coelestis.Microstructure.cos_dihedral_eq_of_balance",
+    "assumptions": "三条单位向量 t₁,t₂,t₃∈ℝ²（EuclideanSpace ℝ (Fin 2)），张力 γᵢ，力平衡 γ₁t₁+γ₂t₂+γ₃t₃=0；θ₁=∠(t₂,t₃)，θ₂=∠(t₃,t₁)，θ₃=∠(t₁,t₂)（InnerProductGeometry.angle，取值 [0,π]）；γ₂,γ₃>0。",
+    "conclusion": "cos θ₁=(γ₁²−γ₂²−γ₃²)/(2γ₂γ₃)。",
+    "gap": "各向同性张力，无 dγ/dθ 力矩项；平面截面。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L62",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.2",
+    "lean": "Coelestis.Microstructure.dihedral_angle_sum_eq_two_pi",
+    "assumptions": "t₁,t₂,t₃∈ℝ²，γ₁,γ₂,γ₃>0，‖t₂‖=1，γ₁t₁+γ₂t₂+γ₃t₃=0（t₁,t₃ 不要求单位长度）。",
+    "conclusion": "θ₁+θ₂+θ₃=2π（含共线退化情形）。",
+    "gap": "无定向角，不记录三条晶界的手性。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L99",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.3",
+    "lean": "Coelestis.Microstructure.sin_dihedral_pos_iff",
+    "assumptions": "三条单位向量 t₁,t₂,t₃∈ℝ²（EuclideanSpace ℝ (Fin 2)），张力 γᵢ，力平衡 γ₁t₁+γ₂t₂+γ₃t₃=0；θ₁=∠(t₂,t₃)，θ₂=∠(t₃,t₁)，θ₃=∠(t₁,t₂)（InnerProductGeometry.angle，取值 [0,π]）；γᵢ>0。",
+    "conclusion": "sin θ₁>0 当且仅当 γ₁<γ₂+γ₃、γ₂<γ₃+γ₁、γ₃<γ₁+γ₂。",
+    "gap": "非退化性只以 sin θ₁>0 表述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L118",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-05.4",
+    "lean": "Coelestis.Microstructure.herring_lami",
+    "assumptions": "三条单位向量 t₁,t₂,t₃∈ℝ²（EuclideanSpace ℝ (Fin 2)），张力 γᵢ，力平衡 γ₁t₁+γ₂t₂+γ₃t₃=0；θ₁=∠(t₂,t₃)，θ₂=∠(t₃,t₁)，θ₃=∠(t₁,t₂)（InnerProductGeometry.angle，取值 [0,π]）；γᵢ>0；非退化 sin θ₁>0。",
+    "conclusion": "sin θ₂>0，sin θ₃>0，且 γ₁/sin θ₁=γ₂/sin θ₂=γ₃/sin θ₃（Lami 定理）。",
+    "gap": "这是忽略力矩项的 Young/Lami 形式，不是完整的 Herring 方程。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L154",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.5",
+    "lean": "Coelestis.Microstructure.exists_balanced_of_triangle",
+    "assumptions": "γᵢ>0，满足严格三角不等式 γ₁<γ₂+γ₃、γ₂<γ₃+γ₁、γ₃<γ₁+γ₂。",
+    "conclusion": "存在 ℝ² 中单位向量 t₁,t₂,t₃ 使 γ₁t₁+γ₂t₂+γ₃t₃=0，且 cos θ₁=(γ₁²−γ₂²−γ₃²)/(2γ₂γ₃)、sin θ₁>0。",
+    "gap": "未陈述构型在旋转与反射下的唯一性。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L209",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.6",
+    "lean": "Coelestis.Microstructure.equal_tensions_equal_angles",
+    "assumptions": "三条单位向量 t₁,t₂,t₃∈ℝ²（EuclideanSpace ℝ (Fin 2)），张力 γᵢ，力平衡 γ₁t₁+γ₂t₂+γ₃t₃=0；θ₁=∠(t₂,t₃)，θ₂=∠(t₃,t₁)，θ₃=∠(t₁,t₂)（InnerProductGeometry.angle，取值 [0,π]）；γᵢ>0；γ₂=γ₃。",
+    "conclusion": "θ₂=θ₃。",
+    "gap": "只处理 γ₂=γ₃ 一种配对，其余配对由对称性同理。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L256",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.7",
+    "lean": "Coelestis.Microstructure.isotropic_junction_angles",
+    "assumptions": "三条单位向量 t₁,t₂,t₃∈ℝ²，同一张力 γ>0，γt₁+γt₂+γt₃=0。",
+    "conclusion": "θ₁=θ₂=θ₃=2π/3（120°）。",
+    "gap": "平面截面；三维三叉线与四叉点未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L270",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.8",
+    "lean": "Coelestis.Microstructure.wetting_forces_zero_angle",
+    "assumptions": "三条单位向量 t₁,t₂,t₃∈ℝ²（EuclideanSpace ℝ (Fin 2)），张力 γᵢ，力平衡 γ₁t₁+γ₂t₂+γ₃t₃=0；θ₁=∠(t₂,t₃)，θ₂=∠(t₃,t₁)，θ₃=∠(t₁,t₂)（InnerProductGeometry.angle，取值 [0,π]）；γᵢ>0；γ₂+γ₃≤γ₁（润湿条件）。",
+    "conclusion": "γ₁=γ₂+γ₃ 且 θ₁=0：只有退化构型，不存在非退化三叉点。",
+    "gap": "等号时退化平衡构型确实存在，故任务中『γ₁≥γ₂+γ₃ 无平衡构型』的字面说法不成立，此处改为『无非退化构型』。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L291",
+    "role": "result"
+  },
+  {
+    "id": "MK-05.9",
+    "lean": "Coelestis.Microstructure.not_balanced_of_wetting",
+    "assumptions": "γᵢ>0，γ₂+γ₃<γ₁。",
+    "conclusion": "不存在 ℝ² 中单位向量 t₁,t₂,t₃ 使 γ₁t₁+γ₂t₂+γ₃t₃=0。",
+    "gap": "润湿层的热力学（铺展）未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/HerringBalance.lean#L304",
+    "role": "result"
+  },
+  {
+    "id": "MK-07.1",
+    "lean": "Coelestis.Microstructure.parabolicRadius_zero",
+    "assumptions": "R₀>0；α,M,γ 任意实数。",
+    "conclusion": "parabolicRadius α M γ R₀ 0 = √(R₀²) = R₀。",
+    "gap": "只是显式解的初值，平凡代数事实。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L68",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-07.2",
+    "lean": "Coelestis.Microstructure.parabolicRadius_pos",
+    "assumptions": "α>0，M>0，γ>0，R₀>0，t≥0。",
+    "conclusion": "√(R₀²+2αMγt)>0。",
+    "gap": "仅对 t≥0 成立；t<0 的倒推区间未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L73",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-07.3",
+    "lean": "Coelestis.Microstructure.parabolicRadius_hasDerivAt",
+    "assumptions": "α,M,γ,R₀>0，t≥0；模型输入：驱动压力 P=αγ/R、速度 v=MP（MK-09，作为陈述的模型给出，未推导）。",
+    "conclusion": "R(t)=√(R₀²+2αMγt) 在 t 处的导数为 M·(αγ/R(t))，即 dR/dt=αMγ/R。",
+    "gap": "存在性部分；平均场速率与几何常数 α 的来源（拓扑、MK-08）未推导。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L82",
+    "role": "result"
+  },
+  {
+    "id": "MK-07.4",
+    "lean": "Coelestis.Microstructure.grain_radius_sq_linear",
+    "assumptions": "R:ℝ→ℝ 在 [0,T] 上连续，在 (0,T) 内 R>0 且 HasDerivAt R (M·(αγ/R t)) t；R(0)=R₀。模型输入：驱动压力 P=αγ/R、速度 v=MP（MK-09，作为陈述的模型给出，未推导）。",
+    "conclusion": "∀t∈[0,T]，R(t)²−R₀²=2αMγt。",
+    "gap": "未要求 α,M,γ 的符号；若 T<0 结论空真。粒径分布、钉扎、各向异性未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L107",
+    "role": "result"
+  },
+  {
+    "id": "MK-07.5",
+    "lean": "Coelestis.Microstructure.grain_radius_eq_parabolicRadius",
+    "assumptions": "同 MK-07.4，但要求 R 在闭区间 [0,T] 上为正。",
+    "conclusion": "∀t∈[0,T]，R(t)=√(R₀²+2αMγt)。",
+    "gap": "唯一性只在给定区间内、对正解成立；未用 Picard–Lindelöf。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L136",
+    "role": "result"
+  },
+  {
+    "id": "MK-07.6",
+    "lean": "Coelestis.Microstructure.parabolic_grain_growth",
+    "assumptions": "同 MK-07.4。",
+    "conclusion": "∀t∈[0,T]，(2R(t))²−(2R₀)²=8αMγt，即 d²−d₀²=kt，k=8αMγ。",
+    "gap": "k 由平均场模型给出，未与实验常数比较；直径取 d=2R 的约定。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L150",
+    "role": "result"
+  },
+  {
+    "id": "MK-07.7",
+    "lean": "Coelestis.Microstructure.parabolicRadius_diameter",
+    "assumptions": "α,M,γ,R₀>0，t≥0。",
+    "conclusion": "(2√(R₀²+2αMγt))²−(2R₀)²=8αMγt。",
+    "gap": "显式解的直径形式，与 MK-07.6 互为补充。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L161",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-07.8",
+    "lean": "Coelestis.Microstructure.parabolicRadius_div_sqrt_tendsto",
+    "assumptions": "α>0，M>0，γ>0；R₀ 任意实数。",
+    "conclusion": "t→∞ 时 √(R₀²+2αMγt)/√t → √(2αMγ)。",
+    "gap": "只对显式解陈述生长指数 1/2；未与 MK-07.4 组合为任意解的渐近结论。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/ParabolicGrainGrowth.lean#L167",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-08.1",
+    "lean": "Coelestis.Microstructure.exterior_angle_eq_pi_div_three",
+    "assumptions": "单位向量 a,b,c∈ℝ²，同一张力 γ>0，γa+γb+γc=0（MK-05 各向同性 Herring 平衡）；外角 ext=π−∠(a,b)（晶粒占据 a、b 之间的扇形）。",
+    "conclusion": "ext=π/3。",
+    "gap": "晶粒位于 a、b 之间扇形这一几何事实以 ext=π−∠(a,b) 作为假设给出；直接使用 MK-05.7。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/VonNeumannMullins.lean#L60",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-08.2",
+    "lean": "Coelestis.Microstructure.total_side_curvature",
+    "assumptions": "单晶粒、单一时刻：边界为逆时针闭曲线，由 n 条光滑边组成，边 k 按弧长参数化于 [0,L k]，曲率 κ k，内法向速度 v k；顶点 k 处三条单位切向 a k,b k,c k∈ℝ²（a,b 为本晶粒的两条边）；γ>0；每个顶点 γa+γb+γc=0；ext k=π−∠(a k,b k)；Hopf 转角定理 Σₖ∫κ k+Σₖ ext k=2π（假设）。",
+    "conclusion": "Σₖ∫₀^{L k} κ k ds=2π−nπ/3。",
+    "gap": "Umlaufsatz 未证明，作为假设；n=0（无三叉点的孤岛晶粒）时假设自相矛盾，不覆盖。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/VonNeumannMullins.lean#L70",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-08.3",
+    "lean": "Coelestis.Microstructure.von_neumann_mullins",
+    "assumptions": "单晶粒、单一时刻：边界为逆时针闭曲线，由 n 条光滑边组成，边 k 按弧长参数化于 [0,L k]，曲率 κ k，内法向速度 v k；顶点 k 处三条单位切向 a k,b k,c k∈ℝ²（a,b 为本晶粒的两条边）；γ>0；三叉点各向同性平衡；ext k=π−∠(a k,b k)；Umlaufsatz；每条边上 v=Mγκ（MK-09，假设）；dA/dt=−Σₖ∫v k（Reynolds 输运，假设）。",
+    "conclusion": "dA/dt=(πMγ/3)(n−6)。",
+    "gap": "转角定理、速度律与面积变化率公式均为输入；运动的存在性与正则性、T1/T2 拓扑事件、各向异性、三叉点拖曳、三维未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/VonNeumannMullins.lean#L86",
+    "role": "result"
+  },
+  {
+    "id": "MK-08.4",
+    "lean": "Coelestis.Microstructure.von_neumann_mullins_sign",
+    "assumptions": "n∈ℕ，M>0，γ>0。",
+    "conclusion": "(πMγ/3)(n−6)<0 ⇔ n<6；=0 ⇔ n=6；>0 ⇔ n>6。",
+    "gap": "只是速率表达式的符号，与 MK-08.3 组合才得到晶粒收缩/长大的结论。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/VonNeumannMullins.lean#L107",
+    "role": "supporting"
+  },
+  {
+    "id": "MK-08.5",
+    "lean": "Coelestis.Microstructure.area_linear_in_time",
+    "assumptions": "A:ℝ→ℝ 在 [0,T] 上连续，在 (0,T) 内每点导数为 (πMγ/3)(n−6)（由 MK-08.3 在每一时刻给出，此处作为假设）。",
+    "conclusion": "对 t∈[0,T]，A(t)=A(0)+(πMγ/3)(n−6)t。",
+    "gap": "n 在整个区间内不变（无拓扑事件）以导数假设形式体现；未把 MK-08.3 的逐时刻假设族直接串联。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Microstructure/VonNeumannMullins.lean#L129",
+    "role": "result"
+  },
+  {
+    "id": "QI-02.1",
+    "lean": "inner_log_sub_log_nonneg",
+    "assumptions": "ρ、σ 是有限维密度矩阵；σ 的核包含于 ρ 的核。",
+    "conclusion": "实内积 ⟪ρ.M, ρ.M.log − σ.M.log⟫ 非负。",
+    "gap": "该声明要求核包含条件，未在此声明中覆盖不满足该条件时的扩展实值相对熵。",
+    "evidence": "vendor/physlib/QuantumInfo/Entropy/Relative.lean#L1154",
+    "role": "result"
+  },
+  {
+    "id": "QI-12.1",
+    "lean": "MState.no_cloning",
+    "assumptions": "同一幺正算符和辅助态能分别完美克隆两个纯态，且这两个纯态的概率内积严格小于 1。",
+    "conclusion": "这两个纯态的概率内积为 0。",
+    "gap": "声明适用于所列有限维纯态、固定辅助态及幺正操作；一般量子信道的形式不在此声明范围内。",
+    "evidence": "vendor/physlib/QuantumInfo/Operators/Unitary.lean#L61",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.1",
+    "lean": "Coelestis.PhaseTransformations.hasDerivAt_surfaceEnergyOfAtoms",
+    "assumptions": "Ω>0，r>0；G_surf(r)=4πr²γ，n(r)=(4/3)πr³/Ω，R(n)=(3Ωn/(4π))^{1/3} 为其反函数；γ 为任意实数。",
+    "conclusion": "n↦G_surf(R(n)) 在 n(r) 处导数为 2γΩ/r。",
+    "gap": "只对球形颗粒、与半径无关的各向同性 γ 和恒定原子体积；Wulff 形状与 Tolman 修正未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L92",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.2",
+    "lean": "Coelestis.PhaseTransformations.chemicalPotentialShift_eq",
+    "assumptions": "Ω>0，r>0；Δμ(r) 定义为 deriv (n↦G_surf(R(n))) 在 n(r) 处的值。",
+    "conclusion": "Δμ(r)=2γΩ/r。",
+    "gap": "Δμ 只取表面项 dG_surf/dn；Laplace 压力推导 Δμ=ΩΔp 未单独形式化。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L125",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.3",
+    "lean": "Coelestis.PhaseTransformations.log_div_eq_of_chemicalPotential_eq",
+    "assumptions": "kT>0，c>0，c∞>0，Ω>0，r>0；平衡条件 μ∞=μ°+kT ln c∞ 与 μ∞+Δμ(r)=μ°+kT ln c 为显式假设（理想稀溶液）。",
+    "conclusion": "ln(c/c∞)=2γΩ/(r kT)。",
+    "gap": "溶液理想性体现在 kT ln c 形式的假设中；活度系数与多组元颗粒未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L134",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.4",
+    "lean": "Coelestis.PhaseTransformations.eq_gibbsThomsonSolubility_of_chemicalPotential_eq",
+    "assumptions": "同 PT-01.3：kT>0，c>0，c∞>0，Ω>0，r>0，两条化学势平衡条件为显式假设。",
+    "conclusion": "c=c∞ exp(2γΩ/(r kT))。",
+    "gap": "同 PT-01.3；非理想溶液未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L148",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.5",
+    "lean": "Coelestis.PhaseTransformations.log_div_gibbsThomsonSolubility",
+    "assumptions": "c∞≠0；c(r) 定义为 c∞ exp(2γΩ/(r kT))。",
+    "conclusion": "ln(c(r)/c∞)=2γΩ/(r kT)。",
+    "gap": "直接由定义得到，不含平衡推导；推导见 PT-01.3。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L158",
+    "role": "supporting"
+  },
+  {
+    "id": "PT-01.6",
+    "lean": "Coelestis.PhaseTransformations.lt_gibbsThomsonSolubility",
+    "assumptions": "c∞>0，γ>0，Ω>0，kT>0，r>0。",
+    "conclusion": "c∞<c(r)。",
+    "gap": "只针对定义的 c(r)；γ≤0 的情形未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L163",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.7",
+    "lean": "Coelestis.PhaseTransformations.gibbsThomsonSolubility_strictAntiOn",
+    "assumptions": "c∞>0，γ>0，Ω>0，kT>0。",
+    "conclusion": "r↦c(r) 在 r>0 上严格递减。",
+    "gap": "不涉及粗化动力学（Ostwald 熟化、LSW 理论）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L173",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.8",
+    "lean": "Coelestis.PhaseTransformations.tendsto_gibbsThomsonSolubility_atTop",
+    "assumptions": "kT>0；γ、Ω、c∞ 为任意实数。",
+    "conclusion": "r→∞ 时 c(r)→c∞。",
+    "gap": "只给出极限，不给出收敛速率（线性化见 PT-01.9）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L185",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.9",
+    "lean": "Coelestis.PhaseTransformations.abs_gibbsThomsonSolubility_sub_linear_le",
+    "assumptions": "|2γΩ/(r kT)|≤1；其余参数任意实数（除零按 Lean 约定）。",
+    "conclusion": "|c(r)−c∞(1+x)|≤|c∞|x²，x=2γΩ/(r kT)。",
+    "gap": "给出一阶展开及二次误差界，未给出 1/r 的二阶系数。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L197",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.10",
+    "lean": "Coelestis.PhaseTransformations.kelvin_div_eq",
+    "assumptions": "R>0，T>0，p>0，p∞>0，v_m>0，r>0；μ∞=μ°+RT ln p∞ 与 μ∞+Δμ(r)=μ°+RT ln p 为显式假设（理想蒸气），Δμ 用摩尔体积 v_m 计算。",
+    "conclusion": "p/p∞=exp(2γv_m/(r RT))。",
+    "gap": "非理想蒸气、可压缩液体与与曲率相关的 γ 未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L213",
+    "role": "result"
+  },
+  {
+    "id": "PT-01.11",
+    "lean": "Coelestis.PhaseTransformations.eq_kelvinPressure_of_chemicalPotential_eq",
+    "assumptions": "同 PT-01.10 的假设。",
+    "conclusion": "p=Stoodfast kelvinPressure p∞ γ v_m r R T，即 p∞ exp(2γv_m/(r R T))。",
+    "gap": "与 PT-01.10 同一结论的 Stoodfast 写法；Stoodfast 原定理假设 Laplace 压力移位，此处由推导的 Δμ 提供。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/GibbsThomson.lean#L225",
+    "role": "conditional"
+  },
+  {
+    "id": "PT-02.1",
+    "lean": "OMAI.PhyslibBridge.Calphad.equilibriumGibbs_isConvexEnvelope",
+    "assumptions": "相集非空，各相 Gibbs 函数在组成区间 [0,1] 有共同下界。",
+    "conclusion": "平衡 Gibbs 函数为各相函数在该区间上的最大凸下界。",
+    "gap": "模型限于一维组成区间，且共同下界为显式条件，未要求混合下确界必然达到。",
+    "evidence": "vendor/openmaterials-ai/OMAICalphad.lean#L195",
+    "role": "result"
+  },
+  {
+    "id": "PT-02.2",
+    "lean": "OMAI.PhyslibBridge.Calphad.commonTangent_of_isLocalExtr",
+    "assumptions": "x1 < x < x2，两相 Gibbs 函数在相应组成处可微，双相能量对两个相组成分别在相应点有局部极值。",
+    "conclusion": "两条曲线在各自组成处的导数等于公共割线斜率，且化学势相等。",
+    "gap": "仅给出所列局部极值的必要条件，未断言全局平衡或相稳定。",
+    "evidence": "vendor/openmaterials-ai/OMAICalphad.lean#L303",
+    "role": "conditional"
+  },
+  {
+    "id": "PT-03.1",
+    "lean": "Coelestis.PhaseTransformations.hasDerivAt_nucleationFreeEnergy_zero_iff",
+    "assumptions": "Δg>0，r>0；ΔG(r)=4πr²γ−(4/3)πr³Δg，γ 为任意实数。",
+    "conclusion": "ΔG 在 r 处导数为 0 当且仅当 r=2γ/Δg。",
+    "gap": "γ 的符号未用到；γ≤0 时不存在正的临界点。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/ClassicalNucleation.lean#L52",
+    "role": "result"
+  },
+  {
+    "id": "PT-03.2",
+    "lean": "Coelestis.PhaseTransformations.nucleationFreeEnergy_criticalRadius",
+    "assumptions": "γ>0，Δg>0。",
+    "conclusion": "ΔG(2γ/Δg)=16πγ³/(3Δg²)。",
+    "gap": "只是临界半径处的代数值；成核速率与动力学未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/ClassicalNucleation.lean#L69",
+    "role": "result"
+  },
+  {
+    "id": "PT-03.3",
+    "lean": "Coelestis.PhaseTransformations.nucleationFreeEnergy_le_criticalRadius",
+    "assumptions": "γ>0，Δg>0，r≥0。",
+    "conclusion": "ΔG(r)≤ΔG(2γ/Δg)。",
+    "gap": "只对球形核与与半径无关的 γ；非均匀成核（PT-08）与各向异性核未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/ClassicalNucleation.lean#L76",
+    "role": "result"
+  },
+  {
+    "id": "PT-04.1",
+    "lean": "Coelestis.PhaseTransformations.ehrenfest_first",
+    "assumptions": "两相 S_i(T,P)、V_i(T,P) 在 (T,P(T)) 处 Fréchet 可微，偏导数给定；相线 P 在 T 处可微；在开区间上 S₁=S₂、V₁=V₂；每相 Maxwell 关系 ∂S_i/∂P=−∂V_i/∂T（假设）；v>0，T>0，Δα≠0。",
+    "conclusion": "dP/dT=Δc_p/(T v Δα)，其中 c_p=T∂S/∂T，α=(1/V)∂V/∂T。",
+    "gap": "Maxwell 关系作为假设，未从 G 推出；λ 相变与 Pippard 关系未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/Ehrenfest.lean#L79",
+    "role": "result"
+  },
+  {
+    "id": "PT-04.2",
+    "lean": "Coelestis.PhaseTransformations.ehrenfest_second",
+    "assumptions": "两相 V_i(T,P) 在 (T,P(T)) 处 Fréchet 可微；相线可微；开区间上 V₁=V₂；Δκ_T≠0。",
+    "conclusion": "dP/dT=Δα/Δκ_T，其中 κ_T=−(1/V)∂V/∂P。",
+    "gap": "未要求 v>0（Lean 中 x/0=0）；相线的存在性未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/Ehrenfest.lean#L122",
+    "role": "result"
+  },
+  {
+    "id": "PT-05.1",
+    "lean": "Coelestis.PhaseTransformations.braggWilliams_stationary_iff",
+    "assumptions": "k>0，T>0，η∈(−1,1)；f(η)=−(kT_c/2)η²+kT[(1+η)/2·ln((1+η)/2)+(1−η)/2·ln((1−η)/2)]。",
+    "conclusion": "f′(η)=0 当且仅当 η=tanh(T_c η/T)。",
+    "gap": "平均场自由能作为定义，未从格点哈密顿量推导。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/BraggWilliams.lean#L98",
+    "role": "result"
+  },
+  {
+    "id": "PT-05.2",
+    "lean": "Coelestis.PhaseTransformations.braggWilliams_exists_pos_selfConsistent_iff",
+    "assumptions": "T>0；T_c 为任意实数。",
+    "conclusion": "存在 η>0 满足 η=tanh(T_c η/T) 当且仅当 T<T_c。",
+    "gap": "只证存在性；正根唯一性及其是否为全局极小未涉及。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/BraggWilliams.lean#L202",
+    "role": "result"
+  },
+  {
+    "id": "PT-05.3",
+    "lean": "Coelestis.PhaseTransformations.braggWilliams_sq_le",
+    "assumptions": "0<T≤T_c，η=tanh(T_c η/T)。",
+    "conclusion": "η²≤3(T_c−T)/T。",
+    "gap": "只给出上界；临界指数 1/2 的渐近等式未证明。 AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/BraggWilliams.lean#L215",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.1",
+    "lean": "Coelestis.PhaseTransformations.landauFreeEnergy_isMinOn_iff_of_nonneg",
+    "assumptions": "c>0，b≥0；F(η)=a+bη²+cη⁴。",
+    "conclusion": "η 是 F 的全局极小点当且仅当 η=0。",
+    "gap": "只处理 b≥0 的无序相；温度依赖见 PT-07.4–07.12。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L42",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.2",
+    "lean": "Coelestis.PhaseTransformations.landauFreeEnergy_sqrt",
+    "assumptions": "c>0，b≤0。",
+    "conclusion": "F(√(−b/(2c)))=a−b²/(4c)。",
+    "gap": "只是代数取值；该点为全局极小由 PT-07.3 给出。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L65",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.3",
+    "lean": "Coelestis.PhaseTransformations.landauFreeEnergy_isMinOn_iff_of_neg",
+    "assumptions": "c>0，b<0。",
+    "conclusion": "η 是全局极小点当且仅当 η=±√(−b/(2c))。",
+    "gap": "标量序参量、系数与 η 无关；无梯度项与涨落。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L76",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.4",
+    "lean": "Coelestis.PhaseTransformations.landauOrderParameter_isMinOn",
+    "assumptions": "c>0，b₀>0，b=b₀(T−T_c)；η_eq(T)=√(b₀(T_c−T)/(2c))（Real.sqrt 对非正数取 0）。",
+    "conclusion": "对每个 T，η_eq(T) 是 a+b₀(T−T_c)η²+cη⁴ 的全局极小点。",
+    "gap": "只取非负分支；a、c 与温度无关。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L126",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.5",
+    "lean": "Coelestis.PhaseTransformations.landauOrderParameter_eq_zero_iff",
+    "assumptions": "c>0，b₀>0。",
+    "conclusion": "η_eq(T)=0 当且仅当 T_c≤T。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L142",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.6",
+    "lean": "Coelestis.PhaseTransformations.landauOrderParameter_eq_sqrt_mul_sqrt",
+    "assumptions": "c>0，b₀>0，T 任意。",
+    "conclusion": "η_eq(T)=√(b₀/(2c))·√(T_c−T)。",
+    "gap": "平均场指数 1/2；涨落修正未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L158",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.7",
+    "lean": "Coelestis.PhaseTransformations.continuous_landauOrderParameter",
+    "assumptions": "无符号假设。",
+    "conclusion": "T↦η_eq(T) 连续。",
+    "gap": "连续性来自 Real.sqrt 的连续性，本身不依赖极小化；与 PT-07.4 合起来才是物理陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L165",
+    "role": "supporting"
+  },
+  {
+    "id": "PT-07.8",
+    "lean": "Coelestis.PhaseTransformations.tendsto_landauOrderParameter_left",
+    "assumptions": "c>0，b₀>0。",
+    "conclusion": "T→T_c⁻ 时 η_eq(T)→0。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L171",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.9",
+    "lean": "Coelestis.PhaseTransformations.landauMinFreeEnergy_eq",
+    "assumptions": "c>0，b₀>0；F_min(T) 定义为 F 在 η_eq(T) 处的值。",
+    "conclusion": "T≤T_c 时 F_min=a−(b₀(T−T_c))²/(4c)，否则 F_min=a。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L194",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.10",
+    "lean": "Coelestis.PhaseTransformations.hasDerivAt_landauMinFreeEnergy",
+    "assumptions": "c>0，b₀>0。",
+    "conclusion": "F_min 在每个 T 可导，导数在 T≤T_c 为 −b₀²(T−T_c)/(2c)，否则为 0。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L263",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.11",
+    "lean": "Coelestis.PhaseTransformations.continuous_deriv_landauMinFreeEnergy",
+    "assumptions": "c>0，b₀>0。",
+    "conclusion": "deriv F_min 连续（熵连续，无潜热）。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L273",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.12",
+    "lean": "Coelestis.PhaseTransformations.tendsto_specificHeat_landauMinFreeEnergy",
+    "assumptions": "c>0，b₀>0；C(T)=−T·deriv(deriv F_min)(T)。",
+    "conclusion": "C 在 T_c 左极限为 T_c b₀²/(2c)，右极限为 0。",
+    "gap": "只给单侧极限；T_c 处二阶导数本身不存在，未单独陈述；Mathlib 的 deriv 在不可导点取 0，但只在 T≠T_c 处取值。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L295",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.13",
+    "lean": "Coelestis.PhaseTransformations.exists_isMinOn_landauCubicFreeEnergy",
+    "assumptions": "c>0，b、d 任意；G(η)=a+bη²−dη³+cη⁴。",
+    "conclusion": "G 存在全局极小点。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L344",
+    "role": "supporting"
+  },
+  {
+    "id": "PT-07.14",
+    "lean": "Coelestis.PhaseTransformations.landauCubicFreeEnergy_isMinOn_iff_of_eq",
+    "assumptions": "c>0，b=d²/(4c)。",
+    "conclusion": "η 为全局极小点当且仅当 η=0 或 η=d/(2c)。",
+    "gap": "d=0 时两点重合；以 b 为控制参数，b(T) 的形式未设定。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L376",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.15",
+    "lean": "Coelestis.PhaseTransformations.landauCubicFreeEnergy_degenerate",
+    "assumptions": "c>0，b=d²/(4c)。",
+    "conclusion": "G(d/(2c))=G(0)。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L405",
+    "role": "supporting"
+  },
+  {
+    "id": "PT-07.16",
+    "lean": "Coelestis.PhaseTransformations.landauCubicFreeEnergy_isMinOn_iff_of_gt",
+    "assumptions": "c>0，b>d²/(4c)。",
+    "conclusion": "唯一全局极小点为 η=0。",
+    "gap": "AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L413",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.17",
+    "lean": "Coelestis.PhaseTransformations.landauCubicFreeEnergy_isMinOn_gt",
+    "assumptions": "c>0，d>0，b<d²/(4c)，η 为全局极小点。",
+    "conclusion": "η>d/(2c)。",
+    "gap": "下界与 b 无关，故极小点不能从 0 连续长出。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L437",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.18",
+    "lean": "Coelestis.PhaseTransformations.not_continuousAt_landauCubic_minimizer",
+    "assumptions": "c>0，d>0；ηstar 对每个 b 取 G 的一个全局极小点。",
+    "conclusion": "ηstar 在 b=d²/(4c) 处不连续。",
+    "gap": "一级相变以序参量跳变表述；潜热（F_min 一阶导数跳变）未陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L478",
+    "role": "result"
+  },
+  {
+    "id": "PT-07.19",
+    "lean": "Coelestis.PhaseTransformations.exists_ne_zero_hasDerivAt_landauCubic_iff",
+    "assumptions": "c>0，d>0。",
+    "conclusion": "存在 η≠0 使 G′(η)=0 当且仅当 b≤9d²/(32c)。",
+    "gap": "这是有序态亚稳极限（上旋节点）；驻点的稳定性分类未陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/LandauTheory.lean#L501",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.1",
+    "lean": "Coelestis.PhaseTransformations.hetNucleationFreeEnergy_eq",
+    "assumptions": "Young 方程 γ_sv=γ_ls+γ_lv cosθ（显式假设）；r 任意实数；球冠体积、冠面积、底面积按标准公式定义。",
+    "conclusion": "ΔG_het(r)=f(θ)·ΔG_hom(r)，f(θ)=(2+cosθ)(1−cosθ)²/4，ΔG_hom 取 PT-03 的 4πr²γ_lv−(4/3)πr³Δg。",
+    "gap": "球冠几何公式是定义而非积分推导；Young 方程是假设而非推导；无线张力。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L49",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.2",
+    "lean": "Coelestis.PhaseTransformations.shapeFactor_pos_lt_one",
+    "assumptions": "0<θ<π。",
+    "conclusion": "0<f(θ)<1。",
+    "gap": "端点 θ=0、π 处 f=0、1 由 PT-08.6–8 给出。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L58",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.3",
+    "lean": "Coelestis.PhaseTransformations.hasDerivAt_hetNucleationFreeEnergy_zero_iff",
+    "assumptions": "Young 方程，0<θ<π，Δg>0，r>0。",
+    "conclusion": "ΔG_het 在 r 处导数为 0 当且仅当 r=2γ_lv/Δg，与均匀成核临界半径相同。",
+    "gap": "θ=0、π 端点不在内；γ 的符号未用到。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L76",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.4",
+    "lean": "Coelestis.PhaseTransformations.hetNucleationFreeEnergy_criticalRadius",
+    "assumptions": "Young 方程，γ_lv>0，Δg>0；θ 任意实数。",
+    "conclusion": "ΔG_het(2γ_lv/Δg)=f(θ)·16πγ_lv³/(3Δg²)。",
+    "gap": "只是临界半径处的代数值；成核速率（PT-06）未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L94",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.5",
+    "lean": "Coelestis.PhaseTransformations.hetNucleationFreeEnergy_le_criticalRadius",
+    "assumptions": "Young 方程，0<θ<π，γ_lv>0，Δg>0，r≥0。",
+    "conclusion": "ΔG_het(r)≤ΔG_het(2γ_lv/Δg)。",
+    "gap": "只对平直惰性基底上的球冠核与常数 γ。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L101",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.6",
+    "lean": "Coelestis.PhaseTransformations.tendsto_shapeFactor_zero",
+    "assumptions": "无。",
+    "conclusion": "θ→0（双侧邻域）时 f(θ)→0。",
+    "gap": "双侧极限强于物理上的 θ→0⁺；完全润湿时势垒消失。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L111",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.7",
+    "lean": "Coelestis.PhaseTransformations.shapeFactor_pi_div_two",
+    "assumptions": "无。",
+    "conclusion": "f(π/2)=1/2。",
+    "gap": "单点数值。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L118",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.8",
+    "lean": "Coelestis.PhaseTransformations.shapeFactor_pi",
+    "assumptions": "无。",
+    "conclusion": "f(π)=1，回到均匀成核势垒。",
+    "gap": "单点数值。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L122",
+    "role": "result"
+  },
+  {
+    "id": "PT-08.9",
+    "lean": "Coelestis.PhaseTransformations.shapeFactor_strictMonoOn",
+    "assumptions": "θ∈[0,π]。",
+    "conclusion": "f 在 [0,π] 上严格递增。",
+    "gap": "严格单调强于所要求的单调递增。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/HeterogeneousNucleation.lean#L126",
+    "role": "result"
+  },
+  {
+    "id": "EA-01.1",
+    "lean": "OMAI.PhyslibBridge.CellElasticity.elasticConstants_symmetries",
+    "assumptions": "胞能 E 为 3×3 形变梯度 F 的实函数，参考体积 V；E 在参考胞 F=1 处 C² 连续可微（hE）；在参考胞的某邻域内，E 对每个坐标平面 (α,β)（α≠β）中任意角度的刚体转动 F↦QF 不变（hrot，客观性）；参考胞无应力，即 σ_ab=−(1/V)∂E/∂F_ab 在 F=1 处全为零（hfree）。",
+    "conclusion": "参考胞处的弹性常数 C_abcd=−∂σ_ab/∂F_cd=(1/V)∂²E/∂F_ab∂F_cd 对所有指标 a,b,c,d 满足主对称 C_abcd=C_cdab 以及两个次对称 C_abcd=C_bacd、C_abcd=C_abdc。",
+    "gap": "只证对称性，不证独立分量数为 21；只在无应力参考胞处成立，有限形变或有预应力情形未涉及；未给出 Hooke 定律 σ=C:ε 的线性本构本身。",
+    "evidence": "vendor/openmaterials-ai/OMAICellElasticity.lean#L164",
+    "role": "result"
+  },
+  {
+    "id": "EA-02.1",
+    "lean": "Coelestis.Elasticity.cubicInvariant_iff",
+    "assumptions": "三维实数直角坐标下的四阶刚度张量 C，晶轴与坐标轴对齐。C 对每个指标对的交换分别具有次对称性。",
+    "conclusion": "C 在任意带符号的坐标置换下不变，当且仅当其为三个代表元 C₀₀₀₀、C₀₀₁₁ 和 C₁₂₁₂ 决定的标准立方张量。",
+    "gap": "假设为给定刚度的张量对称性，未假定正定性或微观相互作用。Voigt 剪应变采用工程剪应变约定。仍待人工科学审核。",
+    "evidence": "Coelestis/Elasticity/CubicSymmetry.lean#L105",
+    "role": "result"
+  },
+  {
+    "id": "EA-02.2",
+    "lean": "Coelestis.Elasticity.orthogonallyInvariant_cubic_iff",
+    "assumptions": "三维实数立方弹性刚度张量，由实参数 C11、C12、C44 给定；正交性按坐标变换矩阵的行正交归一表示。",
+    "conclusion": "张量在所有正交变换下不变，当且仅当 C11=C12+2C44，即剩余两个 Lamé 参数。",
+    "gap": "不涉及稳定性和材料微观结构。仍待人工科学审核。",
+    "evidence": "Coelestis/Elasticity/CubicSymmetry.lean#L147",
+    "role": "result"
+  },
+  {
+    "id": "EA-04.1",
+    "lean": "Coelestis.Elasticity.reuss_le_voigt_stiffness",
+    "assumptions": "有限组分索引和有限矩阵索引。各组分在同一坐标系下的实刚度矩阵 Cᵢ 均对称正定。权重 wᵢ≥0 且 ∑ᵢwᵢ=1，允许零权重。",
+    "conclusion": "C_R=(∑ᵢwᵢCᵢ⁻¹)⁻¹ ⪯ C_V=∑ᵢwᵢCᵢ，其中 ⪯ 为 Loewner 序，即 C_V−C_R 半正定。",
+    "gap": "结果只比较有限维刚度估计。连续介质有效刚度的上下界需要另行证明均匀化结论。仍待人工科学审核。",
+    "evidence": "Coelestis/Elasticity/VoigtReussHill.lean#L59",
+    "role": "result"
+  },
+  {
+    "id": "EA-04.2",
+    "lean": "Coelestis.Elasticity.reuss_le_hill_le_voigt",
+    "assumptions": "有限组分索引和有限矩阵索引。各组分的实刚度矩阵在同一坐标系下对称正定。权重非负且总和为 1。Hill 估计定义为 C_H=(C_R+C_V)/2。",
+    "conclusion": "Loewner 序下 C_R ⪯ C_H ⪯ C_V。",
+    "gap": "只确定算术中点在两种刚度估计之间。中点与真实有效刚度之间的误差未涉及。仍待人工科学审核。",
+    "evidence": "Coelestis/Elasticity/VoigtReussHill.lean#L87",
+    "role": "result"
+  },
+  {
+    "id": "EA-04.3",
+    "lean": "Coelestis.Elasticity.volumetricStiffness_reuss_le_hill_le_voigt",
+    "assumptions": "有限组分，实对称正定的 6×6 刚度矩阵，非负且总和为 1 的权重。采用工程 Voigt 坐标序 xx、yy、zz、yz、xz、xy，以 v=(1/3,1/3,1/3,0,0,0) 表示单位体积应变。",
+    "conclusion": "体积刚度 S(C)=vᵀCv 满足 S(C_R)≤S(C_H)≤S(C_V)。",
+    "gap": "S(C) 对应规定体积应变下的二次型。对于各向同性的估计，S(C) 等于体积模量。各向异性材料在静水压力下的压缩响应未涉及。仍待人工科学审核。",
+    "evidence": "Coelestis/Elasticity/VoigtReussHill.lean#L110",
+    "role": "result"
+  },
+  {
+    "id": "EA-04.4",
+    "lean": "Coelestis.Elasticity.planeShearStiffness_reuss_le_hill_le_voigt",
+    "assumptions": "有限组分，实对称正定的 6×6 刚度矩阵，非负且总和为 1 的权重。采用工程 Voigt 坐标序 xx、yy、zz、yz、xz、xy，任选一个坐标剪切面。",
+    "conclusion": "在每个坐标剪切面，对应工程剪应变分量的对角元满足 (C_R)ⱼⱼ≤(C_H)ⱼⱼ≤(C_V)ⱼⱼ，其中 j=4、5、6（从 1 编号）。",
+    "gap": "这些对角元给出各坐标平面上规定纯工程剪应变的刚度。对于各向同性的估计，它们等于剪切模量。任意取向下的标量剪切响应未在本条中展开。仍待人工科学审核。",
+    "evidence": "Coelestis/Elasticity/VoigtReussHill.lean#L131",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.1",
+    "lean": "Coelestis.Elasticity.hasDerivAt_griffithEnergy",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；无其他假设。",
+    "conclusion": "U 在 a 处可导，dU/da=4γ−2πσ²a/E。",
+    "gap": "纯微积分；对任意 E（含 E=0 时除法按 Lean 约定）成立。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L67",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.2",
+    "lean": "Coelestis.Elasticity.deriv_griffithEnergy",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；无其他假设。",
+    "conclusion": "deriv U a=2(2γ−G)：每个裂尖的表面能 2γ 与能量释放率 G 之差。",
+    "gap": "能量平衡的代数改写。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L76",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.3",
+    "lean": "Coelestis.Elasticity.hasDerivAt_elasticRelease",
+    "assumptions": "E、σ、a∈ℝ。",
+    "conclusion": "弹性释放能 πσ²x²/E 在 a 处导数为 2G，即 G 为对裂纹长度 2a 的释放率。",
+    "gap": "G 的定义与所设弹性能一致；未从弹性场导出。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L83",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.4",
+    "lean": "Coelestis.Elasticity.griffithEnergy_criticalHalfLength_sub",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "U(a_c)−U(a)=(πσ²/E)(a−a_c)²（顶点式）。",
+    "gap": "对所有实数 a 成立，包括无物理意义的 a<0。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L90",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.5",
+    "lean": "Coelestis.Elasticity.griffithEnergy_criticalHalfLength",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "能垒 U(a_c)=4γ²E/(πσ²)。",
+    "gap": "无。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L99",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.6",
+    "lean": "Coelestis.Elasticity.criticalHalfLength_pos",
+    "assumptions": "γ>0，E>0，σ>0。",
+    "conclusion": "a_c=2γE/(πσ²)>0。",
+    "gap": "辅助结论。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L107",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.7",
+    "lean": "Coelestis.Elasticity.strictMonoOn_griffithEnergy",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "U 在 [0,a_c] 上严格递增（短裂纹稳定）。",
+    "gap": "γ≤0 时区间退化，结论平凡。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L121",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.8",
+    "lean": "Coelestis.Elasticity.strictAntiOn_griffithEnergy",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "U 在 [a_c,∞) 上严格递减（长裂纹失稳扩展）。",
+    "gap": "无。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L130",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.9",
+    "lean": "Coelestis.Elasticity.isMaxOn_griffithEnergy",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "U 在 a_c 处取全局最大值（IsMaxOn，定义域为全体实数）。",
+    "gap": "无。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L140",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.10",
+    "lean": "Coelestis.Elasticity.griffithEnergy_eq_max_iff",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "U(a)=U(a_c) 当且仅当 a=a_c（最大值唯一）。",
+    "gap": "无。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L148",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.11",
+    "lean": "Coelestis.Elasticity.two_mul_lt_energyReleaseRate_iff_criticalHalfLength_lt",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "G>2γ 当且仅当 a>a_c。",
+    "gap": "严格不等式版本。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L162",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.12",
+    "lean": "Coelestis.Elasticity.two_mul_le_energyReleaseRate_iff_criticalHalfLength_le",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0。",
+    "conclusion": "G≥2γ 当且仅当 a≥a_c。",
+    "gap": "非严格版本。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L171",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.13",
+    "lean": "Coelestis.Elasticity.two_mul_lt_energyReleaseRate_iff_fractureStress_lt",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0，a>0。",
+    "conclusion": "G>2γ 当且仅当 σ>σ_f=√(2Eγ/(πa))。",
+    "gap": "γ<0 时 σ_f=0（Real.sqrt 截断），结论仍成立。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L180",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.14",
+    "lean": "Coelestis.Elasticity.two_mul_le_energyReleaseRate_iff_fractureStress_le",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0，a>0。",
+    "conclusion": "G≥2γ 当且仅当 σ≥σ_f。",
+    "gap": "非严格版本。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L189",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.15",
+    "lean": "Coelestis.Elasticity.energyReleaseRate_eq_iff_fractureStress_eq",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0，a>0。",
+    "conclusion": "G=2γ 当且仅当 σ_f=σ（临界态）。",
+    "gap": "无。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L198",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.16",
+    "lean": "Coelestis.Elasticity.griffith_criterion",
+    "assumptions": "γ、E、σ、a∈ℝ；U(a)=4γa−πσ²a²/E（无限大平板中长 2a 的穿透裂纹，单位厚度，平面应力），G=πσ²a/E，a_c=2γE/(πσ²)，σ_f=√(2Eγ/(πa))；E>0，σ>0，a>0。",
+    "conclusion": "dU/da<0 ⇔ G>2γ，dU/da<0 ⇔ σ>σ_f，dU/da<0 ⇔ a>a_c（Griffith 判据，以 dU/da<0 表示扩展在能量上有利）。",
+    "gap": "只是准静态能量判据；断裂动力学、塑性耗散（Orowan–Irwin）与 R 曲线未涉及。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L209",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.17",
+    "lean": "Coelestis.Elasticity.fractureStress_criticalHalfLength",
+    "assumptions": "γ>0，E>0，σ>0。",
+    "conclusion": "σ_f(a_c(σ))=σ：临界长度裂纹的断裂应力即为外加应力。",
+    "gap": "一致性检查。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L220",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.18",
+    "lean": "Coelestis.Elasticity.planeStrainModulus_pos",
+    "assumptions": "E>0，ν²<1。",
+    "conclusion": "平面应变模量 E'=E/(1−ν²)>0。",
+    "gap": "辅助结论。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L231",
+    "role": "result"
+  },
+  {
+    "id": "EA-06.19",
+    "lean": "Coelestis.Elasticity.griffith_criterion_planeStrain",
+    "assumptions": "γ、E、ν、σ、a∈ℝ；E>0，ν²<1，σ>0，a>0；U 以 E'=E/(1−ν²) 代替 E。",
+    "conclusion": "dU/da<0 当且仅当 σ>√(2Eγ/((1−ν²)πa))（平面应变 Griffith 判据）。",
+    "gap": "由代换得到；平面应变下释放能用 E' 同样是输入假设。弹性释放能 πσ²a²/E 作为输入假设（Inglis 解未形式化）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/GriffithCriterion.lean#L237",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.1",
+    "lean": "Coelestis.Elasticity.resolvedShearStress_uniaxialStress",
+    "assumptions": "σ∈ℝ，t、s、n 为 Fin 3→ℝ 的任意向量；单轴应力张量 σ t tᵀ（3×3 实矩阵），分切应力 τ=sᵀ T n。",
+    "conclusion": "sᵀ(σ t tᵀ)n=σ(t·s)(t·n)，单位向量时即 τ=σ cos λ cos φ。",
+    "gap": "只是张量恒等式，不需单位或正交假设；一般（非单轴）应力态下 τ 仅为定义。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L42",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.2",
+    "lean": "Coelestis.Elasticity.sq_add_sq_le_of_orthonormal",
+    "assumptions": "t 任意；s·s=1，n·n=1，s·n=0。",
+    "conclusion": "(t·s)²+(t·n)²≤t·t（对正交归一对 {s,n} 的 Bessel 不等式）。",
+    "gap": "辅助结论；单位 t 时即 cos²λ+cos²φ≤1。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L54",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.3",
+    "lean": "Coelestis.Elasticity.schmidFactor_le_half",
+    "assumptions": "t、s、n 为 Fin 3→ℝ 的笛卡尔向量，点积 ⬝ᵥ；t·t=1、s·s=1、n·n=1，s·n=0（滑移方向在滑移面内）。",
+    "conclusion": "Schmid 因子 m=|(t·s)(t·n)|=|cos φ cos λ|≤1/2。",
+    "gap": "只针对单个滑移系；角度以单位向量点积表示，未用 Real.cos/arccos。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L69",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.4",
+    "lean": "Coelestis.Elasticity.schmidFactor_eq_half_iff",
+    "assumptions": "t、s、n 为 Fin 3→ℝ 的笛卡尔向量，点积 ⬝ᵥ；t·t=1、s·s=1、n·n=1，s·n=0（滑移方向在滑移面内）。",
+    "conclusion": "m=1/2 当且仅当存在 a、b 使 a²=b²=1/2 且 t=a s+b n（t 位于 s、n 张成的平面内，与二者均成 45°）。",
+    "gap": "等号情形完整刻画；符号 a、b 可正可负。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L79",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.5",
+    "lean": "Coelestis.Elasticity.exists_schmidFactor_eq_half",
+    "assumptions": "s·s=1，n·n=1，s·n=0。",
+    "conclusion": "存在单位向量 t（取 (s+n)/√2）使 m=1/2，即上界 1/2 可达。",
+    "gap": "只给出存在性与一个显式见证。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L128",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.6",
+    "lean": "Coelestis.Elasticity.abs_resolvedShearStress_uniaxialStress",
+    "assumptions": "σ∈ℝ，t、s、n 任意向量。",
+    "conclusion": "|sᵀ(σ t tᵀ)n|=|σ|·m。",
+    "gap": "辅助恒等式，无单位假设。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L144",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.7",
+    "lean": "Coelestis.Elasticity.le_abs_resolvedShearStress_iff",
+    "assumptions": "σ、τ_c∈ℝ；Schmid 因子 m>0；σ_y 定义为 τ_c/m。",
+    "conclusion": "τ_c≤|τ| 当且仅当 σ_y=τ_c/m≤|σ|（Schmid 临界分切应力定律）。",
+    "gap": "临界分切应力 τ_c 作为给定常数；m=0 的情形、多滑移系的竞争、加工硬化与温度依赖未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L151",
+    "role": "result"
+  },
+  {
+    "id": "EA-07.8",
+    "lean": "Coelestis.Elasticity.two_mul_le_yieldStress",
+    "assumptions": "t、s、n 为 Fin 3→ℝ 的笛卡尔向量，点积 ⬝ᵥ；t·t=1、s·s=1、n·n=1，s·n=0（滑移方向在滑移面内）；m>0，τ_c≥0。",
+    "conclusion": "2τ_c≤σ_y=τ_c/m。",
+    "gap": "只对单个滑移系；多晶体 Taylor 因子未涉及。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/SchmidLaw.lean#L158",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.1",
+    "lean": "Coelestis.Elasticity.cubicVoigt_posDef_iff",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）。",
+    "conclusion": "C 为正定矩阵（Mathlib Matrix.PosDef）当且仅当 C11−C12>0、C11+2C12>0、C44>0（Born 立方稳定性判据）。",
+    "gap": "零应力线弹性。非立方对称、旋转晶轴、有限应变与应力相关判据、声子稳定性未涉及；立方形式作为定义给出，未由点群导出（EA-02）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L138",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.2",
+    "lean": "Coelestis.Elasticity.cubicVoigt_energy_pos_iff",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）；能量 W(ε)=½ εᵀCε，ε∈ℝ⁶，剪切分量为工程剪应变。",
+    "conclusion": "对一切非零 ε 有 W(ε)>0 当且仅当 C11−C12>0、C11+2C12>0、C44>0。",
+    "gap": "非立方对称、旋转晶轴、有限应变与应力相关判据、声子稳定性未涉及；立方形式作为定义给出，未由点群导出（EA-02）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L150",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.3",
+    "lean": "Coelestis.Elasticity.cubic_posDef_iff",
+    "assumptions": "c11、c12、c44∈ℝ；OMAI cubic 四阶刚度张量（openmaterials-ai OMAIElasticity），OMAI PosDef 指对一切非零对称应变 e 有 Σ C_abcd e_ab e_cd>0。",
+    "conclusion": "该张量正定当且仅当 C11−C12>0、C11+2C12>0、C44>0。",
+    "gap": "非立方对称、旋转晶轴、有限应变与应力相关判据、声子稳定性未涉及；立方形式作为定义给出，未由点群导出（EA-02）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L246",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.4",
+    "lean": "Coelestis.Elasticity.strainEnergy_cubic_eq",
+    "assumptions": "e 为对称的 3×3 实应变张量；ε=voigtStrain e=(e_xx,e_yy,e_zz,2e_yz,2e_xz,2e_xy)。",
+    "conclusion": "Σ C_abcd e_ab e_cd（OMAI strainEnergy，二倍能量密度）等于 εᵀ C ε。",
+    "gap": "只连接立方张量与立方 Voigt 矩阵；一般对称性的 Voigt 映射未陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L230",
+    "role": "supporting"
+  },
+  {
+    "id": "EA-09.5",
+    "lean": "Coelestis.Elasticity.cubicVoigt_eq_reindex_fromBlocks",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）；Fin 6≃Fin 3⊕Fin 3 由 finSumFinEquiv 给出。",
+    "conclusion": "C 等于 fromBlocks(A,0,0,C44·1₃) 重新编号，A 为 3×3 正应力块。",
+    "gap": "块结构恒等式。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L124",
+    "role": "supporting"
+  },
+  {
+    "id": "EA-09.6",
+    "lean": "Coelestis.Elasticity.cubicVoigt_isHermitian",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）。",
+    "conclusion": "C 对称（实 Hermitian）。",
+    "gap": "逐元素检查。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L132",
+    "role": "supporting"
+  },
+  {
+    "id": "EA-09.7",
+    "lean": "Coelestis.Elasticity.cubicVoigt_mulVec_bulk",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）。",
+    "conclusion": "C(1,1,1,0,0,0)=(C11+2C12)(1,1,1,0,0,0)。",
+    "gap": "只给出本征向量方程；重数见 EA-09.10。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L166",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.8",
+    "lean": "Coelestis.Elasticity.cubicVoigt_mulVec_tetragonal",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）。",
+    "conclusion": "(1,−1,0,0,0,0) 与 (1,0,−1,0,0,0) 均为本征值 C11−C12 的本征向量。",
+    "gap": "只给出本征向量方程；重数见 EA-09.10。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L173",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.9",
+    "lean": "Coelestis.Elasticity.cubicVoigt_mulVec_shear",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）。",
+    "conclusion": "三个纯剪切应变 e₄、e₅、e₆ 均为本征值 C44 的本征向量。",
+    "gap": "只给出本征向量方程；重数见 EA-09.10。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L181",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.10",
+    "lean": "Coelestis.Elasticity.cubicVoigt_charpoly",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）。",
+    "conclusion": "特征多项式为 (X−(C11+2C12))(X−(C11−C12))²(X−C44)³。",
+    "gap": "代数重数在三个本征值互异时为 1、2、3；本征值重合时合并。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L191",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.11",
+    "lean": "Coelestis.Elasticity.bulkModulus_pos_of_posDef",
+    "assumptions": "c11、c12、c44∈ℝ 任意；C 为 cubicVoigt：6×6 Voigt 矩阵，对角元 1–3 为 C11，左上 3×3 块非对角为 C12，对角元 4–6 为 C44，其余为零（Voigt 序 xx、yy、zz、yz、xz、xy，立方轴沿笛卡尔轴）；C 正定。",
+    "conclusion": "OMAI voigtBulk(cubic c11 c12 c44)=(C11+2C12)/3 且 (C11+2C12)/3>0。",
+    "gap": "体模量取 Voigt 收缩；Reuss 平均与应力控制体模量的关系见 OMAI 其他定理。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L209",
+    "role": "result"
+  },
+  {
+    "id": "EA-09.12",
+    "lean": "Coelestis.Elasticity.voigtEnergy_tetragonal_nonpos",
+    "assumptions": "c11≤c12，c44 任意。",
+    "conclusion": "ε=(1,−1,0,0,0,0)≠0 且 ½ εᵀCε≤0（实际等于 C11−C12）。",
+    "gap": "只针对 C11−C12>0 的失效；其余两条件失效的反例由 EA-09.1 必要性部分隐含。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Elasticity/BornStability.lean#L218",
+    "role": "supporting"
+  },
+  {
+    "id": "PT-09.1",
+    "lean": "Coelestis.PhaseTransformations.regularSolutionFreeEnergy_one_sub",
+    "assumptions": "Ω、kT、c 任意实数；f(c)=Ωc(1−c)+kT[c ln c+(1−c)ln(1−c)]。",
+    "conclusion": "f(1−c)=f(c)。",
+    "gap": "代数恒等式，对所有实数 c 成立（Lean 中 log 在非正数处取约定值）。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L39",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.2",
+    "lean": "Coelestis.PhaseTransformations.hasDerivAt_regularSolutionFreeEnergy",
+    "assumptions": "c∈(0,1)，Ω、kT 任意。",
+    "conclusion": "f 在 c 处可导，f′(c)=Ω(1−2c)+kT(ln c−ln(1−c))。",
+    "gap": "只在开区间内；端点处导数发散未陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L46",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.3",
+    "lean": "Coelestis.PhaseTransformations.deriv_deriv_regularSolutionFreeEnergy",
+    "assumptions": "c∈(0,1)，Ω、kT 任意。",
+    "conclusion": "deriv (deriv f) c=−2Ω+kT/(c(1−c))。",
+    "gap": "f″ 用 Mathlib 的 deriv 迭代表示。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L78",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.4",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_spinodal_iff",
+    "assumptions": "Ω>0，c∈(0,1)。",
+    "conclusion": "f″(c)=0 当且仅当 c(1−c)=kT/(2Ω)。",
+    "gap": "kT 的符号未用到。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L83",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.5",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_exists_spinodal_iff",
+    "assumptions": "Ω>0，kT>0。",
+    "conclusion": "存在 c∈(0,1) 使 f″(c)=0 当且仅当 kT≤Ω/2。",
+    "gap": "等号情形为二重根，见 PT-09.8。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L133",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.6",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_spinodal_set_of_lt",
+    "assumptions": "Ω>0，0<kT<Ω/2。",
+    "conclusion": "(0,1) 内 f″=0 的点集恰为 {c_s,1−c_s}，c_s=(1−√(1−2kT/Ω))/2。",
+    "gap": "两点相异由 PT-09.7 给出。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L148",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.7",
+    "lean": "Coelestis.PhaseTransformations.spinodalComposition_mem",
+    "assumptions": "Ω>0，0<kT<Ω/2。",
+    "conclusion": "c_s∈(0,1/2)。",
+    "gap": "与 PT-09.6 合用说明两个旋节点相异且对称分布于 1/2 两侧。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L128",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.8",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_spinodal_set_critical",
+    "assumptions": "Ω>0，kT=Ω/2。",
+    "conclusion": "(0,1) 内 f″=0 的点集恰为 {1/2}（二重根，临界点）。",
+    "gap": "f‴(1/2)=0 未单独陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L171",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.9",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_isGreatest_spinodal_temperature",
+    "assumptions": "Ω>0。",
+    "conclusion": "Ω/2 是集合 {kT>0 | ∃c∈(0,1), f″(c)=0} 的最大元，即 kT_c=Ω/2 为存在旋节点的最高温度。",
+    "gap": "临界温度以旋节线最高点刻画；未用相图连续性论证。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L190",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.10",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_convexOn_iff",
+    "assumptions": "Ω>0，kT>0。",
+    "conclusion": "f 在 (0,1) 上凸当且仅当 kT≥Ω/2。",
+    "gap": "严格凸性未陈述。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L239",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.11",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_binodal_iff",
+    "assumptions": "kT>0，c∈(0,1)。",
+    "conclusion": "f′(c)=0（HasDerivAt f 0 c）当且仅当 ln((1−c)/c)=Ω(1−2c)/kT。",
+    "gap": "对称模型的公切线为水平线，故双节点条件化为 f′=0；c=1/2 总满足此式。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L274",
+    "role": "result"
+  },
+  {
+    "id": "PT-09.12",
+    "lean": "Coelestis.PhaseTransformations.regularSolution_exists_binodal",
+    "assumptions": "Ω>0，0<kT<Ω/2。",
+    "conclusion": "存在 c_b∈(0,1/2)：f′(c_b)=f′(1−c_b)=0，f(1−c_b)=f(c_b)，ln((1−c_b)/c_b)=Ω(1−2c_b)/kT，且对所有 c∈(0,1) 有 f(c_b)≤f(c)（水平公切线在整条曲线下方）。",
+    "gap": "未证 (0,1/2) 内根的唯一性及 c_b<c_s。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/PhaseTransformations/RegularSolution.lean#L312",
+    "role": "result"
+  },
+  {
+    "id": "PT-10.1",
+    "lean": "Coelestis.PhaseTransformations.ballJames_compatibility_iff",
+    "assumptions": "U 为实对称正定 3×3 矩阵，且 U≠I。",
+    "conclusion": "存在 R∈SO(3) 及 a、n∈ℝ³，使 RU−I=a⊗n 且外积非零，当且仅当 U 的中间主伸长等于 1。",
+    "gap": "覆盖重特征值情形。结论只保证存在性，未分类剪切向量和界面法向。人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/PhaseTransformations/BallJames.lean#L189",
+    "role": "result"
+  },
+  {
+    "id": "DD-14.1",
+    "lean": "Coelestis.DefectsDiffusion.harmonicModeWeight_eq",
+    "assumptions": "逆热能 β>0，质量加权模式的曲率 λ>0。",
+    "conclusion": "动量和位移的玻尔兹曼高斯积分之积等于 1/(βν)，其中 ν=√λ/(2π)。",
+    "gap": "适用于经典单位动能质量的单谐振模式。高斯积分由 Mathlib 给出。人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/DefectsDiffusion/Vineyard.lean#L51",
+    "role": "result"
+  },
+  {
+    "id": "DD-14.2",
+    "lean": "Coelestis.DefectsDiffusion.vineyardRate_eq_frequencyRatio",
+    "assumptions": "β>0，初始势阱和鞍点稳定子空间的质量加权 Hessian 正定，分别有 n+1 和 n 个模式。",
+    "conclusion": "经典谐振过渡态模型的一向通量与初态布居之比等于循环频率乘积之比乘以 exp(−βΔE)。",
+    "gap": "反应坐标固定于分界面，只积分其正向动量。模型将正向穿越计为跃迁，且未涵盖再穿越、非谐效应或量子修正。振动贡献包含于频率乘积中。人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/DefectsDiffusion/Vineyard.lean#L93",
+    "role": "result"
+  },
+  {
+    "id": "DD-14.3",
+    "lean": "Coelestis.DefectsDiffusion.vineyardRate_eq_determinantRatio",
+    "assumptions": "β>0，初始势阱和鞍点稳定子空间的质量加权 Hessian 正定，分别有 n+1 和 n 个模式。",
+    "conclusion": "同一谐振跃迁速率等于 √(det Hmin / det Hstable) exp(−βΔE)/(2π)。",
+    "gap": "分母为鞍点稳定子空间 Hessian 的行列式。零模已剔除。人工科学审核与沙箱 comparator 验证待完成。",
+    "evidence": "Coelestis/DefectsDiffusion/Vineyard.lean#L106",
+    "role": "result"
+  },
+  {
+    "id": "NE-06.1",
+    "lean": "Stoodfast.Fields.EM.Emission.johnson_derived",
+    "assumptions": "实参数 R、h、f、k、T，且 h、k、f、T 均为正。以 Nyquist 关系 S = 4Rε(f) 为出发点，ε 取 Planck 单模平均热能（不含零点能）。",
+    "conclusion": "4R·ε(f) 等于 4Rhf/(e^{hf/(kT)} − 1)。",
+    "gap": "Nyquist 关系本身（传输线或涨落–耗散推导）作为前提，未被证明；零点能项被排除。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Fields/Electromagnetism/Emission.lean#L72",
+    "role": "result"
+  },
+  {
+    "id": "NE-06.2",
+    "lean": "Stoodfast.Fields.EM.Emission.johnson_classical",
+    "assumptions": "h、k、T 为正，R 为任意实数。S(f) = 4Rhf/(e^{hf/(kT)} − 1)。",
+    "conclusion": "当 f → 0⁺ 时，S(f) → 4kTR。",
+    "gap": "只是 Planck 形式在低频端的极限；有限带宽的噪声电压 ⟨V²⟩ 及 RC 电路的 kT/C 结果未涉及。",
+    "evidence": "vendor/stoodfast-lean/Stoodfast/Fields/Electromagnetism/Emission.lean#L78",
+    "role": "result"
+  }
+]

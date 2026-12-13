@@ -1,0 +1,804 @@
+import LeanCondensedMatter.Math.Analysis.Fourier.PolarRadialKernels.Core
+import LeanCondensedMatter.Math.Analysis.Fourier.AngularHarmonics
+import LeanCondensedMatter.Math.LinearAlgebra.Matrix.Pauli
+import LeanCondensedMatter.Math.LinearAlgebra.Matrix.PauliRotation
+import LeanCondensedMatter.Math.Analysis.Calculus.EntrywiseIntegral
+import LeanCondensedMatter.Transport.Disorder.InPlaneLadder
+import LeanCondensedMatter.Models.MassiveDirac.Disorder.Propagator.BornDyson.RealSpace.Green
+import LeanCondensedMatter.Models.MassiveDirac.Disorder.Vertex.BornDyson.DressedCurrent
+import LeanCondensedMatter.Models.MassiveDirac.Streda.GaussianCrossed.Trace
+
+set_option linter.style.header false
+
+/-!
+# Finite-cutoff real-space realization of Gaussian crossed Hall blocks
+
+This module connects the crossed trace boundary to the massive-Dirac finite-cutoff finite-broadening
+Born-Dyson data. The real-space Green field is consumed from the disorder-owned Born-Dyson
+real-space propagator. The crossed current block applies the shared physical-momentum polar Fourier
+transform entrywise to an advanced Green matrix, the diagonal crossed-sector in-plane Pauli vertex,
+and a retarded Green matrix, in the order appearing in Ado et al., EPL 111, 37004 (2015), Eq. (14).
+
+For the crossed sector, Eq. (14) uses only the diagonal factor `F = 1 / (1 - A)` of the dressed
+current from Eq. (11). Accordingly the current block below resums only the longitudinal current-rung
+coordinate and applies that common scalar to the requested Cartesian Pauli direction. The transverse
+`F² B` part of the full local retarded-advanced dressed current, and the corresponding higher-order
+feedback into the exact two-component fixed point, are deliberately not inserted into `J_r`.
+On the positive real-space radial axis the quadratic angular product is represented by the shared
+`AngularHarmonicCoefficients` adapter and reduced exactly to the zeroth, first-cosine, and
+second-cosine full-angle radial Fourier kernels. The finite momentum cutoff and external broadening
+remain explicit; no cutoff removal, zero-broadening limit, weak-disorder reduction, real-space `r`
+integration, or crossed conductivity value is claimed here.
+
+The scalar and Pauli-vector coefficients of the radial crossed-current block are
+finite-interval integrals of its pointwise Pauli coefficients, with the physical
+momentum-measure prefactor.
+-/
+
+namespace QuantumTheory.Models.MassiveDirac
+
+open InternalSpace
+
+open AngularHarmonics
+
+noncomputable section
+
+open QuantumTheory.Transport
+open PolarRadialKernels
+open MeasureTheory
+
+/-- Diagonal dressed-current factor used by the Gaussian crossed sector.
+
+This is the finite-`η` diagonal ladder resummation `(1 - A)⁻¹`, where `A` is the longitudinal
+source-`x` current-rung coefficient. It is the regularized repository counterpart of the factor `F`
+retained in Ado et al. Eq. (14), rather than the complete two-component dressed-current fixed point. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ) : ℂ :=
+  finiteCutoffContinuumBornDysonRetardedAdvancedLongitudinalCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+
+private def gaussianCrossedCurrentCoefficientVector
+    (source : Fin 2) (factor : ℂ) : InPlaneCoefficientVector :=
+  fun direction => if direction = source then factor else 0
+
+private theorem gaussianCrossedCurrentCoefficientVector_vertex
+    (source : Fin 2) (factor : ℂ) :
+    gaussianCrossedCurrentCoefficientVector source factor 0 • sigmaX +
+        gaussianCrossedCurrentCoefficientVector source factor 1 • sigmaY =
+      factor • directionPauli source := by
+  fin_cases source <;>
+    simp [gaussianCrossedCurrentCoefficientVector, directionPauli,
+      inPlanePauliAxis, InternalSpace.pauliBasis]
+
+/-- Matrix-valued radial momentum kernel of the Gaussian-crossed current block, with
+angular harmonics reduced to the finite-cutoff `K0` / `K1` / `K2` radial kernels. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) : Matrix2 :=
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let coefficients := gaussianCrossedCurrentCoefficientVector source factor
+  let advanced := finiteCutoffContinuumBornDysonRadialPauliData
+    .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+  let retarded := finiteCutoffContinuumBornDysonRadialPauliData
+    .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+  let harmonics :=
+    polarPauliInPlaneHarmonics advanced.scalar advanced.x advanced.z retarded.scalar retarded.x retarded.z coefficients
+  (p : ℂ) •
+    (polarFourierZerothAngularKernel (p * radius / hbar) • harmonics.constant +
+      polarFourierFirstCosineAngularKernel (p * radius / hbar) • harmonics.firstCosine +
+      polarFourierSecondCosineAngularKernel (p * radius / hbar) • harmonics.secondCosine)
+
+private theorem continuous_weighted_polarPauliInPlaneHarmonics_entry
+    {aL bL dL aR bR dR k0 k1 k2 : ℝ → ℂ}
+    (coefficients : InPlaneCoefficientVector) (i j : Fin 2)
+    (haL : Continuous aL) (hbL : Continuous bL) (hdL : Continuous dL)
+    (haR : Continuous aR) (hbR : Continuous bR) (hdR : Continuous dR)
+    (hk0 : Continuous k0) (hk1 : Continuous k1) (hk2 : Continuous k2) :
+    Continuous fun p : ℝ =>
+      let h := polarPauliInPlaneHarmonics (aL p) (bL p) (dL p)
+        (aR p) (bR p) (dR p) coefficients
+      ((p : ℂ) • (k0 p • h.constant + k1 p • h.firstCosine +
+        k2 p • h.secondCosine)) i j := by
+  let h (p : ℝ) := polarPauliInPlaneHarmonics (aL p) (bL p) (dL p)
+    (aR p) (bR p) (dR p) coefficients
+  have hc (z : ℂ) : Continuous (fun _ : ℝ => z) := continuous_const
+  have hmat (M : Matrix2) : Continuous (fun _ : ℝ => M) := continuous_const
+  have hc0 := (haL.mul haR).sub (hdL.mul hdR)
+  have hcxy := (hc Complex.I).mul ((haR.mul hdL).sub (haL.mul hdR))
+  have hscalar := (haR.mul hbL).add (haL.mul hbR)
+  have hscalarMix := (hbR.mul hdL).sub (hbL.mul hdR)
+  have hmass := (hbR.mul hdL).add (hbL.mul hdR)
+  have hmassMix := (haL.mul hbR).sub (haR.mul hbL)
+  have h0 : Continuous (fun p => (h p).constant) :=
+    (((hc0.mul (hc (coefficients 0))).sub
+      (hcxy.mul (hc (coefficients 1)))).smul (hmat sigmaX)).add
+      (((hcxy.mul (hc (coefficients 0))).add
+        (hc0.mul (hc (coefficients 1)))).smul (hmat sigmaY))
+  have h1 : Continuous (fun p => (h p).firstCosine) :=
+    (((hscalar.mul (hc (coefficients 0))).sub
+      (((hc Complex.I).mul hscalarMix).mul (hc (coefficients 1)))).smul
+        (hmat (1 : Matrix2))).add
+      (((hmass.mul (hc (coefficients 0))).sub
+        (((hc Complex.I).mul hmassMix).mul (hc (coefficients 1)))).smul
+          (hmat sigmaZ))
+  have h2 : Continuous (fun p => (h p).secondCosine) :=
+    (((hbL.mul hbR).mul (hc (coefficients 0))).smul (hmat sigmaX)).sub
+      (((hbL.mul hbR).mul (hc (coefficients 1))).smul (hmat sigmaY))
+  have hw : Continuous (fun p : ℝ =>
+      (p : ℂ) • (k0 p • (h p).constant + k1 p • (h p).firstCosine +
+        k2 p • (h p).secondCosine)) :=
+    Complex.continuous_ofReal.smul (((hk0.smul h0).add (hk1.smul h1)).add (hk2.smul h2))
+  have heval : Continuous (fun M : Matrix2 => M i j) :=
+    (continuous_apply j).comp (continuous_apply i)
+  exact heval.comp hw
+
+/-- In the finite-broadening finite-cutoff regime, every Gaussian-crossed radial current
+entry kernel is continuous in radial momentum. -/
+theorem continuous_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) (i j : Fin 2) :
+    Continuous fun p : ℝ =>
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+        source v m probeEnergy broadening disorderStrength hbar pMax radius p i j := by
+  have ha (side : SpectralSide) :=
+    continuous_finiteCutoffContinuumBornDysonScalarCoefficient_radial
+      side v m probeEnergy broadening disorderStrength hbar pMax
+      hbroadening hdisorder hpMax
+  have hb (axis : PauliAxis) (side : SpectralSide) :=
+    continuous_finiteCutoffContinuumBornDysonPauliCoefficient_radial
+      axis side v m probeEnergy broadening disorderStrength hbar pMax
+      hbroadening hdisorder hpMax
+  have haA := ha .advanced
+  have hbA := hb .x .advanced
+  have hdA := hb .z .advanced
+  have haR := ha .retarded
+  have hbR := hb .x .retarded
+  have hdR := hb .z .retarded
+  have harg : Continuous (fun p : ℝ => p * radius / hbar) := by fun_prop
+  exact continuous_weighted_polarPauliInPlaneHarmonics_entry
+    (gaussianCrossedCurrentCoefficientVector source
+      (finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+        v m probeEnergy broadening disorderStrength hbar pMax)) i j
+    haA hbA hdA haR hbR hdR
+    (continuous_polarFourierZerothAngularKernel.comp harg)
+    (continuous_polarFourierFirstCosineAngularKernel.comp harg)
+    (continuous_polarFourierSecondCosineAngularKernel.comp harg)
+
+/-- In the finite-broadening finite-cutoff regime, every Gaussian-crossed radial current entry
+kernel is interval integrable on the regulated radial momentum interval. -/
+theorem intervalIntegrable_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) (i j : Fin 2) :
+    IntervalIntegrable
+      (fun p : ℝ => finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+        source v m probeEnergy broadening disorderStrength hbar pMax radius p i j)
+      MeasureTheory.volume 0 pMax :=
+  (continuous_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+    source v m probeEnergy broadening disorderStrength hbar pMax radius
+    hbroadening hdisorder hpMax i j).intervalIntegrable 0 pMax
+
+/-- Source-indexed finite-cutoff finite-`η` Gaussian-crossed real-space current block.
+
+This is the regularized massive-Dirac realization of the `J_r` object entering the crossed trace
+kernel. Its Fourier integrand is `Gᴬ (F σ_source) Gᴿ`, with `F` supplied by the diagonal ladder
+resummation above. The transverse component of the full local dressed vertex is intentionally absent,
+matching the leading crossed-sector reduction used in Ado et al. Eq. (14). -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ)
+    (r : Fin 2 → ℝ) : Matrix2 :=
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let vertex : Matrix2 := factor • directionPauli source
+  fun i j =>
+    finiteCutoffMomentumPolarInverseFourier hbar pMax
+      (fun p θ =>
+        (finiteCutoffContinuumBornDysonGreenMatrix
+            .advanced v m (p * Real.cos θ) (p * Real.sin θ)
+            probeEnergy broadening disorderStrength hbar pMax *
+          vertex *
+          finiteCutoffContinuumBornDysonGreenMatrix
+            .retarded v m (p * Real.cos θ) (p * Real.sin θ)
+            probeEnergy broadening disorderStrength hbar pMax) i j)
+      r
+
+/-- One-dimensional radial-kernel representation of the Gaussian crossed current block on the
+positive real-space radial axis. Only the zeroth, first-cosine, and second-cosine channels survive. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ) : Matrix2 :=
+  fun i j =>
+    (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+      ∫ p in (0 : ℝ)..pMax,
+        finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+          source v m probeEnergy broadening disorderStrength hbar pMax radius p i j
+
+/-- Scalar Pauli coefficient of a positive-radius Gaussian-crossed current block. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ) : ℂ :=
+  InternalSpace.pauliScalarCoefficient
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+      source v m probeEnergy broadening disorderStrength hbar pMax radius)
+
+/-- Axis-indexed Pauli coefficient of a positive-radius Gaussian-crossed current block. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+    (axis : PauliAxis) (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ) : ℂ :=
+  InternalSpace.pauliVectorCoefficient
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+      source v m probeEnergy broadening disorderStrength hbar pMax radius) axis
+
+/-- Pointwise scalar Pauli kernel of the positive-axis Gaussian-crossed radial current integrand.
+The source-x channel carries the first-cosine scalar harmonic, while source-y carries its mixed
+partner. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarKernel
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) : ℂ :=
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let advanced := finiteCutoffContinuumBornDysonRadialPauliData
+    .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+  let retarded := finiteCutoffContinuumBornDysonRadialPauliData
+    .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+  let scalar := retarded.scalar * advanced.x + advanced.scalar * retarded.x
+  let scalarMix := retarded.x * advanced.z - advanced.x * retarded.z
+  let k1 := polarFourierFirstCosineAngularKernel (p * radius / hbar)
+  if source = 0 then
+    (p : ℂ) * (k1 * (scalar * factor))
+  else
+    (p : ℂ) * (k1 * (-Complex.I * scalarMix * factor))
+
+/-- Pointwise Pauli-vector kernel of the positive-axis Gaussian-crossed radial current integrand.
+The two source directions expose the explicit zeroth/first/second angular Fourier channels needed
+by the crossed trace. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+    (axis : PauliAxis) (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) : ℂ :=
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let advanced := finiteCutoffContinuumBornDysonRadialPauliData
+    .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+  let retarded := finiteCutoffContinuumBornDysonRadialPauliData
+    .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+  let c0 := advanced.scalar * retarded.scalar - advanced.z * retarded.z
+  let cxy := Complex.I * (retarded.scalar * advanced.z - advanced.scalar * retarded.z)
+  let mass := retarded.x * advanced.z + advanced.x * retarded.z
+  let massMix := advanced.scalar * retarded.x - retarded.scalar * advanced.x
+  let k0 := polarFourierZerothAngularKernel (p * radius / hbar)
+  let k1 := polarFourierFirstCosineAngularKernel (p * radius / hbar)
+  let k2 := polarFourierSecondCosineAngularKernel (p * radius / hbar)
+  match axis with
+  | .x =>
+      if source = 0 then
+        (p : ℂ) * (k0 * (c0 * factor) + k2 * (advanced.x * retarded.x * factor))
+      else
+        (p : ℂ) * (k0 * (-cxy * factor))
+  | .y =>
+      if source = 0 then
+        (p : ℂ) * (k0 * (cxy * factor))
+      else
+        (p : ℂ) * (k0 * (c0 * factor) - k2 * (advanced.x * retarded.x * factor))
+  | .z =>
+      if source = 0 then
+        (p : ℂ) * (k1 * (mass * factor))
+      else
+        (p : ℂ) * (k1 * (-Complex.I * massMix * factor))
+
+/-- The crossed current's transverse Pauli coefficients are antisymmetric under exchanging
+the spatial source and Pauli directions, already at the finite-cutoff pointwise Fourier-kernel
+level. Both sides are the same zeroth-harmonic mixed channel with opposite signs. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel_y_zero_eq_neg_x_one
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+        .y 0 v m probeEnergy broadening disorderStrength hbar pMax radius p =
+      -finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+        .x 1 v m probeEnergy broadening disorderStrength hbar pMax radius p := by
+  simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel]
+
+/-- The diagonal in-plane crossed-current Pauli kernels separate into a rotationally
+isotropic zeroth harmonic and a traceless second harmonic. Their sum removes `K2` and
+their difference removes `K0`, before taking any momentum or real-space integral.
+
+This is a finite-cutoff pointwise identity; it neither assumes nor proves convergence of
+a regulator limit. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel_diagonal_harmonics
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) :
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let advanced := finiteCutoffContinuumBornDysonRadialPauliData
+      .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+    let retarded := finiteCutoffContinuumBornDysonRadialPauliData
+      .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+    let k0 := polarFourierZerothAngularKernel (p * radius / hbar)
+    let k2 := polarFourierSecondCosineAngularKernel (p * radius / hbar)
+    let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+      .x 0 v m probeEnergy broadening disorderStrength hbar pMax radius p
+    let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+      .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius p
+    (jxx + jyy =
+      2 * (p : ℂ) * (k0 * ((advanced.scalar * retarded.scalar - advanced.z * retarded.z) * factor))) ∧
+    (jxx - jyy =
+      2 * (p : ℂ) * (k2 * (advanced.x * retarded.x * factor))) := by
+  dsimp only
+  constructor
+  · simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel,
+      finiteCutoffContinuumBornDysonRadialPauliData]
+    ring
+  · simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel,
+      finiteCutoffContinuumBornDysonRadialPauliData]
+    ring
+
+/-- The pointwise Gaussian-crossed radial current entry kernel has the explicit scalar
+first-cosine Pauli coefficient selected by the source direction. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel_pauliScalarCoefficient
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) :
+    InternalSpace.pauliScalarCoefficient
+        (fun i j =>
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax radius p i j) =
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarKernel
+        source v m probeEnergy broadening disorderStrength hbar pMax radius p := by
+  refine (InternalSpace.pauliScalarCoefficient_eq_entries
+    (fun i j => finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius p i j)).trans ?_
+  fin_cases source <;>
+    simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel,
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarKernel,
+      gaussianCrossedCurrentCoefficientVector, polarPauliInPlaneHarmonics,
+      sigmaX, sigmaY, sigmaZ, InternalSpace.pauliX, InternalSpace.pauliY,
+      InternalSpace.pauliZ, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+  all_goals ring
+
+/-- The pointwise Gaussian-crossed radial current entry kernel has the explicit source-indexed
+Pauli-vector coefficients in the zeroth, first-cosine, and second-cosine Fourier channels. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel_pauliVectorCoefficient
+    (axis : PauliAxis) (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius p : ℝ) :
+    InternalSpace.pauliVectorCoefficient
+        (fun i j =>
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax radius p i j) axis =
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+        axis source v m probeEnergy broadening disorderStrength hbar pMax radius p := by
+  change InternalSpace.pauliVectorCoefficient
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius p) axis = _
+  have hx : sigmaX = InternalSpace.pauliBasis .x := rfl
+  have hy : sigmaY = InternalSpace.pauliBasis .y := rfl
+  have hz : sigmaZ = InternalSpace.pauliBasis .z := rfl
+  simp only [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel,
+    polarPauliInPlaneHarmonics, map_add, map_sub, map_smul,
+    Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, hx, hy, hz,
+    InternalSpace.pauliVectorCoefficient_one, InternalSpace.pauliVectorCoefficient_pauliBasis]
+  fin_cases source <;> cases axis <;>
+    simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel,
+      gaussianCrossedCurrentCoefficientVector]
+  ring_nf
+  simp
+
+/-- Each entry of the Gaussian-crossed radial current block is the physical momentum-measure
+prefactor times the integral of its scalar radial kernel. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock_apply_eq_entryKernel_integral
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (i j : Fin 2) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax radius i j =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax radius p i j := by
+  rfl
+
+/-- Physical momentum-space radial kernel of the Gaussian-crossed current block at
+an arbitrary polar real-space angle. In addition to K0 and K1 it contains the
+second angular Fourier kernel K2; the cosine and sine weights are retained
+before radial-axis specialization. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius angle p : ℝ)
+    (i j : Fin 2) : ℂ :=
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let coefficients := gaussianCrossedCurrentCoefficientVector source factor
+  let advanced := finiteCutoffContinuumBornDysonRadialPauliData
+    .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+  let retarded := finiteCutoffContinuumBornDysonRadialPauliData
+    .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+  let harmonics := polarPauliInPlaneHarmonics advanced.scalar advanced.x advanced.z retarded.scalar retarded.x retarded.z coefficients
+  (p : ℂ) *
+    (polarFourierZerothAngularKernel (p * radius / hbar) * harmonics.constant i j +
+      polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+        ((((Real.cos angle : ℝ) : ℂ)) * harmonics.firstCosine i j +
+          (((Real.sin angle : ℝ) : ℂ)) * harmonics.firstSine i j) +
+      polarFourierSecondCosineAngularKernel (p * radius / hbar) *
+        ((((((Real.cos angle : ℝ) : ℂ) ^ 2) -
+            (((Real.sin angle : ℝ) : ℂ) ^ 2))) * harmonics.secondCosine i j +
+          (((Real.cos angle : ℝ) : ℂ) * ((Real.sin angle : ℝ) : ℂ)) *
+            harmonics.secondMixed i j))
+
+/-- The full-angle `K0/K1/K2` crossed-current Fourier integrand is
+the spinor conjugate of the corresponding rotated Cartesian source at
+the radial axis. This exact identity is pointwise in radial momentum,
+before the remaining finite-cutoff radial integration. -/
+private theorem gaussianCrossedAngularCurrentEntryKernel_sourceRotation
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius angle p : ℝ) :
+    (fun i j : Fin 2 =>
+      finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel
+        source v m probeEnergy broadening disorderStrength hbar pMax
+        radius angle p i j) =
+      inPlaneSpinRotation angle *
+        (if source = 0 then
+          (((Real.cos angle : ℝ) : ℂ)) •
+            (fun i j : Fin 2 =>
+              finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+                0 v m probeEnergy broadening disorderStrength hbar pMax radius p i j) -
+          (((Real.sin angle : ℝ) : ℂ)) •
+            (fun i j : Fin 2 =>
+              finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+                1 v m probeEnergy broadening disorderStrength hbar pMax radius p i j)
+        else
+          (((Real.sin angle : ℝ) : ℂ)) •
+            (fun i j : Fin 2 =>
+              finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+                0 v m probeEnergy broadening disorderStrength hbar pMax radius p i j) +
+          (((Real.cos angle : ℝ) : ℂ)) •
+            (fun i j : Fin 2 =>
+              finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+                1 v m probeEnergy broadening disorderStrength hbar pMax radius p i j) : Matrix2) *
+        inPlaneSpinRotation (-angle) := by
+  have hcosSq :
+      (((Real.cos angle : ℝ) : ℂ) ^ 2) =
+        1 - (((Real.sin angle : ℝ) : ℂ) ^ 2) := by
+    exact_mod_cast Real.cos_sq' angle
+  simp only [finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel,
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel]
+  generalize finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax = factor
+  generalize finiteCutoffContinuumBornDysonRadialPauliData
+    .advanced v m p probeEnergy broadening disorderStrength hbar pMax = advanced
+  generalize finiteCutoffContinuumBornDysonRadialPauliData
+    .retarded v m p probeEnergy broadening disorderStrength hbar pMax = retarded
+  let H (s : Fin 2) := polarPauliInPlaneHarmonics advanced.scalar advanced.x advanced.z
+    retarded.scalar retarded.x retarded.z (gaussianCrossedCurrentCoefficientVector s factor)
+  let k0 := polarFourierZerothAngularKernel (p * radius / hbar)
+  let k1 := polarFourierFirstCosineAngularKernel (p * radius / hbar)
+  let k2 := polarFourierSecondCosineAngularKernel (p * radius / hbar)
+  let c : ℂ := Real.cos angle
+  let s : ℂ := Real.sin angle
+  let radial (a : Fin 2) : Matrix2 :=
+    (p : ℂ) • (k0 • (H a).constant + k1 • (H a).firstCosine + k2 • (H a).secondCosine)
+  change (p : ℂ) •
+      (k0 • (H source).constant + k1 • (c • (H source).firstCosine + s • (H source).firstSine) +
+        k2 • ((c ^ 2 - s ^ 2) • (H source).secondCosine + (c * s) • (H source).secondMixed)) =
+    inPlaneSpinRotation angle *
+      (if source = 0 then c • radial 0 - s • radial 1 else s • radial 0 + c • radial 1) *
+      inPlaneSpinRotation (-angle)
+  have hx : inPlaneSpinRotation angle * sigmaX * inPlaneSpinRotation (-angle) =
+      c • sigmaX + s • sigmaY :=
+    inPlaneSpinRotation_pauliBasis .x angle
+  have hy : inPlaneSpinRotation angle * sigmaY * inPlaneSpinRotation (-angle) =
+      (-s) • sigmaX + c • sigmaY :=
+    inPlaneSpinRotation_pauliBasis .y angle
+  have hz : inPlaneSpinRotation angle * sigmaZ * inPlaneSpinRotation (-angle) = sigmaZ :=
+    inPlaneSpinRotation_pauliBasis .z angle
+  fin_cases source <;>
+    simp only [radial, H, gaussianCrossedCurrentCoefficientVector, polarPauliInPlaneHarmonics,
+      Fin.zero_eta, Fin.mk_one, Fin.isValue, zero_ne_one, one_ne_zero, ↓reduceIte,
+      mul_add, add_mul, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc,
+      mul_one, hx, hy, hz, inPlaneSpinRotation_mul_inverse]
+  all_goals match_scalars
+  all_goals ring_nf
+  all_goals
+    rw [show c ^ 2 = 1 - s ^ 2 from hcosSq]
+    ring
+
+/-- Arbitrary-angle polar Fourier representation of the model's crossed-current
+matrix. The underlying advanced-current-retarded Pauli sandwich is the same
+as in the radial-axis theorem, but both first harmonics and both second
+harmonics must be retained at nonzero polar angle. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock_polarPoint2D_eq_angularKernel_integral
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius angle : ℝ)
+    (i j : Fin 2) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax
+        (polarPoint2D radius angle) i j =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax
+            radius angle p i j := by
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let coefficients := gaussianCrossedCurrentCoefficientVector source factor
+  let advanced := fun p : ℝ =>
+    finiteCutoffContinuumBornDysonRadialPauliData
+      .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+  let retarded := fun p : ℝ =>
+    finiteCutoffContinuumBornDysonRadialPauliData
+      .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+  let harmonics : ℝ → AngularHarmonicCoefficients Matrix2 := fun p =>
+    polarPauliInPlaneHarmonics
+      (advanced p).scalar (advanced p).x (advanced p).z
+      (retarded p).scalar (retarded p).x (retarded p).z coefficients
+  let entryHarmonics (i j : Fin 2) (p : ℝ) :=
+    (harmonics p).map (Matrix.entryLinearMap ℂ ℂ i j)
+  have hvertex :
+      coefficients 0 • sigmaX + coefficients 1 • sigmaY =
+        factor • directionPauli source := by
+    simpa [coefficients] using
+      (gaussianCrossedCurrentCoefficientVector_vertex source factor)
+  change
+    finiteCutoffMomentumPolarInverseFourier hbar pMax
+      (fun p θ =>
+        (finiteCutoffContinuumBornDysonGreenMatrix
+            .advanced v m (p * Real.cos θ) (p * Real.sin θ)
+            probeEnergy broadening disorderStrength hbar pMax *
+          (factor • directionPauli source) *
+          finiteCutoffContinuumBornDysonGreenMatrix
+            .retarded v m (p * Real.cos θ) (p * Real.sin θ)
+            probeEnergy broadening disorderStrength hbar pMax) i j)
+      (polarPoint2D radius angle) = _
+  have hfield :
+      (fun p θ =>
+        (finiteCutoffContinuumBornDysonGreenMatrix
+            .advanced v m (p * Real.cos θ) (p * Real.sin θ)
+            probeEnergy broadening disorderStrength hbar pMax *
+          (factor • directionPauli source) *
+          finiteCutoffContinuumBornDysonGreenMatrix
+            .retarded v m (p * Real.cos θ) (p * Real.sin θ)
+            probeEnergy broadening disorderStrength hbar pMax) i j) =
+        fun p θ => (entryHarmonics i j p).eval θ := by
+    funext p θ
+    rw [finiteCutoffContinuumBornDysonGreenMatrix_polar_eq,
+      finiteCutoffContinuumBornDysonGreenMatrix_polar_eq,
+      ← hvertex, polarPauliMatrix_inPlane_sandwich_eq_harmonics]
+    simp [entryHarmonics, harmonics, advanced, retarded,
+      finiteCutoffContinuumBornDysonRadialPauliData,
+      AngularHarmonicCoefficients.eval_map, Matrix.entryLinearMap_apply]
+  rw [hfield]
+  simpa [finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel,
+    finiteCutoffContinuumBornDysonRadialPauliData,
+    factor, coefficients, harmonics, entryHarmonics, AngularHarmonicCoefficients.map,
+    advanced, retarded] using
+    (finiteCutoffMomentumPolarInverseFourier_polarPoint2D_harmonics
+      hbar pMax radius angle (entryHarmonics i j))
+
+
+/-- The two-dimensional Fourier definition of the Gaussian crossed current block reduces
+to the one-dimensional radial kernel by specializing the full-angle representation to angle zero. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock_radialAxis_eq
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax
+        (polarPoint2D radius 0) =
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax radius := by
+  ext i j
+  rw [finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock_polarPoint2D_eq_angularKernel_integral]
+  change
+    (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        (∫ p in (0 : ℝ)..pMax,
+          finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax
+            radius 0 p i j) =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        (∫ p in (0 : ℝ)..pMax,
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax
+            radius p i j)
+  apply congrArg (fun z : ℂ => (momentumMeasurePrefactor hbar : ℂ) * z)
+  apply intervalIntegral.integral_congr
+  intro p _
+  simp [finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel,
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel,
+    Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, mul_add]
+
+/-- The exact finite-cutoff Gaussian-crossed real-space current is covariant
+under SO(2), including the oriented rotation of its Cartesian source index.
+Finite broadening and nonnegative disorder/cutoff ensure both radial source
+kernels are interval integrable; no regulator limit is involved. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock_polarPoint2D_sourceRotation
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius angle : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax
+        (polarPoint2D radius angle) =
+      inPlaneSpinRotation angle *
+        (if source = 0 then
+          (((Real.cos angle : ℝ) : ℂ)) •
+            finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+              0 v m probeEnergy broadening disorderStrength hbar pMax radius -
+          (((Real.sin angle : ℝ) : ℂ)) •
+            finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+              1 v m probeEnergy broadening disorderStrength hbar pMax radius
+        else
+          (((Real.sin angle : ℝ) : ℂ)) •
+            finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+              0 v m probeEnergy broadening disorderStrength hbar pMax radius +
+          (((Real.cos angle : ℝ) : ℂ)) •
+            finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+              1 v m probeEnergy broadening disorderStrength hbar pMax radius) *
+        inPlaneSpinRotation (-angle) := by
+  let radial : Fin 2 → ℝ → Matrix2 := fun src p i j =>
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      src v m probeEnergy broadening disorderStrength hbar pMax radius p i j
+  let angular : ℝ → Matrix2 := fun p i j =>
+    finiteCutoffContinuumBornDysonGaussianCrossedAngularCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius angle p i j
+  let prefactor : ℂ := ((momentumMeasurePrefactor hbar : ℝ) : ℂ)
+  let c : ℂ := ((Real.cos angle : ℝ) : ℂ)
+  let s : ℂ := ((Real.sin angle : ℝ) : ℂ)
+  have hradialInt (src : Fin 2) (i j : Fin 2) :
+      IntervalIntegrable (fun p : ℝ => radial src p i j)
+        MeasureTheory.volume 0 pMax :=
+    intervalIntegrable_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      src v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax i j
+  have hpoint (p : ℝ) :
+      angular p =
+        inPlaneSpinRotation angle *
+          (if source = 0 then c • radial 0 p - s • radial 1 p
+          else s • radial 0 p + c • radial 1 p) *
+          inPlaneSpinRotation (-angle) := by
+    exact gaussianCrossedAngularCurrentEntryKernel_sourceRotation
+      source v m probeEnergy broadening disorderStrength hbar pMax radius angle p
+  ext i j
+  rw [finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock_polarPoint2D_eq_angularKernel_integral,
+    inPlaneSpinRotation_conjugate_apply]
+  change prefactor * (∫ p in (0 : ℝ)..pMax, angular p i j) = _
+  have hradial (src : Fin 2) :
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+          src v m probeEnergy broadening disorderStrength hbar pMax radius i j =
+        prefactor * ∫ p in (0 : ℝ)..pMax, radial src p i j :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock_apply_eq_entryKernel_integral
+      src v m probeEnergy broadening disorderStrength hbar pMax radius i j
+  have hentry (p : ℝ) :
+      angular p i j = inPlaneSpinRotation angle i i *
+        (if source = 0 then c * radial 0 p i j - s * radial 1 p i j
+          else s * radial 0 p i j + c * radial 1 p i j) *
+        inPlaneSpinRotation (-angle) j j := by
+    have h := congrArg (fun A : Matrix2 => A i j) (hpoint p)
+    rw [inPlaneSpinRotation_conjugate_apply] at h
+    split_ifs at h ⊢ <;> exact h
+  simp_rw [hentry]
+  rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul]
+  split_ifs
+  · rw [intervalIntegral.integral_sub ((hradialInt 0 i j).const_mul c)
+      ((hradialInt 1 i j).const_mul s),
+      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, hradial]
+    ring
+  · rw [intervalIntegral.integral_add ((hradialInt 0 i j).const_mul s)
+      ((hradialInt 1 i j).const_mul c),
+      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hradial]
+    ring
+
+
+/-- Reversing the radial coordinate changes the crossed current block by `σ_z`
+conjugation together with the sign of the in-plane current insertion. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock_neg_radius
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax (-radius) =
+      -(sigmaZ *
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock
+            source v m probeEnergy broadening disorderStrength hbar pMax radius *
+          sigmaZ) := by
+  let kernel (r p : ℝ) :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax r p
+  have harg (p : ℝ) : p * (-radius) / hbar = -(p * radius / hbar) := by ring
+  have hkernel (p : ℝ) : kernel (-radius) p = -(sigmaZ * kernel radius p * sigmaZ) := by
+    simp only [kernel, finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel,
+      harg, polarFourierZerothAngularKernel_neg, polarFourierFirstCosineAngularKernel_neg,
+      polarFourierSecondCosineAngularKernel_neg]
+    generalize finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax = factor
+    generalize finiteCutoffContinuumBornDysonRadialPauliData
+      .advanced v m p probeEnergy broadening disorderStrength hbar pMax = advanced
+    generalize finiteCutoffContinuumBornDysonRadialPauliData
+      .retarded v m p probeEnergy broadening disorderStrength hbar pMax = retarded
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [sigmaZ, InternalSpace.pauliZ, Matrix.mul_apply, Fin.sum_univ_two,
+        Matrix.neg_apply, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul] <;>
+      simp [polarPauliInPlaneHarmonics, sigmaX, sigmaY, sigmaZ, InternalSpace.pauliX,
+        InternalSpace.pauliY, InternalSpace.pauliZ]
+  ext i j
+  simp only [Matrix.neg_apply, sigmaZ, InternalSpace.pauliZ, Matrix.mul_apply,
+    Fin.sum_univ_two,
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialRealSpaceCurrentBlock_apply_eq_entryKernel_integral]
+  change (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+    (∫ p in (0 : ℝ)..pMax, kernel (-radius) p i j) = _
+  simp_rw [hkernel]
+  fin_cases i <;> fin_cases j <;>
+    simp only [sigmaZ, InternalSpace.pauliZ, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.neg_apply] <;>
+    simp [kernel]
+
+
+/-- Massive-Dirac finite-cutoff finite-`η` realization of the pointwise Gaussian crossed trace
+kernel. The remaining real-space integral and conductivity normalization stay downstream. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedTraceKernel
+    (diagram : GaussianCrossedDiagram)
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ)
+    (r : Fin 2 → ℝ) : ℂ :=
+  gaussianCrossedTraceKernel diagram
+    (finiteCutoffContinuumBornDysonRealSpaceGreenMatrix
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax)
+    (finiteCutoffContinuumBornDysonRealSpaceGreenMatrix
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax)
+    (fun source =>
+      finiteCutoffContinuumBornDysonGaussianCrossedRealSpaceCurrentBlock
+        source v m probeEnergy broadening disorderStrength hbar pMax)
+    r
+
+
+/-- In the finite-broadening finite-cutoff regime, the radial Gaussian-crossed current scalar
+coefficient is the momentum-measure prefactor times the integral of its explicit pointwise
+Pauli scalar kernel. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient_eq_radialKernel_integral
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+        source v m probeEnergy broadening disorderStrength hbar pMax radius =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarKernel
+            source v m probeEnergy broadening disorderStrength hbar pMax radius p := by
+  exact LinearMap.prefactor_entrywise_intervalIntegral
+    (L := InternalSpace.pauliScalarCoefficient)
+    (prefactor := (((momentumMeasurePrefactor hbar : ℝ) : ℂ)))
+    (kernel := fun p i j => finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius p i j)
+    (hkernel := intervalIntegrable_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax)
+    (hpoint := fun p => finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel_pauliScalarCoefficient
+      source v m probeEnergy broadening disorderStrength hbar pMax radius p)
+
+/-- In the finite-broadening finite-cutoff regime, every radial Gaussian-crossed current Pauli component
+is the momentum-measure prefactor times the integral of its explicit pointwise Pauli-vector
+kernel. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+    (axis : PauliAxis) (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        axis source v m probeEnergy broadening disorderStrength hbar pMax radius =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+            axis source v m probeEnergy broadening disorderStrength hbar pMax radius p := by
+  exact LinearMap.prefactor_entrywise_intervalIntegral
+    (L := (LinearMap.proj axis).comp InternalSpace.pauliVectorCoefficient)
+    (prefactor := (((momentumMeasurePrefactor hbar : ℝ) : ℂ)))
+    (kernel := fun p i j => finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius p i j)
+    (hkernel := intervalIntegrable_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+      source v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax)
+    (hpoint := fun p => finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel_pauliVectorCoefficient
+      axis source v m probeEnergy broadening disorderStrength hbar pMax radius p)
+
+end
+
+end QuantumTheory.Models.MassiveDirac

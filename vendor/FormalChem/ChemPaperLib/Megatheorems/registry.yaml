@@ -1,0 +1,6 @@
+schema_version: 1
+allowed_standard_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+megatheorems: []

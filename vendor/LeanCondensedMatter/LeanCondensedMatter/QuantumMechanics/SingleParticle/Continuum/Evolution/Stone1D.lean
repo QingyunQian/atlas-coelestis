@@ -1,0 +1,74 @@
+import LeanCondensedMatter.QuantumMechanics.SingleParticle.Continuum.Evolution.Interface1D
+import LeanCondensedMatter.QuantumMechanics.SingleParticle.Continuum.Hamiltonian.SelfAdjoint1D
+import LeanCondensedMatter.Math.OperatorTheory.Unbounded.ResolventEvolution
+
+set_option linter.style.header false
+
+/-!
+# Stone construction of the one-dimensional Schrödinger evolution
+
+This file implements the stable interface in `Evolution/Interface1D.lean` for the bounded
+real-potential Hamiltonian.  For the physical Hamiltonian
+
+`H = -κ Δ + V`,
+
+self-adjointness gives the generic Stone evolution `U_H(s)`.  Physical time is introduced only by
+the rescaling
+
+`propagator(t) = U_H(t / ℏ)`.
+
+Thus no second Stone construction for the scaled unbounded operator is needed.  The generic group,
+adjoint, domain, and generator theorems immediately provide the corresponding Schrödinger evolution
+properties; the derivative acquires the physical factor `1 / ℏ` by the chain rule.
+-/
+
+namespace QuantumMechanics
+namespace SingleParticle
+namespace Continuum
+
+noncomputable section
+
+open MeasureTheory
+open scoped ENNReal MeasureTheory InnerProductSpace
+
+/-- The Stone evolution of the self-adjoint bounded-real-potential Schrödinger Hamiltonian,
+rescaled from Stone time to physical time by `t ↦ t / ℏ`. -/
+noncomputable def continuumSchrodingerEvolution1D
+    (κ : ℝ) (potential : ℝ → ℝ)
+    (hpotential : MemLp (fun x => (potential x : ℂ)) ∞ (volume : Measure ℝ))
+    (hκ : κ ≠ 0) (hbar : ℝ) (hbar_pos : 0 < hbar) :
+    ContinuumSchrodingerEvolution1D κ potential hpotential := by
+  let H := continuumRealPotentialSchrodingerHamiltonian1D κ potential hpotential
+  have hH : IsSelfAdjoint H := by
+    simpa [H] using
+      continuumRealPotentialSchrodingerHamiltonian1D_isSelfAdjoint κ potential hpotential hκ
+  refine
+    { hbar := hbar
+      hbar_pos := hbar_pos
+      propagator := fun t =>
+        LinearPMap.stoneEvolution H hH (t / hbar)
+      propagator_zero := ?_
+      propagator_add := ?_
+      propagator_star := ?_
+      preserves_domain := ?_
+      hasDerivAt_propagator_apply := ?_ }
+  · simpa using LinearPMap.stoneEvolution_zero H hH
+  · intro t s
+    rw [add_div]
+    exact LinearPMap.stoneEvolution_add H hH (t / hbar) (s / hbar)
+  · intro t
+    simpa only [neg_div] using
+      LinearPMap.stoneEvolution_star H hH (t / hbar)
+  · intro t ψ
+    have hmem :=
+      LinearPMap.stoneEvolution_mem_domain H hH (t / hbar)
+        (show H.domain from ψ)
+    simpa [H] using hmem
+  · intro t ψ
+    exact LinearPMap.stoneEvolution_apply_hasDerivAt_div H hH
+      (show H.domain from ψ) hbar t
+
+end
+end Continuum
+end SingleParticle
+end QuantumMechanics

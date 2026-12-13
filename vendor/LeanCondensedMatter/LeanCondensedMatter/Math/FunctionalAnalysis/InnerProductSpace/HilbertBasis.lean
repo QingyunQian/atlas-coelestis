@@ -1,0 +1,127 @@
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.MeanInequalities
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Analysis.Normed.Ring.InfiniteSum
+
+public section
+
+/-!
+# Hilbert bases and inner-product series
+
+Absolute summability and Cauchy–Schwarz bounds for arbitrary square-summable vector families,
+Hilbert-basis extension of orthonormal families, Parseval identities and weighted coefficient
+summability. The initial series estimate does not require a Hilbert basis or completeness.
+-/
+
+section Series
+
+variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+
+/-- The absolute inner-product series of two square-summable vector families is summable
+and bounded by the product of their square-sum roots. -/
+theorem summable_norm_inner_and_tsum_le_of_hasSum_norm_sq
+    {x y : ι → E} {a b : ℝ}
+    (hx : HasSum (fun i => ‖x i‖ ^ 2) a) (hy : HasSum (fun i => ‖y i‖ ^ 2) b) :
+    Summable (fun i => ‖inner 𝕜 (x i) (y i)‖) ∧
+      ∑' i, ‖inner 𝕜 (x i) (y i)‖ ≤ Real.sqrt a * Real.sqrt b := by
+  obtain ⟨hsum, hC⟩ :=
+    Real.summable_and_inner_le_Lp_mul_Lq_tsum_of_nonneg (p := 2) (q := 2)
+      (f := fun i => ‖x i‖) (g := fun i => ‖y i‖)
+      (by rw [Real.holderConjugate_iff]; norm_num)
+      (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
+      (by simpa only [Real.rpow_two] using hx.summable)
+      (by simpa only [Real.rpow_two] using hy.summable)
+  have hle (i : ι) : ‖inner 𝕜 (x i) (y i)‖ ≤ ‖x i‖ * ‖y i‖ :=
+    norm_inner_le_norm (𝕜 := 𝕜) (x i) (y i)
+  have hinner : Summable (fun i => ‖inner 𝕜 (x i) (y i)‖) :=
+    Summable.of_nonneg_of_le (fun i => norm_nonneg _) hle hsum
+  refine ⟨hinner, (hinner.tsum_le_tsum hle hsum).trans ?_⟩
+  simpa only [Real.rpow_two, hx.tsum_eq, hy.tsum_eq, ← Real.sqrt_eq_rpow] using hC
+
+end Series
+
+namespace Orthonormal
+
+variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
+    [InnerProductSpace 𝕜 E] [CompleteSpace E]
+
+/-- An indexed orthonormal family embeds into a Hilbert basis, preserving its vectors. -/
+theorem exists_hilbertBasis_extension_injective {d : ι → E} (hd : Orthonormal 𝕜 d) :
+    ∃ (w : Set E) (b : HilbertBasis w 𝕜 E) (e : ι → w),
+      Function.Injective e ∧ ∀ i, b (e i) = d i := by
+  obtain ⟨w, b, hsub, hb⟩ := hd.toSubtypeRange.exists_hilbertBasis_extension
+  let e : ι → w := fun i => ⟨d i, hsub ⟨i, rfl⟩⟩
+  refine ⟨w, b, e, ?_, ?_⟩
+  · intro i j hij
+    exact hd.linearIndependent.injective (congrArg Subtype.val hij)
+  · intro i
+    rw [hb]
+
+end Orthonormal
+
+namespace HilbertBasis
+
+variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+
+/-- Parseval's identity for the squared norms of Hilbert-basis coefficients. -/
+theorem hasSum_norm_sq_inner (b : HilbertBasis ι 𝕜 E) (x : E) :
+    HasSum (fun i => ‖inner 𝕜 (b i) x‖ ^ 2) (‖x‖ ^ 2) := by
+  simpa only [show (2 : ENNReal).toReal = (2 : ℝ) by norm_num, Real.rpow_two,
+    b.repr_apply_apply, b.repr.norm_map] using (lp.hasSum_norm (p := 2) (by norm_num) (b.repr x))
+
+/-- Weighted Parseval for an arbitrary vector family, with the total sum preserved. -/
+theorem hasSum_weighted_norm_sq_inner {κ : Type*}
+    (b : HilbertBasis ι 𝕜 E) (p : κ → ℝ) (hn : ∀ i, 0 ≤ p i)
+    (x : κ → E) {a : ℝ} (hx : HasSum (fun i => p i * ‖x i‖ ^ 2) a) :
+    HasSum (fun ij : κ × ι => p ij.1 * ‖inner 𝕜 (b ij.2) (x ij.1)‖ ^ 2) a := by
+  have hrow (i : κ) : HasSum (fun j : ι => p i * ‖inner 𝕜 (b j) (x i)‖ ^ 2)
+      (p i * ‖x i‖ ^ 2) :=
+    (b.hasSum_norm_sq_inner (x i)).mul_left (p i)
+  have hs := (summable_prod_of_nonneg
+    (f := fun ij : κ × ι => p ij.1 * ‖inner 𝕜 (b ij.2) (x ij.1)‖ ^ 2)
+    (fun ij => mul_nonneg (hn ij.1) (sq_nonneg _))).2
+    ⟨fun i => (hrow i).summable, by simpa only [fun i => (hrow i).tsum_eq] using hx.summable⟩
+  rw [← (hs.hasSum.prod_fiberwise hrow).unique hx]
+  exact hs.hasSum
+
+/-- A summable nonnegative family of weights and uniformly bounded vectors give an
+absolutely summable weighted family of squared basis coefficients. -/
+theorem summable_weighted_norm_sq_inner {κ : Type*}
+    (b : HilbertBasis ι 𝕜 E) (p : κ → ℝ) (hp : Summable p)
+    (hn : ∀ i, 0 ≤ p i) (x : κ → E) (C : ℝ) (hC : ∀ i, ‖x i‖ ≤ C) :
+    Summable (fun ij : κ × ι => p ij.1 * ‖inner 𝕜 (b ij.2) (x ij.1)‖ ^ 2) := by
+  have hs : Summable (fun i => p i * ‖x i‖ ^ 2) :=
+    Summable.of_nonneg_of_le (fun i => mul_nonneg (hn i) (sq_nonneg _))
+      (fun i => mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (norm_nonneg _) (hC i) 2) (hn i))
+      (hp.mul_right (C ^ 2))
+  exact (b.hasSum_weighted_norm_sq_inner p hn x hs.hasSum).summable
+
+/-- The ordered product of two matrix coefficients is absolutely summable after weighting
+by a summable nonnegative family, provided both vector families are uniformly bounded.
+No finite-dimensionality or countability of the index is needed. -/
+theorem summable_norm_weighted_inner_mul_inner {κ : Type*}
+    (b : HilbertBasis ι 𝕜 E) (p : κ → ℝ) (hp : Summable p)
+    (hn : ∀ i, 0 ≤ p i) (x y : κ → E) (C D : ℝ)
+    (hx : ∀ i, ‖x i‖ ≤ C) (hy : ∀ i, ‖y i‖ ≤ D) :
+    Summable (fun ij : κ × ι =>
+      ‖(p ij.1 : 𝕜) * inner 𝕜 (x ij.1) (b ij.2) * inner 𝕜 (b ij.2) (y ij.1)‖) := by
+  have hs := (b.summable_weighted_norm_sq_inner p hp hn x C hx).add
+    (b.summable_weighted_norm_sq_inner p hp hn y D hy)
+  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun ij => ?_) hs
+  rw [norm_mul, norm_mul, RCLike.norm_ofReal, abs_of_nonneg (hn ij.1),
+    norm_inner_symm (𝕜 := 𝕜) (x ij.1) (b ij.2)]
+  rw [mul_assoc, ← mul_add]
+  exact mul_le_mul_of_nonneg_left
+    (by
+      nlinarith [sq_nonneg (‖inner 𝕜 (b ij.2) (x ij.1)‖ -
+        ‖inner 𝕜 (b ij.2) (y ij.1)‖),
+        sq_nonneg ‖inner 𝕜 (b ij.2) (x ij.1)‖,
+        sq_nonneg ‖inner 𝕜 (b ij.2) (y ij.1)‖]) (hn ij.1)
+
+end HilbertBasis

@@ -1,0 +1,133 @@
+import Mathlib.Order.Partition.Finpartition
+import Mathlib.Order.LatticeIntervals
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+
+set_option linter.style.header false
+
+/-!
+# Refinement fibers of finite set partitions
+
+Refinements of a partition are independent choices of a partition on every block. This module
+contains the order isomorphism and finite sums that factor through the
+independent refinement fibers, without using Möbius inversion.
+-/
+
+variable {α : Type*} [DecidableEq α] {s : Finset α}
+
+noncomputable instance instLocallyFiniteOrder : LocallyFiniteOrder (Finpartition s) := by
+  classical
+  exact Fintype.toLocallyFiniteOrder
+
+namespace Finpartition
+
+variable {a : Finset α}
+
+/-- A partition obtained by independently refining every block refines the original partition. -/
+theorem bind_le (P : Finpartition a) (Q : ∀ i ∈ P.parts, Finpartition i) : P.bind Q ≤ P := by
+  intro d hd
+  obtain ⟨A, hA, hdA⟩ := mem_bind.1 hd
+  exact ⟨A, hA, (Q A hA).le hdA⟩
+
+/-- Every block of a non-top partition is a strict subset of its support. -/
+theorem part_ssubset_of_ne_top
+    {S : Finset α} (π : Finpartition S)
+    (hne : π ≠ ⊤) {B : Finset α}
+    (hB : B ∈ π.parts) : B ⊂ S := by
+  have hsubset : B ⊆ S := π.le hB
+  have hproper : B ≠ S := by
+    intro hEq
+    have htopLe : (⊤ : Finpartition S) ≤ π := by
+      intro T hT
+      have hT' : T = S :=
+        Finset.mem_singleton.mp (Finpartition.parts_top_subset S hT)
+      subst T
+      exact ⟨B, hB, by simp [hEq]⟩
+    exact hne (le_antisymm le_top htopLe)
+  exact Finset.ssubset_iff_subset_ne.mpr ⟨hsubset, hproper⟩
+
+/-- Two blocks containing the same nonempty finite set coincide. -/
+theorem eq_of_inf_ne_bot {σ : Finpartition a} {A B B' : Finset α} (hB : B ∈ σ.parts)
+    (hB' : B' ∈ σ.parts) (hAB : A ≤ B) (hAB' : A ≤ B') (hA : A ≠ ⊥) : B = B' := by
+  by_contra hne
+  exact hA (disjoint_self.mp ((σ.disjoint hB hB' hne).mono hAB hAB'))
+
+/-- Restricting a refinement to every block and binding the results recovers the refinement. -/
+theorem bind_restrict_eq_of_le {σ π : Finpartition a} (h : π ≤ σ) :
+    σ.bind (fun _B hB => π.restrict (σ.le hB)) = π := by
+  ext d
+  rw [mem_bind]
+  constructor
+  · rintro ⟨B, hB, hd⟩
+    simp only [parts_restrict, Finset.mem_erase, Finset.mem_image] at hd
+    obtain ⟨hd0, A, hA, rfl⟩ := hd
+    obtain ⟨B', hB', hAB'⟩ := h hA
+    have hBB' : B = B' := eq_of_inf_ne_bot hB hB' inf_le_right (inf_le_left.trans hAB') hd0
+    rwa [hBB', inf_eq_left.2 hAB']
+  · intro hd
+    obtain ⟨B, hB, hdB⟩ := h hd
+    refine ⟨B, hB, ?_⟩
+    simp only [parts_restrict, Finset.mem_erase, Finset.mem_image]
+    exact ⟨π.ne_bot hd, d, hd, inf_eq_left.2 hdB⟩
+
+/-- Binding blockwise partitions and restricting to one original block recovers that partition. -/
+theorem restrict_bind_eq (σ : Finpartition a) (Q : ∀ B ∈ σ.parts, Finpartition B) {B : Finset α}
+    (hB : B ∈ σ.parts) : (σ.bind Q).restrict (σ.le hB) = Q B hB := by
+  ext d
+  simp only [parts_restrict, Finset.mem_erase, Finset.mem_image]
+  constructor
+  · rintro ⟨hd0, A, hA, rfl⟩
+    obtain ⟨C, hC, hAC⟩ := mem_bind.1 hA
+    have hAleC : A ≤ C := (Q C hC).le hAC
+    have hCB : C = B := eq_of_inf_ne_bot hC hB (inf_le_left.trans hAleC) inf_le_right hd0
+    subst hCB
+    rwa [inf_eq_left.2 hAleC]
+  · intro hd
+    exact ⟨(Q B hB).ne_bot hd, d, mem_bind.2 ⟨B, hB, hd⟩,
+      inf_eq_left.2 ((Q B hB).le hd)⟩
+
+/-- Refinements of `σ` are order-isomorphic to independent choices of a partition on every block of `σ`. -/
+def refinementsOrderIsoFiberPartitions (σ : Finpartition a) :
+    {π : Finpartition a // π ≤ σ} ≃o (∀ B : σ.parts, Finpartition (B : Finset α)) where
+  toEquiv := {
+    toFun π B := π.1.restrict (σ.le B.2)
+    invFun Q := ⟨σ.bind (fun B hB => Q ⟨B, hB⟩), bind_le σ _⟩
+    left_inv π := Subtype.ext (bind_restrict_eq_of_le π.2)
+    right_inv Q := funext fun B => restrict_bind_eq σ (fun C hC => Q ⟨C, hC⟩) B.2
+  }
+  map_rel_iff' := by
+    intro π π'
+    refine ⟨fun h => ?_, fun h B => restrict_mono (σ.le B.2) h⟩
+    change π.1 ≤ π'.1
+    rw [← bind_restrict_eq_of_le π.2, ← bind_restrict_eq_of_le π'.2]
+    intro A hA
+    obtain ⟨B, hB, hA⟩ := mem_bind.1 hA
+    obtain ⟨D, hD, hAD⟩ := h ⟨B, hB⟩ hA
+    exact ⟨D, mem_bind.2 ⟨B, hB, hD⟩, hAD⟩
+
+/-- A sum over refinements factors into independent blockwise sums whenever the summand
+factors under blockwise binding. The weights need only take values in a commutative semiring. -/
+theorem sum_Iic_eq_prod_sum_of_bind {R : Type*} [CommSemiring R]
+    (π : Finpartition a) (g : Finpartition a → R)
+    (f : ∀ B : π.parts, Finpartition (B : Finset α) → R)
+    (h : ∀ Q : ∀ B : π.parts, Finpartition (B : Finset α),
+      g (π.bind fun B hB => Q ⟨B, hB⟩) = ∏ B : π.parts, f B (Q B)) :
+    (∑ ρ ∈ Finset.Iic π, g ρ) = ∏ B : π.parts, ∑ q : Finpartition (B : Finset α), f B q := by
+  classical
+  rw [Finset.sum_subtype (Finset.Iic π)
+    (fun ρ => (Finset.mem_Iic : ρ ∈ Finset.Iic π ↔ ρ ≤ π)) g,
+    ← Equiv.sum_comp (refinementsOrderIsoFiberPartitions π).toEquiv.symm
+      (fun ρ : {ρ : Finpartition a // ρ ≤ π} => g ρ.1)]
+  calc
+    _ = ∑ Q : ∀ B : π.parts, Finpartition (B : Finset α), ∏ B : π.parts, f B (Q B) :=
+      Finset.sum_congr rfl fun Q _ => h Q
+    _ = _ := (Fintype.prod_sum f).symm
+
+/-- A partition restricted to one of its own blocks is the indiscrete partition of that block. -/
+theorem restrict_self_part_eq_top (σ : Finpartition a) {B : Finset α} (hB : B ∈ σ.parts) :
+    σ.restrict (σ.le hB) = (⊤ : Finpartition B) := by
+  let e : Set.Iic σ ≃o (∀ C : σ.parts, Finpartition (C : Finset α)) :=
+    refinementsOrderIsoFiberPartitions σ
+  exact congrFun e.map_top ⟨B, hB⟩
+
+end Finpartition

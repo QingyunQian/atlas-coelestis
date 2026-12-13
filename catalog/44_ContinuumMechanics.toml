@@ -1,0 +1,26 @@
+# who/year are drafts written from memory and NOT yet verified; `ref` is filled only after checking the original paper.
+# status: todo | stated | proved (ours) | imported | imported-partial | imported-statement (FormalChem coverage)
+# setting: finite-dim | discrete | continuum | assumption-based (physical assumptions become explicit hypotheses)
+# links (written on the theory they start from): depends | generalizes | approximates | equivalent -- see scripts/graph.py
+direction = 44
+phase = 3
+title = "Fluid dynamics and continuum mechanics"
+namespace = "Coelestis.ContinuumMechanics"
+theory = [
+  {id="FL-01", name="Bernoulli theorem along streamlines for steady inviscid flow", who="Bernoulli; Euler", year=1738, setting="continuum", status="todo", depends=["FL-03"], note="Physlib FluidDynamics: Bernoulli flows (mostly definitions, census).", ref=["batchelor2000introduction"]},
+  {id="FL-02", name="d'Alembert paradox: zero drag in steady potential flow past a body", who="d'Alembert", year=1752, setting="continuum", status="todo", depends=["FL-01"], ref=["batchelor2000introduction"]},
+  {id="FL-03", name="Euler equations of an ideal fluid: conservation of mass, momentum and energy for smooth solutions", who="Euler", year=1757, setting="continuum", status="todo", depends=["FL-04"], note="Physlib FluidDynamics: Euler equation (definitions, census).", ref=["euler2008general"]},
+  {id="FL-04", name="Cauchy stress theorem: traction is linear in the normal; symmetric stress from angular momentum balance", who="Cauchy", year=1823, setting="continuum", status="todo", ref=["cauchy2009recherches"]},
+  {id="FL-05", name="Energy dissipation identity for incompressible Navier-Stokes: dE/dt = -nu ||grad u||^2", who="Navier; Stokes", year=1845, setting="continuum", status="todo", depends=["FL-04"], generalizes=["FL-03"], note="Physlib FluidDynamics: navier_stokes_iff_convective_navier_stokes only (census).", ref=["stokes2009theories", "batchelor2000introduction"]},
+  {id="FL-06", name="Stokes drag F = 6 pi mu a U on a sphere in creeping flow", who="Stokes", year=1851, setting="continuum", status="todo", approximates=["FL-05"], ref=["stokes2009effect"]},
+  {id="FL-07", name="Helmholtz vortex theorems", who="Helmholtz", year=1858, setting="continuum", status="todo", depends=["FL-08"], ref=["helmholtz1858integrale"]},
+  {id="FL-08", name="Kelvin circulation theorem", who="Kelvin (W. Thomson)", year=1868, setting="continuum", status="todo", depends=["FL-03"], ref=["thomson1868vortex"]},
+  {id="FL-09", name="Rankine-Hugoniot jump conditions for shocks", who="Rankine; Hugoniot", year=1870, setting="continuum", status="todo", depends=["FL-03"], ref=["rankine1870thermodynamic"]},
+  {id="FL-10", name="Rayleigh inflection-point criterion for inviscid shear-flow instability", who="Rayleigh", year=1879, setting="continuum", status="todo", depends=["FL-03"], ref=["rayleigh1879stability"]},
+  {id="FL-11", name="Reynolds dynamic similarity: nondimensional Navier-Stokes depends only on Re", who="Reynolds", year=1883, setting="continuum", status="todo", depends=["FL-05", "FD-05"], ref=["reynolds1883experimental"]},
+  {id="FL-12", name="Kutta-Joukowski lift theorem L = rho U Gamma", who="Kutta; Joukowski", year=1906, setting="continuum", status="todo", generalizes=["FL-02"], ref=["batchelor2000introduction"]},
+  {id="FL-13", name="Squire theorem: two-dimensional disturbances are the first to become unstable in parallel shear flow", who="Squire", year=1933, setting="continuum", status="todo", depends=["FL-05"], ref=["squire1933stability"]},
+  {id="FL-14", name="Leray global weak solutions of 3D Navier-Stokes with the energy inequality", who="Leray", year=1934, setting="continuum", status="todo", depends=["FL-05"], note="Related artifacts: navier-stokes (Alpoge-Buckmaster), NavierStokesAndEuler (OpenAI), unforced-leray-hopf-public (census).", ref=["leray1934mouvement"]},
+  {id="FL-15", name="Kolmogorov four-fifths law for homogeneous isotropic turbulence", who="Kolmogorov", year=1941, setting="assumption-based", status="todo", depends=["FL-05"], note="Ref is the 1991 English translation of the 1941 Doklady paper.", ref=["kolmogorov1991dissipation"]},
+  {id="FL-16", name="Lax entropy condition for shocks in hyperbolic conservation laws", who="Lax", year=1957, setting="continuum", status="todo", depends=["FL-09"], ref=["lax1957hyperbolic"]},
+]

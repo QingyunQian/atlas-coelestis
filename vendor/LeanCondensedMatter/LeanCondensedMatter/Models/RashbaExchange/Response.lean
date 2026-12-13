@@ -1,0 +1,336 @@
+import LeanCondensedMatter.Transport.Analysis.ContinuumMeasure
+import LeanCondensedMatter.Transport.Core.ConductivityTensor
+import LeanCondensedMatter.Models.RashbaExchange.Operator
+import LeanCondensedMatter.Models.RashbaExchange.Current
+import LeanCondensedMatter.Transport.Streda.ConductivityNormalization
+import LeanCondensedMatter.Transport.Streda.TraceRepresentation
+import LeanCondensedMatter.Transport.Streda.RetardedAdvanced
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Tactic.Ring
+
+set_option linter.style.header false
+
+/-!
+# Finite Rashba-exchange anomalous-Hall response
+
+The physical clean finite-broadening path uses the canonical traced Kubo–Bastin energy integral at
+each momentum and integrates each ordered measured/source component over the explicit finite
+physical-momentum disk. The stored continuum-measure normalization is attached exactly once, and
+the common static Bastin–Středa trace prefactor is attached only when constructing the full physical
+`ConductivityTensor`. Its Hall response is then the canonical antisymmetric
+`ConductivityTensor.hallComponent` projection of that completed tensor.
+
+The conventional Středa I primitive is an independent response kernel, and its antisymmetric
+projection is the overlap contribution rather than the full physical Hall tensor. No phenomenological broadening factor is attached to the Berry
+curvature, which remains independent clean-band data in `Model`. No cutoff-removal,
+zero-broadening, weak-disorder, or universal-Hall-value statement is made here.
+-/
+
+namespace QuantumTheory.Models.RashbaExchange
+
+noncomputable section
+
+open MeasureTheory
+open QuantumTheory.Transport
+open scoped Interval
+
+/-- The explicit momentum normalization equals the canonical physical-momentum measure. -/
+def UsesCanonicalMomentumMeasure (params : Parameters) : Prop :=
+  params.momentumMeasureNormalization = momentumMeasurePrefactor params.hbar
+
+/-- Exact clean finite-broadening conventional Středa I primitive. -/
+noncomputable def cleanSurfaceHallPointKernel
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ) : ℂ :=
+  regularizedStredaSurfacePrimitiveTrace
+    (hamiltonianOperator params px py)
+    (currentBoundedOperator params measured px py) (currentBoundedOperator params source px py)
+    params.chemicalPotential params.broadening
+
+/-- Full finite-broadening Bastin response at one momentum point over an explicit finite energy
+window. Unlike the surface primitive above, this is the complete canonical traced Bastin energy
+integral and therefore retains both the conventional I and II contributions. -/
+noncomputable def cleanBastinPointResponse
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) : ℂ :=
+  regularizedTracedBastinEnergyIntegral
+    (hamiltonianOperator params px py)
+    (currentBoundedOperator params measured px py)
+    (currentBoundedOperator params source px py)
+    params.broadening lowerEnergy upperEnergy occupation
+
+/-- Ordered Hall projection of the full finite-broadening Bastin response. -/
+noncomputable def antisymmetricCleanBastinPointResponse
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) : ℂ :=
+  (1 / 2 : ℂ) *
+    (cleanBastinPointResponse params measured source px py lowerEnergy upperEnergy occupation -
+      cleanBastinPointResponse params source measured px py lowerEnergy upperEnergy occupation)
+
+theorem antisymmetricCleanBastinPointResponse_swap
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) :
+    antisymmetricCleanBastinPointResponse params source measured px py
+        lowerEnergy upperEnergy occupation =
+      -antisymmetricCleanBastinPointResponse params measured source px py
+        lowerEnergy upperEnergy occupation := by
+  unfold antisymmetricCleanBastinPointResponse
+  ring
+
+/-- With zero Rashba coupling the two current vertices are scalar identity operators, so exchanging
+the measured and source directions leaves the full finite-broadening Bastin response unchanged. -/
+theorem cleanBastinPointResponse_rashba_zero_swap
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ)
+    (hAlpha : params.rashbaVelocity = 0) :
+    cleanBastinPointResponse params measured source px py
+        lowerEnergy upperEnergy occupation =
+      cleanBastinPointResponse params source measured px py
+        lowerEnergy upperEnergy occupation := by
+  unfold cleanBastinPointResponse regularizedTracedBastinEnergyIntegral
+  rw [currentBoundedOperator_rashba_zero params measured px py hAlpha,
+    currentBoundedOperator_rashba_zero params source px py hAlpha]
+  apply intervalIntegral.integral_congr
+  intro energy _
+  apply congrArg (fun z : ℂ => occupation energy * z)
+  simp only [regularizedBastinTraceIntegrand, regularizedBastinOperatorIntegrand,
+    smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, mul_comm]
+
+/-- The full finite-broadening Hall projection vanishes pointwise when the Rashba coupling is zero. -/
+@[simp] theorem antisymmetricCleanBastinPointResponse_rashba_zero
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ)
+    (hAlpha : params.rashbaVelocity = 0) :
+    antisymmetricCleanBastinPointResponse params measured source px py
+        lowerEnergy upperEnergy occupation = 0 := by
+  unfold antisymmetricCleanBastinPointResponse
+  rw [cleanBastinPointResponse_rashba_zero_swap
+    params measured source px py lowerEnergy upperEnergy occupation hAlpha]
+  ring
+
+/-- Ordered Hall projection of the clean point response. Antisymmetry is algebraic and therefore
+does not assume a rotational symmetry or a limiting procedure. -/
+noncomputable def antisymmetricCleanSurfaceHallPointKernel
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ) : ℂ :=
+  (1 / 2 : ℂ) *
+    (cleanSurfaceHallPointKernel params measured source px py -
+      cleanSurfaceHallPointKernel params source measured px py)
+
+@[simp] theorem antisymmetricCleanSurfaceHallPointKernel_self
+    (params : Parameters) (direction : Fin 2) (px py : ℝ) :
+    antisymmetricCleanSurfaceHallPointKernel params direction direction px py = 0 := by
+  simp [antisymmetricCleanSurfaceHallPointKernel]
+
+/-- Restrict a point kernel to the explicit finite circular momentum domain. -/
+noncomputable def finiteDiskSurfaceHallIntegrand
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ) : ℂ := by
+  classical
+  exact if inMomentumDomain params px py then
+    antisymmetricCleanSurfaceHallPointKernel params measured source px py
+  else 0
+
+/-- Finite-cutoff raw Hall response over the bounding square, with the disk restriction enforced
+pointwise. The physical-momentum measure normalization is attached exactly once. -/
+noncomputable def finiteCutoffSurfaceHallResponseComponent
+    (params : Parameters) (measured source : Fin 2) : ℂ :=
+  ((params.momentumMeasureNormalization : ℝ) : ℂ) *
+    ∫ px : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+      ∫ py : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+        finiteDiskSurfaceHallIntegrand params measured source px py
+
+theorem finiteDiskSurfaceHallIntegrand_swap
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ) :
+    finiteDiskSurfaceHallIntegrand params source measured px py =
+      -finiteDiskSurfaceHallIntegrand params measured source px py := by
+  classical
+  unfold finiteDiskSurfaceHallIntegrand
+  split
+  · unfold antisymmetricCleanSurfaceHallPointKernel
+    ring
+  · simp
+
+theorem finiteCutoffSurfaceHallResponseComponent_swap
+    (params : Parameters) (measured source : Fin 2) :
+    finiteCutoffSurfaceHallResponseComponent params source measured =
+      -finiteCutoffSurfaceHallResponseComponent params measured source := by
+  unfold finiteCutoffSurfaceHallResponseComponent
+  have hinner (px : ℝ) :
+      (∫ py : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+        finiteDiskSurfaceHallIntegrand params source measured px py) =
+        -(∫ py : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+          finiteDiskSurfaceHallIntegrand params measured source px py) := by
+    rw [← intervalIntegral.integral_neg]
+    apply intervalIntegral.integral_congr
+    intro py _
+    exact finiteDiskSurfaceHallIntegrand_swap params measured source px py
+  have houter :
+      (∫ px : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+        ∫ py : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+          finiteDiskSurfaceHallIntegrand params source measured px py) =
+        -(∫ px : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+          ∫ py : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+            finiteDiskSurfaceHallIntegrand params measured source px py) := by
+    rw [← intervalIntegral.integral_neg]
+    apply intervalIntegral.integral_congr
+    intro px _
+    exact hinner px
+  rw [houter]
+  ring
+
+/-- Restrict one ordered full Bastin point response to the explicit finite circular momentum
+domain. No Hall projection is taken at this stage. -/
+noncomputable def finiteDiskBastinIntegrand
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) : ℂ := by
+  classical
+  exact if inMomentumDomain params px py then
+    cleanBastinPointResponse params measured source px py
+      lowerEnergy upperEnergy occupation
+  else 0
+
+/-- At zero Rashba coupling the ordered finite-disk Bastin integrand is symmetric under exchange of
+the measured and source directions. -/
+theorem finiteDiskBastinIntegrand_rashba_zero_swap
+    (params : Parameters) (measured source : Fin 2) (px py : ℝ)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ)
+    (hAlpha : params.rashbaVelocity = 0) :
+    finiteDiskBastinIntegrand params source measured px py
+        lowerEnergy upperEnergy occupation =
+      finiteDiskBastinIntegrand params measured source px py
+        lowerEnergy upperEnergy occupation := by
+  classical
+  unfold finiteDiskBastinIntegrand
+  split
+  · exact cleanBastinPointResponse_rashba_zero_swap
+      params source measured px py lowerEnergy upperEnergy occupation hAlpha
+  · rfl
+
+/-- Finite-cutoff ordered Bastin response component before physical conductivity normalization. -/
+noncomputable def finiteCutoffBastinResponseComponent
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) : ℂ :=
+  ((params.momentumMeasureNormalization : ℝ) : ℂ) *
+    ∫ px : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+      ∫ py : ℝ in (-params.momentumCutoff)..params.momentumCutoff,
+        finiteDiskBastinIntegrand params measured source px py
+          lowerEnergy upperEnergy occupation
+
+/-- Zero Rashba coupling makes the complete finite-cutoff ordered Bastin response symmetric. -/
+theorem finiteCutoffBastinResponseComponent_rashba_zero_swap
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ)
+    (hAlpha : params.rashbaVelocity = 0) :
+    finiteCutoffBastinResponseComponent params source measured
+        lowerEnergy upperEnergy occupation =
+      finiteCutoffBastinResponseComponent params measured source
+        lowerEnergy upperEnergy occupation := by
+  unfold finiteCutoffBastinResponseComponent
+  apply congrArg (fun z : ℂ => ((params.momentumMeasureNormalization : ℝ) : ℂ) * z)
+  apply intervalIntegral.integral_congr
+  intro px _
+  apply intervalIntegral.integral_congr
+  intro py _
+  exact finiteDiskBastinIntegrand_rashba_zero_swap
+    params measured source px py lowerEnergy upperEnergy occupation hAlpha
+
+/-- Derived finite-cutoff Hall response, defined only after the ordered response components have
+been assembled. -/
+noncomputable def finiteCutoffBastinHallResponseComponent
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) : ℂ :=
+  (1 / 2 : ℂ) *
+    (finiteCutoffBastinResponseComponent params measured source
+        lowerEnergy upperEnergy occupation -
+      finiteCutoffBastinResponseComponent params source measured
+        lowerEnergy upperEnergy occupation)
+
+theorem finiteCutoffBastinHallResponseComponent_swap
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) :
+    finiteCutoffBastinHallResponseComponent params source measured
+        lowerEnergy upperEnergy occupation =
+      -finiteCutoffBastinHallResponseComponent params measured source
+        lowerEnergy upperEnergy occupation := by
+  unfold finiteCutoffBastinHallResponseComponent
+  ring
+
+/-- The finite-cutoff Hall response vanishes when the Rashba coupling is zero. -/
+@[simp] theorem finiteCutoffBastinHallResponseComponent_rashba_zero
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ)
+    (hAlpha : params.rashbaVelocity = 0) :
+    finiteCutoffBastinHallResponseComponent params measured source
+        lowerEnergy upperEnergy occupation = 0 := by
+  unfold finiteCutoffBastinHallResponseComponent
+  rw [finiteCutoffBastinResponseComponent_rashba_zero_swap
+    params measured source lowerEnergy upperEnergy occupation hAlpha]
+  ring
+
+/-- Physical finite-cutoff ordered conductivity component obtained only after the full Bastin
+energy response and finite momentum integral have both been assembled. -/
+noncomputable def finiteCutoffBastinConductivityComponent
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) : ℂ :=
+  ((bastinStredaTraceConductivityPrefactor params.hbar : ℝ) : ℂ) *
+    finiteCutoffBastinResponseComponent params measured source
+      lowerEnergy upperEnergy occupation
+
+/-- Full finite-cutoff, finite-broadening conductivity tensor. Hall projection remains downstream
+through `ConductivityTensor.hallComponent`. -/
+noncomputable def finiteCutoffBastinConductivityTensor
+    (params : Parameters) (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) :
+    ConductivityTensor (Fin 2) where
+  component := fun measured source =>
+    finiteCutoffBastinConductivityComponent params measured source
+      lowerEnergy upperEnergy occupation
+
+@[simp] theorem finiteCutoffBastinConductivityTensor_component
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) :
+    (finiteCutoffBastinConductivityTensor params lowerEnergy upperEnergy occupation).component
+        measured source =
+      finiteCutoffBastinConductivityComponent params measured source
+        lowerEnergy upperEnergy occupation := rfl
+
+/-- The Hall projection of the completed conductivity tensor is exactly the conductivity prefactor
+times the derived finite-cutoff Hall response. -/
+theorem finiteCutoffBastinConductivityTensor_hallComponent_eq
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ) :
+    (finiteCutoffBastinConductivityTensor params lowerEnergy upperEnergy occupation).hallComponent
+        measured source =
+      ((bastinStredaTraceConductivityPrefactor params.hbar : ℝ) : ℂ) *
+        finiteCutoffBastinHallResponseComponent params measured source
+          lowerEnergy upperEnergy occupation := by
+  unfold ConductivityTensor.hallComponent finiteCutoffBastinConductivityTensor
+    finiteCutoffBastinConductivityComponent finiteCutoffBastinHallResponseComponent
+  ring
+
+/-- The physical Hall conductivity vanishes at zero Rashba coupling. -/
+@[simp] theorem finiteCutoffBastinConductivityTensor_hallComponent_rashba_zero
+    (params : Parameters) (measured source : Fin 2)
+    (lowerEnergy upperEnergy : ℝ) (occupation : ℝ → ℂ)
+    (hAlpha : params.rashbaVelocity = 0) :
+    (finiteCutoffBastinConductivityTensor params lowerEnergy upperEnergy occupation).hallComponent
+        measured source = 0 := by
+  rw [finiteCutoffBastinConductivityTensor_hallComponent_eq]
+  simp [finiteCutoffBastinHallResponseComponent_rashba_zero
+    params measured source lowerEnergy upperEnergy occupation hAlpha]
+
+/-- Surface-projected normalized diagnostic. The common trace prefactor is useful for comparison,
+but this object deliberately remains outside `ConductivityTensor`: the Středa surface primitive
+at the chemical potential is not, by itself, the full Bastin Hall conductivity. -/
+noncomputable def finiteCutoffSurfaceDiagnosticComponent
+    (params : Parameters) (measured source : Fin 2) : ℂ :=
+  ((bastinStredaTraceConductivityPrefactor params.hbar : ℝ) : ℂ) *
+    finiteCutoffSurfaceHallResponseComponent params measured source
+
+theorem finiteCutoffSurfaceDiagnosticComponent_swap
+    (params : Parameters) (measured source : Fin 2) :
+    finiteCutoffSurfaceDiagnosticComponent params source measured =
+      -finiteCutoffSurfaceDiagnosticComponent params measured source := by
+  rw [finiteCutoffSurfaceDiagnosticComponent, finiteCutoffSurfaceDiagnosticComponent,
+    finiteCutoffSurfaceHallResponseComponent_swap]
+  ring
+
+end
+end QuantumTheory.Models.RashbaExchange

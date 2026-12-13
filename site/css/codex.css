@@ -1,0 +1,119 @@
+.folio { touch-action: pan-y pinch-zoom; }
+.folio .nearby .codex-open {
+  padding: 3px 12px;
+  font: 16px/1.2 MaShan, var(--serif);
+  color: var(--ivory);
+  background: linear-gradient(100deg, #16283d, #31516d 45%, #14283f);
+  border: 1px solid #9d7449;
+  box-shadow: inset 0 0 0 2px var(--ink-page), inset 0 0 0 3px #c7ae7d8f, 0 2px 3px #4b321a49;
+  white-space: nowrap;
+}
+.folio .nearby .codex-open:hover { color: #fff3cd; }
+.codex-turn { position:absolute; inset:0; width:100%; height:100%; z-index:6; pointer-events:none; }
+dialog.codex {
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  width: min(96vw, 147dvh, 1490px);
+  height: min(95dvh, 82vw);
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  color: var(--ink-page);
+  font: 16px/1.5 var(--serif);
+  color-scheme: light;
+  padding: 16px 22px 23px;
+  border-radius: 11px;
+  border: 1px solid #bd9460;
+  overflow: hidden;
+  background: #17263a url(../assets/notebook-calf.webp) center/100% 100%;
+  box-shadow: 0 28px 90px #000c, inset 0 0 5px 2px #291707;
+}
+.codex::backdrop { background: #020912d9; backdrop-filter: blur(6px); }
+.codex .folio {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, #462a132a, transparent 3%, #fff8e529 42%, #4b2d1129 48%, #3218038f 49.96%,
+      #190c01bc 50%, #895e2e4f 50.6%, #fff7e129 54%, transparent 97%, #462a132a),
+    url(../assets/notebook-leaf.webp) left top/50% 100% repeat-x var(--ivory);
+  box-shadow: 0 1px #f8ebd3, 0 2px #725637, 0 4px #e2d2af, 0 5px #8d7453, 0 7px #c3ad87,
+    -3px 2px #e4d3b6, 3px 2px #e4d3b6, -5px 4px #987751, 5px 4px #987751, 0 9px 8px 5px #160b04a6;
+}
+.codex .folio::before, .codex .folio::after { width: 8%; }
+.codex .folio header, .codex .nearby {
+  grid-column: 1 / -1;
+  margin: 0 5%;
+  padding: 8px 5%;
+  font-size: 15px;
+  gap: 12px;
+}
+.codex .folio header { grid-row: 1; }
+.codex .folio #favorite {
+  position: absolute;
+  right: 6%;
+  top: -5px;
+  margin: 0;
+  height: 65px;
+  width: 34px;
+  padding-bottom: 12px;
+  color: #f6da91;
+  background: linear-gradient(90deg, #582119, #9f4839 20%, #783025 75%, #531b17);
+  z-index: 2;
+}
+.codex .folio #parentDir { font-size: 18px; flex: 0 1 auto; margin-right: auto; }
+.codex .folio .codex-exit { margin-right: 2%; color: var(--rubric); font-family: MaShan, var(--serif); }
+.codex #closeP, .codex #expandPage, .codex #coverPage, .codex .codex-switch { display: none; }
+.codex .folio .marginal { width: 5.5%; font-size: 11px; }
+.codex .folio .leaf, .codex-sources {
+  grid-row: 2;
+  box-sizing: border-box;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8b623e6e transparent;
+  padding: 10px 9% 25px 13%;
+  overflow-wrap: anywhere;
+}
+.codex .folio .leaf { grid-column: 1; animation: none; }
+.codex-sources { grid-column: 2; }
+.codex .folio :is(.leaf,.codex-sources):focus-visible { outline: 1px dotted #88664280; outline-offset: -2px; }
+.codex .folio .eyebrow, .codex-heading { margin: 8px 0 16px; color: var(--rubric); }
+.codex-heading { font: 23px/1.2 MaShan, var(--serif); text-align: center; }
+.reading .codex .folio h2 { font-size: clamp(36px, 4.5vw, 58px); }
+.reading .codex .folio h2.long { font-size: clamp(29px, 3.5vw, 43px); }
+.codex .folio .gloss { font-size: clamp(16px, 1.6vw, 21px); }
+.codex .folio math { margin-block: 18px; font-size: clamp(18px, 2vw, 26px); }
+.codex-plate { margin: 18px auto; color: var(--ink-page); text-align: center; }
+.codex-plate svg { display: block; width: 90%; max-height: 25dvh; margin: auto; }
+.codex-plate figcaption { font: italic 15px/1.35 MaShan, var(--serif); color: var(--rubric); }
+.codex .folio pre { max-height: 34dvh; overflow: auto; font-size: 13px; line-height: 1.6; }
+.codex .folio summary { font-size: 16px; }
+.codex .folio .nearby { grid-row: 3; position: relative; }
+.codex .nearby span { margin-right: 10%; font: italic 14px Georgia, serif; }
+.codex .nearby button { font-size: 17px; }
+@media (max-width: 760px) {
+  dialog.codex { width: 98vw; height: 97dvh; padding: 10px 12px 16px; }
+  .codex .folio {
+    grid-template-columns: minmax(0, 1fr);
+    background: linear-gradient(90deg,#35271830,transparent 8%,#fff9ed38 45%,#fff9ed22 92%,#55483116),
+      url(../assets/notebook-leaf.webp) center/100% 100% var(--ivory);
+  }
+  .codex .folio::before, .codex .folio::after { width: 14%; }
+  .codex .folio header, .codex .folio .nearby { margin: 0 4%; padding: 4px 0 4px 5%; gap: 4px; }
+  .codex .folio header { padding-right: 12%; }
+  .codex .folio header button, .codex .folio .nearby button { min-height: 40px; font-size: 14px; }
+  .codex .folio #parentDir { font-size: 15px; }
+  .codex .folio #favorite { height: 53px; width: 27px; right: 4%; }
+  .codex .folio .marginal, .codex .nearby span { display: none; }
+  .codex .folio .leaf, .codex-sources { padding: 8px 6% 18px 12%; grid-column: 1; }
+  .codex .folio:not(.verso) .codex-sources, .codex .verso .leaf { display: none; }
+  .codex .folio .codex-switch { display: block; color: var(--rubric); }
+  .codex .folio pre { max-height: none; }
+  .codex .folio math { font-size: 17px; }
+}
+@media (max-width: 400px) {
+  .folio .nearby .codex-open { font-size: 14px; padding-inline: 8px; }
+}

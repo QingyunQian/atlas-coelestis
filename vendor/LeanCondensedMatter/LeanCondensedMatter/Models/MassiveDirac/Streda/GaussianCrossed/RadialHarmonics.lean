@@ -1,0 +1,739 @@
+import LeanCondensedMatter.Math.Analysis.Fourier.PolarRadialKernels.Bessel
+import LeanCondensedMatter.Transport.Analysis.ContinuumMeasure
+import LeanCondensedMatter.Models.MassiveDirac.Disorder.Propagator.BornDyson.Green.RadialPauli
+import LeanCondensedMatter.Models.MassiveDirac.Disorder.Propagator.BornDyson.RadialMoments
+import LeanCondensedMatter.Models.MassiveDirac.Streda.GaussianCrossed.RealSpace
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Ring
+
+set_option linter.style.header false
+
+/-!
+# Gaussian-crossed radial current Fourier harmonics
+
+The finite-cutoff current blocks admit explicit first-harmonic and diagonal K0/K2 radial
+coefficient identities. Their source/Pauli symmetries and origin selection rules are proved here,
+upstream of the X/Psi trace-kernel reductions. The common Born–Dyson RA radial moments
+and logarithmic primitives are imported from the Disorder owner rather than proved in
+this Gaussian-crossed module. Physical regulators remain explicit.
+-/
+
+namespace QuantumTheory.Models.MassiveDirac
+
+noncomputable section
+
+open MeasureTheory
+open QuantumTheory.Transport
+open PolarRadialKernels
+
+/-- Canonical regulated K0/K1/K2 Fourier moments of the Gaussian-crossed current.
+The momentum-measure factor occurs once in each moment. -/
+structure GaussianCrossedRadialCurrentFourierMoments where
+  /-- Zeroth-harmonic isotropic channel of the diagonal current block. -/
+  isotropic : ℂ
+  /-- Second-cosine-harmonic anisotropic channel of the diagonal current block. -/
+  anisotropic : ℂ
+  /-- First-cosine-harmonic scalar–in-plane-Pauli current channel. -/
+  firstX : ℂ
+  /-- First-cosine-harmonic in-plane–out-of-plane-Pauli current channel. -/
+  firstY : ℂ
+  /-- Zeroth-harmonic transverse scalar–out-of-plane-Pauli current channel. -/
+  transverse : ℂ
+
+/-- Current Fourier moments shared by the X and Psi Gaussian-crossed radial traces. -/
+noncomputable def finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentFourierMoments
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ) :
+    GaussianCrossedRadialCurrentFourierMoments :=
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let advanced := fun p : ℝ =>
+    finiteCutoffContinuumBornDysonRadialPauliData
+      .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+  let retarded := fun p : ℝ =>
+    finiteCutoffContinuumBornDysonRadialPauliData
+      .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+  { isotropic :=
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          2 * (p : ℂ) *
+            (polarFourierZerothAngularKernel (p * radius / hbar) *
+              (((advanced p).scalar * (retarded p).scalar -
+                (advanced p).z * (retarded p).z) * factor))
+    anisotropic :=
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          2 * (p : ℂ) *
+            (polarFourierSecondCosineAngularKernel (p * radius / hbar) *
+              ((advanced p).x * (retarded p).x * factor))
+    firstX :=
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+            (((retarded p).scalar * (advanced p).x +
+              (advanced p).scalar * (retarded p).x) * factor))
+    firstY :=
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+            ((-Complex.I * ((retarded p).x * (advanced p).z -
+              (advanced p).x * (retarded p).z)) * factor))
+    transverse :=
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierZerothAngularKernel (p * radius / hbar) *
+            (Complex.I * ((retarded p).scalar * (advanced p).z -
+              (advanced p).scalar * (retarded p).z) * factor)) }
+
+/-- The four non-diagonal first-harmonic channels of the regulated Gaussian-crossed
+radial current are exact source-resolved scalar momentum integrals. The source-x and
+source-y Pauli-scalar and Pauli-z components all use the same Fourier K1 kernel,
+with distinct spectral coefficient combinations and signs.
+
+These finite-cutoff identities reuse the physical Fourier momentum measure and do
+not evaluate the radial integrals or remove the regulators. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrent_first_harmonic_channels
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let advanced := fun p : ℝ =>
+      finiteCutoffContinuumBornDysonRadialPauliData
+        .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+    let retarded := fun p : ℝ =>
+      finiteCutoffContinuumBornDysonRadialPauliData
+        .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+        0 v m probeEnergy broadening disorderStrength hbar pMax radius =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+            (((retarded p).scalar * (advanced p).x + (advanced p).scalar * (retarded p).x) * factor))) ∧
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+        1 v m probeEnergy broadening disorderStrength hbar pMax radius =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+            ((-Complex.I * ((retarded p).x * (advanced p).z - (advanced p).x * (retarded p).z)) * factor))) ∧
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .z 0 v m probeEnergy broadening disorderStrength hbar pMax radius =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+            (((retarded p).x * (advanced p).z + (advanced p).x * (retarded p).z) * factor))) ∧
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .z 1 v m probeEnergy broadening disorderStrength hbar pMax radius =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          (p : ℂ) * (polarFourierFirstCosineAngularKernel (p * radius / hbar) *
+            ((-Complex.I * ((advanced p).scalar * (retarded p).x - (retarded p).scalar * (advanced p).x)) * factor))) := by
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals
+    first
+      | rw [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient_eq_radialKernel_integral
+          0 v m probeEnergy broadening disorderStrength hbar pMax radius hbroadening hdisorder hpMax]
+      | rw [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient_eq_radialKernel_integral
+          1 v m probeEnergy broadening disorderStrength hbar pMax radius hbroadening hdisorder hpMax]
+      | rw [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+          .z 0 v m probeEnergy broadening disorderStrength hbar pMax radius hbroadening hdisorder hpMax]
+      | rw [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+          .z 1 v m probeEnergy broadening disorderStrength hbar pMax radius hbroadening hdisorder hpMax]
+    apply congrArg (fun w : ℂ => (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) * w)
+    apply intervalIntegral.integral_congr
+    intro p _
+    rfl
+
+/-- The zeroth-radius crossed-current block has neither a Pauli-scalar nor a
+longitudinal Pauli-z component. Both channels carry the first angular Fourier
+harmonic, which vanishes at the origin before momentum integration.
+
+This is an exact finite-broadening, finite-cutoff selection rule; it does not
+require a real-space regulator limit. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrent_origin_scalar_and_z_eq_zero
+    (source : Fin 2)
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+      source v m probeEnergy broadening disorderStrength hbar pMax 0 = 0) ∧
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+      .z source v m probeEnergy broadening disorderStrength hbar pMax 0 = 0) := by
+  constructor
+  · rw [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient_eq_radialKernel_integral
+      source v m probeEnergy broadening disorderStrength hbar pMax 0
+      hbroadening hdisorder hpMax]
+    simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarKernel]
+  · rw [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+      .z source v m probeEnergy broadening disorderStrength hbar pMax 0
+      hbroadening hdisorder hpMax]
+    simp [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel]
+
+/-- The pointwise transverse antisymmetry survives radial momentum integration in the
+physical finite-broadening finite-cutoff regime. It reduces the number of independent
+crossed-current coefficients needed for the `X` and `Psi` trace evaluations. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_y_zero_eq_neg_x_one
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .y 0 v m probeEnergy broadening disorderStrength hbar pMax radius =
+      -finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .x 1 v m probeEnergy broadening disorderStrength hbar pMax radius := by
+  rw [
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+      .y 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax,
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+      .x 1 v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax]
+  simp_rw [
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel_y_zero_eq_neg_x_one]
+  simp
+
+/-- Finite-cutoff diagonal crossed-current Pauli coefficients split after radial momentum
+integration into independent zeroth- and second-harmonic integrals. No momentum measure is
+added beyond that already present in the real-space Fourier current blocks.
+
+This does not evaluate the integrals or remove the regulators. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_harmonics
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let advanced := fun p : ℝ =>
+      finiteCutoffContinuumBornDysonRadialPauliData
+        .advanced v m p probeEnergy broadening disorderStrength hbar pMax
+    let retarded := fun p : ℝ =>
+      finiteCutoffContinuumBornDysonRadialPauliData
+        .retarded v m p probeEnergy broadening disorderStrength hbar pMax
+    let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .x 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+    let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius
+    (jxx + jyy =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          2 * (p : ℂ) *
+            (polarFourierZerothAngularKernel (p * radius / hbar) *
+              (((advanced p).scalar * (retarded p).scalar - (advanced p).z * (retarded p).z) * factor))) ∧
+    (jxx - jyy =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          2 * (p : ℂ) *
+            (polarFourierSecondCosineAngularKernel (p * radius / hbar) *
+              ((advanced p).x * (retarded p).x * factor))) := by
+  have hkernel (axis : PauliAxis) (source : Fin 2) :
+      IntervalIntegrable
+        (fun p : ℝ =>
+          finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel
+            axis source v m probeEnergy broadening disorderStrength hbar pMax radius p)
+        volume 0 pMax := by
+    let L := (LinearMap.proj axis).comp InternalSpace.pauliVectorCoefficient
+    have hentry : Continuous (fun p : ℝ =>
+        finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+          source v m probeEnergy broadening disorderStrength hbar pMax radius p) :=
+      continuous_matrix fun i j =>
+        continuous_finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+          source v m probeEnergy broadening disorderStrength hbar pMax radius
+          hbroadening hdisorder hpMax i j
+    have hcoeff : Continuous (fun p : ℝ => L
+        (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel
+          source v m probeEnergy broadening disorderStrength hbar pMax radius p)) :=
+      L.continuous_of_finiteDimensional.comp hentry
+    exact (hcoeff.congr fun p =>
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentEntryKernel_pauliVectorCoefficient
+        axis source v m probeEnergy broadening disorderStrength hbar pMax radius p).intervalIntegrable 0 pMax
+  have hxx := hkernel .x 0
+  have hyy := hkernel .y 1
+  have hxxEq :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+      .x 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax
+  have hyyEq :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_radialKernel_integral
+      .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax
+  dsimp only
+  constructor
+  · rw [
+      hxxEq, hyyEq,
+      ← mul_add, ← intervalIntegral.integral_add hxx hyy]
+    apply congrArg (fun z : ℂ => (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) * z)
+    apply intervalIntegral.integral_congr
+    intro p _
+    exact
+      (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel_diagonal_harmonics
+        v m probeEnergy broadening disorderStrength hbar pMax radius p).1
+  · rw [
+      hxxEq, hyyEq,
+      ← mul_sub, ← intervalIntegral.integral_sub hxx hyy]
+    apply congrArg (fun z : ℂ => (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) * z)
+    apply intervalIntegral.integral_congr
+    intro p _
+    exact
+      (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliKernel_diagonal_harmonics
+        v m probeEnergy broadening disorderStrength hbar pMax radius p).2
+
+/-- The two independent diagonal Gaussian-crossed current harmonics have a
+single finite-broadening RA Dyson denominator. Their K0 numerator is the
+effective-energy product minus the effective-mass product, while the K2
+numerator is the squared in-plane Dirac momentum. The Fourier momentum
+measure and disorder/current factor are unchanged. No denominator is
+assumed nonzero and no regulator limit is taken. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_ra_denominator_harmonics
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let energyA := finiteCutoffContinuumBornEffectiveEnergy
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let energyR := finiteCutoffContinuumBornEffectiveEnergy
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let massA := finiteCutoffContinuumBornEffectiveMass
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let massR := finiteCutoffContinuumBornEffectiveMass
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let denominator := fun p : ℝ =>
+      finiteCutoffContinuumBornDysonRetardedAdvancedDenominatorProduct
+        v m p probeEnergy broadening disorderStrength hbar pMax
+    let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .x 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+    let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius
+    (jxx + jyy =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          2 * (p : ℂ) *
+            (polarFourierZerothAngularKernel (p * radius / hbar) *
+              ((denominator p)⁻¹ * (energyA * energyR - massA * massR) * factor))) ∧
+    (jxx - jyy =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          2 * (p : ℂ) *
+            (polarFourierSecondCosineAngularKernel (p * radius / hbar) *
+              ((denominator p)⁻¹ * (((v * p : ℝ) : ℂ) ^ 2) * factor))) := by
+  have h :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_harmonics
+      v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax
+  dsimp only at h ⊢
+  constructor
+  · rw [h.1]
+    apply congrArg (fun z : ℂ => (momentumMeasurePrefactor hbar : ℂ) * z)
+    apply intervalIntegral.integral_congr
+    intro p _
+    dsimp only [finiteCutoffContinuumBornDysonRadialPauliData]
+    rw [finiteCutoffContinuumBornDysonRadial_ra_scalar_sub_z_product_eq]
+  · rw [h.2]
+    apply congrArg (fun z : ℂ => (momentumMeasurePrefactor hbar : ℂ) * z)
+    apply intervalIntegral.integral_congr
+    intro p _
+    dsimp only [finiteCutoffContinuumBornDysonRadialPauliData]
+    rw [finiteCutoffContinuumBornDysonRadial_ra_x_product_eq]
+
+/-- The two physical diagonal crossed-current harmonics, after multiplication
+by the finite-regulator RA spectral-center gap, become differences of
+single-side radial Dyson resolvent moments. The exact J0 and -J2 Fourier--Bessel weights retain
+their independent spectral numerator, current factor, and one momentum
+measure each. No division by the center gap or regulator limit is used. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_spectral_difference
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    let energyR := finiteCutoffContinuumBornEffectiveEnergy
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let energyA := finiteCutoffContinuumBornEffectiveEnergy
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let massR := finiteCutoffContinuumBornEffectiveMass
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let massA := finiteCutoffContinuumBornEffectiveMass
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let gap := energyA ^ 2 - massA ^ 2 - (energyR ^ 2 - massR ^ 2)
+    let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+      .x 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+    let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+      .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius
+    let k0Weight := fun p : ℝ =>
+      2 * (p : ℂ) * (((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 0 ((p * radius / hbar : ℝ) : ℂ)) *
+        ((energyA * energyR - massA * massR) * factor)
+    let k2Weight := fun p : ℝ =>
+      2 * (p : ℂ) * (-(((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 2 ((p * radius / hbar : ℝ) : ℂ))) *
+        ((((v * p : ℝ) : ℂ) ^ 2) * factor)
+    (gap * (jxx + jyy) =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          k0Weight p *
+            ((finiteCutoffContinuumBornDysonDenominator
+                .retarded v m p 0 probeEnergy broadening disorderStrength hbar pMax)⁻¹ -
+              (finiteCutoffContinuumBornDysonDenominator
+                .advanced v m p 0 probeEnergy broadening disorderStrength hbar pMax)⁻¹)) ∧
+    (gap * (jxx - jyy) =
+      (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+        ∫ p in (0 : ℝ)..pMax,
+          k2Weight p *
+            ((finiteCutoffContinuumBornDysonDenominator
+                .retarded v m p 0 probeEnergy broadening disorderStrength hbar pMax)⁻¹ -
+              (finiteCutoffContinuumBornDysonDenominator
+                .advanced v m p 0 probeEnergy broadening disorderStrength hbar pMax)⁻¹)) := by
+  let energyR := finiteCutoffContinuumBornEffectiveEnergy
+    .retarded v m probeEnergy broadening disorderStrength hbar pMax
+  let energyA := finiteCutoffContinuumBornEffectiveEnergy
+    .advanced v m probeEnergy broadening disorderStrength hbar pMax
+  let massR := finiteCutoffContinuumBornEffectiveMass
+    .retarded v m probeEnergy broadening disorderStrength hbar pMax
+  let massA := finiteCutoffContinuumBornEffectiveMass
+    .advanced v m probeEnergy broadening disorderStrength hbar pMax
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let gap := energyA ^ 2 - massA ^ 2 - (energyR ^ 2 - massR ^ 2)
+  let k0Weight : ℝ → ℂ := fun p =>
+    2 * (p : ℂ) * (((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 0 ((p * radius / hbar : ℝ) : ℂ)) *
+      ((energyA * energyR - massA * massR) * factor)
+  let k2Weight : ℝ → ℂ := fun p =>
+    2 * (p : ℂ) * (-(((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 2 ((p * radius / hbar : ℝ) : ℂ))) *
+      ((((v * p : ℝ) : ℂ) ^ 2) * factor)
+  have hdiag :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_ra_denominator_harmonics
+      v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax
+  have hk0 :=
+    finiteCutoffContinuumBornDysonRadial_ra_weighted_moment_mul_center_gap
+      v m probeEnergy broadening disorderStrength hbar pMax
+      hbroadening hdisorder hpMax k0Weight
+  have hk2 :=
+    finiteCutoffContinuumBornDysonRadial_ra_weighted_moment_mul_center_gap
+      v m probeEnergy broadening disorderStrength hbar pMax
+      hbroadening hdisorder hpMax k2Weight
+  dsimp only at hdiag hk0 hk2 ⊢
+  simp only [polarFourierZerothAngularKernel_eq_besselJ,
+    polarFourierSecondCosineAngularKernel_eq_besselJ] at hdiag
+  have hweight (kernel numerator : ℝ → ℂ) :
+      (∫ p in (0 : ℝ)..pMax,
+        2 * (p : ℂ) *
+          (kernel p *
+            ((finiteCutoffContinuumBornDysonRetardedAdvancedDenominatorProduct
+              v m p probeEnergy broadening disorderStrength hbar pMax)⁻¹ *
+                numerator p * factor))) =
+        ∫ p in (0 : ℝ)..pMax,
+          (2 * (p : ℂ) * kernel p * (numerator p * factor)) *
+            (finiteCutoffContinuumBornDysonRetardedAdvancedDenominatorProduct
+              v m p probeEnergy broadening disorderStrength hbar pMax)⁻¹ := by
+    apply intervalIntegral.integral_congr
+    intro p _
+    ring
+  have hweight0 := hweight
+    (fun p => (((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 0 ((p * radius / hbar : ℝ) : ℂ)))
+    (fun _ => energyA * energyR - massA * massR)
+  have hweight2 := hweight
+    (fun p => (-(((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 2 ((p * radius / hbar : ℝ) : ℂ))))
+    (fun p => (((v * p : ℝ) : ℂ) ^ 2))
+  constructor
+  · rw [hdiag.1, hweight0, mul_left_comm gap, hk0]
+  · rw [hdiag.2, hweight2, mul_left_comm gap, hk2]
+
+/-- At zero real-space separation, rotational isotropy forces equality of the
+two diagonal in-plane crossed-current Pauli coefficients. This holds before any
+momentum-cutoff, broadening, or weak-disorder limit. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_origin_diagonal_eq
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .x 0 v m probeEnergy broadening disorderStrength hbar pMax 0 =
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .y 1 v m probeEnergy broadening disorderStrength hbar pMax 0 := by
+  have h :=
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_harmonics
+      v m probeEnergy broadening disorderStrength hbar pMax 0
+      hbroadening hdisorder hpMax).2
+  dsimp only at h
+  simpa [polarFourierSecondCosineAngularKernel_zero, sub_eq_zero] using h
+
+/-- At zero real-space separation, the isotropic Gaussian-crossed current
+is an exactly evaluated finite-cutoff RA radial moment. Both diagonal
+Pauli coefficients agree by rotational symmetry. The original physical
+Fourier measure occurs only once, and the RA spectral-center gap is
+retained on the left rather than inverted. The complex logarithms use
+the finite-broadening Dyson branch criterion. Neither a nonzero-radius
+K0/K2 moment nor a complete X/Psi Hall diagram is evaluated here. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_origin_diagonal_mul_center_gap_eq_log
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ)
+    (hvelocity : v ≠ 0) (hbroadening : broadening ≠ 0)
+    (hdisorder : 0 ≤ disorderStrength) (hpMax : 0 ≤ pMax)
+    (hcenterR : 0 <
+      (finiteCutoffContinuumBornEffectiveEnergy
+          .retarded v m probeEnergy broadening disorderStrength hbar pMax ^ 2 -
+        finiteCutoffContinuumBornEffectiveMass
+          .retarded v m probeEnergy broadening disorderStrength hbar pMax ^ 2).re)
+    (hcenterA : 0 <
+      (finiteCutoffContinuumBornEffectiveEnergy
+          .advanced v m probeEnergy broadening disorderStrength hbar pMax ^ 2 -
+        finiteCutoffContinuumBornEffectiveMass
+          .advanced v m probeEnergy broadening disorderStrength hbar pMax ^ 2).re) :
+    let energyR := finiteCutoffContinuumBornEffectiveEnergy
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let energyA := finiteCutoffContinuumBornEffectiveEnergy
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let massR := finiteCutoffContinuumBornEffectiveMass
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let massA := finiteCutoffContinuumBornEffectiveMass
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let gap := energyA ^ 2 - massA ^ 2 - (energyR ^ 2 - massR ^ 2)
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let logDiff :=
+      (Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .retarded v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+        Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .retarded v m 0 0 probeEnergy broadening disorderStrength hbar pMax)) -
+      (Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .advanced v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+        Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .advanced v m 0 0 probeEnergy broadening disorderStrength hbar pMax))
+    let value := (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+      (((2 * Real.pi : ℝ) : ℂ)) *
+      ((energyA * energyR - massA * massR) * factor) *
+      (-(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) * logDiff)
+    (gap *
+        finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .x 0 v m probeEnergy broadening disorderStrength hbar pMax 0 = value) ∧
+      (gap *
+        finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .y 1 v m probeEnergy broadening disorderStrength hbar pMax 0 = value) := by
+  let energyR := finiteCutoffContinuumBornEffectiveEnergy
+    .retarded v m probeEnergy broadening disorderStrength hbar pMax
+  let energyA := finiteCutoffContinuumBornEffectiveEnergy
+    .advanced v m probeEnergy broadening disorderStrength hbar pMax
+  let massR := finiteCutoffContinuumBornEffectiveMass
+    .retarded v m probeEnergy broadening disorderStrength hbar pMax
+  let massA := finiteCutoffContinuumBornEffectiveMass
+    .advanced v m probeEnergy broadening disorderStrength hbar pMax
+  let gap := energyA ^ 2 - massA ^ 2 - (energyR ^ 2 - massR ^ 2)
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let logDiff :=
+    (Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .retarded v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+      Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .retarded v m 0 0 probeEnergy broadening disorderStrength hbar pMax)) -
+    (Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .advanced v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+      Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .advanced v m 0 0 probeEnergy broadening disorderStrength hbar pMax))
+  let measure := (((momentumMeasurePrefactor hbar : ℝ) : ℂ))
+  let value : ℂ := measure * (((2 * Real.pi : ℝ) : ℂ)) *
+    ((energyA * energyR - massA * massR) * factor) *
+    (-(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) * logDiff)
+  let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+    .x 0 v m probeEnergy broadening disorderStrength hbar pMax 0
+  let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+    .y 1 v m probeEnergy broadening disorderStrength hbar pMax 0
+  let denominator := fun p : ℝ =>
+    finiteCutoffContinuumBornDysonRetardedAdvancedDenominatorProduct
+      v m p probeEnergy broadening disorderStrength hbar pMax
+  have hdiag :=
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_ra_denominator_harmonics
+      v m probeEnergy broadening disorderStrength hbar pMax 0
+      hbroadening hdisorder hpMax).1
+  have hsymm :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_origin_diagonal_eq
+      v m probeEnergy broadening disorderStrength hbar pMax
+      hbroadening hdisorder hpMax
+  have hlog :=
+    finiteCutoffContinuumBornDysonRadial_ra_pole_moment_mul_center_gap_eq_log
+      v m probeEnergy broadening disorderStrength hbar pMax
+      hvelocity hbroadening hdisorder hpMax hcenterR hcenterA
+  dsimp only at hdiag hlog hsymm ⊢
+  change jxx + jyy = measure *
+      (∫ p in (0 : ℝ)..pMax, 2 * (p : ℂ) *
+        (polarFourierZerothAngularKernel (p * 0 / hbar) *
+          ((denominator p)⁻¹ * (energyA * energyR - massA * massR) * factor))) at hdiag
+  change jxx = jyy at hsymm
+  change gap * (∫ p in (0 : ℝ)..pMax, (p : ℂ) * (denominator p)⁻¹) =
+    -(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) * logDiff at hlog
+  have hrad :
+      (∫ p in (0 : ℝ)..pMax, 2 * (p : ℂ) *
+        (polarFourierZerothAngularKernel (p * 0 / hbar) *
+          ((denominator p)⁻¹ * (energyA * energyR - massA * massR) * factor))) =
+      (2 * (((2 * Real.pi : ℝ) : ℂ)) *
+        ((energyA * energyR - massA * massR) * factor)) *
+        (∫ p in (0 : ℝ)..pMax, (p : ℂ) * (denominator p)⁻¹) := by
+    rw [← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr
+    intro p _
+    simp only [mul_zero, zero_div, polarFourierZerothAngularKernel_zero]
+    ring
+  have hsum : gap * (jxx + jyy) = 2 * value := by
+    rw [hdiag, hrad]
+    dsimp only [value]
+    rw [← hlog]
+    ring
+  change (gap * jxx = value) ∧ (gap * jyy = value)
+  constructor
+  · linear_combination (1 / 2 : ℂ) * hsum + (gap / 2) * hsymm
+  · linear_combination (1 / 2 : ℂ) * hsum - (gap / 2) * hsymm
+
+/-- In the positive-real-spectral-center regime the finite-broadening RA
+center gap is nonzero. Hence both physical origin crossed-current diagonal
+coefficients have an explicit value, rather than only a gap-multiplied
+identity. The physical Fourier measure appears once. The formula does not
+evaluate nonzero-radius Fourier kernels or take disorder/regulator limits. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_origin_diagonal_eq_log
+    (v m probeEnergy broadening disorderStrength hbar pMax : ℝ)
+    (hvelocity : v ≠ 0) (hbroadening : broadening ≠ 0)
+    (hdisorder : 0 ≤ disorderStrength) (hpMax : 0 ≤ pMax)
+    (hcenterR : 0 <
+      (finiteCutoffContinuumBornEffectiveEnergy
+          .retarded v m probeEnergy broadening disorderStrength hbar pMax ^ 2 -
+        finiteCutoffContinuumBornEffectiveMass
+          .retarded v m probeEnergy broadening disorderStrength hbar pMax ^ 2).re)
+    (hcenterA : 0 <
+      (finiteCutoffContinuumBornEffectiveEnergy
+          .advanced v m probeEnergy broadening disorderStrength hbar pMax ^ 2 -
+        finiteCutoffContinuumBornEffectiveMass
+          .advanced v m probeEnergy broadening disorderStrength hbar pMax ^ 2).re) :
+    let energyR := finiteCutoffContinuumBornEffectiveEnergy
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let energyA := finiteCutoffContinuumBornEffectiveEnergy
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let massR := finiteCutoffContinuumBornEffectiveMass
+      .retarded v m probeEnergy broadening disorderStrength hbar pMax
+    let massA := finiteCutoffContinuumBornEffectiveMass
+      .advanced v m probeEnergy broadening disorderStrength hbar pMax
+    let gap := energyA ^ 2 - massA ^ 2 - (energyR ^ 2 - massR ^ 2)
+    let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+      v m probeEnergy broadening disorderStrength hbar pMax
+    let logDiff :=
+      (Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .retarded v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+        Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .retarded v m 0 0 probeEnergy broadening disorderStrength hbar pMax)) -
+      (Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .advanced v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+        Complex.log (finiteCutoffContinuumBornDysonDenominator
+          .advanced v m 0 0 probeEnergy broadening disorderStrength hbar pMax))
+    let value := gap⁻¹ * ((((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+      (((2 * Real.pi : ℝ) : ℂ)) *
+      ((energyA * energyR - massA * massR) * factor) *
+      (-(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) * logDiff))
+    (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .x 0 v m probeEnergy broadening disorderStrength hbar pMax 0 = value) ∧
+      (finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .y 1 v m probeEnergy broadening disorderStrength hbar pMax 0 = value) := by
+  let energyR := finiteCutoffContinuumBornEffectiveEnergy
+    .retarded v m probeEnergy broadening disorderStrength hbar pMax
+  let energyA := finiteCutoffContinuumBornEffectiveEnergy
+    .advanced v m probeEnergy broadening disorderStrength hbar pMax
+  let massR := finiteCutoffContinuumBornEffectiveMass
+    .retarded v m probeEnergy broadening disorderStrength hbar pMax
+  let massA := finiteCutoffContinuumBornEffectiveMass
+    .advanced v m probeEnergy broadening disorderStrength hbar pMax
+  let gap := energyA ^ 2 - massA ^ 2 - (energyR ^ 2 - massR ^ 2)
+  let factor := finiteCutoffContinuumBornDysonGaussianCrossedCurrentFactor
+    v m probeEnergy broadening disorderStrength hbar pMax
+  let logDiff :=
+    (Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .retarded v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+      Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .retarded v m 0 0 probeEnergy broadening disorderStrength hbar pMax)) -
+    (Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .advanced v m pMax 0 probeEnergy broadening disorderStrength hbar pMax) -
+      Complex.log (finiteCutoffContinuumBornDysonDenominator
+        .advanced v m 0 0 probeEnergy broadening disorderStrength hbar pMax))
+  let value := (((momentumMeasurePrefactor hbar : ℝ) : ℂ)) *
+    (((2 * Real.pi : ℝ) : ℂ)) *
+    ((energyA * energyR - massA * massR) * factor) *
+    (-(((2 : ℂ) * (v : ℂ) ^ 2)⁻¹) * logDiff)
+  let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+    .x 0 v m probeEnergy broadening disorderStrength hbar pMax 0
+  let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+    .y 1 v m probeEnergy broadening disorderStrength hbar pMax 0
+  have hgap : gap ≠ 0 :=
+    finiteCutoffContinuumBornDysonRadial_center_gap_ne_zero_of_re_pos
+      v m probeEnergy broadening disorderStrength hbar pMax
+      hvelocity hbroadening hdisorder hpMax hcenterR
+  have h := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_origin_diagonal_mul_center_gap_eq_log
+    v m probeEnergy broadening disorderStrength hbar pMax
+    hvelocity hbroadening hdisorder hpMax hcenterR hcenterA
+  dsimp only at h ⊢
+  constructor
+  · calc
+      jxx = gap⁻¹ * (gap * jxx) := by field_simp [hgap]
+      _ = gap⁻¹ * value := by rw [h.1]
+  · calc
+      jyy = gap⁻¹ * (gap * jyy) := by field_simp [hgap]
+      _ = gap⁻¹ * value := by rw [h.2]
+
+/-- Reconstruct the two diagonal Pauli coefficients of the finite-cutoff crossed current
+from the independent isotropic `K0` and traceless `K2` radial integrals.
+Both coefficients inherit the existing physical momentum measure exactly once.
+
+This inverts the integrated sum/difference identity without taking a cutoff or
+broadening limit; no `X` or `Psi` diagram has been evaluated. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_diagonal_harmonic_integrals
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    let moments := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentFourierMoments
+      v m probeEnergy broadening disorderStrength hbar pMax radius
+    let jxx := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .x 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+    let jyy := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+          .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius
+    (jxx = (moments.isotropic + moments.anisotropic) / 2) ∧
+      (jyy = (moments.isotropic - moments.anisotropic) / 2) := by
+  have h :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_diagonal_harmonics
+      v m probeEnergy broadening disorderStrength hbar pMax radius hbroadening hdisorder hpMax
+  dsimp only at h ⊢
+  dsimp only [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentFourierMoments] at ⊢
+  constructor
+  · linear_combination (1 / 2 : ℂ) * h.1 + (1 / 2 : ℂ) * h.2
+  · linear_combination (1 / 2 : ℂ) * h.1 - (1 / 2 : ℂ) * h.2
+
+
+/-- The antisymmetric source-scalar/diagonal-current minor needed in the
+crossed X and Psi Hall amplitudes uses only the two K1 first-harmonic
+scalar-current moments, the isotropic K0 moment, the traceless K2 moment,
+and the independent transverse K0 current. The source-y diagonal channel
+is (K0 - K2)/2; there are no additional Fourier measures or regulator limits. -/
+theorem finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrent_scalar_diagonal_minor_eq_harmonic_moments
+    (v m probeEnergy broadening disorderStrength hbar pMax radius : ℝ)
+    (hbroadening : broadening ≠ 0) (hdisorder : 0 ≤ disorderStrength)
+    (hpMax : 0 ≤ pMax) :
+    let moments := finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentFourierMoments
+      v m probeEnergy broadening disorderStrength hbar pMax radius
+    let transverse :=
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .y 0 v m probeEnergy broadening disorderStrength hbar pMax radius
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+        0 v m probeEnergy broadening disorderStrength hbar pMax radius *
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient
+        .y 1 v m probeEnergy broadening disorderStrength hbar pMax radius -
+      finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentScalarCoefficient
+        1 v m probeEnergy broadening disorderStrength hbar pMax radius *
+      transverse =
+      moments.firstX * ((moments.isotropic - moments.anisotropic) / 2) -
+        moments.firstY * transverse := by
+  have hfirst :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrent_first_harmonic_channels
+      v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax
+  have hdiag :=
+    finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentPauliCoefficient_eq_diagonal_harmonic_integrals
+      v m probeEnergy broadening disorderStrength hbar pMax radius
+      hbroadening hdisorder hpMax
+  dsimp only at hfirst hdiag ⊢
+  dsimp only [finiteCutoffContinuumBornDysonGaussianCrossedRadialCurrentFourierMoments] at hdiag ⊢
+  rw [hfirst.1, hfirst.2.1, hdiag.2]
+
+
+end
+
+end QuantumTheory.Models.MassiveDirac

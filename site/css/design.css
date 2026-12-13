@@ -1,0 +1,45 @@
+/* Atlas Coelestis · shared design tokens. See docs/design/visual-design-system.md. */
+@font-face {font-family:Pinyon;src:url(../fonts/pinyon.woff2) format("woff2");font-display:swap}
+@font-face {font-family:MaShan;src:url(../fonts/ma-shan-zheng.woff2) format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+:root {
+  color-scheme:dark;
+  --sky:#081525;
+  --ink:#101a2e;
+  --ink-deep:#0a1222;
+  --panel:rgba(8,18,34,.97);
+  --starlight:#e7eaf0;
+  --muted:#9ba6bc;
+  --faint:#a1acc1;
+  --brass:#c9ae78;
+  --gold:#e2c28b;
+  --gold-soft:rgba(201,174,120,.35);
+  --rule:rgba(231,234,240,.12);
+  --ivory:#eee4d1;
+  --ink-page:#182d44;
+  --rubric:#823f2c;
+  --patina:#75a698;
+  --display:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif;
+  --display-zh:"Noto Serif SC","Songti SC",Georgia,serif;
+  --serif:Georgia,"Songti SC","Noto Serif SC",serif;
+  --script:Pinyon,MaShan,"Snell Roundhand",Georgia,serif;
+  --body:Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --space:4px;
+  --gutter:clamp(16px,3vw,32px);
+  --tool-title:clamp(28px,4vw,36px);
+  --brass-frame:inset 0 0 0 4px var(--sky),inset 0 0 0 5px var(--gold-soft),0 24px 84px #01060dc4;
+  --night-ground:linear-gradient(120deg,#0a1d31ee,#061426ef),url(../assets/nebula.webp) center/cover var(--sky);
+  --calf-ground:linear-gradient(120deg,#08192cc9,#091526a8),url(../assets/notebook-calf.webp) center top/100% 520% var(--ink);
+  --paper-ground:linear-gradient(90deg,#62361c26,transparent 8% 94%,#562e1621),url(../assets/notebook-leaf.webp) 92% center/116% 100% var(--ivory);
+  --hairline:1px;
+  --touch:40px;
+  --focus-time:160ms;
+  --reveal-time:320ms;
+  --turn-time:560ms;
+  --ease-out:cubic-bezier(.2,.65,.25,1);
+}
+:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  :root {--focus-time:0ms;--reveal-time:0ms;--turn-time:0ms}
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

@@ -1,0 +1,25 @@
+import LeanCondensedMatter.SecondQuantization.Common.Algebra.FiniteTrace
+import LeanCondensedMatter.SecondQuantization.Common.Algebra.FiniteHilbertOperator
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.GibbsExpectation
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.FiniteGibbsExpectationBridge
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.CanonicalSector
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.CanonicalFullFock
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.CanonicalCompatibility
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.GrandCanonical
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.CompletedResponse
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.GrandCanonicalSectorDecomposition
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.CanonicalGrandCanonicalCompatibility
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.FiniteGibbsCoordinate
+import LeanCondensedMatter.SecondQuantization.Common.Thermal.BlochDeDominicis
+import LeanCondensedMatter.QuantumTheory.Gibbs.Eigenbasis
+
+set_option linter.style.header false
+
+/-!
+# Statistics-independent thermal theory
+
+Occupation-basis trace and Gibbs expectation adapters, canonical and grand-canonical sector
+relations, completed-space Gibbs compatibility, and Bloch–de Dominicis pairing recursion.
+The recursion does not require a finite configuration space; concrete expectations require
+appropriate summability and domain hypotheses.
+-/

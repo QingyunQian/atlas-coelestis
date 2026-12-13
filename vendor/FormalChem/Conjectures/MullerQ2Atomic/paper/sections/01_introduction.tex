@@ -1,0 +1,162 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The functional and the conjecture}
+
+Reduced density-matrix functional theory (RDMFT) replaces the $N$-fermion wave
+function by the one-body density matrix (1-RDM) $\gamma$, an operator on
+$L^2(\R^3;\C^q)$ with $0\le\gamma\le \mathbb 1$ and $\Tr\gamma=N$.
+The most influential such functional is due to M\"uller \cite{Muller1984} (see also
+\cite{BuijseBaerends2002}). In Hartree atomic units, for an $N$-electron system with
+one-body operator $h$ and Coulomb pair interaction $W(\mathbf r,\mathbf r')=1/|\mathbf r-\mathbf r'|$,
+\begin{equation}
+\EM[\gamma]\;=\;\Tr(h\gamma)\;+\;\tfrac12\,D[\rho_\gamma]\;-\;\tfrac12\,\X\!\left(\gamma^{1/2}\right),
+\label{eq:muller}
+\end{equation}
+where $D[\rho]=\iint \rho(\mathbf r)\rho(\mathbf r')\,|\mathbf r-\mathbf r'|^{-1}\dd\mathbf r\dd\mathbf r'$
+is the Hartree (direct) term, $\rho_\gamma(\mathbf r)=\sum_{\sigma}\gamma(\mathbf r\sigma,\mathbf r\sigma)$,
+and
+\begin{equation}
+\X(A)\;=\;\sum_{\sigma,\sigma'}\iint \frac{|A(\mathbf r\sigma,\mathbf r'\sigma')|^2}{|\mathbf r-\mathbf r'|}\dd\mathbf r\dd\mathbf r'
+\label{eq:exchange}
+\end{equation}
+is the exchange-type term evaluated on the \emph{square root} of $\gamma$. Because
+$\gamma^{1/2}$ has natural occupations $\sqrt{n_i}$ instead of $n_i$, and
+$\sqrt{n_in_j}\ge n_in_j$ on $[0,1]$, the functional satisfies
+$\EM[\gamma]=E_{\mathrm{HF}}[\gamma]$ when $\gamma$ is idempotent (so that
+$\sqrt{n_in_j}=n_in_j$) and $\EM[\gamma]\le E_{\mathrm{HF}}[\gamma]$ for every
+$\gamma\in\mathcal A_N$; the square-root
+exchange is precisely the device that lets a single-particle quantity carry a
+correlation energy.
+
+M\"uller's original conjecture, and the form in which it has driven two decades of
+method development \cite{CsanyiArias2000,Sharma2008}, is a \emph{lower bound}:
+\begin{equation}
+\EM(N,V)\;\le\;\Eex(N,V)\qquad\text{for all $N$-fermion systems with external potential $V$.}
+\label{eq:conjecture}
+\end{equation}
+In words: minimizing the M\"uller functional over the admissible set of 1-RDMs should
+never produce an energy above the true ground-state energy. Equivalently, the functional
+would be a variational \emph{lower} bound usable as a certified approximation from below,
+which is what makes it attractive for the total-energy problem.
+
+\subsection{What was known, and the gap we close}
+
+Equation~\eqref{eq:conjecture} is known to hold in a number of regimes, and is known to be
+delicate in others.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item For two-electron systems the functional is bounded \emph{above} by the exact energy,
+i.e.\ it provides a genuine lower bound:
+Frank, Lieb, Seiringer and Siedentop \cite{FLSS2007} prove, among many other results, that
+$\EM(2,Z)\le \Eex(2,Z)$ for the two-electron atom and provide the convexity and
+monotonicity theory on which every later analysis rests. Their Proposition~12 is the
+precise statement we use at $\alpha=1/2$ in Section~\ref{sec:power}.
+\item Seiringer \cite{Seiringer2007} analysed the subadditivity of the Wigner--Yanase
+entropy $\Tr\big(\rho^{1/2}K\rho^{1/2}K\big)$---the same square-root exchange structure that
+underlies \eqref{eq:muller}---which informs the trace-norm estimates of
+Section~\ref{sec:main}.
+\item For the three-dimensional translation-invariant (homogeneous) electron gas,
+Siedentop \cite{Siedentop2026b} resolved the exact high-density correlation scales of the
+M\"uller and Cs\'anyi--Arias functionals, with the related Cs\'anyi--Arias
+ground-state asymptotics treated in \cite{Siedentop2026a}. In that homogeneous setting
+the M\"uller functional carries the larger logarithmic coefficient---quantitative evidence
+\emph{for} the lower-bound property at $q=2$ in the high-density limit---while no high-density
+lower bound can be restored once the spin multiplicity reaches $q\ge5$.
+\item The remaining open case has been the physically relevant one: $q=2$ (real electrons)
+combined with a genuine \emph{local} atomic Coulomb potential $h=-\tfrac12\Delta-V_c(r)$ at a
+single nucleus ($M_{\mathrm{nuc}}=1$). No counterexample and no proof of
+\eqref{eq:conjecture} was available.
+\end{itemize}
+
+That last case is exactly the object of the present paper. We resolve it negatively, and
+we do so with an explicit, certified, and constructive counterexample rather than an
+existence argument.
+
+\subsection{Concurrent work and priority}
+
+Very recently, Yang \cite{Yang2026} has established an existence counterexample to
+\eqref{eq:conjecture} for general \emph{multi-nuclear} fixed Coulomb potentials: the
+construction arranges $M_{\mathrm{nuc}}\gg3$ unit point nuclei so as to form a dumbbell
+cavity, and the argument is non-constructive---it shows that some configuration defeats the
+bound without exhibiting numerical constants or a threshold. That result does not apply to a
+single-nucleus atom ($M_{\mathrm{nuc}}=1$), for which the cavity mechanism is unavailable.
+
+The present work is complementary and, in a precise sense, stronger where it applies:
+we give the first \emph{explicit constructive} counterexample for a single-nucleus atomic
+Coulomb potential ($M_{\mathrm{nuc}}=1$, $q=2$, Neon-like $N=10$, all integers
+$Z\ge 9.33\times10^{11}$), with an explicit rational gap
+$0.0064842539\ldots$ Ha, together with two companion continuum results at $q=2$ that have
+no counterpart in \cite{Yang2026}: the two-sided failure of CHF and the sharp threshold
+$\alpha_c=1/2$ for power functionals. We emphasize that the two constructions are
+logically independent; neither implies the other, and the physical mechanisms differ
+(a high-multiplicity closed shell in the large-$Z$ limit here, a geometrically engineered
+multi-centre cavity there).
+
+\subsection{Results}
+
+We prove three families of statements, all in the continuum
+$L^2(\R^3;\C^2)$ with point nucleus, physical spin $q=2$, and Hartree atomic units.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Main theorem (Section~\ref{sec:main}).} For the closed-shell Neon-like atom
+at a single nucleus ($M_{\mathrm{nuc}}=1$, $N=10$, $1s^22s^22p^6$) and every integer
+$Z\ge Z_0=933{,}035{,}176{,}847$,
+\begin{multline*}
+\EM(10,Z)-\Eex(10,Z)\ge
+\frac{16210634797420223845659242421051492128862955704803961}{2500000000000000000000000000000000000000000000000000000}\\
+=\;0.00648425391896808\ldots\ \Ha\;>\;0 .
+\end{multline*}
+The M\"uller functional therefore yields an energy \emph{strictly above} the exact
+ground-state energy: the lower-bound conjecture \eqref{eq:conjecture} is false in the
+physical setting.
+\item \textbf{Companion theorem I (Section~\ref{sec:chf}).} At $q=2$ the corrected
+Hartree--Fock functional is \emph{neither} an upper nor a lower bound. It underestimates
+the exact energy for $\mathrm{H}_2^+$ for all $R\ge19$ (explicit ensemble 1-RDM plus an
+IMS localization lower bound, gap $\Eex-\EC\ge131708237/7884868320=0.01670392\ldots$ Ha at
+$R=20$),
+for the single neutral hydrogen atom, for strictly neutral $\mathrm{H}_2$ at $R=200000$
+(gap $3.624650\times10^{-5}$ Ha), and in 27 of 53 finite-basis molecular
+geometries (20 of them neutral); and it overestimates it for He-like atoms, where
+$\EC=\EHF$ for all $Z\ge256$
+and $\EC-\Eex\ge392/43046721\approx9.106\times10^{-6}$ Ha for all $Z\ge57{,}397$.
+\item \textbf{Companion theorem II (Section~\ref{sec:power}).} For the power functionals
+$\EP[\gamma]=\Tr(h\gamma)+\tfrac12 D[\rho]-\tfrac12\X(\gamma^{\alpha})$ the critical
+exponent is exactly $\alpha_c=1/2$: for every $\alpha\in(\tfrac12,1]$ there is an explicit
+$Z_0(\alpha)$ beyond which $\EP>\Eex$, with
+$Z_0(3/4)=298{,}243$, $Z_0(2/3)=1{,}561{,}785{,}796$,
+$Z_0(3/5)=48{,}010{,}279{,}012{,}118{,}003$, $Z_0(1)=57{,}397$; at $\alpha=1/2$ the bound
+holds by \cite[Prop.~12]{FLSS2007}.
+\end{enumerate}
+
+\subsection{Why the counterexample is not a numerical artefact}
+
+Every inequality above is either (i) a theorem of the Lean~4 kernel, (ii) an enclosure in
+105-decimal directed interval arithmetic, or (iii) an analytic operator inequality whose
+inputs are (i) or (ii). No floating-point optimization enters any truth claim. The
+finite-basis explorations---the $N\le6$ molecular scan over 1{,}182 geometries and 250
+basis enrichments, the partial-wave tables for $N=10,28,60$, the Galerkin diagnostics at
+$Z=300,1000,3000$, and the CHF and power scans---are reported in
+Section~\ref{sec:exploratory} in an explicitly quarantined role: they delineate the
+boundary of validity and exhibit the mechanism, and they are not used to establish any
+sign.
+
+Section~\ref{sec:verification} states the four evidence tiers and the trust boundary
+between them in full. We regard this separation as an essential part of the result: a
+counterexample to a four-decade-old conjecture should be checkable without trusting the
+code that discovered it.
+
+\subsection{Organisation}
+
+Section~\ref{sec:setting} fixes the setting and notation, including a clarification of the
+two Coulomb integrals that are routinely confused in this literature.
+Section~\ref{sec:mechanism} presents the shell-multiplicity mechanism.
+Section~\ref{sec:main} contains the main theorem in full: the interval certificate, all
+18 steps of the continuum operator chain, the exact-energy upper bound, and the arithmetic
+closure that produces $Z_0$.
+Sections~\ref{sec:chf} and~\ref{sec:power} treat the companion theorems.
+Section~\ref{sec:verification} describes the verification architecture and the trust
+boundary; Section~\ref{sec:exploratory} the quarantined exploratory landscape;
+Section~\ref{sec:discussion} discusses scope, limits and open problems.
+Sections~\ref{sec:ai} and~\ref{sec:data} contain the mandated AI-use disclosure and the
+data/code availability statement.

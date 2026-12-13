@@ -1,0 +1,310 @@
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import LeanCondensedMatter.Math.Combinatorics.SetPartition.Reindexing
+import Mathlib.Combinatorics.SimpleGraph.Sum
+import Mathlib.Combinatorics.SimpleGraph.Operations
+import Mathlib.Data.Finset.Sum
+
+set_option linter.style.header false
+
+/-!
+# Connected-component partitions of finite simple graphs
+
+This module exposes the finite partition determined by graph reachability. It provides both the
+ordinary partition of a finite vertex type and an ambient-finset view for graphs whose vertex type
+is a subtype `↥s`. It also provides graph-sum reachability lemmas.
+-/
+
+namespace SimpleGraph
+
+variable {V : Type*}
+
+/-- Adding an edge between already reachable vertices does not alter graph reachability.
+-/
+theorem reachable_sup_edge_of_reachable
+    (G : SimpleGraph V) (a b : V)
+    (hab : G.Reachable a b) {u v : V}
+    (h : (G ⊔ SimpleGraph.edge a b).Reachable u v) :
+    G.Reachable u v := by
+  have hle : (G ⊔ SimpleGraph.edge a b).Adj ≤ Relation.ReflTransGen G.Adj := by
+    intro x y hxy
+    rw [← G.reachable_eq_reflTransGen]
+    rcases (SimpleGraph.sup_adj G (SimpleGraph.edge a b) x y).1 hxy with hG | hEdge
+    · exact hG.reachable
+    · rcases ((SimpleGraph.edge_adj a b x y).1 hEdge).1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact hab
+      · exact hab.symm
+  rw [reachable_iff_reflTransGen] at h ⊢
+  exact Relation.reflTransGen_closed hle u v h
+
+/-- A path in a subgraph can avoid an edge when both endpoints of the path
+are disconnected from one endpoint of that edge after its deletion in the
+ambient graph. -/
+theorem reachable_inf_deleteEdge_of_not_reachable
+    (G H : SimpleGraph V) (hle : H ≤ G) (a b u v : V)
+    (h : H.Reachable u v)
+    (hu : ¬ (G.deleteEdges {s(a, b)}).Reachable u b)
+    (hv : ¬ (G.deleteEdges {s(a, b)}).Reachable v b) :
+    (H ⊓ G.deleteEdges {s(a, b)}).Reachable u v := by
+  classical
+  have hdrop : H.deleteEdges {s(a, b)} ≤ G.deleteEdges {s(a, b)} :=
+    SimpleGraph.deleteEdges_mono hle
+  obtain ⟨p, hp⟩ := h.exists_isPath
+  have hnot : s(a, b) ∉ p.edges :=
+    hp.isTrail.notMem_edges_of_not_reachable
+      (fun hr => hu (SimpleGraph.Reachable.mono hdrop hr))
+      (fun hr => hv (SimpleGraph.Reachable.mono hdrop hr))
+  have hr : (H.deleteEdges {s(a, b)}).Reachable u v :=
+    (SimpleGraph.reachable_deleteEdges_iff_exists_walk).2 ⟨p, hnot⟩
+  apply SimpleGraph.Reachable.mono _ hr
+  intro x y hadj
+  have hh := SimpleGraph.deleteEdges_adj.mp hadj
+  exact ⟨hh.1, SimpleGraph.deleteEdges_adj.mpr ⟨hle hh.1, hh.2⟩⟩
+
+/-- If edges preserve the index of a dependent fiber decomposition and each fiber is
+internally reachable, reachability is exactly equality of fiber indices. -/
+theorem reachable_iff_same_fiber
+    {ι : Type*} {W : ι → Type*} (G : SimpleGraph V)
+    (e : V ≃ (Σ i, W i))
+    (hAdj : ∀ a b, G.Adj a b → (e a).1 = (e b).1)
+    (hwithin : ∀ i (u v : W i), G.Reachable (e.symm ⟨i, u⟩) (e.symm ⟨i, v⟩))
+    (a b : V) :
+    G.Reachable a b ↔ (e a).1 = (e b).1 := by
+  constructor
+  · intro h
+    simpa only [Relation.reflTransGen_eq_self] using
+      (Relation.ReflTransGen.lift (p := Eq)
+        (fun x => (e x).1) hAdj a b
+        ((SimpleGraph.reachable_iff_reflTransGen _ _).mp h))
+  · intro h
+    obtain ⟨⟨i, u⟩, ha⟩ := e.symm.surjective a
+    obtain ⟨⟨j, v⟩, hb⟩ := e.symm.surjective b
+    rw [← ha, ← hb] at h ⊢
+    simp only [Equiv.apply_symm_apply] at h
+    subst j
+    exact hwithin i u v
+
+/-- Reachability in the image of an injective, adjacency-reflecting map lifts to the
+domain graph when the image is closed under taking adjacent vertices. -/
+theorem reachable_of_closed_image
+    {W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
+    (f : V → W) (hf : Function.Injective f)
+    (hreflect : ∀ a b, H.Adj (f a) (f b) → G.Adj a b)
+    (hclosed : ∀ a z, H.Adj (f a) z → ∃ b, z = f b)
+    {u v : V} (h : H.Reachable (f u) (f v)) : G.Reachable u v := by
+  have lift : ∀ {z : W}, Relation.ReflTransGen H.Adj (f u) z →
+      ∃ w, z = f w ∧ G.Reachable u w := by
+    intro z hz
+    induction hz with
+    | refl => exact ⟨u, rfl, SimpleGraph.Reachable.refl u⟩
+    | @tail a c _ hadj ih =>
+        obtain ⟨w, rfl, hw⟩ := ih
+        obtain ⟨w', rfl⟩ := hclosed w c hadj
+        exact ⟨w', rfl, hw.trans (SimpleGraph.Adj.reachable (hreflect w w' hadj))⟩
+  obtain ⟨w, he, hw⟩ := lift ((SimpleGraph.reachable_iff_reflTransGen _ _).mp h)
+  exact (hf he).symm ▸ hw
+
+/-- Reachability between right-side vertices of a graph sum is exactly reachability
+inside the right summand. -/
+theorem reachable_sum_inr_iff
+    {W : Type*} (G : SimpleGraph V) (H : SimpleGraph W) (x y : W) :
+    (G ⊕g H).Reachable (Sum.inr x) (Sum.inr y) ↔ H.Reachable x y := by
+  classical
+  constructor
+  · intro h
+    refine reachable_of_closed_image (G := H) (H := G ⊕g H)
+      Sum.inr (fun _ _ he => Sum.inr.inj he)
+      (fun _ _ ha => SimpleGraph.sum_adj_inr.1 ha) ?_ h
+    intro a z ha
+    cases z with
+    | inl b =>
+        exact False.elim (SimpleGraph.not_adj_sum_inl_inr b a ((G ⊕g H).adj_symm ha))
+    | inr b => exact ⟨b, rfl⟩
+  · intro hreach
+    exact hreach.map SimpleGraph.Embedding.sumInr.toHom
+
+/-- Reachability between left-side vertices of a graph sum is exactly reachability
+inside the left summand. -/
+theorem reachable_sum_inl_iff
+    {W : Type*} (G : SimpleGraph V) (H : SimpleGraph W) (x y : V) :
+    (G ⊕g H).Reachable (Sum.inl x) (Sum.inl y) ↔ G.Reachable x y := by
+  simpa [SimpleGraph.Iso.sumComm] using
+    ((SimpleGraph.Iso.reachable_iff
+      (φ := SimpleGraph.Iso.sumComm (G := G) (H := H))
+      (u := Sum.inl x) (v := Sum.inl y)).symm.trans
+        (SimpleGraph.reachable_sum_inr_iff H G x y))
+
+section FiniteComponents
+
+variable [DecidableEq V]
+
+open Classical in
+/-- The partition of a finite graph's vertex type into connected components. -/
+noncomputable def componentPartition [Fintype V] (G : SimpleGraph V) :
+    Finpartition (Finset.univ : Finset V) :=
+  Finpartition.ofSetoid G.reachableSetoid
+
+open Classical in
+/-- The connected-component block containing `v`. -/
+noncomputable def componentBlock [Fintype V] (G : SimpleGraph V) (v : V) : Finset V :=
+  G.componentPartition.part v
+
+/-- Membership in a connected-component block is graph reachability. -/
+theorem mem_componentBlock [Fintype V] (G : SimpleGraph V) (v w : V) :
+    w ∈ G.componentBlock v ↔ G.Reachable w v := by
+  classical
+  change w ∈ (Finpartition.ofSetoid G.reachableSetoid).part v ↔ _
+  rw [Finpartition.mem_part_ofSetoid_iff_rel]
+  exact G.reachable_comm
+
+@[simp]
+theorem self_mem_componentBlock [Fintype V] (G : SimpleGraph V) (v : V) :
+    v ∈ G.componentBlock v :=
+  (G.mem_componentBlock v v).2 (Reachable.refl _)
+
+/-- Every connected-component block occurs as a part of the component partition. -/
+theorem componentBlock_mem_componentPartition [Fintype V] (G : SimpleGraph V) (v : V) :
+    G.componentBlock v ∈ G.componentPartition.parts := by
+  change G.componentPartition.part v ∈ G.componentPartition.parts
+  exact G.componentPartition.part_mem.2 (Finset.mem_univ v)
+
+/-- Reachable vertices determine the same connected-component block. -/
+theorem componentBlock_eq_of_reachable [Fintype V] (G : SimpleGraph V) {v w : V}
+    (h : G.Reachable v w) : G.componentBlock v = G.componentBlock w := by
+  change G.componentPartition.part v = G.componentPartition.part w
+  exact (G.componentPartition.mem_part_iff_part_eq_part
+    (Finset.mem_univ v) (Finset.mem_univ w)).1 ((G.mem_componentBlock w v).2 h)
+
+/-- Two component blocks are equal exactly when their base vertices are reachable. -/
+theorem componentBlock_eq_iff_reachable [Fintype V] (G : SimpleGraph V) (v w : V) :
+    G.componentBlock v = G.componentBlock w ↔ G.Reachable v w := by
+  constructor
+  · intro h
+    apply (G.mem_componentBlock w v).1
+    rw [← h]
+    exact G.self_mem_componentBlock v
+  · exact G.componentBlock_eq_of_reachable
+
+/-- The graph induced on a finite connected-component block is connected. -/
+theorem connected_induce_componentBlock [Fintype V] (G : SimpleGraph V) (u : V) :
+    (SimpleGraph.induce (↑(G.componentBlock u) : Set V) G).Connected := by
+  let C := G.connectedComponentMk u
+  have hC : C.supp = (↑(G.componentBlock u) : Set V) := by
+    ext v
+    change G.connectedComponentMk v = G.connectedComponentMk u ↔ v ∈ G.componentBlock u
+    rw [SimpleGraph.ConnectedComponent.eq]
+    exact (G.mem_componentBlock u v).symm
+  have hc : (SimpleGraph.induce C.supp G).Connected := C.connected_toSimpleGraph
+  rw [hC] at hc
+  exact hc
+
+/-- A vertex belongs to a component part exactly when its component block is that part. -/
+theorem componentBlock_eq_iff_mem [Fintype V] (G : SimpleGraph V) {B : Finset V}
+    (hB : B ∈ G.componentPartition.parts) (v : V) :
+    G.componentBlock v = B ↔ v ∈ B := by
+  change G.componentPartition.part v = B ↔ v ∈ B
+  exact G.componentPartition.part_eq_iff_mem hB
+
+/-- Reachable vertices have identical membership in every connected-component block. -/
+theorem mem_componentBlock_iff_of_reachable [Fintype V]
+    (G : SimpleGraph V) (root : V) {u v : V} (h : G.Reachable u v) :
+    u ∈ G.componentBlock root ↔ v ∈ G.componentBlock root := by
+  rw [G.mem_componentBlock, G.mem_componentBlock]
+  exact ⟨fun hu => h.symm.trans hu, fun hv => h.trans hv⟩
+
+end FiniteComponents
+
+/-- If every component of a graph with two distinguished left vertices meets the left sector
+in an even number of vertices, those two vertices must lie in the same component. -/
+theorem reachable_finTwo_of_even_left_components
+    {Internal : Type*} [Fintype Internal] [DecidableEq Internal]
+    (G : SimpleGraph (Fin 2 ⊕ Internal))
+    (hEven : ∀ B : G.componentPartition.parts,
+      Even (Finset.toLeft (B : Finset (Fin 2 ⊕ Internal))).card) :
+    G.Reachable (Sum.inl (0 : Fin 2)) (Sum.inl (1 : Fin 2)) := by
+  classical
+  by_contra hDisconnected
+  let B : G.componentPartition.parts :=
+    ⟨G.componentBlock (Sum.inl (0 : Fin 2)),
+      G.componentBlock_mem_componentPartition (Sum.inl (0 : Fin 2))⟩
+  have hExternalSector :
+      Finset.toLeft (B : Finset (Fin 2 ⊕ Internal)) = {(0 : Fin 2)} := by
+    ext e
+    fin_cases e
+    · simp [B, Finset.mem_toLeft, G.self_mem_componentBlock]
+    · simp only [Finset.mem_toLeft, Finset.mem_singleton]
+      constructor
+      · intro hx
+        apply False.elim
+        apply hDisconnected
+        exact ((G.mem_componentBlock
+          (Sum.inl (0 : Fin 2)) (Sum.inl (1 : Fin 2))).1 hx).symm
+      · intro hx
+        exact False.elim (by simp at hx)
+  have hParity := hEven B
+  rw [hExternalSector] at hParity
+  simp at hParity
+
+section AmbientFinset
+
+variable {α : Type*} [DecidableEq α] {s : Finset α}
+
+/-- The connected-component partition of a graph on `↥s`, transported to the ambient
+finset `s` by the canonical subtype embedding. -/
+noncomputable def componentPartitionOn (G : SimpleGraph ↥s) : Finpartition s :=
+  Finpartition.reindexUnivEquiv s (Equiv.refl ↥s) G.componentPartition
+
+open Classical in
+/-- The connected-component block containing `v`, viewed as a finite subset of the ambient type. -/
+noncomputable def componentBlockOn (G : SimpleGraph ↥s) (v : ↥s) : Finset α :=
+  G.componentPartitionOn.part (v : α)
+
+/-- Ambient membership in a component block is reachability from a vertex of `s`. -/
+theorem mem_componentBlockOn (G : SimpleGraph ↥s) (v : ↥s) {x : α} :
+    x ∈ G.componentBlockOn v ↔ ∃ hx : x ∈ s, G.Reachable ⟨x, hx⟩ v := by
+  classical
+  let emb : ↥s ↪ α := ⟨Subtype.val, Subtype.val_injective⟩
+  let B := G.componentBlock v
+  have hB : B.map emb ∈ G.componentPartitionOn.parts := by
+    change B.map emb ∈ G.componentPartition.parts.map (Finset.mapEmbedding emb).toEmbedding
+    exact Finset.mem_map.mpr ⟨B, G.componentBlock_mem_componentPartition v, rfl⟩
+  have hv : (v : α) ∈ B.map emb :=
+    Finset.mem_map.mpr ⟨v, G.self_mem_componentBlock v, rfl⟩
+  rw [componentBlockOn, G.componentPartitionOn.part_eq_of_mem hB hv]
+  constructor
+  · intro hx
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_map.mp hx
+    exact ⟨w.2, (G.mem_componentBlock v w).1 hw⟩
+  · rintro ⟨hx, hr⟩
+    exact Finset.mem_map.mpr ⟨⟨x, hx⟩, (G.mem_componentBlock v _).2 hr, rfl⟩
+
+/-- Reachable subtype vertices determine the same ambient component block. -/
+theorem componentBlockOn_eq_of_reachable (G : SimpleGraph ↥s) {v w : ↥s}
+    (h : G.Reachable v w) : G.componentBlockOn v = G.componentBlockOn w := by
+  change G.componentPartitionOn.part (v : α) = G.componentPartitionOn.part (w : α)
+  exact (G.componentPartitionOn.mem_part_iff_part_eq_part v.2 w.2).1
+    ((G.mem_componentBlockOn w).2 ⟨v.2, h⟩)
+
+/-- A graph has the given component partition if reachability is exactly
+membership in the same part. -/
+theorem componentPartitionOn_eq_of_reachable_iff_same_part
+    (G : SimpleGraph ↥s) (π : Finpartition s)
+    (hreach : ∀ u v : ↥s, G.Reachable u v ↔
+      (π.equivSigmaParts u).1 = (π.equivSigmaParts v).1) :
+    G.componentPartitionOn = π := by
+  apply Finpartition.eq_of_part_eq_on
+  intro v hv
+  change G.componentBlockOn ⟨v, hv⟩ = π.part v
+  ext x
+  rw [G.mem_componentBlockOn]
+  constructor
+  · rintro ⟨hx, hr⟩
+    exact (π.mem_part_iff_part_eq_part hx hv).2
+      (congrArg Subtype.val ((hreach ⟨x, hx⟩ ⟨v, hv⟩).1 hr))
+  · intro hx
+    have hxS := π.le (π.part_mem.2 hv) hx
+    exact ⟨hxS, (hreach ⟨x, hxS⟩ ⟨v, hv⟩).2
+      (Subtype.ext ((π.mem_part_iff_part_eq_part hxS hv).1 hx))⟩
+
+end AmbientFinset
+
+end SimpleGraph

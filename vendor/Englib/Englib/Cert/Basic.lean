@@ -1,0 +1,341 @@
+/-
+Copyright (c) 2026 Alter Ego Engineering. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Luca Dall'Olio
+-/
+module
+
+public import Lean.Data.Json
+public import Mathlib.Data.Rat.Init
+public import Mathlib.Data.Rat.Floor
+
+/-!
+# Certificates: shared JSON helpers
+
+Certificates are plain JSON emitted by external, untrusted programs. This
+file holds what every certificate kind shares:
+
+* `RatLit`: an exact rational `{"num": n, "den": d}` (floating-point numbers
+  are never accepted);
+* shape checks with precise diagnostics (`checkMatrix`, `checkVector`) and
+  entry access (`entry`, `vecEntry`);
+* `invertQ?`, an untrusted Gauss–Jordan inverse: checkers use it to compute
+  small inverses themselves and then **check** them, so its correctness is
+  never relied upon;
+* `certKind`, which reads the `kind` field used to dispatch to a checker.
+
+The checkers live in `Englib/Cert/`, in a folder tree that mirrors the
+modules they check (e.g. `Englib.Cert.Civil.Truss.Stability` checks
+`Englib.Civil.Truss`).
+
+## Tags
+
+certificate, JSON, exact rational
+-/
+
+@[expose] public section
+
+open Lean
+
+namespace Englib.Cert
+
+/-- An exact rational `num / den` (`den` must be nonzero). -/
+structure RatLit where
+  /-- Numerator. -/
+  num : Int
+  /-- Denominator (nonzero). -/
+  den : Nat
+  deriving FromJson, ToJson, Repr, Inhabited, DecidableEq
+
+/-- Interpret a literal as a rational (`den = 0` is rejected by `verify`). -/
+def RatLit.toRat (r : RatLit) : ℚ := mkRat r.num r.den
+
+/-- Fetch an entry of a matrix-shaped array (shape is validated separately). -/
+def entry (a : Array (Array RatLit)) (i k : Nat) : ℚ :=
+  ((a.getD i #[]).getD k default).toRat
+
+/-- Check that `a` is a `rows × cols` array with nonzero denominators. -/
+def checkMatrix (name : String) (a : Array (Array RatLit)) (rows cols : Nat) :
+    Except String Unit := do
+  unless a.size = rows do throw s!"{name}: expected {rows} rows, got {a.size}"
+  for row in a, idx in [0:rows] do
+    unless row.size = cols do throw s!"{name}[{idx}]: expected {cols} entries, got {row.size}"
+    if row.any (·.den == 0) then throw s!"{name}[{idx}]: zero denominator"
+
+/-- Check that `a` has `len` entries with nonzero denominators. -/
+def checkVector (name : String) (a : Array RatLit) (len : Nat) : Except String Unit := do
+  unless a.size = len do throw s!"{name}: expected {len} entries, got {a.size}"
+  if a.any (·.den == 0) then throw s!"{name}: zero denominator"
+
+/-- A rational written with `d` decimals, rounded down (for messages only). -/
+def showDec (q : ℚ) (d : ℕ) : String :=
+  let s : ℕ := 10 ^ d
+  let n := (q * (s : ℚ)).floor
+  let sign := if n < 0 then "-" else ""
+  let a := n.natAbs
+  let frac := toString (a % s)
+  let pad := String.ofList (List.replicate (d - frac.length) '0')
+  if d = 0 then s!"{sign}{a}" else s!"{sign}{a / s}.{pad}{frac}"
+
+/-- A rational written with `d` decimals, rounded up (for smallest values asked in messages, so
+that the value shown is always enough). -/
+def showDecUp (q : ℚ) (d : ℕ) : String := showDec (-showDecNeg q d) d
+where
+  /-- `-q` rounded down to `d` decimals, so that its negation is `q` rounded up. -/
+  showDecNeg (q : ℚ) (d : ℕ) : ℚ := ((-q) * (10 ^ d : ℕ)).floor / (10 ^ d : ℕ)
+
+/-- A number written briefly: at most 6 decimals, with trailing zeros removed. A number below
+0.001 (but not 0) is written with its power of ten instead, `1.5e-7`, so that it never shows as
+0. -/
+def showShort (q : ℚ) : String :=
+  let trim (t : String) : String :=
+    if t.contains '.' then
+      let u := String.ofList (t.toList.reverse.dropWhile (· == '0')).reverse
+      if u.endsWith "." then String.ofList u.toList.dropLast else u
+    else t
+  let a := if q < 0 then -q else q
+  if a = 0 || 1 / 1000 ≤ a then trim (showDec q 6) else Id.run do
+    let mut m := a
+    let mut e : ℕ := 0
+    for _ in [0:400] do
+      if m < 1 then m := m * 10; e := e + 1
+    let sign := if q < 0 then "-" else ""
+    return s!"{sign}{trim (showDec m 4)}e-{e}"
+
+/-- How far `v` is from `limit`, as a share of the limit: ` (9.2% too high)` or
+` (3% too low)`; empty when the limit is 0 (no share can be given). -/
+def beyondText (v limit : ℚ) : String :=
+  if limit = 0 then "" else
+  let gap := if v < limit then limit - v else v - limit
+  let size := if limit < 0 then -limit else limit
+  let p := ((gap / size * 1000).ceil : ℚ) / 10
+  s!" ({showShort p}% {if limit < v then "too high" else "too low"})"
+
+/-- Fetch an entry of a vector-shaped array (length is validated separately). -/
+def vecEntry (a : Array RatLit) (i : Nat) : ℚ := (a.getD i default).toRat
+
+/-- A named parameter. -/
+structure ParameterLit where
+  /-- Name. -/
+  name : String
+  /-- Value. -/
+  value : RatLit
+  deriving FromJson, ToJson, Repr
+
+/-- Named parameters, each name once. -/
+def parseParameters (name : String) (a : Array ParameterLit) :
+    Except String (List (String × ℚ)) := do
+  let names := a.toList.map (·.name)
+  unless names.eraseDups.length = names.length do throw s!"{name}: a parameter is given twice"
+  if a.any (·.value.den == 0) then throw s!"{name}: zero denominator"
+  pure (a.toList.map fun p => (p.name, p.value.toRat))
+
+/-- Why parameter `n` at value `v` is outside the tests, in words: the values the tests cover
+for it (or that no test records it), and what to do. For refusals of validated models. -/
+def outOfRange (tests : List (List (String × ℚ))) (n : String) (v : ℚ) : String :=
+  let vals := tests.flatMap fun t => (t.filter (·.1 == n)).map (·.2)
+  match vals.min?, vals.max? with
+  | some lo, some hi =>
+    let covered := if lo = hi then s!"only {n} = {showShort lo}" else
+      s!"{n} only from {showShort lo} to {showShort hi}"
+    s!"out of range: {n} = {showShort v}, but the tests cover {covered}. The model may not be \
+      used there: stay inside the tests, or add a test at or beyond {showShort v}"
+  | _, _ => s!"out of range: no test records {n}, so the model may not be used for \
+      {n} = {showShort v}: add tests that record it"
+
+/-- The parameters of each test. -/
+def parseTests (a : Array (Array ParameterLit)) : Except String (List (List (String × ℚ))) :=
+  (a.toList.zip (List.range a.size)).mapM fun (t, i) => parseParameters s!"tests[{i}]" t
+
+/-- Conditions of use: those computed from the data, and the ones the file adds. The file
+may not replace a computed one. -/
+def parseConditions (computed : List (String × ℚ)) (a : Array ParameterLit) :
+    Except String (List (String × ℚ)) := do
+  let extra ← parseParameters "conditions" a
+  for x in extra do
+    if computed.any (·.1 == x.1) then
+      throw s!"conditions: {x.1} is computed from the data and may not be given"
+  pure (computed ++ extra)
+
+/-- Gauss–Jordan inverse of a square rational matrix (`none` if singular).
+Untrusted: its result is only used after `inv * row = 1` is checked. -/
+def invertQ? (a : Array (Array ℚ)) : Option (Array (Array ℚ)) := Id.run do
+  let k := a.size
+  let mut m : Array (Array ℚ) := a.mapIdx fun i row =>
+    row ++ (Array.range k).map fun j => if j = i then 1 else 0
+  for col in [0:k] do
+    let some p := (List.range' col (k - col)).find? (fun r => (m[r]!)[col]! ≠ 0) | return none
+    let pivotRow := m[p]!
+    m := (m.set! p m[col]!).set! col pivotRow
+    let pv := pivotRow[col]!
+    let pr := pivotRow.map (· / pv)
+    m := m.set! col pr
+    for r in [0:k] do
+      if r ≠ col then
+        let f := (m[r]!)[col]!
+        if f ≠ 0 then
+          m := m.set! r (m[r]!.mapIdx fun c x => x - f * pr[c]!)
+  return some (m.map fun row => row.extract k (2 * k))
+
+/-- The `kind` field of a certificate (`"truss-equilibrium"` when absent). -/
+def certKind (s : String) : Except String String := do
+  let j ← Json.parse s
+  match j.getObjValAs? String "kind" with
+  | .ok k => pure k
+  | .error _ => pure "truss-equilibrium"
+
+/-! ### Advice: margins, sensitivity and fixes for a check against a limit
+
+Many checks compute one value from a few inputs and compare it with a limit: a stopping
+distance, a settlement, a stress. This file turns such a check into advice for the designer.
+
+* When the check passes: how close the value is to the limit, how far each input can move
+  before the limit is reached (its *margin*), and how much 1% more of each input changes the
+  value (its *sensitivity*, so the inputs that matter little are easy to see).
+* When it fails: the smallest change of one input that meets the limit (a *fix*).
+
+The model is given as a function of the inputs, computed with exact fractions. Each margin and
+each fix is found by bisection and then computed again at the value shown, so the value shown
+really meets (or really breaks) the limit. This is advice, not a proof: it holds at the values
+shown, with the other inputs unchanged, and it assumes nothing about the model between them.
+The engineer decides.
+
+-/
+/-- Halvings in each search for a margin or a fix (the change is found to `1/2^40` of the range
+searched). -/
+def adviceSteps : ℕ := 40
+
+/-- How far an input may grow in a search: up to this many times its value (here `+1000%`). -/
+def adviceGrowth : ℚ := 10
+
+/-- How far an input may shrink in a search: down to this share of its value removed (here
+`−99%`, so that it never reaches 0). -/
+def adviceShrink : ℚ := 99 / 100
+
+/-- The nudge used for the sensitivity: 1% of each input. -/
+def adviceNudge : ℚ := 1 / 100
+
+/-- Significant digits of the values shown in advice. -/
+def adviceDigits : ℕ := 3
+
+/-- The power of ten `e` with `q · 10^e` between `10^(adviceDigits − 1)` and `10^adviceDigits`,
+for `q > 0`. -/
+def adviceExp (q : ℚ) : ℤ := Id.run do
+  let mut v := q
+  let mut e : ℤ := 0
+  for _ in [0:400] do
+    if v < 10 ^ (adviceDigits - 1) then v := v * 10; e := e + 1
+    else if (10 : ℚ) ^ adviceDigits ≤ v then v := v / 10; e := e - 1
+  return e
+
+/-- `q` rounded to `adviceDigits` significant digits, down (`up = false`) or up. -/
+def roundSig (q : ℚ) (up : Bool) : ℚ :=
+  if q = 0 then 0 else
+  let a := if q < 0 then -q else q
+  let e := adviceExp a
+  let s := (10 : ℚ) ^ e
+  let m := a * s
+  -- rounding the size up or down, then putting the sign back
+  let r := (if up == (0 < q) then (m.ceil : ℚ) else (m.floor : ℚ)) / s
+  if q < 0 then -r else r
+
+/-- The result meets the limit: at most the limit (`upper`), or at least it. -/
+def meetsLimit (upper : Bool) (r limit : ℚ) : Bool := if upper then r ≤ limit else limit ≤ r
+
+/-- The smallest `t` in `(0, T]` with `ok t`, by bisection, when `ok T` holds (`ok 0` is taken
+as false); `none` otherwise. -/
+def firstOk (ok : ℚ → Bool) (T : ℚ) : Option ℚ := Id.run do
+  unless ok T do return none
+  let mut lo : ℚ := 0
+  let mut hi := T
+  for _ in [0:adviceSteps] do
+    let m := (lo + hi) / 2
+    if ok m then hi := m else lo := m
+  return some hi
+
+/-- A change of one input in words: `+12%` or `−3.5%`. -/
+def pctText (t : ℚ) : String :=
+  let p := roundSig (t * 100) (0 < t)
+  if 0 ≤ p then s!"+{showShort p}%" else s!"{showShort p}%"
+
+/-- The inputs with a value that is not 0 (a share of 0 cannot move it), as indices. -/
+def movable (xs : Array (String × ℚ)) : List ℕ :=
+  (List.range xs.size).filter fun i => (xs.getD i ("", 0)).2 ≠ 0
+
+/-- **Fixes for a failed check**: for each input, the smallest change (up or down, the other
+inputs unchanged) that makes the model `f` meet the limit, rounded to `adviceDigits` digits
+on the side that still meets it and computed again; the two smallest changes are given,
+smallest first. Empty if no single input can fix it within the search ranges. -/
+def adviseFail (f : Array ℚ → ℚ) (xs : Array (String × ℚ)) (limit : ℚ) (upper : Bool) :
+    String := Id.run do
+  let vals := xs.map (·.2)
+  let at_ (i : ℕ) (v : ℚ) := f (vals.set! i v)
+  let mut fixes : List (ℚ × String) := []
+  for i in movable xs do
+    let (name, x) := xs.getD i ("", 0)
+    for (sgn, T) in [((1 : ℚ), adviceGrowth), (-1, adviceShrink)] do
+      let ok (t : ℚ) := meetsLimit upper (at_ i (x * (1 + sgn * t))) limit
+      if let some t := firstOk ok T then
+        let v := x * (1 + sgn * t)
+        -- round towards today's value first (the smaller change), keep it only if it still
+        -- meets the limit; else round the other way
+        let v' := [roundSig v (sgn < 0), roundSig v (0 < sgn)].find? fun w =>
+          meetsLimit upper (at_ i w) limit
+        let v := v'.getD v
+        let word := if (0 < sgn) == (0 < x) then "at least" else "at most"
+        fixes := fixes ++ [(t, s!"{name} {word} {showShort v} ({pctText (v / x - 1)})")]
+  let best := (fixes.mergeSort (fun a b => a.1 ≤ b.1)).take 2
+  if best.isEmpty then
+    return " Changing one input alone cannot fix it (tried from -99% to +1000%): change \
+      several."
+  return s!" Fix (one input changed, the others as they are): \
+    {" or ".intercalate (best.map (·.2))}."
+
+/-- **Margins and sensitivity for a passed check**: how much room is left to the limit (`what`
+names the value, such as "lift"); for each input, how far it can move (the other inputs
+unchanged) before the model `f` breaks the limit, closest first; and how much 1% more of each
+input changes the value, biggest first. -/
+def adviseOk (f : Array ℚ → ℚ) (xs : Array (String × ℚ)) (limit : ℚ) (upper : Bool)
+    (what : String := "value") : String := Id.run do
+  let vals := xs.map (·.2)
+  let r := f vals
+  let at_ (i : ℕ) (v : ℚ) := f (vals.set! i v)
+  let gap := if r < limit then limit - r else r - limit
+  let size := if limit < 0 then -limit else limit
+  let use := if limit = 0 then s!"{what} {showShort r}, limit 0. " else
+    s!"{what} {showShort r}, limit {showShort limit} \
+      ({showShort (roundSig (gap / size * 100) false)}% to spare). "
+  let mut margins : List (ℚ × String) := []
+  let mut sens : List (ℚ × String) := []
+  for i in movable xs do
+    let (name, x) := xs.getD i ("", 0)
+    for (sgn, T) in [((1 : ℚ), adviceGrowth), (-1, adviceShrink)] do
+      let bad (t : ℚ) := !meetsLimit upper (at_ i (x * (1 + sgn * t))) limit
+      if let some t := firstOk bad T then
+        -- round towards the safe side, so that the value shown still meets the limit
+        let v := x * (1 + sgn * t)
+        let v' := [roundSig v (sgn < 0), roundSig v (0 < sgn)].find? fun w =>
+          meetsLimit upper (at_ i w) limit
+        let v := v'.getD x
+        margins := margins ++ [(t, s!"{name} {pctText (v / x - 1)} (to {showShort v})")]
+    if r ≠ 0 then
+      let e := (at_ i (x * (1 + adviceNudge)) - r) / r / adviceNudge
+      let text := if e = 0 then s!"{name} none" else s!"{name} {pctText (e / 100)}"
+      sens := sens ++ [(if e < 0 then -e else e, text)]
+  let mText := if margins.isEmpty then "" else
+    s!"Room before the limit, one input at a time: \
+      {", ".intercalate ((margins.mergeSort (fun a b => a.1 ≤ b.1)).map (·.2))}. "
+  let sText := if sens.isEmpty then "" else
+    s!"Effect of 1% more of each input on the {what}: \
+      {", ".intercalate ((sens.mergeSort (fun a b => b.1 ≤ a.1)).map (·.2))}"
+  return use ++ mText ++ sText
+
+/-- A law, by exact name and version, as written in a certificate (`{"name", "version"}`). -/
+structure LawLit where
+  /-- Name of the law. -/
+  name : String
+  /-- Version of the law. -/
+  version : Nat
+  deriving FromJson, ToJson, Repr, DecidableEq, Inhabited
+
+end Englib.Cert

@@ -1,0 +1,9 @@
+# Theory IDs removed from the catalogue (duplicates merged into another entry). IDs listed here are never
+# reused. Their proposition IDs stay here as tombstones so scripts/check_proposition_history.py keeps them
+# permanent; this file sits outside catalog/NN_*.toml so the exporters and counters do not read it.
+theory = [
+  {id="DD-12", merged_into="NE-11", note="Duplicate of NE-11 (Green-Kubo for diffusivity); merged 2026-12-13.", propositions=[{id="DD-12.1", retired=true, note="Moved to NE-11.1 when DD-12 was merged into NE-11."}]},
+  {id="MR-16", merged_into="CP-11", note="Duplicate of CP-11 (Mermin-Wagner); merged 2026-12-13."},
+  {id="PP-15", merged_into="PP-06", note="Jarlskog invariant, already covered by PP-06; merged 2026-12-13."},
+  {id="BS-12", merged_into="SS-04", note="Its Lean content (finite-lattice Bloch block diagonalization) is SS-04; merged 2026-12-13.", propositions=[{id="BS-12.1", retired=true, note="Moved to SS-04.1 when BS-12 was merged into SS-04."}]},
+]

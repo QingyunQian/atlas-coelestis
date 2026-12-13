@@ -1,0 +1,110 @@
+#modePick,.observatory select {
+  color:var(--gold);background:#071626f5;border:1px solid var(--gold-soft);
+  border-radius:3px;cursor:pointer;font:14px var(--serif);padding:7px;
+}
+#modePick {border-radius:30px;max-width:148px;min-height:36px;padding-inline:12px}
+.observatory {
+  position:fixed;z-index:4;top:42%;left:3.4%;width:min(265px,27vw);max-height:48%;
+  overflow:auto;box-sizing:border-box;color:var(--ivory);line-height:1.55;
+  padding:14px 0;border-block:1px solid var(--gold-soft);
+  font:14px/1.55 var(--serif);background:linear-gradient(90deg,#041326e6,transparent);
+}
+.observatory h2 {font:normal 21px var(--serif);margin:0 0 6px}
+.observatory small {display:block;color:#bdcbe2;font:12px/1.6 var(--body);margin:5px 0}
+.observatory output {color:var(--gold);display:block;margin:6px 0}
+.observatory button {font:14px var(--serif);color:var(--gold);background:none;border:0;padding:6px;cursor:pointer}
+.observatory button:hover,.observatory button:focus-visible {color:white;text-decoration:underline}
+.observatory button:disabled {opacity:.35;cursor:default}
+.observatory select {width:100%;max-width:100%}
+.observatory input {width:96%;accent-color:var(--brass);cursor:pointer}
+.observatory .steps {display:flex;gap:5px;flex-wrap:wrap}
+.observatory .steps button {border-bottom:1px solid var(--gold-soft);font:12px var(--mono)}
+body.observing :is(#phases,.legend),body.quiet .observatory,body.reading .observatory {display:none}
+.observatory [data-exit] {float:right;font-size:21px;padding:0 8px}
+.plate-figure {color:var(--brass);max-width:230px;margin:16px auto 10px;text-align:center}
+.plate-figure svg {display:block;width:100%;height:auto;max-height:136px}
+.plate-figure figcaption {letter-spacing:.09em;font:italic 12px var(--serif);color:var(--muted)}
+@media(max-width:900px),(max-height:560px){
+ #modePick {position:fixed;right:12px;top:22px;max-width:26vw;padding:4px;font-size:12px;min-height:34px}
+ .masthead h1 {font-size:clamp(16px,5vw,24px)}
+ #quote {font-size:clamp(10px,2.7vw,12px)}
+ .observatory {top:auto;left:3%;bottom:10px;width:94%;max-height:28%;background:#071626fa;border:1px solid var(--gold-soft);padding:10px 14px}
+ .observatory h2 {font-size:17px;margin:0}
+ .observatory small {margin:3px 0}
+ .observatory output {display:inline-block;margin-right:8px}
+ .observing #zoom {display:none}
+ .observing.quiet #zoom {display:flex;bottom:20px}
+ .observing .observatory {max-height:25%;padding:8px 14px}
+ .observing .observatory input {width:70%;vertical-align:middle}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .observatory {max-height:57%;width:38%;left:10px}
+}
+
+@media(min-width:901px) and (min-height:561px){
+ body:not(.reading) #modePick {position:fixed;left:3.4%;top:66%;width:145px}
+ body.observing:not(.reading) #modePick {top:35%}
+ .observing .masthead #tagline {visibility:hidden}
+}
+@media(min-width:901px) and (min-height:561px) and (max-height:740px){
+ body:not(.reading) #modePick {top:auto;bottom:21%}
+ body.observing:not(.reading) #modePick {top:35%;bottom:auto}
+}
+
+/* The Celestial Almanac */
+.almanac {
+  width:min(1100px,96vw);height:94dvh;padding:0;overflow:hidden;color:var(--ivory);font:16px var(--serif);
+}
+.almanac[open] {display:flex;flex-direction:column}
+.almanac header {margin:0 5%;padding:18px 0 12px;border-bottom:1px solid var(--gold-soft)}
+.almanac h2 {margin:0}
+.almanac p {text-align:center;clear:both;font:13px/1.55 var(--body);color:#c2cfe0;margin:4px 0 10px}
+.almanac button {cursor:pointer;border:0;background:none;color:var(--gold);font:inherit;min-height:40px}
+.almanac button:hover {color:white;text-decoration:underline}
+.almanac header button {float:right;outline-offset:-3px;font-size:25px;width:40px}
+.almanac header .annual-pause {float:left}
+.annual-tools {max-width:590px;margin:auto;display:flex;gap:12px}
+.annual-tools select {min-width:0;background:var(--sky);color:var(--ivory);padding:8px;border:1px solid var(--gold-soft);font:14px var(--serif)}
+.annual-tools select:first-child {flex:1}
+.annual-roll {overflow:auto;margin:0 10px 12px;overscroll-behavior:contain}
+.annual-tree {position:relative;margin:0 3%;container-type:inline-size}
+.annual-tree svg {position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none;stroke-linecap:round}
+.stream-haze {stroke:#6cc9fe26;stroke-width:32;filter:blur(10px)}
+.stream-thread {stroke:#9fdcfe40;stroke-width:.7}
+.tributary {opacity:.42;stroke-width:.85}
+.upstream {stroke:#a4dfff}
+.downstream {stroke:var(--gold)}
+.annual-ray {stroke-dasharray:8 992;stroke-width:2.6;filter:drop-shadow(0 0 4px currentColor);animation:starlight 7s linear infinite}
+.annual-ray.lit {stroke-width:4;stroke-dasharray:40 960}
+.annual-still .annual-ray {animation-play-state:paused}
+@keyframes starlight {to {stroke-dashoffset:-1000}}
+.annual-leaf {position:relative;display:flex;align-items:center;min-height:90px;padding-left:63%;gap:6px}
+.annual-leaf::before {content:'';position:absolute;left:var(--star-x);top:50%;transform:translate(-50%,-50%) rotate(45deg);width:8px;height:8px;background:var(--gold);box-shadow:0 0 5px #fff,0 0 14px var(--gold)}
+.annual-leaf::after {content:'';position:absolute;left:var(--star-x);right:38%;height:1px;background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.annual-before::before {background:#a4dfff}
+.annual-root::before {height:13px;width:13px;outline:1px solid var(--brass);outline-offset:5px}
+.almanac .annual-name {flex:1;text-align:left;color:var(--ivory);padding:8px 0;line-height:1.35;overflow-wrap:anywhere;text-shadow:0 1px 4px var(--sky)}
+.annual-name small {font:12px var(--mono);color:var(--gold)}
+.annual-name span {display:block;margin-top:4px}
+.annual-before small {color:#a4dfff}
+.annual-year {color:var(--gold);font:italic 21px var(--serif);margin-right:10px}
+.almanac .annual-link {font-size:13px}
+@container (min-width:570px){
+ .annual-leaf:nth-child(odd) {padding:0 63% 0 0;flex-direction:row-reverse}
+ .annual-leaf:nth-child(odd)::after {left:38%;right:calc(100% - var(--star-x));transform:scaleX(-1)}
+ .annual-leaf:nth-child(odd) .annual-name {text-align:right}
+}
+@container (max-width:569.99px){
+ .annual-leaf {padding-left:25%;gap:0}
+ .annual-leaf::after {right:75%}
+ .annual-year {font-size:16px;display:block}
+ .almanac .annual-link {max-width:65px;font-size:12px}
+}
+@media(max-width:600px),(max-height:520px) {
+  .almanac {max-width:98vw;max-height:98dvh;width:98vw;height:98dvh;font-size:14px}
+  .almanac header {padding:12px 0 8px}
+  .almanac h2 {font-size:26px}
+  .almanac p {margin:4px 0;font-size:12px}
+  .annual-tree {margin:0 2%}
+}
+@media(prefers-reduced-motion:reduce){.annual-pause,.annual-ray {display:none}}

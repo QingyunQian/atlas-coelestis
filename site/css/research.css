@@ -1,0 +1,94 @@
+/* A bound diptych, a ledger and a single annotated leaf. */
+.research {
+  width:min(1040px,94vw); max-width:none; max-height:90dvh; padding:0;
+  color:var(--ink-page);
+  font:16px/1.55 var(--serif); overflow:hidden;
+}
+.research[open] {display:flex; flex-direction:column}
+.research[data-mode=formula] {width:min(800px,94vw)}
+.research * {box-sizing:border-box}
+.research h3 {font:normal 21px/1.25 var(--display); margin:5px 0 8px; text-wrap:pretty}
+.research p {margin:9px 0 14px}
+.research small,.research summary {color:var(--rubric); font-size:14px}
+.research :is(button,select,input,summary) {cursor:pointer; font:inherit; min-height:var(--touch)}
+.research summary {padding:7px 0}
+.research button {
+  background:#fff9e633; border:1px solid #8c643c69; border-radius:3px;
+  color:var(--ink-page); padding:4px 11px; margin:2px 0;
+}
+.research :is(button:hover,button[aria-pressed=true]) {background:#233d52; color:#fff3d6}
+.research :is(input,select) {
+  width:100%; min-width:0; text-overflow:ellipsis; border:1px solid #79563287;
+  border-radius:3px; color:var(--ink-page); padding:6px 10px; background:#fff9e675;
+}
+.research input {cursor:text}
+.rs-body {
+  padding:clamp(15px,2.4vw,30px); overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere;
+  background:var(--paper-ground);
+  --rule:#85624275;
+}
+.rs-pair,.rs-book {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+.rs-compare {display:flex;justify-content:center;gap:10px;margin-top:10px}
+.rs-compare button {min-width:8em}
+.rs-book[hidden] {display:none}
+.rs-gaps {font-size:14px;color:var(--rubric)}
+.rs-common {text-align:center; padding:12px 0; border-bottom:3px double var(--rule)}
+.rs-book {background:linear-gradient(90deg,transparent 47%,#66441915 49.7%,#48280640 50%,#fff7e854 50.3%,transparent 53%)}
+.rs-book article {padding:20px 3%; min-width:0}
+.rs-book h3 {font-size:25px}
+.research math {font-size:1.42em; margin:20px auto}
+.research .gloss {font:19px/1.5 MaShan,var(--serif)}
+.research .lean-source {border-top:1px dotted var(--rule); margin-top:12px}
+.research .lean-source a {font:15px var(--serif); color:#183f64}
+.research pre {
+  white-space:pre-wrap; overflow-wrap:anywhere; padding:14px; color:var(--ivory); background:#14273b;
+  border-left:3px double #bb8c52; font:14px/1.72 var(--mono); text-align:left;
+}
+.research mark {background:var(--gold); color:#091b2b}
+.rs-keys {display:flex; flex-wrap:wrap; gap:6px; justify-content:center}
+.rs-keys button {min-width:44px; font-size:19px}
+.rs-token {cursor:pointer}
+.research .rs-active {background:#efcf8c; color:#782a18; text-decoration:underline}
+.research[data-mode=formula] article {margin-top:16px}
+.research[data-mode=formula] [role=status] {color:var(--rubric); text-align:center}
+.rs-ranks article {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto auto;
+  gap:6px 24px; padding:13px 0; border-top:1px solid var(--rule);
+}
+.rs-ranks b {font:italic 22px var(--serif); color:var(--rubric)}
+.rs-ranks details {grid-column:1/-1}
+.rs-dark-choices {display:flex;flex-wrap:wrap;gap:4px 10px}
+.rs-dark-star {border-block:3px double var(--rule);margin:14px 0 20px;padding:14px 0}
+.rs-dark-star h4 {font:normal 17px/1.4 var(--display);color:var(--rubric);margin:12px 0 0}
+.rs-dark-star p {margin:5px 0 8px}
+.rs-dark-ref {font-size:14px}
+.rs-dark-star a {display:inline-block;padding:4px 0;margin-right:10px;color:#193f62;text-underline-offset:.18em}
+.rs-dark-deps {display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;padding:4px 0}
+@media(max-width:760px) {
+  .rs-pair,.rs-book,.rs-ranks article {gap:8px}
+  .rs-book,.rs-pair {grid-template-columns:minmax(0,1fr); background:none}
+  .rs-book article {padding:12px 0 4px}
+  .rs-book article + article {border-top:3px double var(--rule)}
+  .rs-ranks article {grid-template-columns:minmax(0,1fr) auto}
+  .rs-ranks article div:last-of-type {grid-column:1/-1}
+  .research h3,.rs-book h3 {font-size:19px}
+  .research math {font-size:1.15em}
+  .research pre {font-size:13px; padding:10px}
+  .research .gloss {font-size:17px}
+}
+.rs-anchor {display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 12px; margin:10px 0; font:14px var(--serif)}
+.rs-anchor a {color:#193f62; font:13px/1.6 var(--mono); overflow-wrap:anywhere}
+.rs-anchor button {border:0; text-decoration:underline; min-height:30px; font-size:13px; background:none}
+.rs-anchor pre {width:100%; max-height:240px; overflow:auto}
+.rs-expression {
+  color:#1a3048; text-align:center; margin:16px 0; padding:16px 0;
+  border-block:1px solid #8d633e42; font:22px/1.7 'STIX Two Math','Cambria Math','Times New Roman',serif;
+}
+.rs-expression span {display:inline-block;max-width:100%;border-radius:3px}
+.rs-expression .rs-token {box-shadow:inset 0 -1px #97543266}
+.rs-book .rs-expression {font-size:19px}
+@media(max-width:600px){.rs-expression {font-size:19px;margin:10px 0;padding:8px 0}}
+
+.folio .rs-expression {font-size:18px;margin:8px auto;padding:6px 0}
+.rs-expression + .gloss {text-wrap:pretty}
+.rs-anchor + .rs-expression {margin-bottom:8px}

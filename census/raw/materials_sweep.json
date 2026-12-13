@@ -1,0 +1,1363 @@
+{
+ "area": "Materials science (Atlas directions 48-55) + cross-cutting sweep (Reservoir, GitHub topics, awesome lists, Zulip archive, benchmarks)",
+ "searched": "2026-12-12. Local: Physlib v4.36.0 (Physlib/ and PhyslibAlpha/ CondensedMatter, grep sorry), lean_dft, FormalChem. GitHub: gh search repos (~60 queries: lean + crystallography/crystallographic/Bravais/space group/wallpaper/sphere packing/Kepler/E8/quasicrystal/tiling/elasticity/continuum mechanics/Hooke/fracture/dislocation/diffusion/heat equation/Fokker-Planck/random walk/percolation/phase rule/phase diagram/nucleation/Avrami/Ostwald/Cahn-Hilliard/grain growth/Flory/polymer/semiconductor/band theory/Bloch/Wannier/phonon/superconductivity/Chern/topological insulator/magnetism/piezoelectric/condensed matter/materials/thermodynamics/Ising; topic:lean4 + physics/chemistry/quantum/thermodynamics/mechanics; awesome lean4; Lean4PHYS; PhysLean; physics benchmark/dataset), gh code search (language:Lean for Avrami, Cahn Hilliard, Flory, Ostwald, Fick, Gibbs phase rule, nucleation, dislocation, space group, Schmid, Griffith, Shockley Queisser, Wannier, Brillouin zone, elasticity tensor, Bravais lattice, grain growth, Rouse, plus per-repo sorry checks), gh api for metadata/toolchain/tree/README of ~45 repos, Mathlib master file tree. Lean Reservoir: all 991 metadata.json from leanprover/reservoir-index grepped (website search is client-rendered). Zulip public archive stream index and the 'Natural sciences' stream topic list. Awesome lists: 34j/best-of-lean4, DU8866-nice/awesome-ai-lean (almost no science entries). Papers: arXiv API queries (Lean + crystallographic/materials/condensed matter/chemistry/wallpaper/thermodynamics/elasticity/Bloch; autoformalization + physics) and WebSearch; arXiv ids cited were verified through the arXiv API. Some repo searches failed transiently (rate limits) and were retried; 'lean4 physics/chemistry/quantum' plain queries returned nothing (topic: queries used instead). No cloning or building.",
+ "entries": [
+  {
+   "name": "Physlib (condensed-matter part: Physlib/CondensedMatter + PhyslibAlpha/CondensedMatter)",
+   "url": "https://github.com/leanprover-community/physlib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-11-20 (local copy commit date)",
+   "size": "16 files in Physlib/CondensedMatter (~2.3k lines) + ~75 files in PhyslibAlpha/CondensedMatter (~15k lines)",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "Crystal = translation group acting on sites (Crystal.Basic, PeriodicGraph, Embedding) (proved API)",
+      "Bravais lattice from d primitive vectors; space-filling iff vectors span; injective positions for independent vectors (Crystal/Bravais/Basic, proved)",
+      "crystal symmetry group, translations normal subgroup, symmetry decomposition, species (Crystal/Symmetry/*, proved)",
+      "point group of a Bravais lattice = bond-preserving lattice automorphisms (pointGroupEquiv) and its cardinality by admissible tuples (PhyslibAlpha PointGroup/Basic, Count, proved)",
+      "point-group orders: fcc = bcc = 48, rhombohedral 12, orthorhombic family 8, monoclinic 4, triclinic 2, hypercubic 2^d d! (PointGroup/Cubic etc., proved by computation)",
+      "reciprocal lattice, reciprocal basis <a_j,b_i>=2pi delta_ij, every character of Z^d is a plane wave (Crystal/Reciprocal, proved)",
+      "Brillouin zone as Pontryagin dual, symmetry action, little group, irreducible zone (Crystal/Brillouin, proved)",
+      "neighbour counts: square 4, triangular 6, honeycomb 3, diamond 4 (Crystal/Examples, proved)"
+     ]
+    },
+    {
+     "n": 49,
+     "items": [
+      "Bloch's theorem on the lattice: Fourier transform reduces translation-invariant maps to a Bloch matrix; hopping H(k)=sum exp(ikn) t_n (Bloch/Algebraic, proved)",
+      "spectrum of a translation-invariant operator on l2(G,C^N) = union of band spectra (Bloch/Spectrum, proved)",
+      "finite periodic Bloch decomposition (Bloch/FiniteBloch), regular representation (Bloch/RegularRep), point-symmetry of bands (Bloch/PointSymmetry) (proved)",
+      "hypercubic nearest-neighbour band 2t sum cos(2pi k_j), irreducible zone simplex, spectrum = band values on simplex (Bloch/Hypercubic, proved)",
+      "tight-binding chain: spectrum, current, velocity band width, speed limits, Mandelstam-Tamm (Physlib/CondensedMatter/TightBindingChain + PhyslibAlpha TightBindingChain/*, proved)",
+      "BandTheory/Basic is a placeholder docstring only"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "thermoelectric figure of merit zT = sigma S^2 T/(kl+ke), positivity and monotonicity lemmas (Thermoelectric/Basic, proved, elementary)"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "quasi-local algebras, Gibbs states, invariant limit states, Ising model basics (PhyslibAlpha CondensedMatter/QuasiLocal, IsingModel) - belongs to direction 41"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/Physlib/CondensedMatter",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_physlib/repo/PhyslibAlpha/CondensedMatter"
+   ],
+   "notes": "Read locally (v4.36.0 snapshot). Sorry count from grep -w sorry = 0 in every condensed-matter file. PhyslibAlpha is the unstable staging namespace. No space groups (only point groups of periodic graphs, defined combinatorially via bonds, not metric), no defects, diffusion, elasticity, phase diagrams, polymers. Already a transitive dependency of lean_dft."
+  },
+  {
+   "name": "lean_dft (QM/Finite/Bands and QM/Finite/Topology)",
+   "url": "https://github.com/hyllios/lean_dft",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0 (per imports.md)",
+   "last_push": "2026-12-10 (pinned commit per imports.md)",
+   "size": "6 files, ~1.3k lines in the band/topology part",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 49,
+     "items": [
+      "Bloch's theorem H F = F (+)_psi h(psi) for tight-binding on finite abelian cell group; tr f(H) = sum over k-grid (QM/Finite/Bands/Bloch, proved)",
+      "Kohn nearsightedness: exponential decay of gapped spectral projector entries, finite-dimensional (Bands/Nearsightedness, proved)",
+      "Wannier centres from projected position operator; sum of phases = discrete Berry phase (Topology/WannierCentre, proved)",
+      "SSH chain spectrum and Berry phase 0 or pi (Topology/SSH, proved)"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "lattice Chern number integrality and gauge invariance on finite grid (Topology/LatticeChern, proved); discrete Berry phase (Topology/DiscreteBerryPhase)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM/Finite/Bands",
+    "/private/tmp/claude-501/s/507790700406/scratchpad/ext_lean_dft/repo/QM/Finite/Topology"
+   ],
+   "notes": "Already catalogued for phase 1; listed here only for its solid-state content (direction 49). Finite-dimensional only."
+  },
+  {
+   "name": "FormalChem MaterialsAndSolidState (already vendored)",
+   "url": "https://github.com/FormalChem/FormalChem",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "v4.36.0 upstream; ported to v4.37.0-rc2 in vendor/",
+   "last_push": "2026-12-12 (upstream commit per imports.md)",
+   "size": "3 files, 458 lines",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "reciprocal lattice biorthogonality, det of reciprocal, volume product, d-spacing, Bragg iff Laue (Crystallography.lean, proved)",
+      "packing fractions SC < BCC < FCC, contact conditions (CrystalPacking.lean, proved)"
+     ]
+    },
+    {
+     "n": 49,
+     "items": [
+      "1D tight-binding dispersion periodicity, group velocity zeros, band curvature signs, SSH gap >= 2||t1|-|t2|| (BandTheory.lean, proved)"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "Flory-Huggins, FH spinodal, step growth, square-lattice SAW conjecture, Stokes-Einstein, sedimentation (registry entries M3-FloryHuggins, CMP-FloryHugginsSpinodal, M3-StepGrowth, CONJ-SquareLatticeSAW, M4-W1-StokesEinstein, M4-W2-SedimentationEquilibrium; per imports.md, not re-read)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "vendor/FormalChem/ChemPaperLib/MaterialsAndSolidState"
+   ],
+   "notes": "Already fully mapped; included so the materials directions show their existing in-repo coverage."
+  },
+  {
+   "name": "LeanCondensedMatter (naoki-cpp)",
+   "url": "https://github.com/naoki-cpp/LeanCondensedMatter",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "747 .lean files / ~6.1 MB",
+   "sorry": "0 in .lean sources (GitHub code search: hits only in scripts/CheckNoSorry.lean, docs, CI; CI enforces no sorry)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "atomic configurations, point group via Mazur-Ulam linear part, translations = kernel, nonsymmorphic groups representable (Crystal/PointGroup, proved)",
+      "faithful integral representation of the point group, integer traces, trace bounds (Crystal/Classification, proved)",
+      "2D crystallographic restriction on point-group element orders: theorem pointGroup_crystallographic_restriction (Crystal/Classification, proved)",
+      "Gauss reduction of planar lattice bases (existence), finiteness of bounded lattice vectors (Crystal/LatticePointGroup/PlanarReduction, proved)",
+      "Brillouin zone, translations, periodicity (Crystal/*)"
+     ]
+    },
+    {
+     "n": 49,
+     "items": [
+      "finite-range orbital hopping Bloch matrix periodic and Hermitian (Crystal/OrbitalBloch, proved)",
+      "two-band, Peierls-substituted and spinful lattice models (QuantumTheory/TwoBand, PeierlsLattice, SpinfulLattice)",
+      "massive Dirac and Rashba-exchange band models (Models/*/Bands)"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "finite-volume Kubo-Bastin and regularized Streda chain (roadmap: proved)",
+      "anomalous Hall conductivity of massive Dirac model, clean and disorder (Born/SCBA, ladder, non-crossing) (Models/MassiveDirac/Conductivity/Hall/*)",
+      "exact finite-disorder averaged Green function and self-energy (proved per roadmap)",
+      "Heisenberg finite-spin spectrum, Holstein-Primakoff, quadratic magnons (SW1-SW3 proved per roadmap)",
+      "spin Hall response for Rashba model (stated)",
+      "orbital relaxation (partly proved under supplied kinetic closure)"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "anomalous/spin Hall response and magnon models are the functional-materials (magnetic, spintronic) part; no semiconductor device theory"
+     ]
+    },
+    {
+     "n": 2,
+     "items": [
+      "fermionic/bosonic Fock algebra, Bloch-de Dominicis thermal Wick theorem, finite-mode linked-cluster theorem (proved per roadmap)"
+     ]
+    },
+    {
+     "n": 15,
+     "items": [
+      "bounded Gibbs state, free-energy bound, Gibbs variational uniqueness (finite dim.), Fermi-Dirac entropy (proved per roadmap)"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "linear response: Kubo formula, Lehmann representation (QuantumTheory/LinearResponse/*)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/naoki-cpp/LeanCondensedMatter",
+    "https://github.com/naoki-cpp/LeanCondensedMatter/blob/main/docs/roadmap.md",
+    "LeanCondensedMatter/Crystal/Classification.lean, PointGroup.lean, LatticePointGroup/PlanarReduction.lean, OrbitalBloch.lean (read via gh api)"
+   ],
+   "notes": "Same pin as Physlib (v4.36.0), Apache-2.0: importable. Statuses for transport/second quantization are from docs/roadmap.md (README claim); crystal modules were read in source. Not listed in imports.md: new candidate for phases 3-4."
+  },
+  {
+   "name": "wallpaper-groups (txyyss)",
+   "url": "https://github.com/txyyss/wallpaper-groups",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-11-19",
+   "size": "55 .lean files / ~0.95 MB",
+   "sorry": "0 (GitHub code search; small repo may be unindexed - unchecked by build)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "PlaneGroup: Euclidean motion group with rank-2 lattice translation subgroup and finite point group",
+      "classification: every PlaneGroup is equivalent to exactly one of the 17 WallpaperType models (theorem classification), quotient has cardinality 17 (README; files Classification/Wallpaper.lean etc.)",
+      "5+3+9 component classifications by number of reflection families",
+      "crystallographic restriction in the plane (Restriction/Crystallographic.lean)",
+      "v2: equivalence with geometric definition (properly discontinuous, cocompact) (Geometry/*)",
+      "group-extension/cohomology machinery for point-group extensions (Extensions/*)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/txyyss/wallpaper-groups (README, file tree)"
+   ],
+   "notes": "Equivalence is translation-preserving abstract isomorphism, not affine conjugacy (README is explicit). Same pin v4.36.0. Main theorem statement read from README; source not read line by line."
+  },
+  {
+   "name": "crystallographic-restriction-lean (JD-Jones-ASES)",
+   "url": "https://github.com/JD-Jones-ASES/crystallographic-restriction-lean",
+   "kind": "paper-artifact",
+   "license": "MIT",
+   "lean_version": "leanprover/lean4:v4.35.0-rc2",
+   "last_push": "2026-10-12",
+   "size": "20 .lean files / ~136 KB",
+   "sorry": "Challenge.lean holds sorry-stub statements by design; Solution.lean proves them (README: kernel-only)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "crystallographic restriction in every dimension: GL(N,Z) has an element of order m iff psi(m) <= N (proved, README)",
+      "finite orders of GL(N,Z) and SL(N,Z) tables for N=1..12; 2D/3D orders 1,2,3,4,6 (proved, README)",
+      "arithmetic of psi (OEIS A080737)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/JD-Jones-ASES/crystallographic-restriction-lean (README, tree)"
+   ],
+   "notes": "56 theorems stated in Challenge.lean and proved in Solution.lean per README. Small, self-contained; MIT."
+  },
+  {
+   "name": "Sphere-Packing-Lean (Viazovska dimension 8)",
+   "url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.37.0-rc1",
+   "last_push": "2026-12-11",
+   "size": "75 .lean files / ~640 KB",
+   "sorry": "8 files match 'sorry' by code search (MainTheorem, CohnElkies/Prereqs, MagicFunction a/b Schwartz, SpecialValues, Eigenfunction)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "sphere packings and density, periodic packings, Cohn-Elkies linear-programming bound, E8 lattice, magic function via modular forms; target: E8 packing optimal in R^8 (in progress in this repo)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2604.23468 (Progress in Formalizing Sphere Packing in Dimension 8; verified via arXiv API)",
+   "evidence": [
+    "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean",
+    "https://arxiv.org/abs/2604.23468"
+   ],
+   "notes": "Human-maintained version, being rewritten from pre-Gauss code; still has sorry. Math is lattice geometry; relevance to materials is crystal packing (48)."
+  },
+  {
+   "name": "math-inc/Sphere-Packing-Lean (dimensions 8 and 24, Gauss autoformalization)",
+   "url": "https://github.com/math-inc/Sphere-Packing-Lean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.28.0",
+   "last_push": "2026-04-07",
+   "size": "830 .lean files / ~8.5 MB (Dim8 112, Dim24 572)",
+   "sorry": "unchecked (reported complete by Math Inc.; check_axioms.lean present)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "E8 lattice packing optimal in R^8 and Leech lattice optimal in R^24 (complete per Math Inc. announcement and arXiv:2604.23468)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2604.23468",
+   "evidence": [
+    "https://github.com/math-inc/Sphere-Packing-Lean",
+    "https://arxiv.org/abs/2604.23468",
+    "https://actu.epfl.ch/news/prof-viazovska-s-proofs-of-sphere-packing-formaliz/"
+   ],
+   "notes": "Older pin (v4.28.0). Completion claims are from announcements; not checked by build."
+  },
+  {
+   "name": "kepler-conjecture-lean4 (lispc)",
+   "url": "https://github.com/lispc/kepler-conjecture-lean4",
+   "kind": "library",
+   "license": "none",
+   "lean_version": "unknown (no root lean-toolchain)",
+   "last_push": "2026-12-10",
+   "size": "8352 .lean files / ~716 MB (includes many archived probe files)",
+   "sorry": "README claims 0 sorryAx for the text capstone; 585 native_decide shards remain (transitional)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "Kepler conjecture: FCC packing density pi/sqrt(18) is optimal in R^3, end-to-end with certificate checkers (README claim)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/lispc/kepler-conjecture-lean4 (README)"
+   ],
+   "notes": "No licence: not importable without permission. native_decide still used. Size inflated by docs/archive Lean files."
+  },
+  {
+   "name": "AperiodicMonotilesLean (jsm28) + Mathlib Combinatorics/Tiling",
+   "url": "https://github.com/jsm28/AperiodicMonotilesLean",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.37.0-rc1",
+   "last_push": "2026-12-06",
+   "size": "12 .lean files / ~122 KB (plus Mathlib/Combinatorics/Tiling/Tile.lean upstream)",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "tiles, protosets, tilings under group actions, periodic tilings, symmetry groups, isohedral tilings, finite local complexity (staging for Mathlib) - foundations for aperiodic order / quasicrystals"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/jsm28/AperiodicMonotilesLean",
+    "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Combinatorics/Tiling/Tile.lean"
+   ],
+   "notes": "Mathematical tiling theory, no physical diffraction. Pin rc1 close to ours."
+  },
+  {
+   "name": "Mathlib (lattice and symmetry areas)",
+   "url": "https://github.com/leanprover-community/mathlib4",
+   "kind": "mathlib-area",
+   "license": "Apache-2.0",
+   "lean_version": "master 2026-12-11",
+   "last_push": "2026-12-11",
+   "size": "files: Algebra/Module/ZLattice/*, MeasureTheory/Group/GeometryOfNumbers, Analysis/Fourier/PoissonSummation, LinearAlgebra/RootSystem/*, GroupTheory/Coxeter/*, Combinatorics/Tiling/Tile, Probability/BrownianMotion/*, Analysis/InnerProductSpace/Laplacian",
+   "sorry": "0",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "Z-lattices (IsZLattice, covolume), Minkowski convex-body theorem, Poisson summation, root systems and Weyl groups ('crystallographic' root pairings), Coxeter groups, discrete subgroups, tiles"
+     ]
+    },
+    {
+     "n": 50,
+     "items": [
+      "Brownian motion (Probability/BrownianMotion), Laplacian on inner product spaces - no heat/diffusion equation, no Fick's law"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "gh api repos/leanprover-community/mathlib4/git/trees/master (file list grep)"
+   ],
+   "notes": "No crystallographic restriction theorem, no space groups, no sphere-packing definitions in Mathlib itself (code search on 'crystallographic' hits only root systems)."
+  },
+  {
+   "name": "SPG - Spin Point Groups (tsurumi-yizhou)",
+   "url": "https://github.com/tsurumi-yizhou/SPG",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.29.0-rc4",
+   "last_push": "2026-03-10",
+   "size": "23 .lean files / ~59 KB",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "magnetic and spin point groups over Q, tetragonal data, ICE notation (SPG/Data, Algebra)"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "altermagnetism check via allowed k.p invariants, symmetry breaking to magnetic point groups, allowed polarization/magnetization (SPG/Physics, Demo/Altermagnet; mostly decidable computation)"
+     ]
+    },
+    {
+     "n": 13,
+     "items": [
+      "point-group actions and invariants over Q"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/tsurumi-yizhou/SPG (README, tree)"
+   ],
+   "notes": "Computational (exact rational) rather than theorem-heavy. Old pin."
+  },
+  {
+   "name": "atlas-lean (facebookresearch ATLAS)",
+   "url": "https://github.com/facebookresearch/atlas-lean",
+   "kind": "library",
+   "license": "Apache-2.0 text with an added clause forbidding use to train/evaluate ML models (GitHub reports NOASSERTION)",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "54,517 .lean files total; PhyslibExt 1541 files (CondensedMatter 384, StatisticalMechanics 635), Domains/Chemistry 72, WantedExt/Physics 124",
+   "sorry": "0 in PhyslibExt/CondensedMatter by code search (index may be partial); WantedExt/* are statement-only 'wanted' nodes",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "Bravais lattices and crystals with motif, change of basis (Crystallography/BravaisLattice, proved)",
+      "reciprocal lattice via cross products (ReciprocalLattice)",
+      "Miller indices, cubic plane spacing, unit cells, Laue/Bragg, crystal packing (proved)",
+      "finite structure factor, two-site cancellation (StructureFactor)",
+      "crystallographic restriction in 2D and 3D: orders in {1,2,3,4,6} (crystallographic_restriction_two/three, proved)",
+      "Neumann's principle: polar vectors vanish under inversion, cubic symmetric rank-2 tensors are scalar (proved)"
+     ]
+    },
+    {
+     "n": 52,
+     "items": [
+      "21 independent triclinic elastic constants; cubic Voigt family has 3 parameters (Crystallography/Symmetry, proved)",
+      "Cauchy stress, principal stresses, invariants, Mohr's circle, small strain (Elasticity/StressStrain, proved)",
+      "deviatoric return map is the Frobenius projection, firmly nonexpansive, maximum plastic work (Plasticity/DeviatoricReturnMap, proved)",
+      "Maxwell viscoelastic branch; beams, buckling, laminates (PhyslibExt/Elasticity/*, Mechanics/*)"
+     ]
+    },
+    {
+     "n": 50,
+     "items": [
+      "Fick's first law + continuity => diffusion equation; Gaussian and erfc solutions, mass conservation, Dirichlet uniqueness by energy method, slab Fourier series (Transport/FickDiffusion, proved)",
+      "vacancy fraction (Domains/Chemistry VacancyFraction)"
+     ]
+    },
+    {
+     "n": 51,
+     "items": [
+      "regular-solution convexity, regular-solution intercalation (Domains/Chemistry, proved)"
+     ]
+    },
+    {
+     "n": 49,
+     "items": [
+      "monatomic chain lattice dynamics, honeycomb tight binding, Einstein heat capacity (proved); TightBindingDispersionWanted (statement)"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "Ising model (366 files: Kramers-Wannier duality etc.) and random-cluster model (634 files) in PhyslibExt/StatisticalMechanics"
+     ]
+    },
+    {
+     "n": 23,
+     "items": [
+      "Langmuir, Freundlich, BET isotherms, isosteric enthalpy (Domains/Chemistry)"
+     ]
+    },
+    {
+     "n": 22,
+     "items": [
+      "Butler-Volmer, Marcus two-parabola, Debye-Hueckel capacitance"
+     ]
+    },
+    {
+     "n": 31,
+     "items": [
+      "ideal reactors, plug flow, separations, recycle balances"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/facebookresearch/atlas-lean (README, LICENSE, tree)",
+    "PhyslibExt/CondensedMatter/Crystallography/Symmetry.lean, BravaisLattice.lean, StructureFactor.lean, Transport/FickDiffusion.lean, Elasticity/StressStrain.lean, Plasticity/DeviatoricReturnMap.lean (read via gh api)"
+   ],
+   "notes": "Agent-built, very large, same pin as ours-minus-rc. LICENSE adds a no-ML-training/evaluation clause: check compatibility before vendoring. Best materials coverage found for 48/50/52 beyond toy level."
+  },
+  {
+   "name": "openmaterials-ai (Lean bridge)",
+   "url": "https://github.com/openmaterials-ai/openmaterials-ai",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "unknown (no root lean-toolchain; uses Lean module system and Physlib)",
+   "last_push": "2026-12-11",
+   "size": "47 .lean files in lean/bridge / ~775 KB",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 51,
+     "items": [
+      "CALPHAD: equilibrium molar Gibbs energy is the convex envelope of phase Gibbs curves; concavity in T gives monotone entropy/enthalpy through transitions; common tangent at two-phase extremum; lever rule; unique transition temperature (OMAICalphad.lean, proved)"
+     ]
+    },
+    {
+     "n": 49,
+     "items": [
+      "phonon dispersion, spectrum, group velocity, mode Grueneisen, quasi-harmonic approximation, harmonic ensemble/density (OMAIPhyslib* files)"
+     ]
+    },
+    {
+     "n": 52,
+     "items": [
+      "elasticity, cell elasticity, composite conductivity (OMAIElasticity, OMAICellElasticity, OMAICompositeConductivity)"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "linearized BTE, RTA thermal conductivity, Sommerfeld transport, static dielectric, electronic statistics (OMAILinearizedBTE, OMAISommerfeldTransport, OMAIStaticDielectric)"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "cure kinetics (OMAICureKinetics)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/openmaterials-ai/openmaterials-ai (README, tree)",
+    "lean/bridge/OMAICalphad.lean (read via gh api)"
+   ],
+   "notes": "Lean files are a bridge layer for a physics-quantity map (sympy formulas, simulation codes). Only OMAICalphad read in detail."
+  },
+  {
+   "name": "Englib (englib-community)",
+   "url": "https://github.com/englib-community/Englib",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "644 .lean files / ~4.3 MB (Materials 14, Mechanical 23, Nanotechnology 11, Civil 37)",
+   "sorry": "0 (code search; 7 Materials files read, 0 sorry)",
+   "directions": [
+    {
+     "n": 52,
+     "items": [
+      "isotropic Hooke's law, strain energy nonneg iff -1<=nu<=1/2 (Materials/Elasticity, proved)",
+      "LEFM crack check, stress intensity bound (Materials/Fracture)",
+      "Hall-Petch yield stress (Materials/GrainSize)",
+      "fatigue, thermal shock, composites (Materials/*)"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "Kelvin-Voigt creep and Maxwell relaxation (Materials/Viscoelastic, proved)"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "doped-semiconductor carrier concentration n=(N+sqrt(N^2+4ni^2))/2 (Materials/Semiconductor, proved)",
+      "Vegard's law lattice matching (Materials/Vegard)",
+      "piezoelectric charge/stroke (Materials/Piezo)",
+      "space charge (Materials/SpaceCharge)"
+     ]
+    },
+    {
+     "n": 48,
+     "items": [
+      "Bragg (Nanotechnology/Bragg)"
+     ]
+    },
+    {
+     "n": 31,
+     "items": [
+      "chemical-engineering and fluid-thermal models (Englib/Chemical, FluidThermal)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/englib-community/Englib (tree)",
+    "Englib/Materials/{Elasticity,Fracture,GrainSize,Semiconductor,Vegard,Viscoelastic,Piezo}.lean (read via gh api)"
+   ],
+   "notes": "Textbook engineering formulas over real numbers with Mathlib; shallow but correct-looking and same pin. Also proof-carrying certificate checkers (Englib/Cert)."
+  },
+  {
+   "name": "lean-mechanics (raphos-com) - continuum part",
+   "url": "https://github.com/raphos-com/lean-mechanics",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.34.1",
+   "last_push": "2026-10-17",
+   "size": "187 .lean files / ~2.5 MB",
+   "sorry": "0 (code search)",
+   "directions": [
+    {
+     "n": 52,
+     "items": [
+      "linear isotropic constitutive law, hyperelastic (neo-Hookean, Mooney-Rivlin, SVK) and linearization, ellipticity, plasticity, composites (ContinuumMechanics/Constitutive/*)",
+      "Euler-Bernoulli and Timoshenko beams, buckling, Winkler foundation, Rayleigh quotient (ContinuumMechanics/Beams/*)"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "viscoelastic constitutive models (Constitutive/Viscoelastic)"
+     ]
+    },
+    {
+     "n": 44,
+     "items": [
+      "continuum mechanics generally (see physics agents)"
+     ]
+    },
+    {
+     "n": 32,
+     "items": [
+      "classical mechanics"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/raphos-com/lean-mechanics (tree)"
+   ],
+   "notes": "Already listed in imports.md; listed here for its elasticity coverage (52). File names only; theorem depth unchecked."
+  },
+  {
+   "name": "richardsondx 'Science in Lean' / 'Physics in Lean' materials repos (lean-materials-science, lean-materials, lean-condensed-matter, lean-packing-optimization, lean-jammed-packings, lean-foam-cluster-optimization, lean-statistical-physics)",
+   "url": "https://github.com/richardsondx/lean-materials-science",
+   "kind": "library",
+   "license": "MIT",
+   "lean_version": "v4.36.0 (lean-materials-science, lean-materials); v4.23.0 (lean-condensed-matter)",
+   "last_push": "2026-12-04",
+   "size": "lean-materials-science: 2 files, 3,248 lines, 344 theorems; others 1-2 files, 8-43 KB each",
+   "sorry": "0 (grep of lean-materials-science and lean-condensed-matter sources)",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "atoms per cell SC/BCC/FCC, packing per mille, Miller index families, cubic d-spacing denominators (natural-number arithmetic)"
+     ]
+    },
+    {
+     "n": 50,
+     "items": [
+      "Burgers vector arithmetic, Fick flux definition"
+     ]
+    },
+    {
+     "n": 51,
+     "items": [
+      "lever rule, Pb-Sn eutectic numbers, Gibbs phase rule F = C - P + 2 (gibbsFreedom), nucleation critical radius and barrier"
+     ]
+    },
+    {
+     "n": 52,
+     "items": [
+      "stress-strain, fracture toughness threshold, fatigue (Miner), creep, Hall-Petch, composite modulus"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "number/weight-average chain length, polydispersity, glass transition, rubber entropy elasticity"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "intrinsic carriers, Hall voltage, superconductor, Curie temperature, hysteresis; band gap algebra (lean-materials)"
+     ]
+    },
+    {
+     "n": 55,
+     "items": [
+      "transformed fraction per mille, grain size squared (JMAK/grain growth stand-ins)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/richardsondx/lean-materials-science (README, lean/MaterialsScience/Core.lean)",
+    "https://github.com/richardsondx/lean-materials",
+    "https://github.com/richardsondx/physics-in-lean"
+   ],
+   "notes": "AI-generated program covering ~70 fields; content is toy 'recorded' formulas, mostly natural-number per-mille arithmetic with hard-coded constants; theorems are trivial algebra. Useful only as a checklist of topics, not as importable theory."
+  },
+  {
+   "name": "PhysicsLogic (xiyin137)",
+   "url": "https://github.com/xiyin137/PhysicsLogic",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.29.0-rc1",
+   "last_push": "2026-10-26",
+   "size": "1674 .lean files / ~83 MB (191 paper folders)",
+   "sorry": "unchecked (design: physics inputs enter as explicit hypotheses)",
+   "directions": [
+    {
+     "n": 43,
+     "items": [
+      "logical reconstructions of BCS 1957, Anderson localization 1958, TKNN 1982, Fu-Kane 2009, Haldane 1988, Laughlin 1981/1983, Kitaev 2001, Thouless pumping, Kosterlitz-Thouless 1973, Halperin-Nelson 1978 (2D melting), Mermin-Wagner"
+     ]
+    },
+    {
+     "n": 54,
+     "items": [
+      "superconductivity and topological-material papers above"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "Lee-Yang 1952, Kadanoff 1966, Wilson 1974"
+     ]
+    },
+    {
+     "n": 5,
+     "items": [
+      "Hohenberg-Kohn 1964, Kohn-Sham 1965, Runge-Gross 1984"
+     ]
+    },
+    {
+     "n": 42,
+     "items": [
+      "Kubo 1957, Onsager 1931, Jarzynski 1997, Crooks 1999, Einstein/Smoluchowski Brownian"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "Schwarzschild, Kerr, Penrose 1965, Hawking"
+     ]
+    },
+    {
+     "n": 37,
+     "items": [
+      "Wilson 1974, Seiberg-Witten, Maldacena"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/xiyin137/PhysicsLogic (README, tree)"
+   ],
+   "notes": "Formalizes the logic of papers with unproved physics as hypotheses; not theory proofs. Old pin."
+  },
+  {
+   "name": "google-deepmind/formal-papers (PaperLib)",
+   "url": "https://github.com/google-deepmind/formal-papers",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "43,522 .lean files; per-year companion repos formal-papers-pre1500 ... formal-papers-2026",
+   "sorry": "README: no sorry, but '@[megatheorem]' unproved statements backed by private axioms",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "Geometry/SpherePacking (23 files: kissing numbers, Delsarte bound, densest lattice, Blichfeldt, low-dimensional optimality), Geometry/Convex/Parallelohedron (Venkov-McMullen, lattice tilings)"
+     ]
+    },
+    {
+     "n": 52,
+     "items": [
+      "Analysis/Elasticity (14 files: isotropic tensors, Walpole projectors, orthotropic, plane Voigt, hyperelastic potential, J2 plasticity, Biot poroelasticity)"
+     ]
+    },
+    {
+     "n": 50,
+     "items": [
+      "Probability/Diffusion (51 files), ReversibleDiffusion"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "Probability/Percolation (27 files: sharpness, Kesten, planar duality, Russo), StatisticalMechanics"
+     ]
+    },
+    {
+     "n": 46,
+     "items": [
+      "QuantumInformation, QuantumEntropy, QuantumChannel"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/google-deepmind/formal-papers (README, tree)"
+   ],
+   "notes": "AI-generated, mathematics-first; megatheorem axioms must be audited before reuse."
+  },
+  {
+   "name": "LeanPool/lean-pool",
+   "url": "https://github.com/LeanPool/lean-pool",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-11",
+   "size": "55,234 .lean files (514 projects, README)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 52,
+     "items": [
+      "HighContrastHomogenization (2936 files)"
+     ]
+    },
+    {
+     "n": 50,
+     "items": [
+      "AnomalousDiffusion (1582 files; Armstrong-Vicol fractal homogenization)"
+     ]
+    },
+    {
+     "n": 53,
+     "items": [
+      "CriticalPolymerMoments (754 files)"
+     ]
+    },
+    {
+     "n": 5,
+     "items": [
+      "DFT (37 files)"
+     ]
+    },
+    {
+     "n": 46,
+     "items": [
+      "AxQM (666 files)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2609.25199 (Lean Pool: An AI-Maintained Archive of Formalized Mathematics; verified via arXiv API)",
+   "evidence": [
+    "https://github.com/LeanPool/lean-pool (README, tree)"
+   ],
+   "notes": "Archive of AI-made formalizations of papers; sub-project titles only, contents unread."
+  },
+  {
+   "name": "Percolation and homogenization paper artifacts",
+   "url": "https://github.com/random-fields/percolation",
+   "kind": "paper-artifact",
+   "license": "mixed: random-fields/percolation none; others Apache-2.0",
+   "lean_version": "v4.30.0 (random-fields); v4.32-4.36 others",
+   "last_push": "2026-12-10",
+   "size": "random-fields/percolation 446 files / 9 MB; others small-medium",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 41,
+     "items": [
+      "Grimmett Percolation and Random-Cluster Model: FKG, BK, Russo, p_c=1/2 for Z^2 bond percolation, Edwards-Sokal (random-fields/percolation, scope per README)"
+     ]
+    },
+    {
+     "n": 50,
+     "items": [
+      "Einstein relation for reversible diffusions in random environment (nitromannitol/einstein-relation-lean)",
+      "anomalous diffusion by fractal homogenization (scottnarmstrong/AVAnomalousDiffusion, v4.35.0-rc2)",
+      "homogenization on percolation clusters (nitromannitol/Percolation-Cluster-Homogenization)",
+      "heat operator basic theory (willmfeldman/parabolic-basic-theory)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/random-fields/percolation",
+    "https://github.com/nitromannitol/einstein-relation-lean",
+    "https://github.com/scottnarmstrong/AVAnomalousDiffusion",
+    "https://github.com/nitromannitol/Percolation-Cluster-Homogenization",
+    "https://github.com/willmfeldman/parabolic-basic-theory"
+   ],
+   "notes": "Mathematical probability/PDE; relevant to materials only via percolation and effective-medium diffusion. random-fields/percolation has no licence."
+  },
+  {
+   "name": "Hierarchical laminates counterexample (composites)",
+   "url": "https://arxiv.org/abs/2610.37899",
+   "kind": "paper-artifact",
+   "license": "unknown",
+   "lean_version": "unknown",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 52,
+     "items": [
+      "planar two-phase composites: hierarchical laminates cannot reach all effective properties; quasiconvex vs rank-one convex envelopes differ (counterexample verified in Lean 4, per abstract)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2610.37899 (verified via arXiv API)",
+   "evidence": [
+    "https://arxiv.org/abs/2610.37899"
+   ],
+   "notes": "Repository not located."
+  },
+  {
+   "name": "Eliashberg superconductivity bounds (davrens101 / SuperMatics-Inc)",
+   "url": "https://github.com/davrens101/eliashberg-tc-bounds",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0",
+   "lean_version": "unknown (no root lean-toolchain)",
+   "last_push": "2026-12-04",
+   "size": "8 .lean files / ~73 KB (+ eliashberg-uniqueness 8 files / 61 KB)",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 54,
+     "items": [
+      "finite-dimensional core of sharp Tc bounds: comparison principle, Kiessling-Altshuler-Yuzbashyan conjecture 3 (lean/KayProof/*)",
+      "uniqueness of thermodynamic states in attractive Eliashberg models (eliashberg-uniqueness)"
+     ]
+    },
+    {
+     "n": 43,
+     "items": [
+      "phonon-mediated superconductivity"
+     ]
+    }
+   ],
+   "paper": "arXiv:2611.20496; arXiv:2611.21773 (verified via arXiv API)",
+   "evidence": [
+    "https://github.com/davrens101/eliashberg-tc-bounds",
+    "https://github.com/davrens101/eliashberg-uniqueness",
+    "https://github.com/SuperMatics-Inc/eliashberg-tc-bounds"
+   ],
+   "notes": "Only the finite core is in Lean."
+  },
+  {
+   "name": "Crystallographic phase retrieval artifacts (liusr53)",
+   "url": "https://github.com/liusr53/dimer-diffraction",
+   "kind": "paper-artifact",
+   "license": "Apache-2.0 (dimer-diffraction); none (phase-retrieval-counterexamples)",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-05",
+   "size": "7 + 5 .lean files",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 48,
+     "items": [
+      "1D periodic dimer diffraction: support and amplitude recovery from Fourier intensities; counterexamples to Bendory-Edidin crystallographic phase retrieval conjectures 4.8 and 4.11"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/liusr53/dimer-diffraction",
+    "https://github.com/liusr53/phase-retrieval-counterexamples"
+   ],
+   "notes": "Diffraction theory, narrow."
+  },
+  {
+   "name": "FormalGen (agentic formalization for materials design)",
+   "url": "https://arxiv.org/abs/2611.41809",
+   "kind": "paper-artifact",
+   "license": "unknown",
+   "lean_version": "unknown",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 52,
+     "items": [
+      "category-theoretic models of multiscale material mechanisms with Lean-checked behavioural claims (bending stiffness of graded walls etc.), per abstract"
+     ]
+    }
+   ],
+   "paper": "arXiv:2611.41809 (verified via arXiv API)",
+   "evidence": [
+    "https://arxiv.org/abs/2611.41809"
+   ],
+   "notes": "Repository not located; likely shallow algebraic claims."
+  },
+  {
+   "name": "Hilbert6 / physicslib4",
+   "url": "https://github.com/physicslib/physicslib4",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "lean_version": "leanprover/lean4:v4.36.0",
+   "last_push": "2026-12-07",
+   "size": "181 .lean files / 3.6 MB",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "Haag-Kastler nets (flat and curved), GNS, modular theory, Stone's theorem, unbounded spectral theory"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "spacetime, pseudo-Riemannian geometry"
+     ]
+    },
+    {
+     "n": 1,
+     "items": [
+      "spectral theory of unbounded operators"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/physicslib/physicslib4 (tree)"
+   ],
+   "notes": "Same project as hilbert6/hilbert6 in imports.md (Reservoir package physicslib/Physicslib)."
+  },
+  {
+   "name": "Reservoir physics/quantum packages not in imports.md",
+   "url": "https://github.com/leanprover/reservoir-index",
+   "kind": "library",
+   "license": "see notes",
+   "lean_version": "various",
+   "last_push": "various",
+   "size": "various",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Hayata-Yamasaki-Group/lean-quantum (Apache-2.0), inQWIRE/LeanQuantum (MIT), QudeLeap/Lean-QuantumAlg (Apache-2.0), Alektronnik/Quantum4Lean (Apache-2.0), google-deepmind/formal-quantum-computation (Apache-2.0), quantum-atlas-ai/qatlib (Apache-2.0), kencyke/quantum-system (Apache-2.0)"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "YaelDillies/gibbs-measure (Apache-2.0, v4.37.0-rc1, 25 files: specifications/Gibbs measures)"
+     ]
+    },
+    {
+     "n": 37,
+     "items": [
+      "mrdouglasny/pphi2 (phi^4_2), mrdouglasny/lgt (lattice gauge theory), mrdouglasny/gaussian-field, mrdouglasny/seiberg-witten (all Apache-2.0)"
+     ]
+    },
+    {
+     "n": 35,
+     "items": [
+      "TataSatyaPratheek/mathematical-physics-lean (MIT, no Mathlib, GR up to gravitational waves)"
+     ]
+    },
+    {
+     "n": 21,
+     "items": [
+      "ecyrbe/lean-units (MIT, SI units), ATOMSLab/LeanDimensionalAnalysis (Apache-2.0)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "reservoir-index metadata.json for all 991 packages (raw.githubusercontent.com), grepped for science keywords"
+   ],
+   "notes": "Reservoir website search is client-rendered; the index repo was grepped instead. Physics packages found in Reservoir: Physlib, Physicslib(hilbert6), quantumInfo, TNLean, QECLean, SpherePacking, AperiodicMonotiles, SPG, Englib, PhysicsLogic, GibbsMeasure, lean-units, plus those above."
+  },
+  {
+   "name": "ATOMSLab LeanLJ / LeanBET / Autoformalization",
+   "url": "https://github.com/ATOMSLab/LeanLJ",
+   "kind": "library",
+   "license": "LeanLJ Apache-2.0; LeanBET none; Autoformalization Apache-2.0",
+   "lean_version": "v4.16.0-rc2 (LeanLJ); v4.27.0-rc1 (LeanBET); v4.25.0-rc2 (Autoformalization)",
+   "last_push": "2026-11-23",
+   "size": "LeanLJ 11 files; LeanBET 17 files; Autoformalization 11 files",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 20,
+     "items": [
+      "Lennard-Jones potential, minimum-image distance under periodic BC, long-range correction (LeanLJ)"
+     ]
+    },
+    {
+     "n": 23,
+     "items": [
+      "BET adsorption analysis (LeanBET, no licence)"
+     ]
+    },
+    {
+     "n": 21,
+     "items": [
+      "dimensional analysis (LeanDimensionalAnalysis)"
+     ]
+    }
+   ],
+   "paper": null,
+   "evidence": [
+    "https://github.com/ATOMSLab/LeanLJ",
+    "https://github.com/ATOMSLab/LeanBET",
+    "https://github.com/ATOMSLab/Autoformalization"
+   ],
+   "notes": "Found via Zulip 'Natural sciences' stream topic LeanLJ. Same lab as LeanChemicalTheories."
+  },
+  {
+   "name": "PhotoLean (photochemical theory genealogy)",
+   "url": "https://arxiv.org/abs/2609.32251",
+   "kind": "paper-artifact",
+   "license": "unknown",
+   "lean_version": "unknown",
+   "last_push": "unknown",
+   "size": "unknown",
+   "sorry": "unchecked",
+   "directions": [
+    {
+     "n": 24,
+     "items": [
+      "17 photochemical/photophysical theories over a shared kernel; all 136 pairwise relations verified or registered as absent (per abstract)"
+     ]
+    }
+   ],
+   "paper": "arXiv:2609.32251 (verified via arXiv API)",
+   "evidence": [
+    "https://arxiv.org/abs/2609.32251"
+   ],
+   "notes": "Repository not located."
+  },
+  {
+   "name": "Lean4PHYS / LeanPhysBench",
+   "url": "https://github.com/ShirleyLIYuxin/Lean4PHYS",
+   "kind": "benchmark",
+   "license": "PhysLib Apache-2.0; LeanPhysBench CC BY-NC 4.0 with a no-ML-use clause (README)",
+   "lean_version": "unknown",
+   "last_push": "2026-03-20",
+   "size": "30 .lean files (PhysLib v1/v2) + 200 statements",
+   "sorry": "n/a (benchmark statements)",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "mechanics problems"
+     ]
+    },
+    {
+     "n": 33,
+     "items": [
+      "electromagnetism"
+     ]
+    },
+    {
+     "n": 18,
+     "items": [
+      "thermodynamics"
+     ]
+    },
+    {
+     "n": 21,
+     "items": [
+      "unit system (PhysLib Foundations)"
+     ]
+    },
+    {
+     "n": 44,
+     "items": [
+      "waves and acoustics"
+     ]
+    }
+   ],
+   "paper": "arXiv:2510.26094 (ICLR 2026; verified via arXiv API)",
+   "evidence": [
+    "https://github.com/ShirleyLIYuxin/Lean4PHYS",
+    "https://arxiv.org/abs/2510.26094"
+   ],
+   "notes": "College-level problems; no materials content."
+  },
+  {
+   "name": "QuantumLean-Bench",
+   "url": "https://github.com/lean-dojo/QuantumLean-Bench",
+   "kind": "benchmark",
+   "license": "MIT",
+   "lean_version": "leanprover/lean4:v4.24.0",
+   "last_push": "2026-06-22",
+   "size": "931 problems; 10 .lean scaffold files",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "quantum computing and information problems"
+     ]
+    },
+    {
+     "n": 1,
+     "items": [
+      "quantum physics problems"
+     ]
+    },
+    {
+     "n": 3,
+     "items": [
+      "quantum chemistry problems"
+     ]
+    }
+   ],
+   "paper": "OpenReview K9bHv3Y3U (AI4Physics@ICML 2026, per README) [UNVERIFIED]",
+   "evidence": [
+    "https://github.com/lean-dojo/QuantumLean-Bench"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "AxQM benchmark",
+   "url": "https://arxiv.org/abs/2609.05157",
+   "kind": "benchmark",
+   "license": "unknown",
+   "lean_version": "unknown",
+   "last_push": "unknown",
+   "size": "1,019 proof tasks over 479 Nielsen-Chuang items",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 46,
+     "items": [
+      "Nielsen and Chuang textbook tasks"
+     ]
+    }
+   ],
+   "paper": "arXiv:2609.05157 (verified via arXiv API)",
+   "evidence": [
+    "https://arxiv.org/abs/2609.05157"
+   ],
+   "notes": "Built on AxQMLib (already in imports.md); also mirrored in LeanPool/AxQM."
+  },
+  {
+   "name": "FormalScience / FormalPhysics",
+   "url": "https://github.com/jmeadows17/formal-science",
+   "kind": "benchmark",
+   "license": "none",
+   "lean_version": "unknown",
+   "last_push": "2026-06-17",
+   "size": "200 problems (paper); repo has 2 tiny .lean files",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 1,
+     "items": [
+      "quantum mechanics problems"
+     ]
+    },
+    {
+     "n": 33,
+     "items": [
+      "electromagnetism problems"
+     ]
+    }
+   ],
+   "paper": "arXiv:2604.23002 (ACL 2026; verified via arXiv API)",
+   "evidence": [
+    "https://arxiv.org/abs/2604.23002",
+    "https://github.com/jmeadows17/formal-science"
+   ],
+   "notes": "Dataset location in repo not confirmed."
+  },
+  {
+   "name": "PhysProver training set",
+   "url": "https://arxiv.org/abs/2601.15737",
+   "kind": "benchmark",
+   "license": "unknown",
+   "lean_version": "unknown",
+   "last_push": "unknown",
+   "size": "~5,541 statements drawn from PhysLean plus synthetic lemmas (per search summary)",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 37,
+     "items": [
+      "PhysLean QFT/particle content"
+     ]
+    },
+    {
+     "n": 38,
+     "items": [
+      "PhysLean particle physics"
+     ]
+    }
+   ],
+   "paper": "arXiv:2601.15737 (verified via arXiv API)",
+   "evidence": [
+    "https://arxiv.org/abs/2601.15737"
+   ],
+   "notes": ""
+  },
+  {
+   "name": "Other physics benchmarks (OpenPhysics-Bench, physlean-bench, kinematics autoformalization)",
+   "url": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+   "kind": "benchmark",
+   "license": "Apache-2.0 (openphysics-bench); none (catlover-bot/physlean-bench)",
+   "lean_version": "unknown",
+   "last_push": "2026-12-08",
+   "size": "50 open problems (OpenPhysics-Bench); physlean-bench 287 .lean files",
+   "sorry": "n/a",
+   "directions": [
+    {
+     "n": 32,
+     "items": [
+      "kinematics autoformalization benchmark, 20 problems (arXiv:2509.21840)"
+     ]
+    },
+    {
+     "n": 41,
+     "items": [
+      "open physics problems scored by Lean (OpenPhysics-Bench), topics unread"
+     ]
+    }
+   ],
+   "paper": "arXiv:2509.21840 (kinematics; verified via arXiv API)",
+   "evidence": [
+    "https://github.com/OpenRSI-Foundation/openphysics-bench",
+    "https://github.com/catlover-bot/physlean-bench",
+    "https://arxiv.org/abs/2509.21840"
+   ],
+   "notes": "No chemistry or materials Lean benchmark found; lean-materials-science's 50-problem 'bench' is self-made."
+  }
+ ],
+ "gaps": [
+  {
+   "n": 48,
+   "note": "Best covered materials direction: lattices, point groups, Bloch/Brillouin (Physlib, LeanCondensedMatter, atlas-lean), crystallographic restriction (3 independent proofs, plus every dimension), 17 wallpaper groups (txyyss). Missing: 3D space groups (230) and their classification, Bravais-lattice classification (14 types), magnetic space groups, diffraction beyond Bragg/Laue and structure factors."
+  },
+  {
+   "n": 49,
+   "note": "Bloch theorem and finite-grid bands are done (Physlib, lean_dft). Missing: Wannier functions in the continuum, k.p theory, effective mass theorem, periodic Kohn-Sham, density of states / van Hove theory, Fermi surface."
+  },
+  {
+   "n": 50,
+   "note": "Only Fick's laws and classical diffusion-equation solutions (atlas-lean FickDiffusion) and toy definitions. Nothing on point-defect thermodynamics (beyond a vacancy-fraction file), Kirkendall, Arrhenius diffusivity from jump models, or random-walk derivations of D for lattice diffusion; math-side homogenization/diffusion artifacts exist (LeanPool, nitromannitol)."
+  },
+  {
+   "n": 51,
+   "note": "CALPHAD convex-envelope/common-tangent/lever-rule theorems exist (openmaterials-ai OMAICalphad); Gibbs phase rule only as toy arithmetic (richardsondx) and FormalChem thermodynamics. No nucleation theory (classical nucleation barrier only as a toy def), no spinodal decomposition/Cahn-Hilliard for alloys (atlas-lean Cahn-Hilliard files are biology tumour models), no order-disorder or Landau theory of transitions."
+  },
+  {
+   "n": 52,
+   "note": "Elasticity tensors, symmetry counts (21 / cubic 3), stress/strain, plasticity return map (atlas-lean), hyperelastic models and beams (lean-mechanics), textbook Hooke/Hall-Petch/LEFM (Englib), DeepMind PaperLib elasticity. Missing: dislocation theory (Peach-Koehler, Frank), Schmid's law, Griffith criterion derivation, Eshelby inclusion, Hashin-Shtrikman bounds (laminate counterexample paper only)."
+  },
+  {
+   "n": 53,
+   "note": "FormalChem Flory-Huggins and step growth; Englib/lean-mechanics viscoelastic models; LeanPool CriticalPolymerMoments (unread). No Rouse/Zimm dynamics, Gaussian chain statistics, de Gennes scaling, DLVO colloids found (code search 'Rouse polymer' returned 0)."
+  },
+  {
+   "n": 54,
+   "note": "Only fragments: semiconductor carrier statistics, Vegard, piezo (Englib); thermoelectric zT (Physlib); Eliashberg Tc bounds (paper artifacts); spin point groups/altermagnetism (SPG); anomalous Hall in LeanCondensedMatter. No Shockley-Queisser limit (single code-search hit is a non-library file), p-n junction, Clausius-Mossotti, Curie-Weiss magnetism derivation."
+  },
+  {
+   "n": 55,
+   "note": "Essentially absent: no Avrami/JMAK (code search 'Avrami' hits only a probability distribution file), no LSW Ostwald ripening, no grain-growth law, no sintering; only toy per-mille stand-ins in richardsondx/lean-materials-science."
+  }
+ ]
+}

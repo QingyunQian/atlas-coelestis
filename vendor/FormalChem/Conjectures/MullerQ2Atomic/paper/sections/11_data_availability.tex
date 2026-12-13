@@ -1,0 +1,32 @@
+\section{Data and code availability}
+\label{sec:data}
+
+The four Lean modules and manuscript sources are in
+\path{Conjectures/MullerQ2Atomic/}. The numerical certificates and exploration
+scripts are outside the scope of this source distribution.
+
+\paragraph{Minimal reproduction.} From the FormalChem repository root, run
+
+{\footnotesize
+\begin{verbatim}
+lake build Conjectures.MullerQ2Atomic.Main
+\end{verbatim}
+}
+
+The Lean toolchain is \texttt{leanprover/lean4:v4.36.0} with Mathlib v4.36.0.
+Compile \path{paper/main.tex} from the paper directory with
+\texttt{pdflatex}, \texttt{bibtex}, and two further \texttt{pdflatex} passes.
+
+\section*{Acknowledgements}
+
+% Placeholder: funding, compute allocation, and personal acknowledgements.
+[To be completed by the authors.]
+
+\section*{Author contributions}
+
+% Placeholder: CRediT taxonomy statement.
+[To be completed by the authors.]
+
+\section*{Competing interests}
+
+The authors declare no competing financial or non-financial interests.

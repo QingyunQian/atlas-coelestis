@@ -1,0 +1,61 @@
+#cosmos {width:min(660px,94vw);max-height:90dvh;padding:14px clamp(16px,3vw,32px);color:var(--ivory);font:16px/1.55 var(--serif)}
+#cosmos p {font-size:15px;color:var(--starlight)}
+#cosmos .co-layout {display:flex;justify-content:center;margin-top:14px}
+#cosmos .co-layout button[aria-pressed=true] {background:var(--gold);color:var(--ink)}
+#cosmos .co-scales {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;align-items:center}
+#cosmos .co-scales button {text-align:left}
+#cosmos .co-scales select {font:15px var(--serif)}
+#cosmos .co-scales span {overflow-wrap:anywhere}
+.cosmic-depth :is(#panel,.controls,#zoom,.masthead,#tip,.lib-guide,.bib-guide,.observatory,.legend) {visibility:hidden}
+#planetarium {
+  position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 49%,#0a223f77,#071a31ad 45%,#030d1eea 95%),url(../assets/galactic-dust.webp) center/cover;
+  color:#f2daa5;text-shadow:0 2px 6px #030918;text-align:center;font:15px/1.35 var(--serif)
+}
+#planetarium:not([hidden]) {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:clamp(12px,3vh,38px) 10px}
+#planetarium button {pointer-events:auto;cursor:pointer;color:inherit;min-height:40px;box-sizing:border-box}
+#planetarium :disabled {opacity:.5}
+#planetarium header {display:flex;justify-content:center;align-items:center;gap:8px}
+#planetarium h2 {font:normal clamp(18px,2.4vw,28px)/1.2 var(--display);max-width:860px;margin:0 auto 8px;text-wrap:balance;overflow-wrap:anywhere}
+#planetarium footer div {color:#c4d5e8;font-size:14px}
+#planetarium nav {margin-top:4px}
+.co-orbit {width:100%;max-width:900px;position:relative;margin:0 auto;transform:scale(var(--co-focus))}
+.co-orbit svg {width:100%;height:100%;position:absolute;inset:0;fill:none;stroke:#cea96066}
+.co-orbit ellipse {vector-effect:non-scaling-stroke;stroke-width:.9}
+.co-orbit ellipse:first-child {stroke-dasharray:1 8;stroke-width:4}
+.co-orbit ellipse:nth-child(3) {stroke-dasharray:6 10;stroke:#b3dfff66;animation:orbital-tide 36s linear infinite}
+.co-orbit ellipse:last-child {stroke-dasharray:1 4;stroke-width:2}
+@keyframes orbital-tide {to {stroke-dashoffset:-240}}
+.co-orbit button {
+  --hue:#f8cd87;
+  width:31%;position:absolute;transform:translate(-50%,-50%);background:none;border:0;
+  font:16px/1.35 var(--mono);text-shadow:0 1px 4px #061221,0 0 7px #030918;padding:4px
+}
+.co-orbit button[data-kind=prior] {--hue:#8cd4ff}
+.co-orbit button[data-kind=tool] {--hue:#95dcc2}
+.co-orbit i {
+  background:radial-gradient(ellipse at 35% 26%,#fffce1,var(--hue) 18%,#182331 68%,#091729);
+  width:23px;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto 6px;
+  box-shadow:0 0 16px color-mix(in srgb,var(--hue),transparent 60%);transition:transform var(--focus-time)
+}
+.co-orbit button:hover i {transform:scale(1.18)}
+.co-orbit .co-sun {left:50%;top:50%;font-size:20px}
+.co-orbit .co-sun i {width:38px;background:radial-gradient(circle,#fffefa,#fff0b3 62%,#ce8932);box-shadow:0 0 18px #ffcd77,0 0 68px 10px #e899475e}
+.co-orbit small {display:block;color:var(--hue);font:14px var(--serif);overflow-wrap:anywhere}
+@media(max-width:590px),(max-height:500px){
+  #planetarium header {gap:4px}
+  #planetarium .btn {padding:4px 8px;font-size:12px}
+  #planetarium footer div {font-size:12px}
+  .co-orbit button,.co-orbit .co-sun {font-size:13px}
+  .co-orbit small {font-size:12px}
+  .co-orbit i {width:17px;margin-bottom:3px}
+  .co-orbit .co-sun i {width:24px}
+  #cosmos .co-scales {font-size:14px;gap:6px}
+}
+@media(max-height:500px){
+  #planetarium:not([hidden]) {padding:5px 8px;gap:0}
+  #planetarium h2 {font-size:16px;margin:0}
+  #planetarium footer {position:relative;padding-inline:94px}
+  #planetarium nav {position:absolute;right:0;bottom:0;margin:0}
+  #planetarium button {min-height:34px}
+}

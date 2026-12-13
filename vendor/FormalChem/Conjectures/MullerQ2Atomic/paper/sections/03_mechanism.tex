@@ -1,0 +1,128 @@
+\section{The shell-multiplicity mechanism}
+\label{sec:mechanism}
+
+Before the analysis of Sections~\ref{sec:main}--\ref{sec:power}, we isolate the structural
+reason why the physical-spin M\"uller functional can overshoot the exact energy. The
+statement is elementary and is proved in the Lean module
+\texttt{MullerQ2ShellMechanism.lean} (28 theorems); its role here is to explain, not to
+certify. Nothing in Section~\ref{sec:main} depends on the mechanism being an
+approximation to the true large-$Z$ asymptotics---the certified constants are derived
+independently.
+
+\subsection{Monopole reduction of a degenerate shell}
+
+Consider a closed shell of $K$ degenerate \emph{spatial} orbitals, so that with physical
+spin $q=2$ the shell holds $2K$ spin orbitals. Let $\Delta>0$ be the excitation gap out of
+the shell and let $F_0>0$ be the monopole ($l=0$) exchange matrix element between two
+shell orbitals. In the monopole approximation the closed-shell second-order (MP2-type)
+doubles sum, with the exchange contribution subtracted on each diagonal pair, is
+\begin{equation}
+\mathrm{mp2}^{\mathrm{mono}}_K(\Delta,F_0)
+\;=\;-\frac{1}{2\Delta}\sum_{m,n=1}^{K}F_0\big(2F_0-F_0\,\delta_{mn}\big)
+\;=\;-\frac{K(2K-1)\,F_0^{2}}{2\Delta},
+\label{eq:mp2mono}
+\end{equation}
+because $\sum_{m,n=1}^{K}(2-\delta_{mn})=2K^2-K=K(2K-1)=\binom{2K}{2}$, counting all
+unordered spin-orbital pairs within the $2K$-dimensional shell (the $K$ opposite-spin
+intra-orbital pairs and $2K(K-1)$ inter-orbital pairs), which is exactly the number of
+distinct two-electron channels inside the shell.
+
+The corresponding M\"uller quadratic form, written on the shell amplitudes
+$t_m$ ($m=1,\dots,K$) and obtained from \eqref{eq:muller-orbitals} by expanding
+$\sqrt{n_in_j}$ at the natural-orbital stationary point, is
+\begin{equation}
+\mathrm{M}^{\mathrm{mono}}_K(t)\;=\;\sum_{m=1}^{K}\big(2\Delta\,t_m^{2}-2F_0\,t_m\big),
+\qquad
+\mathrm{M}^{\mathrm{mono}}_K(t)\;=\;-\frac{KF_0^{2}}{2\Delta}+\sum_{m=1}^{K}2\Delta\Big(t_m-\frac{F_0}{2\Delta}\Big)^{2},
+\label{eq:mullermono}
+\end{equation}
+so that its minimum is
+\begin{equation}
+\mathrm{M}^{\mathrm{mono,opt}}_K(\Delta,F_0)\;=\;-\frac{K\,F_0^{2}}{2\Delta},
+\label{eq:mulleropt}
+\end{equation}
+attained at the constant amplitude $t_m=F_0/(2\Delta)$. The completion of squares in
+\eqref{eq:mullermono} is the entire content of the mechanism: the M\"uller response is a
+\emph{single} quadratic well per orbital, hence linear in $K$.
+
+\subsection{\texorpdfstring{The shell-multiplicity deficit and ratio $2K-1$}{The shell-multiplicity deficit and ratio 2K-1}}
+
+\begin{proposition}[Shell-multiplicity deficit; formalised]
+\label{prop:deficit}
+For $K\ge1$, $\Delta>0$, $F_0>0$:
+\begin{align}
+\mathrm{M}^{\mathrm{mono,opt}}_K-\mathrm{mp2}^{\mathrm{mono}}_K
+&=\;\frac{K(K-1)F_0^{2}}{\Delta}\;\ge\;0,
+\label{eq:def-abs}\\[2pt]
+\frac{\mathrm{mp2}^{\mathrm{mono}}_K}{\mathrm{M}^{\mathrm{mono,opt}}_K}
+&=\;2K-1 .
+\label{eq:def-ratio}
+\end{align}
+Consequently the deficit vanishes exactly at $K=1$ and is strictly positive for every
+$K\ge2$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Both identities follow from \eqref{eq:mp2mono} and \eqref{eq:mulleropt} by elementary
+algebra; the least-element property in \eqref{eq:mulleropt} follows by completing the
+square in \eqref{eq:mullermono}. The Lean names are
+\texttt{monopole\_muller\_minus\_mp2} (equation~\eqref{eq:def-abs}),
+\texttt{monopole\_mp2\_ratio} (equation~\eqref{eq:def-ratio}),
+\texttt{monopole\_gap\_zero\_at\_K1}, \texttt{monopole\_gap\_pos\_of\_two\_le}
+($K\ge2$), and \texttt{mullerMonopole\_minimum} (attainment and minimality).
+\end{proof}
+
+The content is a counting mismatch. Correlation couples \emph{pairs} of occupied
+orbitals, and inside a shell of multiplicity $K$ the number of distinct channels is
+$K(2K-1)\sim2K^{2}$; the M\"uller tangent construction retains one linear response per
+orbital, $\sim K$. For a shell with $K=1$---the $1s$ shell of helium---the two counts
+coincide, which is precisely why helium has resisted every attempt at a counterexample:
+$\mathrm{M}^{\mathrm{mono,opt}}_1=\mathrm{mp2}^{\mathrm{mono}}_1$ identically, so the
+M\"uller functional is not merely bounded by the exact energy at leading order, it is
+\emph{equal} to it, and the surviving difference is a higher-order remainder of a sign
+that the general theory controls \cite{FLSS2007}.
+
+For the Neon-like closed shell the relevant multiplicities are $K=1$ ($1s$), $K=1$ ($2s$)
+and $K=3$ ($2p$), with the $n=2$ shell as a whole carrying $K=4$ spatial orbitals. The
+$2p$ contribution is where $2K-1=5$ enters, and it is what breaks the bound.
+
+\begin{remark}[What the mechanism does and does not assert]
+\label{rem:mechanism-scope}
+Proposition~\ref{prop:deficit} and its identities \eqref{eq:def-abs}--\eqref{eq:def-ratio} are statements in a monopole model; it does not assert
+that the ratio of the exact and M\"uller $Z^0$-order energies of a real atom equals
+$2K-1$. The certified numbers of Section~\ref{sec:main} are the hard bounds, and they are
+obtained without any monopole approximation. The mechanism's role is diagnostic: it
+predicts (i) that He is safe, (ii) that Ne and heavier closed-shell atoms are not, and
+(iii) that the deficit grows with shell multiplicity---a prediction confirmed by the
+partial-wave tables of Section~\ref{sec:exploratory}, where the $Z^0$-order gap rises
+from $+0.0186$ Ha ($N=10$) to $+0.0688$ Ha ($N=28$) to $+0.1469$ Ha ($N=60$) at
+$l_{\max}=10$.
+\end{remark}
+
+\subsection{\texorpdfstring{Why the mechanism needs large $Z$}{Why the mechanism needs
+large Z}}
+
+The deficit \eqref{eq:def-abs} is a statement about the $Z^{0}$-order (in the unscaled
+energy) term of the $1/Z$ expansion. Reducing $Z$ to realistic values brings the
+$Z^{-1}$-order remainders into play, and those remainders are large compared to a
+$0.013$ Ha effect unless $Z$ is enormous. Concretely, the M\"uller lower bound of
+Section~\ref{sec:main} has the form
+\begin{equation}
+\EM(10,Z)\;\ge\;-2Z^{2}+\frac{2455271}{279936}Z-15.8930174\ldots-\frac{6.05\times10^{9}}{Z},
+\label{eq:why-large-Z}
+\end{equation}
+and the exact-energy upper bound has the same first two terms followed by
+$-15.9059859\ldots+3.7\times10^{4}/Z$. The two remainders must together be beaten by the
+$Z^0$ separation $0.0129685\ldots$ Ha, which requires
+$Z\gtrsim (6.05\times10^{9}+3.7\times10^{4})/0.0064843$. This is the entire reason the
+threshold $Z_0=9.33\times10^{11}$ is so large, and it is intrinsic to the method: the
+operator-chain constants are what they are, and no amount of numerical optimization of
+the trial wave function can substitute for them.
+
+Realistic atoms do not reach $Z=10^{11}$. The theorem is therefore best read as a
+statement about \emph{which functional is correct}, not about which atom is computable:
+it shows that the M\"uller functional is not a lower bound in the physical setting, so
+that any error bar quoted from RDMFT with $\EM$ cannot be one-sided. The finite-$Z$
+diagnostics of Section~\ref{sec:exploratory} show the gap is already positive and
+converging at $Z=300,1000,3000$, but those numbers lie outside the proven range and are
+reported as such.

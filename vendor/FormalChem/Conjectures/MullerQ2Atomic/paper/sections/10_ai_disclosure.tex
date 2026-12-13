@@ -1,0 +1,49 @@
+\section{Use of artificial intelligence tools}
+\label{sec:ai}
+
+In accordance with the ChemRxiv policy on artificial intelligence, we describe the role of
+AI tools in this work fully and without overstatement.
+
+\paragraph{Where AI tools were used.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Symbolic and numerical exploration.} AI coding assistants were used to write
+and iterate the exploration and certification scripts: the Sturmian interval-arithmetic
+pipeline, the finite-$Z$ receipt generator, the operator-chain replay, and the molecular and
+CHF/power scans. These scripts were reviewed, run, and re-run by the human authors,
+and the certified outputs are regenerable byte-for-byte.
+\item \textbf{Formalisation.} The four Lean~4 modules were drafted with AI assistance and
+then subjected to independent review by reviewers from a different model
+family, who worked read-only on isolated copies. The final modules contain no \texttt{sorry},
+no custom axioms, and pass the axiom audit; these properties are machine-checked, not
+asserted.
+\item \textbf{Independent cross-model review.} The review of
+Section~\ref{sec:verification} was conducted by an AI reviewer (a different model from the
+primary authoring model), on code, receipts and proofs. The two substantive changes it
+forced---the tightening of the $l>100$ angular tail to $10201/224450000$, and the neutral
+relabelling of the open-shell $n=2$ receipt---are described in this manuscript.
+\item \textbf{Manuscript preparation.} This manuscript was drafted with AI assistance and
+edited, checked, and approved by the human authors, who verified every numerical claim
+against the machine-readable receipts before submission.
+\end{itemize}
+
+\paragraph{What was not delegated.}
+The scientific claims, the choice of what to prove, the interpretation of the mechanism, and
+the decision to publish rest entirely with the human authors, who take full responsibility
+for the content, including any error that survives.
+
+\paragraph{Why the results are independently reproducible without AI.}
+Every truth claim in this paper reduces to one of three machine-checkable artefacts:
+(i) a Lean~4 proof term, rechecked by the Lean kernel from source in minutes on a laptop;
+(ii) a directed-interval certificate in which each bound is a rational number whose
+verification requires only exact arithmetic; (iii) a finite list of elementary operator
+inequalities, each stated in full in Section~\ref{sec:chain}. A reader who trusts none of the
+code can, in principle, verify (ii) and (iii) by hand for any single step, and can verify
+(i) by independent recompilation. No step depends on an AI system's judgement at run time.
+
+\paragraph{Limitations the tools introduced.}
+Two classes of error were found and are worth recording: a stale theorem count carried over
+from an earlier draft, and an exploratory receipt whose status label overstated its
+evidential weight. Both were caught by cross-checking the prose against the JSON receipts and
+the source files, which is the procedure we recommend to anyone extending this work. We
+regard the discipline of ``every number traceable to a file with a status field'' as the
+appropriate safeguard when AI tools participate in the loop.

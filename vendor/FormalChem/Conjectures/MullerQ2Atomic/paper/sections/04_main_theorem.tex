@@ -1,0 +1,601 @@
+\section{\texorpdfstring{The main theorem: a certified counterexample at $q=2$,
+$M_{\mathrm{nuc}}=1$, $N=10$}{The main theorem: a certified counterexample at q=2,
+M\_nuc=1, N=10}}
+\label{sec:main}
+
+\subsection{Statement and strategy}
+
+\begin{theorem}[M\"uller lower bound fails for the Neon-like atom]
+\label{thm:main}
+Let $q=2$, $M_{\mathrm{nuc}}=1$, $N=10$ (closed shell $1s^{2}2s^{2}2p^{6}$),
+$h^{(Z)}=-\tfrac12\Delta-Z/|\mathbf r|$
+and $W(\mathbf r,\mathbf r')=1/|\mathbf r-\mathbf r'|$ acting on $L^{2}(\R^{3};\C^{2})$.
+Then for every integer $Z\ge Z_{0}=933{,}035{,}176{,}847$,
+\begin{align}
+\EM(10,Z)-\Eex(10,Z)\;&\ge\;
+\frac{16210634797420223845659242421051492128862955704803961}{2500000000000000000000000000000000000000000000000000000}\notag\\
+&=\;0.0064842539\ldots\ \Ha\;>\;0 .
+\label{eq:main-thm}
+\end{align}
+In particular the M\"uller energy lies strictly \emph{above} the exact ground-state energy,
+and the conjecture \eqref{eq:conjecture} is false for physical spin $q=2$ single-nucleus
+($M_{\mathrm{nuc}}=1$) atomic Coulomb potentials.
+\end{theorem}
+
+The proof is a two-sided envelope. Write
+\begin{equation}
+\mathsf{common}(Z)\;:=\;-2Z^{2}+\frac{2455271}{279936}\,Z .
+\label{eq:common}
+\end{equation}
+The coefficient $-2$ is the hydrogenic leading term of the $1s^{2}2s^{2}2p^{6}$ configuration
+(two $1s$ electrons at $-Z^{2}/2$ and eight $n=2$ electrons at $-Z^{2}/8$), and
+$2455271/279936=8.7708297610882\ldots$ is the exact first-order (direct minus exchange)
+coefficient of that configuration; both are formalised (\texttt{neon\_first\_order\_energy\_exact},
+\texttt{neon\_closed\_shell\_agrees}). We then prove
+\begin{align}
+\EM(10,Z)&\;\ge\;\mathsf{common}(Z)+\ell_{0}-\frac{c_{\mathrm M}}{Z},
+\label{eq:lower}\\
+\Eex(10,Z)&\;\le\;\mathsf{common}(Z)+u_{0}+\frac{c_{\mathrm{exact}}}{Z},
+\label{eq:upper}
+\end{align}
+with
+\begin{gather*}
+\ell_{0}=-15.893017416442783\ldots,\qquad c_{\mathrm M}=6{,}050{,}000{,}000,\\
+u_{0}=-15.905985924280719\ldots,\qquad c_{\mathrm{exact}}=37{,}002,
+\end{gather*}
+whence, for $Z\ge Z_{\min}=10^{6}$,
+\begin{equation}
+\EM(10,Z)-\Eex(10,Z)\;\ge\;\underbrace{(\ell_{0}-u_{0})}_{=\,0.0129685\ldots}-\frac{c_{\mathrm M}+c_{\mathrm{exact}}}{Z}.
+\label{eq:envelope}
+\end{equation}
+Choosing $Z_{0}$ minimal with $(c_{\mathrm M}+c_{\mathrm{exact}})/Z_{0}\le(\ell_{0}-u_{0})/2$
+gives \eqref{eq:main-thm} with the certified gap $(\ell_{0}-u_{0})/2=0.0064842539\ldots$ Ha.
+The chain is closed arithmetically in Section~\ref{sec:closure}, and the two inequalities
+\eqref{eq:lower}--\eqref{eq:upper} are the subjects of Sections~\ref{sec:sturmian}
+and~\ref{sec:chain}.
+
+\begin{remark}[Direction of the inequality]
+\label{rem:direction}
+We stress the sign convention, since it is the single most easily misread feature of the
+result. The conjecture asserts $\EM\le\Eex$. Theorem~\ref{thm:main} asserts
+$\EM-\Eex\ge+0.00648$ Ha, i.e.\ $\EM>\Eex$: the M\"uller functional, minimized over all
+admissible 1-RDMs, produces energies that are \emph{too high}, not too low. Equivalently,
+$\EM$ is not a valid lower bound. Every inequality in
+Sections~\ref{sec:sturmian}--\ref{sec:closure} is oriented so that the M\"uller side is a
+\emph{lower} bound on $\EM$ and the exact side an \emph{upper} bound on $\Eex$; the
+difference of a lower bound for $\EM$ and an upper bound for $\Eex$ is then a lower bound
+for $\EM-\Eex$, which is what makes the sign trustworthy.
+\end{remark}
+
+\subsection{\texorpdfstring{The $Z^{0}$-order separation: a $105$-digit, zero-quadrature
+Sturmian certificate}{The Z\^{}0-order separation: a 105-digit, zero-quadrature Sturmian
+certificate}}
+\label{sec:sturmian}
+
+The quantity $\ell_{0}-u_{0}=0.01296850783793617\ldots$ Ha is the $Z^{0}$-order separation
+between the M\"uller energy and the exact energy of the Neon-like shell. It is certified in
+directed interval arithmetic with $105$ decimal digits of precision, using no numerical
+quadrature at all: every integral is evaluated either by exact rational manipulation of
+Sturmian matrix elements or by an explicit analytic bound.
+
+\subsubsection{The Sturmian representation and why it is quadrature-free}
+
+For the hydrogenic operator at unit charge the (radial) Sturmian functions of order $l$,
+\begin{equation}
+S_{n l}^{(\zeta_l)}(r)\;=\;\mathcal N_{nl}\;e^{-\zeta_l r}\,(2\zeta_l r)^{l+1}L^{(2l+1)}_{n-1}(2\zeta_l r),
+\qquad n=1,2,\dots,
+\label{eq:sturmian}
+\end{equation}
+form a complete set in $L^{2}((0,\infty))$ and diagonalise the \emph{resolvent} $(-\tfrac12\Delta-\tfrac12\cdot Z_{\mathrm{eff}})^{-1}$
+rather than the Hamiltonian. The normalisation constant $\mathcal N_{nl}$ fixes
+$\langle S_{nl}^{(\zeta_l)},S_{nl}^{(\zeta_l)}\rangle=1$; it carries the associated-Laguerre
+orthogonality factorial $(n+2l)!$ (not $(n+l)!$), and the channel-dependent scale is
+$\zeta_l=\tfrac12$ for $l\in\{0,1\}$ and $\zeta_l=(l+2)/7$ for $2\le l\le14$. Their three-centre-type matrix elements of $1/r$, of $r$, and of
+$r^{2}$ are rational in the indices; consequently every Galerkin matrix element used below
+is a rational number, computed exactly, and \emph{no quadrature error enters at any stage}.
+The only irrational operations are square roots, and these are bracketed by rational
+intervals obtained from integer square roots.
+
+\subsubsection{The three-region partition of the virtual space}
+
+The virtual angular channels $l$ are split into three regions, each with its own
+certification mechanism.
+
+\paragraph{Region I: $l=0,\dots,14$.} In each channel the M\"uller variational problem is
+solved in a $16$-function Sturmian Galerkin space. The output is a directed
+\emph{interval} for the channel value, not a number: the reported lower bound accounts for
+the Galerkin truncation through a \emph{non-Galerkin resolvent residual} estimate. The
+residual norm squared and the resulting correction are each bracketed (for the Neon shell,
+in channel $l=0$, $\|\text{residual}\|^{2}\in[1.8109465\ldots,1.8109466\ldots]\times10^{-6}$
+and the correction is bracketed with $105$-digit endpoints). The per-channel gap used in
+the residual estimate is the exact rational $5/72$ for $l=0,1,2$ and grows with $l$
+($3/32,21/200,1/9,\dots,221/1800$ for $l=3,\dots,14$).
+
+\paragraph{Region II: $l=15,\dots,100$.} In these $86$ channels the M\"uller contribution is
+bounded below by an \emph{exact rational Hardy sum}: no Galerkin truncation is performed,
+and each channel is enclosed by an explicit rational pair. The finite sum over
+$15\le l\le100$ is enclosed by
+\begin{equation}
+\sum_{l=15}^{100}(\cdot)\;\in\;\big[L_{15:100},\,U_{15:100}\big]\ \Ha,
+\label{eq:region2}
+\end{equation}
+where
+\begin{align}
+L_{15:100}&=\frac{10862391553990466013989876694649988583207786378499219}{5\times10^{54}},\notag\\
+U_{15:100}&=\frac{21724783107980932027979753389299977166415572756998439}{10^{55}} .\notag
+\end{align}
+and the constants $\rho_{\sup}\le3$, $\langle r\rangle\le45/2$ entering the Hardy comparison
+are themselves exact rationals.
+
+\paragraph{Region III: $l>100$.} The remaining tail is controlled analytically. Centrifugal
+comparison together with $\rho_{\sup}\le3$ and first moment $\langle r\rangle\le45/2$ gives
+the explicit bound
+\begin{equation}
+R_{>100}\;\le\;\frac{10201}{224450000}\;=\;4.5448875028\ldots\times10^{-5}\ \Ha,
+\label{eq:region3}
+\end{equation}
+which is $0.3505\%$ of the unhalved margin $\ell_{0}-u_{0}=0.0129685078\ldots$ Ha. This
+tail bound was tightened in response to an independent review round, and it is the only
+place where an infinite angular sum is truncated.
+
+\subsubsection{The certified values, and their arithmetic reconciliation}
+
+Table~\ref{tab:sturmian} collects the certified pieces. The M\"uller side is bounded
+\emph{below}, the exact side \emph{above}; the difference is the separation.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Certified $Z^{0}$-order pieces for the Neon-like shell ($N=10$, $q=2$), in Hartree.
+``$\le$'' means the quantity is bounded above, ``$\ge$'' bounded below; all decimals shown
+are the $55$-decimal-place outward-rounded rational endpoints ($10^{55}$ denominators in
+the interval certificate), truncated here in the conservative direction of the
+printed inequality, while the underlying interval working precision is $105$ digits
+(\texttt{interval\_decimal\_precision}). The bottom row is $\ell_{0}-u_{0}$.}
+\label{tab:sturmian}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Piece & Value (Ha) & Bound type \\
+\midrule
+M\"uller, singles part (occupied-shell diagonal) & $\ge -15.480107222981986$ & lower \\
+M\"uller, virtual part, Region I (variational, $l\le14$) & $\ge -0.4093618856950129$ & lower \\
+M\"uller, Region I non-Galerkin resolvent correction & $\le +0.0013303805799590$ & upper \\
+M\"uller, Regions II--III (exact rational sum $+$ tail) & $\le +0.0022179271858260$ & upper \\
+\quad\textbf{M\"uller total offset $\ell_{0}$} & $\ge-15.893017416442784$ & lower \\
+\midrule
+Exact trial, singles part & $\le -15.479492396030025$ & upper \\
+Exact trial, doubles part (Sturmian Hylleraas) & $\le -0.4264935282506942$ & upper \\
+\quad\textbf{Exact total offset $u_{0}$} & $\le-15.905985924280719$ & upper \\
+\midrule
+Separations & & \\
+\quad doubles separation (exact $-$ M\"uller, virtual only) & $\ge 0.01358333478989651$ & \\
+\quad singles excess (M\"uller $-$ exact, occupied) & $\ge -0.000614826952$\ \ ($\le0$) & \\
+\quad\textbf{total separation $\ell_{0}-u_{0}$} & $\ge \mathbf{0.01296850783793617}$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The arithmetic is worth spelling out because it exhibits the physics. The exact trial's
+doubles part is at most $-0.4264935282506942$ Ha, while the M\"uller functional's virtual
+part is bounded below by $-0.4093618856950129$ Ha: the M\"uller functional recovers at most
+$0.40936/0.42649=96.0\%$ of the available $Z^{0}$-order correlation in the virtual space, a
+shortfall of $0.0171316426$ Ha. Subtracting the explicit Region~I correction and the
+Regions~II--III tail ($0.0035483078$ Ha) leaves the doubles separation
+$0.0135833348$ Ha. The occupied-space (singles) contribution favours the exact side by
+$0.0006148269$ Ha, and subtracting it gives the certified $0.0129685078$ Ha. The
+shortfall is the quantitative image of Proposition~\ref{prop:deficit}.
+
+\subsubsection{The helium control}
+
+Helium ($N=2$, a single shell with $K=1$) is the mechanism's null case. The same
+certification machinery, applied to He, returns a separation
+\begin{equation}
+\ell_{0}^{\mathrm{He}}-u_{0}^{\mathrm{He}}\;=\;0\quad\text{to within}\quad\pm10^{-55}\ \Ha,
+\label{eq:he-check}
+\end{equation}
+i.e.\ the finite-space computation reproduces the exact cancellation to better than the
+precision floor of the interval type. This is a sharp and non-trivial consistency check:
+the code that reports $+0.01297$ for Ne reports $0\pm10^{-55}$ for He, exactly as
+Proposition~\ref{prop:deficit} requires at $K=1$.
+
+\subsection{The 18-step continuum operator lower bound}
+\label{sec:chain}
+
+Inequality \eqref{eq:lower} is not a numerical statement about a finite basis; it is a
+chain of $18$ operator inequalities valid in the continuum. We state each step with its
+hypotheses and conclusion. The Lean module
+\texttt{MullerQ2NeonContinuum.lean} proves each implication as a theorem.
+
+\paragraph{Standing notation.} Work in the scaled units of \eqref{eq:G}, with
+$t=1/Z$ and the scaled energy $E/Z^{2}$. Let $P$ be the rank-five hydrogenic core
+projection onto $\{1s,2s,2p_x,2p_y,2p_z\}$ (spatial, spin-summed), with
+$\Tr(TP)=1+\tfrac14+3\cdot\tfrac14=2$ exactly. Let $\gamma$ be the spin-summed 1-RDM
+normalised to $\Tr\gamma=5$ (i.e.\ $10$ electrons per two spins), $0\le\gamma\le1$, with
+finite kinetic form. Put
+\begin{align}
+e&:=\;\Tr\big(Q\gamma Q\big)=\Tr\big(P(\mathbb 1-\gamma)P\big)\in[0,5],\qquad
+A\;:=\;\gamma^{1/2}-P,\notag\\
+\delta&:=\;\Tr\big(D(\gamma-P)\big)\;\ge\;0,\qquad
+\X(A,B)\;:=\;\sum_{\sigma\sigma'}\iint\frac{A(\mathbf r\sigma,\mathbf r'\sigma')\overline{B(\mathbf r\sigma,\mathbf r'\sigma')}}{|\mathbf r-\mathbf r'|},
+\label{eq:chain-notation}
+\end{align}
+with $D$ the excitation-cost operator on $Q=\mathbb 1-P$. Here $e$ is the \emph{virtual
+occupation defect} and $\delta$ the \emph{shifted one-body energy excess}
+(these are the definitions carried by \texttt{LowEnergyForms} in
+\texttt{MullerQ2NeonContinuum.lean}); the spectral
+gap $QDQ\ge\tfrac{5}{72}Q$ of Step~\ref{st:gap} relates them through
+$e\le\tfrac{72}{5}\delta=14.4\,\delta\le15\,\delta$. Both measure how far the minimising
+density matrix has moved off the hydrogenic core.
+
+\begin{step}[Spectral gap {\normalfont\texttt{spectral\_gap}}]
+\label{st:gap}
+Assume $0\le\gamma\le\mathbb 1$, $\Tr\gamma=5$, finite kinetic form. Then
+\begin{equation}
+QDQ\;\ge\;\tfrac{5}{72}\,Q,\qquad D\;\ge\;\tfrac14T-\tfrac78,\qquad \delta\ge0,\qquad e\le15\,\delta,
+\end{equation}
+with $e$ the virtual occupation defect. The constant $5/72$ is the effective one-particle gap of
+the scaled problem; the form bound $D\ge T/4-7/8$ is translated Hardy applied to the
+Fock operator; $e\le15\delta$ converts occupation displacement into kinetic cost.
+\end{step}
+
+\begin{step}[Localisation norms {\normalfont\texttt{localization\_norms}}]
+\label{st:norms}
+Assume Step~\ref{st:gap}, translated Hardy, and $\Tr(TP)=2$. Then
+\begin{equation}
+\norm{\gamma-P}_{1}\;\le\;4\sqrt{5e},\qquad
+\norm{A}_{\HS}\;\le\;6\sqrt{\delta},\qquad
+\norm{\nabla A}_{\HS}\;\le\;16\sqrt{\delta}.
+\end{equation}
+The trace-norm bound $4\sqrt{5e}$ is the Wigner--Yanase-type estimate
+\cite{WignerYanase1963} for the difference of two density matrices with the same trace and
+bounded kinetic energy; the two Hilbert--Schmidt bounds convert a trace defect $\delta$ into
+amplitude and gradient control of the square root, and they are what allow every subsequent
+term to be estimated.
+\end{step}
+
+\begin{step}[Core Coulomb bounds {\normalfont\texttt{core\_coulomb}}]
+\label{st:core}
+Assume translated Hardy and that $P$ is the rank-five hydrogenic core. Then
+\begin{equation}
+\norm{V_{P}}_{\infty}\;\le\;7,\qquad \norm{K_{P}}_{\op}\;\le\;\norm{K_{P}}_{\HS}\;\le\;3,
+\end{equation}
+where $V_{P}=\rho_{P}*|\cdot|^{-1}$ is the direct potential of the core density and $K_{P}$
+its exchange operator. The actual continuum values are $\norm{V_{P}}_\infty\le2$ and
+$\norm{K_{P}}_{\op}\le2\sqrt2$, so the constants $7$ and $3$ carry deliberate slack; the
+numerical replay confirms ratios $2/7=0.286$ and $2\sqrt2/3=0.943$ respectively.
+\end{step}
+
+\begin{step}[Prelocalisation {\normalfont\texttt{prelocalization}}]
+\label{st:preloc}
+Assume Steps~\ref{st:norms}--\ref{st:core}, positivity of the direct term $J$, and the
+variational optimality $\EM(\gamma)\le\EM(P)$. Then
+\begin{equation}
+2\,\delta\;\le\;t\big(1044\sqrt{\delta}+192\,\delta\big).
+\end{equation}
+This is the crux of the localisation argument: the spectral gap of Step~\ref{st:gap} pays
+$2\delta$ for staying near the core, while Steps~\ref{st:norms}--\ref{st:core} show that
+leaving the core costs at most $t(1044\sqrt{\delta}+192\delta)$. The linear coefficient
+$1044$ collects the cross terms $\norm{A}_{\HS}\norm{\nabla A}_{\HS}$ and
+$\norm{A}_{\HS}\norm{V_{P}}_\infty$; the quadratic coefficient $192$ collects
+$\norm{\nabla A}_{\HS}^{2}$ and $\norm{A}_{\HS}\norm{K_{P}}$.
+\end{step}
+
+\begin{step}[Localisation {\normalfont\texttt{localization}}]
+\label{st:loc}
+Assume Step~\ref{st:preloc} and $0<t\le10^{-6}$. Then
+\begin{equation}
+\delta\;\le\;1100^{2}\,t^{2},\qquad \delta^{2}\;\le\;2t\,\delta,\qquad \norm{\gamma-P}_{\op}<\tfrac12 .
+\end{equation}
+Dividing Step~\ref{st:preloc} by $\sqrt{\delta}$ gives
+$\sqrt{\delta}\le1044t/(2-192t)\le1100\,t$ for $t\le10^{-6}$, hence
+$\delta\le1100^{2}t^{2}=1{,}210{,}000\,t^{2}$. The bound $\delta^2\le2t\delta$ is the same
+inequality used in the form $\delta\le2t$. The spectral bound $\norm{\gamma-P}_{\op}<1/2$
+makes the rounding of Step~\ref{st:rounding} unambiguous. The constant $1100^{2}$ is the
+\emph{localisation coefficient} $1{,}210{,}000$ appearing in the replay record.
+\end{step}
+
+\begin{step}[Rounding {\normalfont\texttt{rounding}}]
+\label{st:rounding}
+Assume Step~\ref{st:loc}, that $\gamma$ is spherical, the Ky Fan principle, and put
+$R:=\mathbb 1_{(1/2,1]}(\gamma)$. Then $R$ has the core angular multiplicities, and with
+$\eta$ the trace defect and $w$ the virtual weight,
+\begin{equation}
+\eta\le e,\qquad w\le2\delta,\qquad e_{R}\le30\,\delta,\qquad \Tr\big(TQRQ\big)\le113\,\delta .
+\end{equation}
+Rounding at the spectral threshold $1/2$ is the Ky Fan device that converts a
+fractionally occupied $\gamma$ into a genuine projection while controlling the loss
+linearly in $\delta$. Three of our four constants ($30$, $113$) originate here.
+\end{step}
+
+\begin{step}[Rounding norms {\normalfont\texttt{rounding\_norms}}]
+\label{st:rnorm}
+Assume Step~\ref{st:rounding} and $D\ge T/4-7/8$. Then
+\begin{gather}
+\norm{R-P}_{\HS}\le8\sqrt{\delta},\qquad \norm{\nabla R}_{\HS}<3,\qquad
+\norm{\nabla(R-P)}_{\HS}\le19\sqrt{\delta},\notag\\
+\norm{b}_{\HS}\le4\sqrt{\delta},\qquad \norm{\nabla b}_{\HS}\le8\sqrt{\delta},
+\end{gather}
+where $b$ is the virtual amplitude, $b=\sqrt{B}$. The absolute bound
+$\norm{\nabla R}_{\HS}<3$ replaces what would otherwise be an unquantified core gradient;
+it holds because $R$ is supported, up to $\delta$, on the five hydrogenic orbitals whose
+kinetic trace is $2$.
+\end{step}
+
+\begin{step}[Exchange monotonicity {\normalfont\texttt{exchange\_monotonicity}}]
+\label{st:exmono}
+Write $\gamma=R-H+B$ with $H$ the holes on the core and $B$ the virtual part, and
+$b=\sqrt{B}$. Assume natural-orbital pair Coulomb positivity. Then
+\begin{equation}
+\X\big(\gamma^{1/2},\gamma^{1/2}\big)\;\le\;\X(R+b,R+b).
+\end{equation}
+Because $\X$ is a positive quadratic form on pair densities, the exchange is maximised when
+the hole distribution is arranged to cancel the least; replacing the exact square root
+structure by $R+b$ can only increase $\X$, hence only decrease $\EM$---the conservative
+direction.
+\end{step}
+
+\begin{step}[Virtual projection {\normalfont\texttt{virtual\_projection}}]
+\label{st:virtproj}
+Assume Step~\ref{st:rnorm}, put $U=QbQ$, and assume $QBQ\ge U^{2}$. Then
+\begin{equation}
+2\Tr D(B-H)\;\ge\;2\Tr D U^{2}-400\,\delta^{2},\qquad \norm{b-QbQ}_{\HS}\le43\,\delta .
+\end{equation}
+The constant $400$ accounts for the part of the virtual weight that lives on the core
+directions; $43$ is the corresponding amplitude defect.
+\end{step}
+
+\begin{step}[Virtual remainder {\normalfont\texttt{virtual\_remainder}}]
+\label{st:virtrem}
+Assume Steps~\ref{st:virtproj}, \ref{st:exmono}, translated Hardy, and
+$\delta^{2}\le2t\delta$. Then
+\begin{equation}
+\text{direct loss}\le840\,\delta,\qquad \text{cross loss}\le281\,\delta,\qquad
+\X(b,b)\le64\,\delta,\qquad \text{virtual energy loss}\le2266\,t\,\delta .
+\end{equation}
+The four constants are the separate bookkeeping of the Hartree shift ($840$), the exchange
+cross term ($281$), the pure virtual exchange ($64$), and their combination after
+multiplication by $t$ ($2266$). The number $2266=2\cdot400+840+2\cdot281+64$ is what enters the
+global constant; it is recorded verbatim in the receipt as
+\texttt{virtual\_remainder\_per\_t\_delta}.
+\end{step}
+
+\begin{step}[Virtual square completion {\normalfont\texttt{virtual\_square\_completion}}]
+\label{st:virtsq}
+Let $L:=D(\cdot)+(\cdot)D$ on $Q$ and $K_{Q}:=QK_{P}Q$. Then
+\begin{equation}
+2\Tr D U^{2}-2t\Tr K_{P}U\;\ge\;-t^{2}\big\langle K_{Q},L^{-1}K_{Q}\big\rangle .
+\end{equation}
+Completing the square in the Hilbert--Schmidt inner product turns the dangerous
+indefinite term $-2t\Tr K_{P}U$ into a quantity of order $t^{2}$. This is the step that
+makes the final $1/Z$ error linear rather than of order $\sqrt{\delta}\sim t^{1/2}$; without
+it the whole chain collapses. The identity is purely algebraic
+(\texttt{virtual\_projection\_identity} in Lean, which needs only \texttt{propext}).
+\end{step}
+
+\begin{step}[Singles projection {\normalfont\texttt{singles\_projection}}]
+\label{st:singproj}
+Assume Step~\ref{st:rnorm}, put $Y:=QRP$; $R$ and $P$ are orthogonal projections. Then
+\begin{equation}
+QRQ\ge YY^{*},\qquad P(P-R)P\ge Y^{*}Y,\qquad
+\Tr h(R-P)\;\ge\;\sum_i\big\langle Y_i,(h-\varepsilon_i)Y_i\big\rangle .
+\end{equation}
+$Y$ is the off-diagonal block that the rounding leaves behind; the two operator
+inequalities are the two sides of $P-R$ being a difference of projections, and they convert
+the one-body energy difference into a sum of positive single-excitation costs.
+\end{step}
+
+\begin{step}[Singles remainder {\normalfont\texttt{singles\_remainder}}]
+\label{st:singrem}
+Assume Steps~\ref{st:singproj}, \ref{st:core}, translated Hardy, and positivity of $J$. Then
+\begin{equation}
+\text{diagonal Fock loss}\le2040\,\delta,\qquad \text{quadratic exchange}\le304\,\delta,\qquad
+\text{singles energy loss}\le2344\,t\,\delta .
+\end{equation}
+The pair $(2040,304)$ plays exactly the role of $(840,281)$ for the virtual block, and
+$2344=2040+304$ is the singles coefficient recorded as
+\texttt{singles\_remainder\_per\_t\_delta}. Note that $2266+2344=4610\le5000$, which is where
+the round number $5000$ below comes from.
+\end{step}
+
+\begin{step}[Singles square completion {\normalfont\texttt{singles\_square\_completion}}]
+\label{st:singlesq}
+Assume Step~\ref{st:singrem} and $(h-\varepsilon_i)|_{Q}>0$. Then
+\begin{equation}
+2\sum_i\big\langle Y_i,(h-\varepsilon_i)Y_i\big\rangle
++4t\,\mathrm{Re}\sum_i\big\langle F_{P}o_i,Y_i\big\rangle\;\ge\;t^{2}S
+\end{equation}
+with $S=-2\sum_i\big\langle F_{P}o_i,(h-\varepsilon_i)^{-1}F_{P}o_i\big\rangle\le0$, the
+exact analogue of Step~\ref{st:virtsq} for the single-excitation block
+(\texttt{singles\_projection\_identity}, again algebraic; the Lean lemma records it as
+\texttt{hResponse}: $-2B(r,r)=s$ with $0\le B(r,r)$).
+\end{step}
+
+\begin{step}[M\"uller lower bound {\normalfont\texttt{muller\_lower}}]
+\label{st:mullerlower}
+Assume Steps~\ref{st:loc}, \ref{st:virtsq}, \ref{st:singlesq}, and the Sturmian continuum
+offset lower bounds of Section~\ref{sec:sturmian}. Then
+\begin{equation}
+\EM(Z)\;\ge\;\mathsf{common}(Z)+\ell_{0}-\frac{c_{\mathrm M}}{Z},
+\qquad c_{\mathrm M}=5000\cdot1100^{2}=6{,}050{,}000{,}000 .
+\end{equation}
+The scaled version, with $t=1/Z$, is
+$\EM/Z^{2}\ge\mathsf{common}(Z)/Z^{2}+t^{2}\ell_{0}-c_{\mathrm M}t^{3}$ where
+$\mathsf{common}(Z)/Z^{2}=-2+\frac{2455271}{279936}\,t$:
+the localisation loss $\delta\le1100^{2}t^{2}$ multiplied by the total multiplier
+$2266+2344\le5000$ produces $c_{\mathrm M}t^{3}$, and $Z^{2}\cdot t^{3}=1/Z$. The
+constants are \emph{derived}, not fitted: $1044^{2}=1{,}089{,}936<1100^{2}$,
+$2266+2344=4610\le5000$, and $c_{\mathrm M}$ is the product of the two.
+\end{step}
+
+\begin{step}[Exact trial remainder {\normalfont\texttt{exact\_trial\_remainder}}]
+\label{st:exactrem}
+The ledger ID of this step is \texttt{exact\_trial\_remainder}; the corresponding Lean
+declaration is \texttt{exact\_trial\_interaction\_bound}.
+Assume translated Hardy, $h\ge T/4-1$, $E^{(0)}=-2$, and $\chi\perp\Phi_{0}$. Then
+\begin{equation}
+H_{0}-E^{(0)}\;\ge\;\frac14 T_{\mathrm{tot}}-8,\qquad \langle\chi,W\chi\rangle\;\le\;189\,n+18\,d .
+\end{equation}
+The shift $-10\to-8$ comes from summing ten one-body Hardy bounds and subtracting the
+hydrogenic $-2$; the pair bound uses that each of the ten electrons has nine distinct
+partners, so the ordered double sum of $W$ matrix elements is at most
+$45n+\tfrac92T_{\mathrm{tot}}$, which is then reorganised into $189n+18d$.
+\end{step}
+
+\begin{step}[Exact upper bound {\normalfont\texttt{exact\_upper}}]
+\label{st:exactupper}
+Assume Step~\ref{st:exactrem}, $E^{(1)}\ge0$, $t\le1$, and a Sturmian Hylleraas trial.
+Then
+\begin{equation}
+\Eex(Z)\;\le\;\mathsf{common}(Z)+u_{0}+\frac{c_{\mathrm{exact}}}{Z},\qquad c_{\mathrm{exact}}=37{,}002 .
+\end{equation}
+The trial is normalised in the scaled variable; its Rayleigh quotient is
+$\mathsf{common}(Z)+\big(A+t(W-E^{(1)}n)\big)/(1+t^{2}n)$ with
+$A=$ singles$+$doubles value, $n$ the trial norm squared and $d$ its one-body cost.
+The three certified rationals are
+\begin{gather}
+n\le179.18206623433665,\qquad d\le15.905985924280609,\notag\\
+W\le189n+18d\le34151.718264926676,
+\label{eq:trial-constants}
+\end{gather}
+whence, with $|A|=|u_{0}|=15.905985924280719\ldots$,
+$c_{\mathrm{exact}}=\lceil W+|A|n\rceil=\lceil 37001.785688\ldots\rceil=37{,}002$ with no
+artificial slack. Note that $|A|=15.905985924280719\ldots$ agrees with the one-body cost
+$d=15.905985924280609\ldots$ to $13$ digits ($|A|-d\approx1.1\times10^{-13}$): the trial's
+net Coulomb overlap with the core vanishes at the certified precision.
+\end{step}
+
+\begin{step}[Separation {\normalfont\texttt{separation}}]
+\label{st:separation}
+Assume Steps~\ref{st:mullerlower}, \ref{st:exactupper}, that
+$\mathrm{gap}:=\ell_{0}-u_{0}>0$, and $Z\ge Z_{0}$. Then
+\begin{equation}
+\EM(Z)-\Eex(Z)\;\ge\;\frac{\mathrm{gap}}{2}\;=\;0.00648425391896808\ldots\ \Ha .
+\end{equation}
+\end{step}
+
+\begin{table}[t]
+\centering
+\small
+\caption{The dependency chain of the 18 steps. Every arrow is a proved implication; the
+constants shown are the ones introduced at that step. The two branches
+(Steps~\ref{st:gap}--\ref{st:mullerlower} for the M\"uller bound,
+Steps~\ref{st:exactrem}--\ref{st:exactupper} for the exact bound) meet only at
+Step~\ref{st:separation}.}
+\label{tab:chain}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Branch A: M\"uller lower bound & Constants introduced \\
+\midrule
+\ref{st:gap} spectral gap $\to$ \ref{st:norms} localisation norms & $5/72$, $15$, $4\sqrt{5e}$, $6$, $16$ \\
+$\to$ \ref{st:core} core Coulomb $\to$ \ref{st:preloc} prelocalisation & $7$, $3$, $1044$, $192$ \\
+$\to$ \ref{st:loc} localisation & $1100^{2}=1{,}210{,}000$ \\
+$\to$ \ref{st:rounding} rounding $\to$ \ref{st:rnorm} rounding norms & $30$, $113$, $8$, $3$, $19$, $4$, $8$ \\
+$\to$ \ref{st:exmono} exchange monotonicity $\to$ \ref{st:virtproj} virtual projection & $400$, $43$ \\
+$\to$ \ref{st:virtrem} virtual remainder $\to$ \ref{st:virtsq} square completion & $840$, $281$, $64$, $2266$ \\
+$\to$ \ref{st:singproj} singles projection $\to$ \ref{st:singrem} remainder & $2040$, $304$, $2344$ \\
+$\to$ \ref{st:singlesq} square completion $\to$ \ref{st:mullerlower} M\"uller lower & $5000$, $c_{\mathrm M}=6.05\times10^{9}$ \\
+\midrule
+Branch B: exact upper bound & \\
+\midrule
+\ref{st:exactrem} trial remainder $\to$ \ref{st:exactupper} exact upper & $189n+18d$, $c_{\mathrm{exact}}=37{,}002$ \\
+\midrule
+Join & \\
+\midrule
+\ref{st:separation} separation & $\mathrm{gap}/2=0.0064842539\ldots$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{Arithmetic closure and the threshold $Z_{0}$}{Arithmetic
+closure and the threshold Z\_0}}
+\label{sec:closure}
+
+The only remaining content is integer arithmetic, and it is formalised as a single kernel
+computation.
+
+\begin{lemma}[Threshold {\normalfont\texttt{finite\_charge\_cutoff}}]
+\label{lem:z0}
+With $c_{\mathrm M}=6{,}050{,}000{,}000$, $c_{\mathrm{exact}}=37{,}002$ and the half-gap
+$\mathrm{gap}_{\mathrm{cert}}=\tfrac12(\ell_{0}-u_{0})=0.00648425391896808\ldots$,
+\begin{equation}
+c_{\mathrm M}+c_{\mathrm{exact}}\;\le\;\mathrm{gap}_{\mathrm{cert}}\cdot Z_{0}
+\quad\text{and}\quad
+\mathrm{gap}_{\mathrm{cert}}\cdot(Z_{0}-1)\;<\;c_{\mathrm M}+c_{\mathrm{exact}},
+\qquad Z_{0}=933{,}035{,}176{,}847 .
+\end{equation}
+Hence $Z_{0}=\lceil (c_{\mathrm M}+c_{\mathrm{exact}})/\mathrm{gap}_{\mathrm{cert}}\rceil$ is
+the \emph{smallest} integer threshold certifying the envelope \eqref{eq:envelope} against
+the half-gap $\mathrm{gap}_{\mathrm{cert}}$ (not mere positivity).
+\end{lemma}
+
+\begin{proof}
+Both inequalities are verified by exact rational arithmetic in Lean
+(\texttt{finite\_charge\_cutoff}), with the rational half-gap
+$\mathrm{gap}_{\mathrm{cert}}=\mathrm{gap}/2$ (matching
+\texttt{MullerQ2NeonContinuum.lean}, where \texttt{gap\_cert} $=$
+\texttt{coefficient\_gap\_lower}$/2$) and the integers above; no floating-point step is
+involved. The intermediate quotient is
+$(c_{\mathrm M}+c_{\mathrm{exact}})/\mathrm{gap}_{\mathrm{cert}}=933{,}035{,}176{,}846.19\ldots$,
+whose ceiling is $Z_{0}$.
+\end{proof}
+
+\begin{remark}[Where each constant is forced]
+\label{rem:constants}
+It is worth recording which constants are tight and which are loose, because this
+determines how much a future improvement could lower $Z_{0}$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $\mathrm{gap}=0.0129685078\ldots$ Ha is \emph{not} tight: it is a lower bound valid
+in the continuum, and the finite-partial-wave estimates of Section~\ref{sec:exploratory}
+give $0.0186$--$0.0187$ Ha for the same quantity. The certified value is smaller because it
+pays the non-Galerkin resolvent correction ($+0.00133$) and the exact high-$l$ tail
+($+0.00222$), and because the Region~I Galerkin problems are solved as lower bounds rather
+than optimised to convergence.
+\item $c_{\mathrm M}=6.05\times10^{9}$ is loose: the exact coefficient in this scheme is
+$4610\cdot1{,}210{,}000=5.578\times10^{9}$, so the round $c_{\mathrm M}$ overshoots it by a
+factor $6.05/5.578\approx1.085$, and both are dominated by the deliberately slack $1100$ in
+$\delta\le1100^{2}t^{2}$. A sharper localisation estimate would improve $Z_{0}$ by at most
+one or two orders of magnitude.
+\item $c_{\mathrm{exact}}=37{,}002$ is nearly tight (its uncorrected value is
+$37{,}001.8$), and it is tiny compared with $c_{\mathrm M}$: the ratio
+$c_{\mathrm{exact}}/c_{\mathrm M}=37{,}002/6.05\times10^{9}=6.12\times10^{-6}$. Improving it
+alone changes nothing.
+\end{itemize}
+Consequently any foreseeable refinement of this argument lowers $Z_{0}$ to at best
+$Z\sim10^{9}$--$10^{10}$; the large value is intrinsic to the localisation strategy, not to
+the physics. This is stated plainly because a reader is entitled to know that the threshold
+is a proof artefact.
+\end{remark}
+
+\subsection{Formal statement, non-vacuity, and what the kernel actually checks}
+
+\begin{theorem}[Formalised main theorem {\normalfont\texttt{muller\_q2\_neon\_continuum\_disproof}}]
+\label{thm:lean-main}
+In the Lean~4 formalisation, for every model $\mathcal M$ of the Neon continuum interface
+(density, sphericity and exact-state data) and every real $Z\ge Z_{0}$,
+\begin{equation}
+\mathrm{gap}_{\mathrm{cert}}\;\le\;\EM(\mathcal M,Z)-\Eex(\mathcal M,Z),
+\end{equation}
+with
+$\mathrm{gap}_{\mathrm{cert}}=\tfrac{16210634797420223845659242421051492128862955704803961}{2.5\times10^{54}}$,
+and moreover $(6484/10^{6})<\EM-\Eex$ and $\Eex<\EM$. The axiom set of the theorem is
+\texttt{[propext, Classical.choice, Quot.sound]}; there is no \texttt{sorry}, no
+\texttt{native\_decide}, and no custom axiom anywhere in the four modules.
+\end{theorem}
+
+\paragraph{Non-vacuity.} A theorem of the form ``for every model of an interface'' is
+worthless if no model exists. The module closes this gap explicitly:
+\texttt{neon\_continuum\_model\_nonvacuous} constructs, for every $Z\ge Z_{\min}$, a
+triple of density, sphericity and exact-state data that genuinely satisfies every interface
+field. The interface therefore is inhabited, and the implications of
+Theorem~\ref{thm:lean-main} are not vacuous.
+
+\paragraph{What the interface absorbs.} The continuum operator inequalities of
+Section~\ref{sec:chain} are not reproved from first principles inside Lean---that would
+require a formalised theory of Schr\"odinger operators, which does not currently exist in
+Mathlib. They are absorbed as explicit, non-vacuous interface fields: the Sturmian interval
+endpoints (certified by the $105$-digit arithmetic of Section~\ref{sec:sturmian}) and the
+continuum Sobolev/Hardy-type bounds (standard theorems, \cite{ReedSimon1975,Kato1995}).
+The strength of the formal statement is therefore precisely ``given these explicit
+inputs, the conclusion follows by kernel-checked algebra and thresholds''. We make no
+stronger claim, and Section~\ref{sec:verification} tabulates exactly which statement is
+carried by which tier.

@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------------------
+% Standard pdflatex + bibtex source. No fontspec / XeTeX-only packages, no raw
+% Unicode math. Compiles cleanly with Tectonic and with arXiv's TeX Live.
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,
+            urlcolor=blue!55!black]{hyperref}
+
+% ------------------------------ author metadata -----------------------------
+% One human responsible author; the AI systems that contributed are named in the
+% \thanks footnote on the title page and in the statement before the appendices.
+\newcommand{\PaperAuthors}{Keqin Hu}
+\newcommand{\PaperAffiliation}{Oasis Era}
+\newcommand{\PaperEmail}{\texttt{hkq@lvzhou.tech}}
+\newcommand{\PaperThanks}{Corresponding author. Human academic responsibility for
+this work---for its claims, its correctness and its adherence to publication
+norms---is borne by Keqin Hu. The Lean~4 formalization, the numerical
+certificate searches and this manuscript were developed together with three AI
+systems, \textbf{Gemini}, \textbf{Claude} and \textbf{GPT}; their respective
+contributions are stated in the AI-assistance statement at the end of the paper.}
+\newcommand{\RepoURL}{\texttt{https://github.com/\allowbreak FormalChem/FormalChem}}
+
+% ------------------------------- notation ----------------------------------
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Ex}{E_X}
+\newcommand{\negEx}{-\Ex}
+\newcommand{\Cpol}{C_{\mathrm{pol}}}
+\newcommand{\Cunpol}{C_{\mathrm{unpol}}}
+\newcommand{\Fx}{F_x}
+\newcommand{\Clda}{C_x^{\mathrm{LDA,pol}}}
+\newcommand{\Idens}{I}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\barrier}{\tfrac{3}{2}(\pi/6)^{1/3}}
+% Lean identifiers: allow a line break after each underscore, so that long
+% names do not force wide-spaced (\badness 10000) lines. The original \_ is
+% saved at preamble level so the macro also works inside moving arguments.
+\makeatletter
+\let\leanus\_
+\newcommand{\lean}[1]{{\def\_{\leanus\allowbreak}\texttt{#1}}}
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\allowdisplaybreaks
+\sloppy
+
+\begin{document}
+
+\title{\bfseries Breaking the Negative-Correlation Barrier for the
+Kohn--Sham Exact-Exchange Lieb--Oxford Constant:\\
+Machine-Checked Bounds $\Fx<1.20$ and an Exact Two-Electron Radial Transfer Theorem}
+\author{\PaperAuthors\thanks{\PaperThanks}\\ \PaperAffiliation\\ \PaperEmail}
+\date{\today}
+\maketitle
+
+\begin{abstract}
+\noindent
+For a single spin channel, let $\{\varphi_i\}$ be any orthonormal orbital family with
+density $\rho=\sum_i\abs{\varphi_i}^2$ and one-body reduced density matrix
+$\gamma(x,y)=\sum_i\varphi_i(x)\varphi_i^*(y)$. The Slater (Fock) exchange energy is
+$\negEx[\Phi]=\tfrac12\iint_{\RR^3\times\RR^3}\abs{\gamma(x,y)}^2\abs{x-y}^{-1}\,\dd x\,\dd y$,
+and we seek the smallest universal constant $\Cpol$ with
+$\negEx\le\Cpol\,\Idens[\rho]$, $\Idens[\rho]=\int_{\RR^3}\rho^{4/3}$.
+Perdew and Sun conjectured that the optimum is the Lane--Emden $n{=}3$ value
+$C_1=1.0918171857861821\ldots$, equivalently an exchange enhancement factor
+$\Fx=1.1733336792\ldots<1.174$. The best published general-density bounds---Lewin--Lieb--Seiringer
+($\Cpol\le1.2490$) and Ye Li 2026 ($\Cpol\le1.2097$)---both lie \emph{above} the classical
+negative-correlation barrier $\barrier=1.2089939655\ldots$ at which every purely additive
+envelope saturates.
+We report a machine-checked crossing of that barrier. In Lean~4.34.1 with Mathlib~v4.34.1,
+a kernel-checked theorem (234 modules in \lean{Sub120/}, the certificate
+development that carries the bound; 256 with its \lean{Core/} import chain, 290
+for the whole \lean{PerdewSunFx} suite; zero
+\lean{sorry}/\lean{admit}/\lean{native\_decide},
+axioms \lean{[propext, Classical.choice, Quot.sound]}) proves
+$\Cpol\le2789639/2500000=1.1158556$ and
+$\Fx\le2997917/2500000=1.1991668<6/5$, closing $84.71\%$ of the gap from the
+Lewin--Lieb--Seiringer constant to $C_1$. An independent exact-rational
+(\texttt{fractions.Fraction}) certificate that shares the same Lean-proved continuous
+reduction, but is not yet kernel-checked, reaches $\Cpol\le1.1094715$ ($\Fx\le1.1923061$,
+$88.77\%$ of the gap). Separately, a Lean-verified exact three-dimensional $N{=}2$
+Bloch-sphere identity reduces the two-electron exchange energy to a monopole plus a spin
+covariance, and a kernel-checked transfer theorem shows that for every radially symmetric
+two-electron density satisfying a one-electron Newton bound, $\negEx\le C\Idens$ with an
+explicit spin deficit that is strict whenever the non-radial spin-channel energy
+$J_{\mathrm{nonrad}}>0$. Two finite counterexample searches find no state above $C_1$. All numbers are
+read from the Lean sources, build logs, and exact certificates in the accompanying archive.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The Lieb--Oxford inequality bounds how far the electron--electron repulsion in a
+many-body state can fall below the Hartree energy of its
+density~\cite{Lieb1979,LiebOxford1981}, a line of bounds later sharpened
+numerically by Chan and Handy~\cite{ChanHandy1999} and others. In Kohn--Sham density functional
+theory~\cite{Hohenberg1964,Kohn1965} the same circle of ideas controls the
+exchange energy of a single Slater determinant and, through it, the construction
+and calibration of exchange-correlation functionals~\cite{Perdew1996,Sun2015,Perdew2014}.
+Two distinct constants appear. The \emph{many-body} Lieb--Oxford constant
+$C_{\mathrm{LO}}$ governs the indirect energy of arbitrary states; the
+\emph{single-determinant exchange} constant $\Cpol$ governs the Fock exchange of
+one orthonormal orbital family. They obey different bounds and have different
+conjectured optima, and conflating them is a common source of error. This paper
+is about $\Cpol$.
+
+\paragraph{The problem.}
+Fix one spin channel and an orthonormal family $\{\varphi_i\}_{i\le N}$ in
+$L^2(\RR^3)$---not assumed radial, ground-state, or polarized in any particular
+way. Write $\rho=\sum_i\abs{\varphi_i}^2$, the one-body reduced density matrix
+$\gamma(x,y)=\sum_i\varphi_i(x)\varphi_i^*(y)$, the Slater exchange energy
+\begin{equation}
+  \label{eq:exdef}
+  \negEx[\Phi]\;=\;\tfrac12\iint_{\RR^3\times\RR^3}
+     \frac{\abs{\gamma(x,y)}^2}{\abs{x-y}}\,\dd x\,\dd y ,
+  \qquad
+  \Idens[\rho]\;=\;\int_{\RR^3}\rho(x)^{4/3}\,\dd x ,
+\end{equation}
+and the ratio $R=\negEx/\Idens$. The task is the smallest universal $\Cpol$ with
+$R\le\Cpol$ for all admissible $\Phi$ (all finite orthonormal families in $L^2(\RR^3)$).
+Perdew and Sun~\cite{PerdewSun2022,Perdew2014} formulated their original tight-bound
+conjecture for spin-unpolarized electronic ground states, conjecturing attainment by the
+Lane--Emden $n{=}3$ polytrope with $\Cpol=C_1=1.0918171857861821\ldots$ (equivalently
+$\Fx=1.1733336792\ldots<1.174$; conventions in Section~\ref{sec:norm}); our Lean~4 upper
+bound is proved over the larger class of arbitrary finite orthonormal Slater orbital
+families, covering such ground states as a special case.
+
+\paragraph{The barrier.}
+Every proof of a Slater exchange bound published to date produces an
+\emph{additive envelope}: the pair term $\abs{x-y}^{-1}$ is dominated by a sum
+$\mu(x)+\mu(y)$ of one-point functions, after which the bound follows from a
+pointwise inequality in the two density values $a=\lambda\rho(x)^{1/3}r$ and
+$b=\lambda\rho(y)^{1/3}r$ alone, with $r=\abs{x-y}$. Lewin, Lieb and Seiringer~\cite{Lewin2022}
+optimized this route to $\Cpol\le1.2490$ ($\Fx\le1.3423$); Ye Li~\cite{Li2026}
+improved the general-density analysis to $\Cpol\le1.2097$ ($\Fx\approx1.3000$).
+Both values lie above
+\begin{equation}
+  \label{eq:barrier}
+  \barrier \;=\; 1.2089939655\ldots,
+\end{equation}
+the homogeneous limit at which any additive envelope saturates on a uniform
+density. No additive construction can reach below \eqref{eq:barrier}; passing it
+requires giving up additivity rather than refining the mesh.
+
+\paragraph{Contemporary context.}
+For the \emph{many-body} constant, P\'alsson~\cite{Palsson2026} recently proved,
+with a Lean~4 verification archive, that $C_{\mathrm{LO}}$ lies below the
+ion-sphere value $C_0=\tfrac{9}{10}(4\pi/3)^{1/3}\approx1.4508$, and strictly
+below it by $\delta>4.835\times10^{-23}$ ($\delta=4.83597586\ldots\times10^{-23}$); the
+general-density upper bound had by
+then fallen to $1.5342$~\cite{Li2026}, still far above $C_0$. P\'alsson
+explicitly flagged the single-determinant exchange constant---then bracketed in
+$[1.09,1.21]$---as the open frontier. The present work addresses exactly that
+constant and pushes its upper bound below the classical barrier
+\eqref{eq:barrier}, with the decisive inequalities checked by the Lean kernel.
+
+\paragraph{Results.}
+We establish three results, kept on strictly separate verification footings
+throughout (Section~\ref{sec:results}).
+\begin{enumerate}\itemsep2pt
+\item[(i)] \textbf{Kernel-checked bound (Lean 4.34.1).} A machine-checked theorem
+proves $\Cpol\le1.1158556$ and $\Fx\le1.1991668<6/5$, the first exchange
+enhancement factor proven below $1.20$ and the first Slater bound proven below the
+barrier \eqref{eq:barrier}. It closes $84.71\%$ of the Lewin--Lieb--Seiringer-to-$C_1$ gap.
+\item[(ii)] \textbf{Exact-rational certificate.} Sharing the same Lean-proved
+continuous reduction but not yet kernel-checked, a pure-rational certificate
+reaches $\Cpol\le1.1094715$, $\Fx\le1.1923061$ ($88.77\%$ of the gap).
+\item[(iii)] \textbf{Exact $N{=}2$ transfer theorem (Lean 4.34.1).} An
+unconditional Bloch-sphere identity plus a kernel-checked conditional transfer
+theorem give, for radially symmetric two-electron densities, $\negEx\le C\Idens$
+with an explicit spin deficit that is strict whenever $J_{\mathrm{nonrad}}>0$.
+\end{enumerate}
+Two independent finite searches return no valid state with $R>C_1$: in the Gaussian-basis
+archive ($82$ valid states) the smallest gap is $C_1-R\simeq7.20\times10^{-7}$, while in the
+axisymmetric double Lane--Emden overlap scan ($58$ valid spacings) the closest refined
+converged record reaches $R=C_1-9.46\times10^{-17}$ (gap $C_1-R\simeq9.46\times10^{-17}$)
+at $\varepsilon=0.05$. The three results
+and the full comparison are summarized in Figure~\ref{fig:bounds} and Table~\ref{tab:compare}.
+
+\section{Normalization and the three conventions}
+\label{sec:norm}
+
+To prevent any ambiguity we fix, once and for all, three mutually exact
+conventions and state every bound in each.
+
+\paragraph{Spin-polarized constant $\Cpol$.}
+For a single fully polarized spin channel with $\negEx$ and $\Idens$ as in
+\eqref{eq:exdef}, $\Cpol$ is the least constant with
+\begin{equation}
+  \negEx[\Phi_\uparrow]\;\le\;\Cpol\int_{\RR^3}\rho_\uparrow(x)^{4/3}\,\dd x .
+\end{equation}
+
+\paragraph{Closed-shell unpolarized constant $\Cunpol$.}
+For a closed-shell determinant in which each spatial orbital is doubly occupied
+(not an arbitrary spin-unpolarized state), $\rho=2\rho_\uparrow$ and each spin
+channel contributes independently, so the corresponding constant is
+\begin{equation}
+  \Cunpol\;=\;2^{-1/3}\,\Cpol .
+\end{equation}
+
+\paragraph{Exchange enhancement factor $\Fx$.}
+Relative to the spin-polarized Dirac (local density approximation) exchange
+constant~\cite{Dirac1930}
+\begin{equation}
+  \Clda\;=\;\tfrac34(6/\pi)^{1/3}\;=\;0.9305257363\ldots,
+\end{equation}
+the enhancement factor is
+\begin{equation}
+  \label{eq:fxdef}
+  \Fx\;=\;\frac{\Cpol}{\Clda}\;=\;(32\pi/81)^{1/3}\,\Cpol
+  \;=\;\frac{\Cunpol}{\tfrac34(3/\pi)^{1/3}} ,
+\end{equation}
+the last equality being the equivalent closed-shell expression. The three
+constants are determined by a single moment, so a bound on any one fixes the
+other two.
+
+\paragraph{Lane--Emden benchmark.}
+The conjectured optimum is the Lane--Emden $n{=}3$ polytrope, with
+$C_1=\tfrac34(4\pi)^{1/3}M^{-2/3}$ where $M=2.018235950966\ldots$ is the enclosed
+mass at the first zero $\xi_1=6.896848619\ldots$. Numerically,
+\begin{equation}
+  \label{eq:c1}
+  \begin{aligned}
+  C_1&=1.0918171857861821\ldots,\qquad
+  C_1/2^{1/3}=0.8665758746\ldots,\\
+  \Fx(C_1)&=1.1733336792\ldots<1.174 ,
+  \end{aligned}
+\end{equation}
+reproducing the Perdew--Sun tight-exchange value $\Fx\le1.174$~\cite{PerdewSun2022}.
+Throughout, ``barrier'' denotes the explicit constant \eqref{eq:barrier}; the
+Lean theorems named below formalize the \emph{numerical} inequality
+$\Cpol<\barrier$ between explicit constants, not any analytic theory of the
+negative-correlation limit itself.
+
+\section{Main results}
+\label{sec:results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/bounds.pdf}
+  \caption{The spin-polarized exact-exchange constant $\Cpol$. Filled blue
+  markers are kernel-checked Lean~4.34.1 theorems; the open green marker is the
+  tightest exact-rational certificate (not yet in the kernel); open orange
+  markers are published general-density bounds; the purple star is the
+  conjectured Lane--Emden optimum $C_1$. The dashed line is the classical
+  negative-correlation barrier \eqref{eq:barrier}. Our scale-localized
+  Schur--Bochner bounds are the filled blue kernel theorems ($1.1844978$,
+  $1.1396978$, $1.1158556$) and the open green exact-rational certificate
+  ($1.1094715$); all four are the first Slater exchange bounds below the barrier.}
+  \label{fig:bounds}
+\end{figure}
+
+We keep three verification tiers strictly separate and never mix their constants
+in a single claim.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Spin-polarized exchange constant $\Cpol$, closed-shell $\Cunpol$, and
+  enhancement factor $\Fx$ for the constructions discussed here. Kernel-checked
+  rows are proven in the Lean~4.34.1 kernel; exact-rational rows are verified in
+  pure \texttt{fractions.Fraction} arithmetic and share the Lean-proved continuous
+  reduction but are not individually kernel-checked; literature and barrier rows
+  are external references. Dashes mark constants not applicable to a
+  general-density bound.}
+  \label{tab:compare}
+  \begin{tabular}{@{}l r r r l@{}}
+    \toprule
+    Construction / source & $\Cpol$ & $\Cunpol$ & $\Fx$ & Status \\
+    \midrule
+    Perdew--Sun conjecture $C_1$ & $1.0918172$ & $0.8665759$ & $1.1733337$ & conjectured optimum \\
+    Exact rational (14 channels)  & $\mathbf{1.1094715}$ & $0.8805881$ & $\mathbf{1.1923061}$ & \texttt{Fraction}; not in kernel \\
+    \textbf{Lean 4 (5 channels, this work)} & $\mathbf{1.1158556}$ & $\mathbf{0.8856552}$ & $\mathbf{1.1991668}$ & \textbf{kernel-checked} \\
+    Lean 4 (7 channels)           & $1.1396978$ & $0.9045788$ & $1.2247892$ & kernel-checked \\
+    Lean 4 (3 boxes)              & $1.1844978$ & $0.9401365$ & $1.2729339$ & kernel-checked \\
+    Classical barrier             & $1.2089940$ & --- & --- & additive-envelope limit \\
+    Ye Li 2026~\cite{Li2026}      & $1.2097$    & --- & $\approx 1.3000$ & general density \\
+    Lewin--Lieb--Seiringer 2022~\cite{Lewin2022} & $1.2490$ & --- & $1.3423$ & general density \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Tier 1: end-to-end machine-checked Lean 4.34.1 theorems}
+\label{sec:tier1}
+
+Under Lean~4.34.1 with Mathlib~v4.34.1, the flagship development (234 modules in
+\lean{Sub120/}; 256 modules once the \lean{Core/} import chain of its entry module
+\lean{Sub120MainBound.lean} is counted, and 290 for the whole suite reached from
+\lean{Main.lean}) rebuilds from source in isolation
+(build $1509.2$~s, build-and-audit $1516.4$~s) with zero \lean{sorry}, zero
+\lean{admit}, and zero \lean{native\_decide}. All seven exported declarations
+pass \lean{scripts/verify\_axioms.sh} and depend only on the standard three
+axioms \lean{[propext, Classical.choice, Quot.sound]}; a fresh regeneration
+reproduces all 234 Lean sources byte-for-byte. The headline theorems are
+{\small
+\begin{align}
+  \lean{slater\_exchange\_bound\_polarized\_11159:}\quad
+    &\negEx\le\tfrac{2789639}{2500000}\,\Idens=1.1158556\,\Idens, \\
+  \lean{slater\_exchange\_bound\_unpolarized\_08857:}\quad
+    &-2\,\Ex\le\tfrac{1107069}{1250000}\,\Idens_{\mathrm{unpol}}
+      =0.8856552\,\Idens_{\mathrm{unpol}}, \\
+  \lean{slater\_exchange\_enhancement\_factor\_11992:}\quad
+    &\negEx\le\tfrac{2997917}{2500000}\,\Clda\,\Idens \notag\\
+    &\qquad\;=1.1991668\,\Clda\,\Idens, \\
+  \lean{slater\_exchange\_enhancement\_factor\_lt\_120:}\quad
+    &\negEx\le\tfrac{6}{5}\,\Clda\,\Idens , \label{eq:ltonefive}
+\end{align}}%
+together with \lean{sub120\_enhancement\_factor\_lt\_six\_fifths}
+($\tfrac{2997917}{2500000}<\tfrac65$, strict margin
+$2083/2500000=8.332\times10^{-4}$),
+\lean{sub120\_bound\_lt\_prev\_signed\_bound} ($1.1158556<1.1396978$), and
+\lean{sub120\_bound\_lt\_classical\_neg\_corr\_barrier} ($\tfrac{2789639}{2500000}<\barrier$).
+The flagship bound closes $84.71\%$ of the gap from $1.2489926$ (Lewin--Lieb--Seiringer)
+to $C_1$; \eqref{eq:ltonefive} is the first machine-checked proof of $\Fx<6/5$ for
+all orthonormal orbital families.
+
+Two earlier Lean milestones form a clean progression (Table~\ref{tab:lean}): a
+three-box development (40 modules, 3 channels and none of them sign-changing,
+$\Cpol\le1.1844978$, $\Fx\le1.2729339$) and a seven-channel development
+(127 modules, 7 channels of which 6 are sign-changing and 1 is a single-sign box,
+$\Cpol\le1.1396978$, $\Fx\le1.2247892$). The flagship itself carries 5 channels,
+all of them sign-changing. Each is an independent isolated rebuild with the same
+three-axiom footing, not an incremental patch.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Progression of the end-to-end kernel-checked developments. All rebuild
+  in isolation under Lean~4.34.1 + Mathlib~v4.34.1 with zero \lean{sorry} and the
+  standard three axioms. ``Channels'' is written as ``total / sign-changing'': all
+  three windows of \lean{lean/} are single-sign boxes ($3/0$),
+  \lean{lean\_signed/} carries six sign-changing channels plus one single-sign
+  channel ($7/6$), and all five channels of \lean{Sub120/} are sign-changing
+  ($5/5$). $A=2$ is the dimensionless radial cutoff in all three developments.}
+  \label{tab:lean}
+  \begin{tabular}{@{}l r r r r r@{}}
+    \toprule
+    Development & Modules & Channels & $\Cpol$ & $\Fx$ & Gap closed \\
+    \midrule
+    3 boxes (\lean{lean/})            & 40  & 3 / 0 & $1.1844978$ & $1.2729339$ & $41.0\%$ \\
+    7 channels (\lean{lean\_signed/}) & 127 & 7 / 6 & $1.1396978$ & $1.2247892$ & $69.5\%$ \\
+    5 channels (\lean{Sub120/}) & 234 & 5 / 5 & $\mathbf{1.1158556}$ & $\mathbf{1.1991668}$ & $\mathbf{84.7\%}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Tier 2: exact-rational record certificate}
+\label{sec:tier2}
+
+The tightest bound we obtain is an exact-rational certificate
+(\lean{record\_cert.json}: 14 sign-changing channels, 41 shared endpoints, 697
+sectors, 924 radial segments, 62\,968 leaves, cutoff $A=4$, tree depth $21$):
+\begin{equation}
+  \Cpol\le\tfrac{2218943}{2000000}=1.1094715,\quad
+  \Cunpol\le0.8805881,\quad
+  \Fx\le\tfrac{11923061}{10000000}=1.1923061 ,
+\end{equation}
+closing $88.77\%$ of the Lewin--Lieb--Seiringer-to-$C_1$ gap and leaving $0.0176543$
+to $C_1$. The finite certificate is verified in pure \texttt{fractions.Fraction}
+arithmetic (no floating-point decisions) in $219.5$~s; the independent dense audit
+of $1\,998\,400$ sample points recorded in the project archive found no violation.
+This certificate
+uses the \emph{same} Lean-proved continuous reduction as Tier~1
+(\lean{scaleLocalized\_exchange\_bound\_of\_profiles}, Section~\ref{sec:method}),
+but the $14$-channel, $A{=}4$ finite certificate is \emph{not itself kernel-checked
+in Lean}; only the compact $5$-channel instance of Tier~1 has been carried into
+the kernel. We therefore report $1.1094715$ as an exact-rational bound and
+$1.1158556$ as the kernel-checked bound, and never substitute one for the other.
+The kernel-carrying $5$-channel certificate of Tier~1 carries its own archived
+sampling check: \lean{bounds\_push\_v3/spot\_check.py} evaluates the merged scaled
+bands at $2\,968\,974$ points ($2214$ radial values, $1341$ positive rays, binary64
+with \lean{scipy.special.sici}), finds zero positive residuals, and records a
+largest normalized residual of $-4.2\times10^{-23}$; the run is logged in
+\lean{bounds\_push\_v3/results.json} under the same JSON that feeds
+\lean{lean\_sub120\_cert.json}.
+
+\subsection{Tier 3: exact \texorpdfstring{$N=2$}{N=2} Bloch-sphere reduction and radial transfer theorem}
+\label{sec:tier3}
+
+A separate Lean~4.34.1 development treats the two-electron case exactly. The core
+modules (\lean{N2/}, 15 modules, 31 public theorems) and the bridge
+(\lean{N2Bridge/}, 18 modules, 54 public theorems) rebuild in isolation
+with zero \lean{sorry} and the standard three axioms throughout.
+
+\paragraph{Unconditional Bloch-sphere identity.}
+For any three-dimensional complex \lean{SlaterOrbitals 2}, writing
+$\gamma(x,y)=\rho(x)^{1/2}\rho(y)^{1/2}u(x)u(y)^*$ with $u(x)\in\mathbb{C}^2$ and
+Bloch vector $n(x)=\langle u(x)|\sigma|u(x)\rangle$, the Lean theorems
+\lean{blochVector\_norm\_sq} ($\abs{n}=1$ \emph{on the region $\rho(x)>0$};
+in Lean the vector is $n=\rho^{-1}(\rho n)$ under division in $\RR$, so it is
+declared to be $0$ on the vacuum set $\{\rho=0\}$, where the unit-norm statement
+is not asserted and the pointwise bound $\abs{n}\le1$ is used instead),
+\lean{density\_integral\_two}
+($\int\rho=2$), \lean{blochVector\_balance} ($\int\rho n=0$), and
+\lean{exchangeKernel\_eq\_bloch} give the pointwise exchange kernel
+$\tfrac12\rho(x)\rho(y)\bigl(1+n(x)\cdot n(y)\bigr)$, whence under finite Coulomb
+energy \lean{n2\_negExchangeEnergy\_bloch\_split} proves the exact splitting
+\begin{equation}
+  \label{eq:blochsplit}
+  \negEx\;=\;\tfrac12 D(\rho,\rho)\;+\;\tfrac12\sum_{\alpha=1}^{3}D(\rho n_\alpha,\rho n_\alpha),
+  \qquad D(f,g)=\tfrac12\iint_{\RR^3\times\RR^3}\frac{f(x)g(y)}{\abs{x-y}}\,\dd x\,\dd y .
+\end{equation}
+The factor $\tfrac12$ is carried inside $D$, matching the Lean definition
+\lean{coulombSelf}~$f=\tfrac12\int\text{\lean{pairTerm}}~f$; with it,
+\eqref{eq:blochsplit} is an identity and not merely a bound. For instance, on a
+unit uniform ball with $\int\rho=2$ one has $D(\rho,\rho)=12/5$, and the hedgehog
+field reproduces the known exchange value $\negEx=3/2$ exactly.
+
+\paragraph{Sharp dipole bounds.}
+The angular factor is controlled by a sharp $\mathbb{S}^2$ Coulomb dipole bound on
+the $\ell\ge1$ content (\lean{shellSpinIntegral\_le\_monopole\_dipole},
+\lean{shellForm\_covariance\_dipole} on the critical path), with the standalone
+surface-measure operator-norm theorem \lean{sphereArea\_coulomb\_L2\_dipole}
+carrying the sharp kernel constant $\tfrac{4\pi}{3}\,\min(r,s)/\max(r,s)^2$, and an
+elementary one-dimensional Robin--Sobolev dipole bound with cube constant
+$400/1089$.
+
+\paragraph{Exact radial split (an identity).}
+For a radially symmetric two-electron state with finite Coulomb energy,
+\lean{n2\_radial\_exchange\_monopole\_split} proves the equality
+\begin{equation}
+  \label{eq:n2monopole}
+  \negEx[\varphi]\;=\;\tfrac12\,N[\rho_{\mathrm{rad}}]
+    \;+\;\tfrac12\sum_{\alpha=1}^{3}D(\rho n_\alpha,\rho n_\alpha),
+\end{equation}
+in which the first term is the one-dimensional Newton self-energy of the radial
+density and the other three are three-dimensional Coulomb self-energies of the
+spin components $\rho n_\alpha$ of the Bloch vector. Equation~\eqref{eq:n2monopole}
+is an identity, not a bound; the estimate enters only in the next step, where the
+dipole analysis above is used to dominate the three spin terms. Throughout,
+hypotheses are kept exactly as Lean states them: radial symmetry of the density,
+\lean{FiniteCoulomb (density $\varphi$)}, and $\rho^{4/3}\in L^1$.
+
+\paragraph{Conditional radial transfer theorem.}
+Let \lean{OneElectronRadialCoulombBound}~$C$ denote the one-electron Newton bound
+for radially symmetric charge, i.e.\ the requirement that \emph{every} admissible
+unit-charge radial density $q$ satisfy $\mathrm{coulombSelf}\,q\le C\int q^{4/3}$;
+\lean{oneElectronRadialCoulombBound\_iff\_newton}
+proves it equivalent to \lean{OneElectronNewtonBound radialVolume}~$C$, which holds
+at $C=C_1=1.091817\ldots$. Then \lean{radialSlaterN2\_deficit} and
+\lean{radialSlaterN2\_bound} prove: for any three-dimensional complex
+\lean{SlaterOrbitals 2} with radially symmetric density, finite Coulomb energy,
+and $\rho^{4/3}\in L^1$, and any $C\ge27/25$ with
+\lean{OneElectronRadialCoulombBound}~$C$,
+\begin{equation}
+  \label{eq:n2transfer}
+  \negEx[\varphi]\;\le\;C\!\int\rho^{4/3}\;-\;\tfrac{1}{1000}\,J_{\mathrm{nonrad}}
+  \;\le\;C\!\int\rho^{4/3},
+\end{equation}
+where $J_{\mathrm{nonrad}}=\int\rho^{4/3}(1-a(r)^2)\ge0$ measures the departure of
+the Bloch field from purely radial ($a(r)=\abs{\langle n\rangle_{\mathbb{S}^2}}$).
+The first inequality is \emph{strict} as an improvement of the second only when
+$J_{\mathrm{nonrad}}>0$; on a state whose support is a union of disjoint radial
+shells carrying a shellwise-constant Bloch direction the defect vanishes, and the
+two inequalities then coincide.
+The Lean deficit constant is $\kappa_{\mathrm{Lean}}=1/1000$; the sharp-Young
+paper-level analysis gives the larger $\kappa=0.01260856\ldots$ (the difference
+$C_1(1-2^{-1/3})=0.2252413$ minus the angular dipole contribution $0.2126327$),
+whose full formalization awaits the three-dimensional spherical-harmonic
+expansion and the non-radial binary partition. A uniform-ball hedgehog
+counterexample shows binary-partition dominance can fail: the hedgehog exchange
+is $3/2$ while a balanced binary partition only reaches $147/100$; the monopole
+radial-partition part is formalized in Lean as
+\lean{uniformBall\_radial\_partition\_bound}~$\le7/5$. Equation~\eqref{eq:n2transfer}
+is stated as conditional on the one-electron radial bound and is the only
+$N{=}2$ claim; the sharp general-density constant $C_2$ remains open.
+
+\section{Method: the scale-localized Schur--Bochner positive kernel}
+\label{sec:method}
+
+The bounds of Tiers~1 and~2 come from a single mechanism that abandons
+additivity. Let $w:\RR\to\RR$ be a bounded measurable profile supported in a
+compact interval $[c,1]$, $0<c<1$, let $k>0$ be a frequency and $\lambda\ge0$ a
+length scale, and define the scale-localized Schur--Bochner kernel
+\begin{equation}
+  \label{eq:kernel}
+  K_{w,k}(x,y)=\int_0^\infty
+    w\!\Big(\tfrac{\lambda\rho(x)^{1/3}}{t}\Big)\,
+    w\!\Big(\tfrac{\lambda\rho(y)^{1/3}}{t}\Big)\,
+    \sinc(ktr)\,\dd t,
+  \qquad r=\abs{x-y}.
+\end{equation}
+Step windows $w_c=\mathbf{1}_{[c,1]}$ and signed step profiles
+$w=\sum_{i}v_i\mathbf{1}_{[\ell_i,h_i]}$ are the cases that are actually
+certified; they are \emph{not} required to be non-negative.
+
+Positivity of \eqref{eq:kernel} has two independent ingredients. First, for fixed
+$t>0$,
+\begin{equation}
+  \label{eq:sincft}
+  \sinc(ktr)=\frac{1}{4\pi}\int_{\mathbb{S}^2}e^{ikt\,\omega\cdot(x-y)}\,\dd\sigma(\omega),
+\end{equation}
+the Fourier transform of the normalized surface measure on the sphere of radius
+$kt$; hence $(x,y)\mapsto\sinc(kt\abs{x-y})$ is positive definite, because
+$\sum_{ij}c_ic_j\sinc(kt\abs{x_i-x_j})=\tfrac{1}{4\pi}\int_{\mathbb{S}^2}
+\bigl|\sum_ic_ie^{ikt\,\omega\cdot x_i}\bigr|^2\dd\sigma(\omega)\ge0$. Second, the
+window product is a rank-one kernel,
+$(x,y)\mapsto w(\lambda\rho(x)^{1/3}/t)\,w(\lambda\rho(y)^{1/3}/t)=\phi(x)\phi(y)$
+with real $\phi$, which is positive semidefinite for every real profile
+($\sum_{ij}c_ic_j\phi(x_i)\phi(x_j)=(\sum_ic_i\phi(x_i))^2\ge0$). What matters is
+positive semidefiniteness, \emph{not} pointwise non-negativity: a sign-changing
+profile has $\phi(x)\phi(y)<0$ on part of the domain and is still an admissible
+rank-one kernel. This is precisely why the signed step profiles below are
+legitimate. By the Schur product theorem the product of the two positive
+semidefinite kernels is again positive semidefinite at each $t$, and integration
+in $t$ against the non-negative weight $\dd t$ preserves positivity.
+
+Substituting $u=tr$ removes the physical length scale: with
+$a=\lambda\rho(x)^{1/3}r$ and $b=\lambda\rho(y)^{1/3}r$,
+\begin{equation}
+  \label{eq:kernel-dimensionless}
+  r\,K_{w,k}(x,y)=\int_0^\infty w\!\Big(\frac{a}{u}\Big)w\!\Big(\frac{b}{u}\Big)\sinc(ku)\,\dd u
+  \;=:\;\Delta_{w,k}(a,b).
+\end{equation}
+In Lean, \eqref{eq:kernel} is the definition \lean{channelKernel} and
+\eqref{eq:kernel-dimensionless} is \lean{channelKernel\_dimensionless}; the lemma
+\lean{scaleLocalized\_bochner\_nonneg} proves, under the integrability hypothesis
+$\rho^{4/3}\in L^1$ that the theorem takes as an explicit argument, that the
+pairing is integrable and non-negative,
+$\iint\abs{\gamma(x,y)}^2K_{w,k}(x,y)\ge0$, for every bounded measurable profile
+with compact support in $[c,1]$, $c>0$, $k>0$, $\lambda\ge0$. The companion lemma
+\lean{exchangeKernel\_bochner\_nonneg} in \lean{SlaterExchange.lean} is the
+general statement for a finite positive spectral measure $\nu$ and its Bochner
+kernel $(x,y)\mapsto\int\cos\langle\xi,x-y\rangle\,\dd\nu(\xi)$, with no profile
+and no scaling function; \eqref{eq:kernel} is the scale-localized instance built
+on a positive-definite frequency profile rather than a spectral measure.
+
+\paragraph{The compensated dual master bound.}
+Taking $\mu=\lambda\rho^{1/3}$ and
+$K=\sum_{\mathrm{ch}}\alpha_{\mathrm{ch}}K_{w_{\mathrm{ch}},k_{\mathrm{ch}}}$, the
+compensated dual reduction \lean{compensated\_exchange\_master\_bound}
+(\lean{SlaterExchange.lean}) gives, for any measurable $\mu\ge0$ and any kernel
+$K$ whose Slater pairing $\iint\abs{\gamma}^2K$ is integrable and non-negative,
+\begin{equation}
+  \label{eq:master}
+  \negEx\;\le\;\int\rho\,\mu
+    +\tfrac12\iint\rho(x)\rho(y)\Big[\tfrac{1}{\abs{x-y}}+K(x,y)-\mu(x)-\mu(y)\Big]_+ \dd x\,\dd y .
+\end{equation}
+The non-negativity hypothesis on the pairing is exactly what
+\lean{exchangeKernel\_bochner\_nonneg} and \lean{scaleLocalized\_bochner\_nonneg}
+supply, so \eqref{eq:master} is unconditional once \eqref{eq:kernel-dimensionless}
+holds. A non-negative envelope $p(a)$ controlling the bracket pointwise then
+yields $C\le\lambda+4\pi M/\lambda^2$ with $M=\int_0^A a\,p(a)\,\dd a$; the
+end-to-end statement from a profile family and an envelope to this constant is
+the theorem \lean{scaleLocalized\_exchange\_bound\_of\_profiles}
+(\lean{ScaleLocalizedBochner.lean}). Minimizing at
+$\lambda=(8\pi M)^{1/3}$ gives the cube bound
+\begin{equation}
+  \label{eq:cube}
+  C^3\;\le\;27\pi M .
+\end{equation}
+The certificate stores a rational number $\widehat C_{\mathrm{pol}}$ together with a
+rational upper bound $\pi_{\mathrm{up}}$ for $\pi$ such that
+$\widehat C_{\mathrm{pol}}^{\,3}\ge 27\,\pi_{\mathrm{up}}\,M$. Since
+$\pi_{\mathrm{up}}\ge\pi$ and $\widehat C_{\mathrm{pol}}\ge(27\pi M)^{1/3}$, the
+stored value is a rigorous upper bound for the optimal continuous constant
+$C\le(27\pi M)^{1/3}$; $\widehat C_{\mathrm{pol}}$ is a rounded-up certificate
+value, whereas $C$ is the constant the inequality \eqref{eq:cube} actually
+controls. For the flagship certificate
+$M=422105886485653/25769803776000000=0.0163798642$,
+$\pi_{\mathrm{up}}=3.141592654$ and
+$\widehat C_{\mathrm{pol}}=\tfrac{2789639}{2500000}=1.1158556$. Figure~\ref{fig:envelope}
+plots the envelope $p$ of this certificate and records the resulting constant.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/envelope.pdf}
+  \caption{The non-negative radial envelope $p(a)$ of the flagship kernel-checked
+  certificate (five signed step channels, cutoff $A=2$, 720 radial bins), read
+  from \lean{lean\_sub120\_cert.json}. Its first moment $M=\int_0^A a\,p(a)\,\dd a$
+  feeds the cube bound \eqref{eq:cube}, giving $\Cpol\le1.1158556$; the stored
+  rational is $\widehat C_{\mathrm{pol}}=\tfrac{2789639}{2500000}$.}
+  \label{fig:envelope}
+\end{figure}
+
+\paragraph{Dimensionless reduction and the finite certificate.}
+Because \eqref{eq:kernel} depends on $x,y$ only through the dimensionless pair
+$a=\lambda\rho(x)^{1/3}r$, $b=\lambda\rho(y)^{1/3}r$, the certificate lives on a
+one-dimensional grid. For a signed step profile
+$w=\sum_{i\in S}v_i\mathbf{1}_{[\ell_i,h_i]}$ with $0<\ell_i<h_i$ and a single
+frequency $k=1$, \eqref{eq:kernel-dimensionless} becomes the multi-band double sum
+\begin{equation}
+  \label{eq:step}
+  r\,K_{w,1}(x,y)=\sum_{i\in S}\sum_{j\in S}v_iv_j\,
+    \operatorname{band}\Big(\max\Big(\tfrac{a}{h_i},\tfrac{b}{h_j}\Big),\;
+                              \min\Big(\tfrac{a}{\ell_i},\tfrac{b}{\ell_j}\Big)\Big),
+\end{equation}
+where $\operatorname{band}(L,U)=\int_L^U\sinc(u)\,\dd u=\Si(U)-\Si(L)$ for $L<U$
+and $0$ otherwise. A pair $(i,j)$ contributes only under the support condition
+\begin{equation}
+  \label{eq:support}
+  \max\Big(\tfrac{a}{h_i},\tfrac{b}{h_j}\Big)<\min\Big(\tfrac{a}{\ell_i},\tfrac{b}{\ell_j}\Big);
+\end{equation}
+each contributing entry is a difference of two sine integrals, and the two indices
+run independently over the step bands of the same profile. This is the statement
+of \lean{channelKernel\_step\_dimensionless}. For a single box
+($\abs{S}=1$, $v_1=1$) it reduces to the ray formula
+$r\,K=\int_{\max(a,b)}^{\min(a,b)/c}\sinc(u)\,\dd u=H(a)+G(b)$, each term a sum of
+signed sine-integral contributions in one variable only. This single-box form
+holds on the overlap range $\max(a,b)<\min(a,b)/c$ alone; when the two boxes do
+not overlap the integral is empty and the formula is defined to be $0$ (the
+convention of \lean{Core/BoxWindows.lean}, where the window pair contributes only
+under the support condition and $0$ otherwise).
+
+The pointwise condition is the majorant inequality, in its exact cubic form
+\begin{equation}
+  \label{eq:majorant}
+  (ab)^3\bigl(1-a-b+r\,K\bigr)\;\le\;a^6 p(a)+b^6 p(b),
+  \qquad\text{i.e.}\qquad
+  1-a-b+r\,K\;\le\;p(a)\Big(\tfrac{a}{b}\Big)^3+p(b)\Big(\tfrac{b}{a}\Big)^3 ,
+\end{equation}
+checked on a dyadic subdivision of the triangle $b\le a$ with endpoint values,
+linear interpolation, and curvature upper bounds, net of the bilinear
+interpolation error.
+
+\paragraph{The step-profile tail.}
+For $a>A$ no envelope mass is needed. Integration by parts gives
+$\abs{\int_L^U\sinc(ku)\,\dd u}\le 2/(k^2L)$ (\lean{sincPrim\_tail\_bound}); for $k=1$
+and lower limit $L=\max(a/h_i,b/h_j)\ge a/h_i$, multiplication by $a$ shows that each
+pair $(i,j)$ of step bands contributes at most $2h_i\abs{v_iv_j}$ (in the reciprocal
+integer representation of \lean{Sub120Profiles.lean}, $h_i=1/l_i$), so the whole
+signed step profile with all channel amplitudes is dominated by one rational number,
+\begin{equation}
+  \label{eq:tail}
+  a\cdot r\,K(x,y)\;\le\;\tau:=\sum_{\mathrm{ch}}\alpha_{\mathrm{ch}}
+     \sum_{i,j\in S_{\mathrm{ch}}}2h_i\abs{v_iv_j},
+  \qquad\text{for } a>0 .
+\end{equation}
+Since $0<b\le a$ and $1-a-b+\tau/a\le 1-A+\tau/A$, the condition
+\begin{equation}
+  \label{eq:tailcond}
+  a\cdot r\,K\le\tau\le A(A-1),
+  \qquad\text{which is implied by}\qquad 1-A+\frac{\tau}{A}\le0 ,
+\end{equation}
+is \emph{sufficient} for the cutoff $A$ to be admissible; it is not claimed to be
+necessary. The Lean side uses exactly this sufficient form: the tail is discharged
+by \lean{Sub120.tail\_sound} and \lean{Sub120.tail\_cell} on the integer pair grid
+of the cover, never by an appeal to optimality.
+For the flagship certificate $A=2$ and
+$\tau=112970458669771/56822417326080=1.9881319<2=A(A-1)$, with residual
+$1-2+\tau/2=-0.0059341<0$. This is a statement about the whole signed step profile
+with its full double sum, formalized as \lean{Sub120.tail\_sound} and
+\lean{Sub120.tail\_cell}; it is \emph{not} the single-box estimate
+$2A_{\mathrm{ch}}/(k_{\mathrm{ch}}^2A)$ that arises from treating each channel as
+one box, which is far weaker and would not close at $A=2$.
+
+The flagship certificate uses $167$ sectors, a depth-$18$ axis interval tree, and a
+cover decomposed into chunks; the Lean side consumes exactly the data emitted to
+\lean{lean\_sub120\_cert.json}, and \lean{Sub120Inputs.lean} regenerates
+byte-identically with that JSON (likewise \lean{SignedInputs.lean} with
+\lean{lean\_signed\_cert.json}), so the kernel and the independent
+\texttt{fractions.Fraction} verifier consume the same channel, knot, and sector
+data.
+
+\section{Lower bounds on the supremum: counterexample searches}
+\label{sec:search}
+
+The certificates bound $R$ from above; two independent variational searches probe
+it from below, and neither exceeds $C_1$ (Figure~\ref{fig:search}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/search.pdf}
+  \caption{Finite counterexample searches relative to $C_1$. (a) The $82$ valid
+  states of the Gaussian-basis archive ($N\in\{1,2,3,4,6,8\}$; real and complex),
+  plotting $C_1-R$ on a logarithmic axis. Four of the $86$ archived records are
+  excluded by the campaign's own precision marker (double-precision pseudo-peaks
+  whose numerator collapses under $50$-digit recomputation); no record is excluded
+  because of the value or sign of $C_1-R$, and in this bundled dataset every valid
+  state lies below $C_1$ (\lean{make\_figures.py} computes counts and plots any
+  $C_1-R\le0$ records dynamically from its input).
+  The closest is $C_1-R=7.2\times10^{-7}$, reached by the single-centre Lane--Emden
+  radial fit (\lean{lane}: $N=1$, $M=10$ Gaussian primitives, radial geometry; the
+  duplicate archive record \lean{radial\_10} reports the same value); next come the
+  smaller single-centre fits at $9.7\times10^{-7}$ ($M=8$) and
+  $2.1\times10^{-6}$ ($M=6$), and the $d=24$ droplet replicas at
+  $2.1\times10^{-6}$.
+  (b) The double Lane--Emden overlap scan: $C_1-R$ versus the overlap parameter
+  $\varepsilon$ (log--log), plotting the $58$ valid spacings out of $59$ recorded
+  ($39$ refined-converged plus $19$ base-grid spacings without a refinement record;
+  the single non-converged refinement at $\varepsilon=6.5$ is excluded from both the
+  counts and the plotted curve by that flag alone), following the micro-overlap law
+  $C_1-R\sim5.9999\times10^{-9}\,\varepsilon^6$ down to $9.46\times10^{-17}$ at
+  $\varepsilon=0.05$. Data from
+  \lean{paper/data/search\_gaussian\_states.json} and
+  \lean{paper/data/search\_spectral\_droplets.json}, exported from
+  \lean{search\_gaussian/results.json} and \lean{search\_spectral/droplets.log} of
+  the original study archive.}
+  \label{fig:search}
+\end{figure}
+
+\paragraph{Gaussian multi-center bases.}
+An archive of $86$ normalized single-determinant states spanning atomic ($s,p,d$),
+vortex, core--halo, multi-center, and Lane--Emden droplet-replica families for
+$N\in\{1,2,3,4,6,8\}$ was optimized on the Grassmann manifold and validated with two
+independent quadratures and a $50$-digit exchange recomputation. The largest ratio
+is $R=1.0918164659842782=C_1-7.20\times10^{-7}$; single-center bases approach $C_1$
+monotonically as the basis grows. These are variational values on finite
+configurations and bound only the supremum from below.
+
+\paragraph{Axisymmetric spectral and multipole expansions.}
+Eighteen real and complex spectral optimizations all fall below $C_1$, the
+smallest gap being $4.57\times10^{-5}$; the double Lane--Emden overlap scan
+contributes $59$ recorded overlap spacings of which $58$ are valid ($39$ refined-converged
+plus $19$ base-grid spacings without a refinement entry, with the single non-converged
+refinement at $\varepsilon=6.5$ excluded), all below $C_1$ down to
+$C_1-R=9.46\times10^{-17}$ at $\varepsilon=0.05$, with the micro-overlap asymptotic
+$\Delta R=-5.99993416\times10^{-9}\,\varepsilon^6+O(\varepsilon^7)$. Separately, an
+exact homogeneous Bochner dual brackets the uniform-density ratio in
+$[1.0242,\,1.0317]$, showing how far Bochner slack pushes below the additive
+obstruction on that special case. As with the Gaussian search, these are finite
+bases and finite configurations: they do not establish a global extremum and do
+not exclude higher ratios on uncovered constructions.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Two unit systems must be kept apart when the bounds are compared with the
+barrier. In $\Cpol$ units the Lean~4 theorem gives $\Cpol\le1.1158556$ and the
+exact-rational certificate $\Cpol\le1.1094715$, both below the barrier
+$\barrier=1.2089940$; equivalently, in $\Fx$ units,
+$\Fx\le1.1991668<6/5$ (Lean~4) and $\Fx\le1.1923061$ (exact rational), below the
+$\Fx$-unit barrier $2(\pi/6)^{2/3}=1.2992590$. These are, to our knowledge, the
+first Slater exact-exchange bounds proven below the classical negative-correlation
+barrier in either unit system.
+Because any purely additive envelope saturates at that value, the result is
+evidence that the scale-localized Schur--Bochner construction captures a genuinely
+non-additive mechanism: the signed step windows, legitimized by the Schur product
+theorem acting on the positive-definite $\sinc$ kernel, let the pair term be
+controlled without a one-point majorant.
+
+Several limitations are intrinsic and we state them plainly. The certificates
+deliver an upper bound only; they exhibit no density attaining it, and whether the
+true optimum equals the Lane--Emden value $C_1$ is entirely open. The record
+constant $1.1094715$ lies below the additive homogeneous floor $1.2089940$ and so
+rules out the class of envelopes separated in $a,b$ alone, but this is not
+evidence of convergence to $C_1$; the remaining gap to $C_1$ is $0.0176543$. The
+$14$-channel, $A{=}4$ record certificate shares the Lean-proved continuous
+reduction but is not itself kernel-checked, so it is reported strictly as an
+exact-rational result. The $N{=}2$ transfer theorem \eqref{eq:n2transfer} is
+conditional on the one-electron radial Newton bound and covers only radially
+symmetric densities; the sharp spin deficit $\kappa=0.0126$ is formalized only at
+the conservative value $1/1000$, and the sharp general-density constant $C_2$,
+together with the full three-dimensional spherical-harmonic and non-radial
+analysis, remains to be machine-checked.
+
+\section*{AI-assistance statement}
+\label{sec:ai}
+
+This work was produced by one human researcher with substantial assistance from
+three AI systems, \textbf{Gemini}, \textbf{Claude} and \textbf{GPT}, and the
+division of responsibility is stated here in full.
+
+\textbf{Keqin Hu} (Oasis Era) set the research direction and the verification
+standard, designed and ran the numerical campaigns, took the decisions recorded in
+the development log, and bears the human academic responsibility for every claim
+in this paper, for its correctness, and for its adherence to publication norms.
+Correspondence: \PaperEmail.
+
+The three AI systems contributed to the mathematical derivation and the
+manuscript, to the Lean~4 formalization and its axiom auditing, to the numerical
+search and certificate-checking code, and to review passes over the text, the
+certificates and the figure data; their outputs were used as working material,
+not as authority. No AI system is an author of this paper. Every machine-checked
+statement is backed by a Lean~4 theorem whose axiom dependencies are audited, and
+every numerical statement is backed by a checked-in record, so the claims rest on
+those artifacts and on the human author's decisions rather than on the standing
+of any of these systems.
+
+\appendix
+
+\section{Reproducibility and formalization}
+\label{app:repro}
+
+\paragraph{Toolchain and versions.}
+The historical builds reported in this paper used Lean~4.34.1 with
+Mathlib~v4.34.1~\cite{deMoura2021,mathlib2020}; all build times quoted here
+(e.g.\ the $1509.2$~s flagship rebuild) are measurements of those Lean~4.34.1
+builds. The public FormalChem repository carries the port of the same statements
+to Lean~4.36.0 with Mathlib~v4.36.0, and the audit commands below run on that
+port. Each development rebuilds from source in isolation and then runs an axiom
+audit; every exported theorem depends only on
+\lean{[propext, Classical.choice, Quot.sound]} and contains no \lean{sorry},
+\lean{admit}, or \lean{native\_decide} (Table~\ref{tab:modules}). Independent
+byte-identical regeneration of the Lean sources is confirmed for the flagship
+development.
+
+\paragraph{Module accounting.}
+Three module counts appear in this paper and in the repository, and they measure
+different things. (i) $234$ is the number of Lean modules in \lean{Sub120/}, the
+certificate development that carries the flagship bound. (ii) $256$ is the
+flagship entry module \lean{Sub120/Sub120MainBound.lean} together with its
+\lean{Core/} import chain ($234+22$). (iii) $290$ is the whole
+\lean{Conjectures.PerdewSunFx} development reached from \lean{Main.lean}, i.e.\
+(ii) plus the $18$ modules of \lean{N2Bridge/}, the $15$ of \lean{N2/} and the
+root module itself ($234+22+18+15+1=290$). A bound quoted with ``$234$ modules''
+therefore refers to the certificate development alone, never to the whole suite.
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Lean~4.34.1 developments: module counts, exported public theorems, and
+  axiom-audit status. ``Public thms'' is not one uniform count: for
+  \lean{lean/}, \lean{lean\_signed/} and \lean{Sub120/} it is the number of
+  top-level theorems exported by the single entry module (5, 5 and 7
+  respectively), whereas for \lean{N2/} and \lean{N2Bridge/} it is
+  the number of audited public theorems across all modules (31 and 54).
+  ``Three axioms'' abbreviates \lean{[propext, Classical.choice, Quot.sound]}.}
+  \label{tab:modules}
+  \begin{tabular}{@{}l r r l@{}}
+    \toprule
+    Development & Modules & Public thms & Audit \\
+    \midrule
+    \lean{lean/} (3-box)                 & 40  & 5  & PASS, three axioms, zero \lean{sorry} \\
+    \lean{lean\_signed/} (7-channel)      & 127 & 5  & PASS, three axioms, zero \lean{sorry} \\
+    \lean{Sub120/} (5-channel, flagship) & 234 & 7  & PASS, three axioms, zero \lean{sorry} \\
+    \lean{N2/} ($N{=}2$ core)       & 15  & 31 & PASS, three axioms, zero \lean{sorry} \\
+    \lean{N2Bridge/} ($N{=}2$ transfer) & 18 & 54 & PASS, three axioms, zero \lean{sorry} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Kernel rebuild and axiom audit.}
+From the FormalChem repository root, build the flagship and radial transfer
+modules with Lean~4.36.0 and Mathlib~v4.36.0:
+\begin{quote}\footnotesize\ttfamily
+LEAN\_NUM\_THREADS=4 lake build Conjectures.PerdewSunFx.Main
+\end{quote}
+For example, audit the enhancement-factor theorem with
+\begin{quote}\footnotesize\ttfamily
+bash scripts/verify\_axioms.sh --profile standard\_only \textbackslash\\
+\hspace*{1em}Conjectures.PerdewSunFx.Sub120.Sub120MainBound \textbackslash\\
+\hspace*{1em}PerdewSunFx.Sub120.slater\_exchange\_enhancement\_factor\_11992
+\end{quote}
+
+\paragraph{Exact-rational verification.}
+The certificates are checked in pure \texttt{fractions.Fraction} arithmetic by the
+archived verifier (two fixed CPU cores, no GPU), using the following paths relative to the archive root:
+\begin{quote}\footnotesize\ttfamily
+python3 -B bounds\_push/verify\_lean\_cert.py \textbackslash\\
+\hspace*{1em}bounds\_push\_v3/lean\_sub120\_cert.json \quad(24.3\,s)\\
+python3 -B bounds\_push/verify\_lean\_cert.py \textbackslash\\
+\hspace*{1em}bounds\_push\_v2/record\_cert.json \quad(219.5\,s)
+\end{quote}
+Both exit cleanly, revalidating the tree encoding, every leaf predicate, the
+moment identity, the cube bound \eqref{eq:cube}, the three constant inequalities,
+and the tail residual.
+
+\paragraph{Counterexample searches.}
+The Gaussian campaign archives $86$ states (\lean{search\_gaussian/}); the
+axisymmetric campaign records $18$ spectral optimizations and $59$ overlapping
+double-droplet spacings, $58$ of them valid ($39$ refined-converged plus $19$
+base-grid spacings without a refinement entry, with $1$ non-converged refinement
+at $\varepsilon=6.5$ excluded)
+(\lean{search\_spectral/}); the four analytic routes, including the homogeneous
+Bochner dual bracket $[1.0242,1.0317]$, are in \lean{bounds\_analysis/}. Each
+directory carries its own reproduction commands and summary. The records that
+actually feed Figure~\ref{fig:search} are checked in as plain-text JSON under
+\texttt{paper/data/} (see the data-availability paragraph below), so the figure
+can be regenerated from the public repository alone.
+
+\paragraph{Data and code availability.}
+The Lean sources, exact certificates, figure script and figure data are under
+\texttt{Conjectures/PerdewSunFx/} in FormalChem (\RepoURL). The two certificate
+files are in \texttt{certificates/}. Figure~\ref{fig:search} reads two plain-text
+JSON exports of the original search archive, checked into the repository:
+\texttt{paper/data/search\_gaussian\_states.json} (the $86$ archived Gaussian
+records with their validity status) and
+\texttt{paper/data/search\_spectral\_droplets.json} (the $59$ overlap spacings with
+their refinement and convergence flags); \texttt{paper/data/README.md} records how
+they were exported. From \texttt{Conjectures/PerdewSunFx/paper/} the command
+\begin{quote}\footnotesize\ttfamily
+python3 -B make\_figures.py
+\end{quote}
+regenerates \texttt{figures/bounds.pdf}, \texttt{figures/envelope.pdf} and
+\texttt{figures/search.pdf} from \texttt{certificates/} and \texttt{paper/data/}
+with no external input; passing \texttt{--search-archive~DIR} instead re-derives
+Figure~\ref{fig:search} from an unpacked copy of the original study archive. The
+script exits with an explicit error if either data file is missing. The Zenodo
+accession for the full search archive is pending.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}

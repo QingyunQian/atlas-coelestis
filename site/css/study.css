@@ -1,0 +1,44 @@
+#stargazer-study {
+  background:linear-gradient(#08172ae8,#0a182bf7),url(../assets/nebula.webp) center/cover;
+  color:var(--ivory);width:min(1020px,95vw);max-width:none;box-sizing:border-box;
+  max-height:95dvh;overflow:auto;overscroll-behavior:contain;padding:16px 21px;
+  border:1px solid var(--brass);box-shadow:inset 0 0 0 5px #102235,inset 0 0 0 6px var(--gold-soft),0 25px 100px #0009;
+  text-align:center;font:15px/1.5 var(--serif);
+}
+#stargazer-study::backdrop {background:#000916bd}
+#stargazer-study header {position:relative;padding:2px 35px 10px}
+#stargazer-study header small {color:var(--gold);font:11px Georgia;letter-spacing:.26em}
+#stargazer-study h2 {font:36px/1.25 var(--script);margin:4px 0 0}
+#stargazer-study button,#stargazer-study select {cursor:pointer;min-height:40px;font:inherit;background:transparent;color:var(--gold);border:1px solid var(--gold-soft);padding:5px 12px}
+#stargazer-study button:is(:focus-visible,:hover,.lit) {background:#c1944924;border-color:currentColor}
+#stargazer-study header button {position:absolute;top:0;right:0;border:0;font-size:25px}
+#stargazer-study .std-back {margin-top:12px;border:none}
+#stargazer-study nav {display:flex;gap:7px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+#stargazer-study:is([data-leaf=letters],[data-leaf=recent],[data-leaf=errata]) {width:min(690px,95vw)}
+.std-leaf {
+  background:linear-gradient(95deg,#61391126,#ffefc44d 12% 86%,#79442122),url(../assets/notebook-leaf.webp) center/cover #ecd6ad;
+  color:var(--ink-page);box-shadow:inset 0 0 22px #7e472466,0 10px 18px #050b1799;
+  padding:clamp(20px,4vw,44px);text-align:left;font:18px/1.75 var(--serif);overflow-wrap:anywhere
+}
+.std-leaf h3,.std-leaf i {font:32px/1.4 var(--script);margin:0}
+.std-leaf p {margin:12px 0 20px}
+.std-leaf i,.std-leaf time {display:block;text-align:right}
+.std-leaf small,.std-leaf time {font:14px/1.6 var(--serif);color:#70422b}
+.std-leaf .atlas-plate {width:175px;max-height:14dvh;display:block;margin:0 auto 12px}
+#stargazer-study .std-leaf :is(button,a) {display:block;box-sizing:border-box;width:100%;text-align:left;border:0;border-top:1px solid #734c2966;color:#733923;padding:9px 2px;font-size:16px;outline-color:#733923}
+.std-stream {position:relative;background:linear-gradient(#06132455,#081526a6),url(../assets/galactic-dust.webp) center/cover;margin:12px 0;border-block:1px solid var(--gold-soft)}
+.std-stream canvas {display:block;width:100%;height:clamp(195px,35dvh,365px);cursor:crosshair}
+.std-stream b {position:absolute;top:6px;left:16px;font:italic 35px Georgia;color:var(--gold);pointer-events:none}
+.std-lanes,.std-controls {display:flex;justify-content:center;align-items:center;gap:15px}
+.std-controls input {flex:1;min-width:35px;accent-color:var(--gold)}
+.std-controls time {font:13px var(--mono)}
+.std-citation {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:12px 0}
+#stargazer-study .std-citation select {background:var(--ink-deep);width:100%;text-overflow:ellipsis}
+.std-citation p {grid-column:1/-1;font:italic 16px/1.45 var(--serif);margin:4px 0;min-height:3em;overflow-wrap:anywhere}
+#stargazer-study .std-content>small {font-size:13px;color:#bbcad8}
+@media(max-width:780px){
+  #stargazer-study {padding:12px 14px}
+  .std-lanes,.std-controls {gap:7px;font-size:13px}
+  .std-controls time {font-size:11px}
+  .std-leaf {font-size:16px}
+}
