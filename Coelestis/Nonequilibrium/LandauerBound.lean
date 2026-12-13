@@ -38,6 +38,13 @@ the second law, which is derived.
 * `work_ge_neqFreeEnergy_change`: with a system Hamiltonian `H_S` and work
   `W = ΔTr(ρ_S H_S) + Q` (`work`, energy conservation for the driven unitary), `W ≥ ΔF` with
   the nonequilibrium free energy `F(ρ) = Tr(ρ H_S) − k_B T S(ρ)` (`neqFreeEnergy`).
+* `entropy_balance_exact`: exact entropy balance, `I(S':R') = (S(σ'_R) − S(σ)) − (S(ρ) − S(ρ'_S))`,
+  from unitary invariance and additivity on product states.
+* `reservoir_relative_entropy_eq`: reservoir relative-entropy identity,
+  `D(σ'_R ‖ γ) = β Q − (S(σ'_R) − S(γ))`, from `QM.Finite.qRelativeEnt_gibbsState` and
+  `QM.Finite.freeEnergy_gibbsState` (finite because `γ` has full rank).
+* `landauer_exact`: exact Reeb–Wolf Landauer equality (Theorem 3),
+  `β Q = (S(ρ) − S(ρ'_S)) + I(S':R') + D(σ'_R ‖ γ)`.
 
 **Why the erasure bound keeps the residual entropy `S(ρ'_S)`.** With a finite reservoir at
 `T > 0` the Gibbs state has full rank, so `ρ ⊗ γ` and its unitary image have full rank whenever
@@ -46,8 +53,8 @@ Reeb and Wolf prove; it is not formalized here). A hypothesis "the final system 
 would therefore be vacuous for a maximally mixed initial bit; the bound is stated with the entropy
 left in the bit instead, and gives `k_B T ln 2` in the limit of a perfect reset.
 
-**Not covered here.** The equality/near-equality conditions and finite-size corrections of
-Reeb–Wolf; the third-law no-go above; infinite-dimensional reservoirs; initial system–reservoir
+**Not covered here.** The saturation characterization (`β Q = ΔS ↔ τ = ρ'_S ⊗ γ`) and
+finite-size corrections of Reeb–Wolf; the third-law no-go above; infinite-dimensional reservoirs; initial system–reservoir
 correlations; Markovian (master-equation) or stochastic-thermodynamics models of erasure; the
 logical-irreversibility argument in Landauer's original paper. The vendored
 `Englib.Nanotechnology.Landauer` concerns Landauer's *conductance* formula and is unrelated.
@@ -57,7 +64,10 @@ the final state gives `S(ρ) + S(γ) = S(τ) ≤ S(ρ'_S) + S(σ'_R)`. The Gibbs
 `F_eq ≤ Tr(σ'_R H_R) − β⁻¹ S(σ'_R)`, with equality at `γ`, gives `S(σ'_R) − S(γ) ≤ β Q`. Together:
 `S(ρ) − S(ρ'_S) ≤ β Q`. Additivity on products comes from Physlib's identity of the mutual
 information with a relative entropy, `I(ρ ⊗ σ) = D(ρ ⊗ σ ‖ ρ ⊗ σ) = 0`. The erasure corollaries
-use `S(uniform) = log |dS|`.
+use `S(uniform) = log |dS|`. For the exact Reeb–Wolf equality, unfolding `qMutualInfo` with
+unitary invariance and product additivity yields `I(S':R') = ΔS_R − ΔS`, while
+`qRelativeEnt_gibbsState` and `freeEnergy_gibbsState` give `D(σ'_R ‖ γ) = β Q − ΔS_R`; adding
+the two identities gives `β Q = ΔS + I(S':R') + D(σ'_R ‖ γ)`.
 -/
 
 namespace Coelestis.Nonequilibrium
@@ -214,6 +224,56 @@ theorem work_ge_neqFreeEnergy_change {dS dR : Type*} [Fintype dS] [DecidableEq d
       work HS H ρ (gibbsState hH (kB * T)⁻¹) (U ◃ (ρ ⊗ᴹ gibbsState hH (kB * T)⁻¹)) := by
   have h := landauer_bound hH hkB hT ρ U
   unfold neqFreeEnergy work
+  linarith
+
+/-- **Exact entropy balance.** If system and reservoir start uncorrelated, in `ρ ⊗ σ`, and
+evolve by a joint unitary `U`, the final system–reservoir quantum mutual information equals the
+reservoir entropy increase minus the system entropy decrease:
+`I(S':R') = (S(σ'_R) − S(σ)) − (S(ρ) − S(ρ'_S))`. -/
+theorem entropy_balance_exact {dS dR : Type*} [Fintype dS] [DecidableEq dS] [Fintype dR]
+    [DecidableEq dR] (ρ : MState dS) (σ : MState dR) (U : 𝐔[dS × dR]) :
+    qMutualInfo (U ◃ (ρ ⊗ᴹ σ)) =
+      (Sᵥₙ (U ◃ (ρ ⊗ᴹ σ)).traceLeft - Sᵥₙ σ) -
+        (Sᵥₙ ρ - Sᵥₙ (U ◃ (ρ ⊗ᴹ σ)).traceRight) := by
+  unfold qMutualInfo
+  rw [Sᵥₙ_uConj, Sᵥₙ_prod]
+  ring
+
+/-- **Reservoir relative-entropy identity.** For a finite reservoir starting in its Gibbs state
+`γ = e^{−βH}/Z` (`β > 0`) and ending in any state `σ'`, the quantum relative entropy to `γ`
+equals `β Q − (S(σ') − S(γ))`. Since `γ` has full rank (`gibbs_posDef`), `𝐃(σ'‖γ) ≠ ⊤`, so
+`.toReal` represents the relative entropy without truncation. -/
+theorem reservoir_relative_entropy_eq {dR : Type*} [Fintype dR] [DecidableEq dR] [Nonempty dR]
+    {H : Matrix dR dR ℂ} (hH : H.IsHermitian) {β : ℝ} (hβ : 0 < β) (σ' : MState dR) :
+    (𝐃(σ'‖gibbsState hH β)).toReal =
+      β * heat H (gibbsState hH β) σ' - (Sᵥₙ σ' - Sᵥₙ (gibbsState hH β)) := by
+  calc
+    (𝐃(σ'‖gibbsState hH β)).toReal =
+        β * ((trace (σ'.M.mat * H)).re - β⁻¹ * Sᵥₙ σ' -
+          ((trace ((gibbsState hH β).M.mat * H)).re - β⁻¹ * Sᵥₙ (gibbsState hH β))) := by
+      rw [qRelativeEnt_gibbsState hH hβ σ', freeEnergy_gibbsState hH hβ]
+    _ = β * ((trace (σ'.M.mat * H)).re - (trace ((gibbsState hH β).M.mat * H)).re) -
+          (β * β⁻¹) * (Sᵥₙ σ' - Sᵥₙ (gibbsState hH β)) := by
+      ring
+    _ = β * heat H (gibbsState hH β) σ' - (Sᵥₙ σ' - Sᵥₙ (gibbsState hH β)) := by
+      rw [mul_inv_cancel₀ hβ.ne', one_mul]
+      rfl
+
+/-- **Exact Landauer equality (Reeb–Wolf, Theorem 3).** For an initially uncorrelated finite
+system `ρ` and thermal reservoir `γ = e^{−βH}/Z` (`β > 0`) evolving under a joint unitary `U`,
+the dissipated heat obeys
+`β Q = (S(ρ) − S(ρ'_S)) + I(S':R') + D(σ'_R ‖ γ)`.
+Both extra terms are nonnegative, isolating the two sources of irreversibility: final
+system–reservoir correlations and displacement of the reservoir from thermal equilibrium. -/
+theorem landauer_exact {dS dR : Type*} [Fintype dS] [DecidableEq dS] [Fintype dR]
+    [DecidableEq dR] [Nonempty dR] {H : Matrix dR dR ℂ} (hH : H.IsHermitian) {β : ℝ}
+    (hβ : 0 < β) (ρ : MState dS) (U : 𝐔[dS × dR]) :
+    β * heat H (gibbsState hH β) (U ◃ (ρ ⊗ᴹ gibbsState hH β)).traceLeft =
+      (Sᵥₙ ρ - Sᵥₙ (U ◃ (ρ ⊗ᴹ gibbsState hH β)).traceRight) +
+        qMutualInfo (U ◃ (ρ ⊗ᴹ gibbsState hH β)) +
+        (𝐃((U ◃ (ρ ⊗ᴹ gibbsState hH β)).traceLeft‖gibbsState hH β)).toReal := by
+  have hI := entropy_balance_exact ρ (gibbsState hH β) U
+  have hD := reservoir_relative_entropy_eq hH hβ (U ◃ (ρ ⊗ᴹ gibbsState hH β)).traceLeft
   linarith
 
 end Coelestis.Nonequilibrium

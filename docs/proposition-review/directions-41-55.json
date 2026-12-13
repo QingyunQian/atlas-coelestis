@@ -1175,7 +1175,7 @@
     "assumptions": "有限维热库，厄米 H_R，β>0，初态为 Gibbs 态 γ，末态 σ' 任意。",
     "conclusion": "S(σ')−S(γ) ≤ β·Q，Q=Tr(σ'H_R)−Tr(γH_R)。",
     "gap": "只针对热库本身；由 SM-02 的 Gibbs 变分原理得到，不涉及系统。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L121",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L131",
     "role": "supporting"
   },
   {
@@ -1183,8 +1183,8 @@
     "lean": "Coelestis.Nonequilibrium.entropy_balance",
     "assumptions": "系统与热库初态为乘积态 ρ⊗σ（σ 任意），经联合幺正 U 演化。",
     "conclusion": "S(ρ)+S(σ) ≤ S(ρ'_S)+S(σ'_R)。",
-    "gap": "依赖初始无关联；未给出互信息的等式形式。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L135",
+    "gap": "依赖初始无关联；互信息等式形式见 NE-13.8。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L145",
     "role": "supporting"
   },
   {
@@ -1192,8 +1192,8 @@
     "lean": "Coelestis.Nonequilibrium.landauer_bound",
     "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。k_B>0，T>0。",
     "conclusion": "k_B T (S(ρ)−S(ρ'_S)) ≤ Q（Reeb–Wolf 形式的 Landauer 原理）。",
-    "gap": "未含 Reeb–Wolf 有限尺寸修正与取等条件；热库须有限维且初始为热态、无初始关联。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L145",
+    "gap": "精确保守等式见 NE-13.10；未含 Reeb–Wolf 有限尺寸修正与取等充要刻画；热库须有限维且初始为热态、无初始关联。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L155",
     "role": "result"
   },
   {
@@ -1202,7 +1202,7 @@
     "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。初态为分布 p 的对角态，且假设末态系统边缘为分布 p' 的对角态。",
     "conclusion": "k_B T (H(p)−H(p')) ≤ Q，Shannon 熵以 nat 计。",
     "gap": "末态对角是显式假设；无主方程或随机热力学模型。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L164",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L174",
     "role": "result"
   },
   {
@@ -1211,7 +1211,7 @@
     "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。系统为一个比特，初态最大混合。",
     "conclusion": "k_B T ln2 − k_B T S(ρ'_S) ≤ Q；完美复位时即 k_B T ln2。",
     "gap": "保留残余熵项：有限热库下无法精确复位到纯态（第三定律型结论，未形式化），故不以纯末态为假设。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L178",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L188",
     "role": "result"
   },
   {
@@ -1220,7 +1220,7 @@
     "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。系统为 n 比特寄存器 Fin n→Fin 2，初态最大混合。",
     "conclusion": "n·k_B T ln2 − k_B T S(ρ'_S) ≤ Q。",
     "gap": "同 NE-13.5，保留残余熵项。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L192",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L202",
     "role": "result"
   },
   {
@@ -1229,7 +1229,34 @@
     "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），初态 ρ⊗γ，γ 为 β=1/(k_B T) 的 Gibbs 态，过程为任意联合幺正 U；Q 为热库平均能量增量。系统哈密顿量 H_S 任意矩阵；功 W 定义为系统能量变化加 Q。",
     "conclusion": "F(ρ'_S)−F(ρ) ≤ W，F(ρ)=Tr(ρH_S)−k_B T S(ρ)。",
     "gap": "W 按能量守恒定义（驱动幺正注入的总能量），而非由外部驱动协议导出；H_S 未要求厄米。AI 对照声明与定义的工作底稿，不是人工科学审核。",
-    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L208",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L218",
+    "role": "result"
+  },
+  {
+    "id": "NE-13.8",
+    "lean": "Coelestis.Nonequilibrium.entropy_balance_exact",
+    "assumptions": "有限维系统与热库初态为无关联乘积态 ρ⊗σ（σ 任意），经联合幺正 U 演化。",
+    "conclusion": "末态量子互信息 I(S':R') = (S(σ'_R)−S(σ)) − (S(ρ)−S(ρ'_S))。",
+    "gap": "由 von Neumann 熵的幺正不变性与乘积态可加性直接推出；依赖初始无关联假设。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L233",
+    "role": "supporting"
+  },
+  {
+    "id": "NE-13.9",
+    "lean": "Coelestis.Nonequilibrium.reservoir_relative_entropy_eq",
+    "assumptions": "有限维热库，厄米 H_R，β>0，初态为 Gibbs 态 γ，末态 σ' 任意。",
+    "conclusion": "(𝐃(σ'‖γ)).toReal = β·Q − (S(σ')−S(γ))，其中 Q=Tr(σ'H_R)−Tr(γH_R)。",
+    "gap": "由 lean_dft 的 qRelativeEnt_gibbsState 与 freeEnergy_gibbsState 推出；因 Gibbs 态满秩故 𝐃(σ'‖γ)≠⊤，.toReal 无截断，但声明本身未额外将有限性写成合取项。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L246",
+    "role": "supporting"
+  },
+  {
+    "id": "NE-13.10",
+    "lean": "Coelestis.Nonequilibrium.landauer_exact",
+    "assumptions": "有限维系统（任意密度矩阵 ρ）与有限维热库（厄米 H_R），β>0，初态为乘积态 ρ⊗γ（γ 为 Gibbs 态），过程为任意联合幺正 U。",
+    "conclusion": "β·Q = (S(ρ)−S(ρ'_S)) + I(S':R') + (𝐃(σ'_R‖γ)).toReal（Reeb–Wolf Theorem 3 精确等式）。",
+    "gap": "给出精确耗散恒等式并显式分离互信息与热库相对熵两项；未含取等充要条件与 Reeb–Wolf 有限尺寸修正，且依赖有限维与初始无关联热态假设。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "Coelestis/Nonequilibrium/LandauerBound.lean#L268",
     "role": "result"
   },
   {

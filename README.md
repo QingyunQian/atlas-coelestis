@@ -100,7 +100,7 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 **55 research directions · 659 entries · 673 catalogue links**<br>
 [**301 entries have Lean proofs for their stated scope**](#evidence). Of these, 161 are credited to upstream libraries and 140 to local declarations (1 wrapped from upstream).<br>
-[**1227 numbered propositions**](docs/proposition-candidates/) across **379 entries**. Independent human reviews recorded for 0.
+[**1230 numbered propositions**](docs/proposition-candidates/) across **379 entries**. Independent human reviews recorded for 0.
 
 <!-- /database-summary -->
 
@@ -304,13 +304,13 @@ The [catalogue](catalog/) records dependencies, generalizations, approximations 
 | Awaiting formalization | 275 |
 | Disputed | 0 |
 
-Each catalogue ID counts once. Local `proved` entries name **746 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
+Each catalogue ID counts once. Local `proved` entries name **749 distinct Lean theorems**. An entry may cite several declarations or libraries. Some upstream references identify only a file or module, so the total number of distinct theorems across all sources is unknown.
 
 The catalogue cites **772 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **392 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **1224 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **1227 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **1224 distinct numbered Lean declarations** and **460 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **1227 distinct numbered Lean declarations** and **462 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
 
 </details>
 
