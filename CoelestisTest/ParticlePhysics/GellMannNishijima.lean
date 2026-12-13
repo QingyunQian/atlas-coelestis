@@ -1,4 +1,4 @@
-import CoelestisStatements.ParticlePhysics.GellMannNishijima
+import Coelestis.ParticlePhysics.GellMannNishijima
 import Mathlib.Tactic.NormNum
 
 /-!

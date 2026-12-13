@@ -2,7 +2,7 @@ name = "Coelestis"
 defaultTargets = ["Coelestis", "CoelestisTest", "CoelestisImports", "ChemPaperLib", "GACPersistence", "Papers", "Conjectures",
   "ComparatorChallenges", "ForMathlib", "QM", "DFT", "Englib", "Stoodfast", "WallpaperGroups", "FQChem", "LeanCondensedMatter",
   "CrystallographicRestriction", "CrooksJarzynski", "BosonicLean", "LeanMechanics", "CRNT", "TangKiang", "OMAIBridge",
-  "Lightlike", "Ripple", "Hilbert6", "BioCore", "PhotoLean", "AxQMToMathlib", "AxQM", "QIT",
+  "Lightlike", "Ripple", "Hilbert6", "BioCore", "PhotoLean", "AxQMToMathlib", "AxQM", "QIT", "QEC",
   "GRLab", "AQFTMath", "AQFT", "TetraStereo", "Gleason"]
 # Vendored FormalChem files use traditional (non-module) Lean file visibility.
 allowNonModules = true
