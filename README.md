@@ -100,7 +100,7 @@ We hope that one day, reading an argument that seems beyond reproach, you will p
 
 **55 research directions · 659 entries · 673 catalogue links**<br>
 [**301 entries have Lean proofs for their stated scope**](#evidence). Of these, 161 are credited to upstream libraries and 140 to local declarations (1 wrapped from upstream).<br>
-[**1227 numbered propositions**](docs/proposition-candidates/) across **379 entries**. Independent human reviews recorded for 0.
+[**1228 numbered propositions**](docs/proposition-candidates/) across **379 entries**. Independent human reviews recorded for 0.
 
 <!-- /database-summary -->
 
@@ -308,9 +308,9 @@ Each catalogue ID counts once. Local `proved` entries name **746 distinct Lean t
 
 The catalogue cites **772 [bibliographic records](catalog/refs/)**, counted by citation key. Each recorded dependency, generalization, approximation or equivalence counts as one link. Of **392 [bilingual explanations](catalog/explain/)**, **0** have a recorded review. Explanations and formal statements are reviewed separately.
 
-Numbered mappings include **1224 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
+Numbered mappings include **1225 theorems or lemmas** and **3 statement-only Prop definitions**. One entry may have several propositions. Indexing a conditional or partial result does not establish the full theory.
 
-The [proof snapshot](site/README.md#proof-snapshot) contains **1224 distinct numbered Lean declarations** and **460 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
+The [proof snapshot](site/README.md#proof-snapshot) contains **1225 distinct numbered Lean declarations** and **460 direct references** between them. Each ordered pair counts once. The [bilingual glossary](concepts/) contains **8 concepts**, of which **0** have an independent review record.
 
 </details>
 
@@ -360,11 +360,11 @@ The Lean libraries this atlas builds on. Each bar counts the catalogue entries a
 | [fqchem](https://github.com/the-matter-lab/fqchem) | vendored | 2 | 5 | 0 | 8 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake require | 4 | 3 | 0 | 8 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | vendored | 4 | 3 | 0 | 4 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | vendored | 1 | 2 | 0 | 2 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | vendored | 3 | 0 | 0 | 1 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | vendored | 3 | 0 | 0 | 1 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | vendored | 1 | 2 | 0 | 2 |
 | [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | vendored | 0 | 2 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | vendored | 1 | 1 | 0 | 2 |
 | [gleason-theorem](https://github.com/markkasaurus/gleason-theorem-lean) | vendored | 2 | 0 | 0 | 1 |
 | [GRLab](https://github.com/BrandonMYates/grlab) | vendored | 0 | 2 | 0 | 1 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | vendored | 0 | 2 | 0 | 2 |

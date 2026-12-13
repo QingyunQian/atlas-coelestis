@@ -562,8 +562,17 @@
     "lean": "AxQM.State.LOCCConvertible_of_majorize",
     "assumptions": "同一个有限维复 Hilbert 系统的两个密度态 ρ,σ，ρ 的特征值分布被 σ 的特征值分布主序。",
     "conclusion": "存在有限结果的单次测量及概率 pⱼ，使每个结果满足 MⱼρMⱼ†=pⱼσ。",
-    "gap": "这是约化态的单向测量充分性。同文件有该谓词的反向定理。双体纯态的 Bob 条件酉操作和一般多轮 LOCC 协议未在这个声明中量化。",
+    "gap": "这是约化态单向测量形式的充分性；反向必要性见 QI-16.2。双体纯态的 Bob 条件酉操作和一般多轮 LOCC 协议未在这个声明中量化。",
     "evidence": "vendor/AxQMLib/AxQM/Postulates/API/StateMajorization.lean#L569",
+    "role": "result"
+  },
+  {
+    "id": "QI-16.2",
+    "lean": "AxQM.State.LOCCConvertible.majorize",
+    "assumptions": "同一个有限维复 Hilbert 系统的两个密度态 ρ,σ，存在有限结果的单次测量 {Mⱼ} 及概率分布 pⱼ 使每个结果满足 MⱼρMⱼ†=pⱼσ。",
+    "conclusion": "ρ 的特征值分布被 σ 的特征值分布主序（ρ.Majorize σ）。",
+    "gap": "这是约化态单向测量形式的必要性；充分性见 QI-16.1。双体纯态的 Bob 条件酉操作和一般多轮 LOCC 协议未在这个声明中量化。AI 对照声明与定义的工作底稿，不是人工科学审核。",
+    "evidence": "vendor/AxQMLib/AxQM/Postulates/API/StateMajorization.lean#L402",
     "role": "result"
   },
   {

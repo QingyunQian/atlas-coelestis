@@ -100,7 +100,7 @@ https://github.com/user-attachments/assets/73a9ab70-5497-4265-b8f4-4284b62aab5d
 
 **55 个研究方向 · 659 条理论 · 673 条目录关系**<br>
 其中 [**301 条在所列范围内已有 Lean 证明**](#evidence)，上游完整覆盖 161 条，本库证明 140 条（含 1 条封装）。<br>
-**379 条理论**下已[编号 1227 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
+**379 条理论**下已[编号 1228 条子命题](docs/proposition-candidates/)，其中 0 条有独立人工审核记录。
 
 <!-- /database-summary -->
 
@@ -308,9 +308,9 @@ $$
 
 目录引用了 **772 条按引用键去重的[文献记录](catalog/refs/)**。每条依赖、推广、近似或等价记录计作一条目录关系。[双语讲解](catalog/explain/)已写 **392 篇**，其中 **0 篇**有讲解审核记录。讲解和命题分别审核。
 
-子编号按声明映射计数，含 **1224 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
+子编号按声明映射计数，含 **1225 条定理或引理**和 **3 条仅陈述的 Prop 定义**。同一理论可有多条子命题。条件性结论和局部结果也可编目，编号不代表整条理论已有证明。
 
-[证明快照](site/README.md#proof-snapshot)收录 **1224 个不同的已编号 Lean 声明**，其中有 **460 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
+[证明快照](site/README.md#proof-snapshot)收录 **1225 个不同的已编号 Lean 声明**，其中有 **460 条直接引用**连接这些声明。每对引用方和被引用方只计一次。[双语概念库](concepts/)收录 **8 个概念**，其中 **0 个**有独立审核记录。
 
 </details>
 
@@ -360,11 +360,11 @@ Lean 内核保证所写证明能够严格推出形式化命题；而这条命题
 | [fqchem](https://github.com/the-matter-lab/fqchem) | 已收录 | 2 | 5 | 0 | 8 |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lake 依赖 | 4 | 3 | 0 | 8 |
 | [openmaterials-ai](https://github.com/openmaterials-ai/openmaterials-ai) | 已收录 | 4 | 3 | 0 | 4 |
+| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 已收录 | 1 | 2 | 0 | 2 |
 | [crnt-lean](https://github.com/marpaia/crnt-lean) | 已收录 | 3 | 0 | 0 | 1 |
 | [CrooksJarzynskiLean](https://github.com/kiyo-e/CrooksJarzynskiLean) | 已收录 | 3 | 0 | 0 | 1 |
 | [hilbert6](https://github.com/hilbert6/hilbert6) | 已收录 | 1 | 2 | 0 | 2 |
 | [axiomatic-qft](https://github.com/P3r0o0/axiomatic-qft-lean) | 已收录 | 0 | 2 | 0 | 2 |
-| [AxQMLib](https://github.com/Axiomatic-AI/AxQMLib) | 已收录 | 1 | 1 | 0 | 2 |
 | [gleason-theorem](https://github.com/markkasaurus/gleason-theorem-lean) | 已收录 | 2 | 0 | 0 | 1 |
 | [GRLab](https://github.com/BrandonMYates/grlab) | 已收录 | 0 | 2 | 0 | 1 |
 | [lean-mechanics](https://github.com/raphos-com/lean-mechanics) | 已收录 | 0 | 2 | 0 | 2 |
